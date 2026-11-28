@@ -67,14 +67,133 @@ function show(id){['ibstart','ibform','ibplan'].forEach(s=>{if(s!=='ibstart')$(s
 
 /* ---------- 3. plan ---------- */
 const GOALS={lose:'خسارة دهون',muscle:'بناء عضل',recomp:'خسارة دهون وبناء عضل مع بعض',health:'تحسين الصحة وثبات الوزن'};
-const PORT=[[0.5,'نص حصة'],[0.75,'تلت أرباع حصة'],[1,'حصة واحدة'],[1.25,'حصة وربع'],[1.5,'حصة ونص'],[1.75,'حصة وتلت أرباع'],[2,'حصتين'],[2.25,'حصتين وربع'],[2.5,'حصتين ونص']];
-const port=x=>PORT.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a);
+const ACT={'1.2':'قليل الحركة','1.375':'تمرين ١–٣ أيام','1.55':'تمرين ٣–٥ أيام','1.725':'تمرين ٦–٧ أيام'};
+const STY={std:'٣ وجبات + سناك',if16:'صيام متقطع ١٦:٨ (وجبتين + سناك)',if14:'صيام متقطع ١٤:١٠ (وجبتين + سناك)'};
 const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+let style='std';
+$('ibstyle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;style=b.dataset.v;setSeg('ibstyle',style);
+  $('ibstylehint').textContent={std:'فطار وغدا وعشا وسناك.',if16:'صيام ١٦ ساعة وأكل في ٨ ساعات (مثلًا من ١٢ الضهر لـ ٨ بالليل): كسر الصيام + سناك + وجبة أخيرة.',if14:'صيام ١٤ ساعة وأكل في ١٠ ساعات (مثلًا من ١٠ الصبح لـ ٨ بالليل): كسر الصيام + سناك + وجبة أخيرة.'}[style];pv()});
+
+/* budget foods — per unit: [name, unit label, grams per unit, kcal, protein, carbs, fat] (USDA FoodData Central, rounded) */
+const FD={
+ egg:['بيض','بيضة',55,78,6.3,.6,5.3], ewh:['بياض بيض','بياض',33,17,3.6,.2,0],
+ foul:['فول مدمس','جم',1,1.10,.076,.196,.005], lent:['عدس مطبوخ','جم',1,1.16,.09,.20,.004], chick:['حمص مسلوق','جم',1,1.64,.089,.27,.026],
+ chk:['صدور فراخ مشوية','جم',1,1.65,.31,0,.036], thigh:['ورك فراخ من غير جلد مشوي','جم',1,1.85,.26,0,.085], liver:['كبدة فراخ مطبوخة','جم',1,1.67,.24,.01,.065],
+ tuna:['تونة مصفّاة من المية','جم',1,1.16,.26,0,.01], sard:['سردين معلّب مصفّى','جم',1,2.08,.25,0,.11], tilap:['بلطي مشوي','جم',1,1.28,.26,0,.027], mince:['لحمة مفرومة قليلة الدهن (كفتة مشوية)','جم',1,2.17,.26,0,.12],
+ qar:['جبنة قريش','جم',1,.98,.11,.034,.043], yog:['زبادي لايت','علبة',105,66,5.5,7.4,1.7], milk:['لبن خالي الدسم','مل',1,.35,.034,.05,.001],
+ rice:['رز مطبوخ','جم',1,1.30,.027,.28,.003], pasta:['مكرونة مطبوخة','جم',1,1.58,.058,.31,.009], bread:['عيش بلدي/أسمر','ربع رغيف',25,63,2.2,12.5,.4], pot:['بطاطس مسلوقة أو بالفرن','جم',1,.87,.019,.20,.001], oats:['شوفان','جم',1,3.89,.132,.66,.069], burg:['برغل مطبوخ','جم',1,.83,.031,.186,.002],
+ oil:['زيت زيتون أو زيت','معلقة صغيرة',5,44,0,0,5], tah:['طحينة','معلقة كبيرة',15,89,2.6,3.2,8], nuts:['فول سوداني','جم',1,5.67,.26,.16,.49],
+ veg:['سلطة خضرا (خيار وطماطم وجرجير)','طبق',150,30,1.5,6,.3], cveg:['خضار مطبوخ (كوسة/فاصوليا/بسلة)','جم',1,.45,.025,.08,.003], toms:['طماطم وبصل (للشكشوكة)','جم',1,.25,.01,.05,.002],
+ ban:['موزة','موزة',118,105,1.3,27,.4], app:['تفاحة','تفاحة',180,95,.5,25,.3], ora:['برتقالة','برتقالة',150,70,1.4,17.6,.2], date:['تمر','تمرة',10,28,.2,7.5,0], cuc:['خيار','خيارة',150,23,1,5.4,.2]
+};
+/* meal templates: p = protein source [key,min,max,step], c = carb source [key,min,max,step], fx = fixed [key,amount] */
+const T={
+ B:[
+  {n:'فول بالزيت وبيض',x:'qar',p:['egg',1,3,1],c:['bread',1,6,1],fx:[['foul',150],['oil',1],['veg',1]]},
+  {n:'أومليت وجبنة قريش',x:'egg',p:['qar',50,200,25],c:['bread',1,6,1],fx:[['egg',2],['oil',1],['cuc',1]]},
+  {n:'شوفان باللبن والموز',x:'egg',p:['milk',200,400,50],c:['oats',30,90,10],fx:[['yog',1],['ban',1]]},
+  {n:'شكشوكة',x:'qar',p:['egg',2,4,1],c:['bread',1,6,1],fx:[['toms',150],['oil',1],['qar',50]]},
+  {n:'جبنة قريش وبيض مسلوق',x:'egg',p:['qar',75,250,25],c:['bread',1,6,1],fx:[['egg',1],['veg',1]]},
+ ],
+ L:[
+  {n:'فراخ مشوية ورز',x:'chk',p:['chk',100,250,25],c:['rice',100,350,25],fx:[['veg',1],['oil',1]]},
+  {n:'بلطي مشوي ورز',x:'tilap',p:['tilap',125,300,25],c:['rice',100,350,25],fx:[['veg',1],['oil',1]]},
+  {n:'كفتة مشوية وبطاطس',x:'chk',p:['mince',100,200,25],c:['pot',150,450,50],fx:[['veg',1]]},
+  {n:'مكرونة بالفراخ والصلصة',x:'chk',p:['chk',75,200,25],c:['pasta',100,300,25],fx:[['toms',100],['oil',1]]},
+  {n:'ورك فراخ وخضار وبطاطس',x:'thigh',p:['thigh',100,250,25],c:['pot',150,400,50],fx:[['cveg',150]]},
+  {n:'مجدرة (عدس ورز) وزبادي',x:'chk',p:['yog',1,2,1],c:['rice',75,250,25],fx:[['lent',200],['oil',1],['veg',1]]},
+  {n:'كبدة فراخ وعيش',x:'chk',p:['liver',100,225,25],c:['bread',2,8,1],fx:[['veg',1],['oil',1]]},
+ ],
+ D:[
+  {n:'تونة وسلطة وعيش',x:'tuna',p:['tuna',80,200,20],c:['bread',1,6,1],fx:[['veg',1],['oil',1]]},
+  {n:'جبنة قريش وخيار وعيش',x:'egg',p:['qar',100,300,25],c:['bread',1,6,1],fx:[['cuc',1],['oil',1]]},
+  {n:'فراخ مشوية وسلطة',x:'chk',p:['chk',75,200,25],c:['bread',1,5,1],fx:[['veg',1],['oil',1]]},
+  {n:'سردين وسلطة',x:'egg',p:['sard',60,150,15],c:['bread',1,5,1],fx:[['veg',1]]},
+  {n:'فول بالطحينة وبيضة',x:'qar',p:['egg',1,3,1],c:['bread',1,5,1],fx:[['foul',150],['tah',1],['veg',1]]},
+  {n:'زبادي وشوفان وتفاحة',x:'egg',p:['yog',1,3,1],c:['oats',20,60,10],fx:[['app',1]]},
+ ],
+ S:[
+  {n:'زبادي وفاكهة',x:null,p:['yog',1,2,1],c:['ban',0,1,1],fx:[]},
+  {n:'تفاحة وفول سوداني',x:null,p:['nuts',10,30,5],c:['app',1,1,1],fx:[]},
+  {n:'بيض مسلوق وخيار',x:null,p:['egg',1,3,1],c:['cuc',1,1,1],fx:[]},
+  {n:'لبن وتمر',x:null,p:['milk',200,300,50],c:['date',1,4,1],fx:[]},
+  {n:'حمص مسلوق بالكمون',x:null,p:['chick',60,150,10],c:['cuc',0,1,1],fx:[]},
+  {n:'جبنة قريش وبرتقالة',x:null,p:['qar',75,150,25],c:['ora',1,1,1],fx:[]},
+ ]};
+const nut=(k,a)=>{const d=FD[k];const u=d[2]===1?a:a;return [d[3]*u,d[4]*u,d[5]*u,d[6]*u]};
+const BREAD=['','ربع رغيف','نص رغيف','٣ أرباع رغيف','رغيف','رغيف وربع','رغيف ونص','رغيف و٣ أرباع','رغيفين'];
+const CNT={egg:['بيضة','بيضتين','بيضات'],ewh:['بياض','٢ بياض','بياض'],yog:['علبة','علبتين','علب'],date:['تمرة','تمرتين','تمرات'],oil:['معلقة صغيرة','٢ معلقة صغيرة','معالق صغيرة'],tah:['معلقة كبيرة','٢ معلقة كبيرة','معالق كبيرة'],ban:['موزة','موزتين','موزات'],app:['تفاحة','تفاحتين','تفاحات'],ora:['برتقالة','برتقالتين','برتقالات'],cuc:['خيارة','خيارتين','خيارات'],veg:['طبق','طبقين','أطباق']};
+const amtTxt=(k,a)=>{const d=FD[k];if(d[1]==='جم')return `${A(a)} جم`;if(d[1]==='مل')return `${A(a)} مل`;if(k==='bread')return BREAD[a]||`${A1(a/4)} رغيف`;
+  const c=CNT[k];if(!c)return A(a);return a===1?c[0]:a===2?c[1]:`${A(a)} ${c[2]}`};
+const snap=(v,mn,mx,st)=>Math.min(mx,Math.max(mn,Math.round(v/st)*st));
+function mk(t,pa,ca,oil,xp=0){const items=[[t.p[0],pa],[t.c[0],ca],...t.fx];if(oil)items.push(['oil',oil]);if(xp)items.push([t.x||'tuna',xp]);
+  const m=new Map();items.forEach(([k,a])=>{if(a>0)m.set(k,(m.get(k)||0)+a)});const it=[...m];const tot=[0,0,0,0];it.forEach(([k,a])=>nut(k,a).forEach((v,x)=>tot[x]+=v));return {n:t.n,t,pa,ca,oil,xp,items:it,tot}}
+function solve(t,K,P){
+  let fx=[0,0,0,0];t.fx.forEach(([k,a])=>nut(k,a).forEach((v,i)=>fx[i]+=v));
+  const [pk,pmn,pmx,pst]=t.p,[ck,cmn,cmx,cst]=t.c;const pu=nut(pk,1),cu=nut(ck,1);
+  const pa=snap(Math.max(0,P-fx[1]-cu[1]*cmn)/(pu[1]||1),pmn,pmx,pst);
+  const ca=snap(Math.max(0,K-fx[0]-pu[0]*pa)/(cu[0]||1),cmn,cmx,cst);
+  return mk(t,pa,ca,0);
+}
+function balance(meals,K,P){
+  const tot=()=>meals.reduce((a,[,m])=>a.map((v,i)=>v+m.tot[i]),[0,0,0,0]);
+  for(let g=0;g<40;g++){const T_=tot();
+    if(T_[1]>P*1.18){const c=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.pa-m.t.p[3]>=m.t.p[1]).sort((a,b)=>b[1].tot[1]-a[1].tot[1])[0];if(c){const m=c[1];meals[c[0]][1]=mk(m.t,m.pa-m.t.p[3],m.ca,m.oil,m.xp);continue}}
+    if(T_[1]<P*0.95){const c=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.pa+m.t.p[3]<=m.t.p[2]).sort((a,b)=>a[1].tot[1]-b[1].tot[1])[0];if(c){const m=c[1];meals[c[0]][1]=mk(m.t,m.pa+m.t.p[3],m.ca,m.oil,m.xp);continue}
+      const x=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.t.x!==null&&m.xp<(m.t.x==='egg'?2:m.t.x==='qar'?150:100)).sort((a,b)=>a[1].tot[1]-b[1].tot[1])[0];if(x){const m=x[1];const st=m.t.x==='egg'?1:m.t.x==='qar'?50:25;meals[x[0]][1]=mk(m.t,m.pa,m.ca,m.oil,m.xp+st);continue}}
+    if(T_[0]<K*0.97){const c=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.ca+m.t.c[3]<=m.t.c[2]*1.6&&m.t.c[3]>0&&FD[m.t.c[0]][1]!=='تفاحة'&&!['cuc','app','ora'].includes(m.t.c[0])).sort((a,b)=>a[1].tot[0]-b[1].tot[0])[0];
+      if(c){const m=c[1];meals[c[0]][1]=mk(m.t,m.pa,m.ca+m.t.c[3],m.oil,m.xp);continue}
+      const o=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.oil<2&&m.t.fx.some(([k])=>k==='veg'||k==='oil'))[0];if(o){const m=o[1];meals[o[0]][1]=mk(m.t,m.pa,m.ca,m.oil+1,m.xp);continue}}
+    if(T_[0]>K*1.03){const c=meals.map(([,m],i)=>[i,m]).filter(([,m])=>m.ca-m.t.c[3]>=m.t.c[1]&&m.t.c[3]>0).sort((a,b)=>b[1].tot[0]-a[1].tot[0])[0];if(c){const m=c[1];meals[c[0]][1]=mk(m.t,m.pa,m.ca-m.t.c[3],m.oil,m.xp);continue}}
+    break}
+  return tot();
+}
+function targets(){
+  const w=+F.w,h=+F.h,a=+F.age,pbf=+F.pbf||0,act=+$('i_act').value;
+  const ffm=pbf?w*(1-pbf/100):null;
+  let bmr=+F.bmr||0,src='من ورقة InBody';
+  if(!(bmr>800&&bmr<4000)){bmr=ffm?370+21.6*ffm:10*w+6.25*h-5*a+(F.sex==='m'?5:-161);src=ffm?'محسوب من الكتلة بدون دهون (Katch-McArdle)':'محسوب بمعادلة Mifflin-St Jeor'}
+  const tdee=bmr*act;
+  let k=tdee*({lose:0.8,muscle:1.1,recomp:0.9,health:1})[goal];
+  k=Math.max(k,F.sex==='m'?1500:1200);k=Math.round(k/10)*10;
+  const lean=ffm||w*(F.sex==='m'?0.75:0.65);
+  let p=lean*({lose:2.0,muscle:2.0,recomp:2.2,health:1.6})[goal];p=Math.round(Math.min(p,w*2,k*0.35/4));
+  const f=Math.round(Math.max(k*0.27,w*0.6)/9),c=Math.max(0,Math.round((k-p*4-f*9)/4));
+  return {w,h,a,pbf,ffm,bmr,src,tdee,k,p,c,f,act};
+}
+function slots(k){
+  if(style==='std')return k>=2400?[['الفطار','B',.22],['الغدا','L',.33],['سناك ١','S',.11],['العشا','D',.23],['سناك ٢','S',.11]]:[['الفطار','B',.25],['الغدا','L',.37],['السناك','S',.12],['العشا','D',.26]];
+  const w=style==='if16'?['١٢ الضهر','٤ العصر','٧:٣٠ مساءً']:['١٠ الصبح','٢ الضهر','٧ مساءً'];
+  return [[`كسر الصيام (${w[0]})`,'L',.45],[`سناك (${w[1]})`,'S',.15],[`الوجبة الأخيرة (${w[2]})`,'D',.40]];
+}
+function plan(t){
+  const sl=slots(t.k),days=[];
+  for(let d=0;d<7;d++){
+    const meals=[];
+    sl.forEach(([lbl,typ,sh],i)=>{const L_=T[typ];const tpl=L_[(d*(typ==='L'?3:typ==='S'?2+i:1)+(typ==='S'?i:0))%L_.length];
+      meals.push([lbl,solve(tpl,t.k*sh,t.p*sh)])});
+    const tot=balance(meals,t.k,t.p);days.push({meals,tot});
+  }
+  return days;
+}
+/* live preview of the PDF header */
+function pv(){
+  const g=id=>$('i_'+id).value.trim();const nm=g('name');const w=+g('w'),h=+g('h');
+  const bmi=w&&h?w/((h/100)**2):0;
+  $('ibpv').innerHTML=`<div class="pvh"><img src="assets/brand/logo-h.webp" alt="" height="26"><small>معاينة الـ PDF</small></div>
+  <b class="pvn">${nm?esc(nm):'اسمك هنا'}</b>
+  <div class="pvg"><span>النوع<b>${F.sex==='m'?'ذكر':'أنثى'}</b></span><span>العمر<b>${g('age')?A(+g('age')):'—'}</b></span><span>الطول<b>${h?A(h)+' سم':'—'}</b></span><span>الوزن<b>${w?A1(w)+' كجم':'—'}</b></span><span>نسبة الدهون<b>${g('pbf')?A1(+g('pbf'))+'٪':'—'}</b></span><span>مؤشر الكتلة<b>${bmi?A1(bmi):'—'}</b></span><span>الهدف<b>${GOALS[goal]}</b></span><span>نظام الأكل<b>${STY[style].split(' (')[0]}</b></span></div>`;
+}
+['name','age','h','w','pbf','smm','bfm','bmr','vfl'].forEach(id=>$('i_'+id).addEventListener('input',pv));
+$('ibsex').addEventListener('click',()=>setTimeout(pv));$('ibgoal').addEventListener('click',()=>setTimeout(pv));
+
 $('ibform').addEventListener('submit',e=>{e.preventDefault();
-  keys.forEach(k=>F[k]=$('i_'+k).value.trim());
+  keys.forEach(k=>F[k]=$('i_'+k).value.trim());F.name=$('i_name').value.trim();
   const w=+F.w,h=+F.h,a=+F.age;
   if(!(w>=30&&w<=300&&h>=120&&h<=230&&a>=10)){$('iberr').textContent='محتاجين على الأقل: العمر والطول والوزن.';$('iberr').hidden=false;return}
+  if(F.pbf&&(+F.pbf<3||+F.pbf>70)){$('iberr').textContent='نسبة الدهون لازم تكون بين ٣ و٧٠٪. راجعها.';$('iberr').hidden=false;return}
   $('iberr').hidden=true;
+  try{localStorage.setItem('nut-calc',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('nut-calc')||'{}'),{sex:F.sex,age:a,h,w})))}catch(_){}
   const cond=$('i_cond').value;
   if(cond!=='none'||a<18){$('ibplan').hidden=false;$('ibplanbody').innerHTML=refer(cond,a);show('ibplan');return}
   build();
@@ -86,76 +205,60 @@ function refer(cond,a){
   return `<div class="ibref"><h2>حالتك محتاجة نظام مخصوص</h2><p>${why}، النظام الآلي مش مناسب ليك، لأن السعرات والبروتين بيتحددوا حسب حالتك وأدويتك وتحاليلك. د. محمد هيعملك نظام آمن بنفسه.</p><a class="btn" href="${L}">ابعت بياناتك لد. محمد على الواتساب</a></div>`;
 }
 function summary(){
-  const s=[`النوع: ${F.sex==='m'?'ذكر':'أنثى'}، العمر: ${F.age}، الطول: ${F.h} سم، الوزن: ${F.w} كجم`];
+  const s=[];if(F.name)s.push(`الاسم: ${F.name}`);s.push(`النوع: ${F.sex==='m'?'ذكر':'أنثى'}، العمر: ${F.age}، الطول: ${F.h} سم، الوزن: ${F.w} كجم`);
   if(F.pbf)s.push(`نسبة الدهون: ${F.pbf}٪`);if(F.smm)s.push(`كتلة العضلات: ${F.smm} كجم`);if(F.bfm)s.push(`كتلة الدهون: ${F.bfm} كجم`);
   if(F.bmr)s.push(`الحرق وقت الراحة: ${F.bmr} سعر`);if(F.vfl)s.push(`دهون الأحشاء: ${F.vfl}`);
-  s.push(`الهدف: ${GOALS[goal]}`);return s.join('\n');
+  s.push(`الهدف: ${GOALS[goal]}`);s.push(`نظام الأكل: ${STY[style]}`);return s.join('\n');
 }
 function build(){
-  const w=+F.w,h=+F.h,a=+F.age,pbf=+F.pbf||0,act=+$('i_act').value;
-  const ffm=pbf?w*(1-pbf/100):null;
-  let bmr=+F.bmr||0,src='من ورقة InBody';
-  if(!(bmr>800&&bmr<4000)){bmr=ffm?370+21.6*ffm:10*w+6.25*h-5*a+(F.sex==='m'?5:-161);src=ffm?'محسوب من كتلة الجسم بدون دهون (Katch-McArdle)':'محسوب بمعادلة Mifflin-St Jeor'}
-  const tdee=bmr*act;
-  let k=tdee*({lose:0.8,muscle:1.1,recomp:0.9,health:1})[goal];
-  k=Math.max(k,F.sex==='m'?1500:1200,bmr*0.95);k=Math.round(k/10)*10;
-  const lean=ffm||w*(F.sex==='m'?0.78:0.7);
-  let p=lean*({lose:2.2,muscle:2.0,recomp:2.2,health:1.6})[goal];p=Math.min(p,w*2.2);
-  const f=k*0.28/9,c=Math.max(0,(k-p*4-f*9)/4);
-  // analysis
-  const lim=F.sex==='m'?[10,20,25]:[18,28,33];
+  const t=targets(),days=plan(t);
+  const lim=F.sex==='m'?[10,20,25]:[18,28,33];const pbf=t.pbf;
   const cat=!pbf?'':pbf<lim[0]?'أقل من الطبيعي':pbf<=lim[1]?'في المدى الطبيعي':pbf<=lim[2]?'أعلى من الطبيعي':'عالية';
-  const ana=[];
-  if(pbf)ana.push(`<li>نسبة الدهون <b>${A1(pbf)}٪</b>: ${cat} (المدى الطبيعي ${A(lim[0])}–${A(lim[1])}٪ ${F.sex==='m'?'للرجال':'للستات'}).</li>`);
-  if(ffm)ana.push(`<li>كتلة الجسم بدون دهون حوالي <b>${A1(ffm)} كجم</b>، ودي اللي بنحسب عليها البروتين.</li>`);
-  if(+F.smm)ana.push(`<li>كتلة العضلات الهيكلية <b>${A1(+F.smm)} كجم</b>. النظام هدفه يحافظ عليها${goal==='muscle'||goal==='recomp'?' ويزوّدها مع التمرين':''}.</li>`);
-  if(+F.vfl)ana.push(`<li>دهون الأحشاء مستوى <b>${A(+F.vfl)}</b>${+F.vfl>=10?': أعلى من ١٠، ودي أولوية نقللها بالأكل والحركة.':': في المدى الكويس (أقل من ١٠).'}</li>`);
-  if(pbf&&goal==='lose'){const tw=ffm/(1-(lim[1]-2)/100);if(tw<w)ana.push(`<li>لو نزلت دهون بس وحافظت على عضلك، وزن تقريبي صحي ليك حوالي <b>${A1(tw)} كجم</b>.</li>`)}
-  // menu
-  const by=m=>R.filter(r=>r.m===m);
-  const B=by('فطار'),L=by('غدا'),D=by('عشا'),S=by('سناك');
-  const hiP=goal==='muscle'||goal==='recomp';
-  const sortP=arr=>arr;
-  const [Bs,Ls,Ds,Ss]=[B,L,D,S].map(sortP);
-  const split=k>=2400?[['فطار',.22],['غدا',.33],['سناك',.12],['عشا',.21],['سناك',.12]]:[['فطار',.25],['غدا',.35],['سناك',.15],['عشا',.25]];
-  const pick=(m,d,i)=>{const L_={فطار:Bs,غدا:Ls,عشا:Ds,سناك:Ss}[m];const step={فطار:1,غدا:3,عشا:2,سناك:1}[m];return L_[(d*step+i*2)%L_.length]};
-  let days='';const totW=[0,0,0,0];
-  for(let d=0;d<7;d++){
-    let rows='',t=[0,0,0,0],si=0;
-    split.forEach(([m,share])=>{const cand=[0,1,2].map(j=>pick(m,d+j*7,m==='سناك'?si:0)).filter((v,i,a)=>a.indexOf(v)===i);if(m==='سناك')si++;
-      const used=rows;const score=r=>{const q=port(k*share/r.k)[0];return Math.abs(r.p*q-p*share)+(used.includes(r.id)?99:0)};
-      const r=cand.sort((a,b)=>score(a)-score(b))[0];const [x,lbl]=port(k*share/r.k);
-      t[0]+=r.k*x;t[1]+=r.p*x;t[2]+=r.c*x;t[3]+=r.f*x;
-      rows+=`<li><img src="assets/food/${r.id}.webp" alt="" loading="lazy" width="64" height="64"><span><small>${m}</small><a href="recipes.html#${r.id}">${esc(r.n)}</a><em>${lbl}، ${A(r.k*x)} سعر، ${A(r.p*x)} جم بروتين</em></span></li>`});
-    if(t[1]>p*1.35){rows+=`<li class="boost"><span class="bi">i</span><span><small>ملاحظة</small><b>بروتين اليوم أعلى من احتياجك</b><em>ممكن تقلل حصة البروتين في العشا للنص.</em></span></li>`}
-    const gap=p-t[1];
-    if(gap>8){const big=gap>22;const g=big?Math.round(gap/0.31/25)*25:Math.min(400,Math.round(gap/0.10/50)*50);
-      const it=big?['صدر فراخ مشوي',1.65,0.31,0,0.036]:['زبادي يوناني لايت',0.59,0.10,0.036,0.004];
-      t[0]+=it[1]*g;t[1]+=it[2]*g;t[2]+=it[3]*g;t[3]+=it[4]*g;
-      rows+=`<li class="boost"><span class="bi">+</span><span><small>إضافة بروتين</small><b>${it[0]} ${A(g)} جم</b><em>${A(it[1]*g)} سعر، ${A(it[2]*g)} جم بروتين، مع أي وجبة</em></span></li>`}
-    t.forEach((v,i)=>totW[i]+=v);
-    days+=`<details class="ibday"${d===0?' open':''}><summary><b>${DAYS[d]}</b><span>${A(t[0])} سعر، ${A(t[1])} جم بروتين</span></summary><ul>${rows}</ul></details>`;
-  }
-  const waMsg=`أهلًا د. محمد، عملت نظام أسبوع من تحليل InBody على NutFit وعايز أكمل رحلة التغيير معاك.\n${summary()}\nالسعرات المقترحة: ${k} سعر، بروتين ${Math.round(p)} جم`;
+  const bmi=t.w/((t.h/100)**2);
+  const ana=[`<li>مؤشر كتلة الجسم <b>${A1(bmi)}</b> (${bmi<18.5?'أقل من الطبيعي':bmi<25?'طبيعي':bmi<30?'وزن زايد':'سمنة'}).</li>`];
+  if(pbf)ana.push(`<li>نسبة الدهون <b>${A1(pbf)}٪</b>: ${cat} (الطبيعي ${A(lim[0])}–${A(lim[1])}٪ ${F.sex==='m'?'للرجالة':'للستات'}).</li>`);
+  if(t.ffm)ana.push(`<li>الكتلة بدون دهون حوالي <b>${A1(t.ffm)} كجم</b>، وعليها اتحسب البروتين.</li>`);
+  if(+F.smm)ana.push(`<li>كتلة العضلات الهيكلية <b>${A1(+F.smm)} كجم</b>.</li>`);
+  if(+F.vfl)ana.push(`<li>دهون الأحشاء مستوى <b>${A(+F.vfl)}</b>${+F.vfl>=10?': أعلى من ١٠، ودي أولوية.':': في المدى الكويس.'}</li>`);
+  if(pbf&&goal==='lose'&&t.ffm){const tw=t.ffm/(1-(lim[1]-2)/100);if(tw<t.w)ana.push(`<li>وزن تقريبي صحي ليك لو نزلت دهون وحافظت على عضلك: <b>${A1(tw)} كجم</b>.</li>`)}
+  const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+  const row=(lbl,m)=>`<tr><th>${lbl}</th><td>${m.items.map(([k,a])=>`${FD[k][0]}: <b>${amtTxt(k,a)}</b>`).join('، ')}</td><td class="num">${A(m.tot[0])}</td><td class="num">${A(m.tot[1])}</td></tr>`;
+  const dayTbl=days.map((d,i)=>`<section class="pday"><h4>${DAYS[i]}<span>${A(d.tot[0])} سعر، بروتين ${A(d.tot[1])} جم، كارب ${A(d.tot[2])} جم، دهون ${A(d.tot[3])} جم</span></h4>
+   <table><thead><tr><th>الوجبة</th><th>الأكل والكمية</th><th>سعر</th><th>بروتين</th></tr></thead><tbody>${d.meals.map(([l,m])=>row(l,m)).join('')}</tbody></table></section>`).join('');
+  const avg=[0,1,2,3].map(j=>days.reduce((s,d)=>s+d.tot[j],0)/7);
+  const waMsg=`أهلًا د. محمد، عملت نظام أسبوع من تحليل InBody على NutFit وعايز أكمل معاك.\n${summary()}\nالسعرات: ${t.k} سعر، بروتين ${t.p} جم`;
   const WL=window.NF&&NF.waLink?NF.waLink(waMsg):'book.html';
-  $('ibplanbody').innerHTML=`
-  <div class="ibhead"><span class="eyebrow">نظامك جاهز</span><h2>نظام أكل أسبوع لهدف: ${GOALS[goal]}</h2></div>
-  <div class="big ibk"><small>سعراتك اليومية</small><div class="n">${A(k)}<span>سعر حراري</span></div>
-    <div class="qmac"><div><b>${A(p)}</b>جم بروتين</div><div><b>${A(c)}</b>جم كارب</div><div><b>${A(f)}</b>جم دهون</div></div>
-    <small class="ibsrc">الحرق وقت الراحة ${A(bmr)} سعر (${src}).</small></div>
-  ${ana.length?`<div class="iban"><h3>قراءة تحليلك</h3><ul>${ana.join('')}</ul></div>`:''}
-  <h3 class="ibt">وجباتك لمدة ٧ أيام</h3>
-  <p class="note">دوس على اسم أي وجبة عشان تشوف مكوناتها وطريقة عملها. «الحصة» هي الكمية المكتوبة في الوصفة.</p>
-  <div class="ibdays">${days}</div>
-  <div class="ibtips"><h3>عشان النظام يجيب نتيجة</h3><ul><li>اشرب حوالي ${A1(w*0.033)} لتر مية في اليوم.</li><li>${goal==='muscle'||goal==='recomp'?'تمارين مقاومة ٣–٤ أيام في الأسبوع، وزوّد الأوزان تدريجيًا.':'امشي ٨–١٠ آلاف خطوة في اليوم، وتمارين مقاومة يومين أو تلاتة في الأسبوع عشان تحافظ على عضلك.'}</li><li>نام ٧ ساعات أو أكتر.</li><li>اعمل InBody تاني بعد ٤ أسابيع، بنفس الظروف (الصبح، على معدة فاضية).</li></ul></div>
-  <div class="ibcta"><div><h3>عايز تكمل رحلة التغيير؟</h3><p>د. محمد هيراجع تحليلك ويظبط النظام على ذوقك وحالتك، ويتابعك كل أسبوع.</p></div>
-    <a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
-  <div class="ibact"><button class="btn ghost" type="button" id="ibprint">احفظ النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات</button></div>
-  <p class="note">النظام ده استرشادي ومحسوب تلقائيًا من أرقامك، ومش بديل عن الاستشارة الفردية. <a href="references.html#calc">المصادر العلمية</a>.</p>`;
+  const fast=style!=='std'?`<div class="pnoteb">⏱️ <b>${STY[style]}</b>: ${style==='if16'?'صيام ١٦ ساعة':'صيام ١٤ ساعة'} وماتزودش عن كده. وقت الصيام مسموح بالمية والقهوة والشاي من غير سكر. لو حسيت بدوخة أو هبوط، افطر واسأل د. محمد.</div>`:'';
+  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfit.pages.dev · WhatsApp +966 56 861 7682</span></div>`;
+  $('ibplanbody').innerHTML=`<article class="ibdoc" id="ibdoc"><table class="ptbl"><tfoot><tr><td>${FOOT}</td></tr></tfoot><tbody><tr><td>
+  <header class="pdh"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>نظام غذائي أسبوعي</b><small>${today}</small></div></header>
+  <h2 class="pdn">${F.name?esc(F.name):'نظامك الغذائي'}</h2>
+  <div class="pdgrid">
+   <span>النوع<b>${F.sex==='m'?'ذكر':'أنثى'}</b></span><span>العمر<b>${A(t.a)} سنة</b></span><span>الطول<b>${A(t.h)} سم</b></span><span>الوزن<b>${A1(t.w)} كجم</b></span>
+   <span>نسبة الدهون<b>${pbf?A1(pbf)+'٪':'—'}</b></span><span>كتلة العضلات<b>${+F.smm?A1(+F.smm)+' كجم':'—'}</b></span><span>الحرق وقت الراحة<b>${A(t.bmr)} سعر</b></span><span>دهون الأحشاء<b>${+F.vfl?A(+F.vfl):'—'}</b></span>
+   <span>الهدف<b>${GOALS[goal]}</b></span><span>النشاط<b>${ACT[$('i_act').value]}</b></span><span class="w2">نظام الأكل<b>${STY[style]}</b></span></div>
+  <div class="pdtg"><div><small>السعرات اليومية</small><b>${A(t.k)}</b></div><div><small>بروتين</small><b>${A(t.p)} جم</b></div><div><small>كارب</small><b>${A(t.c)} جم</b></div><div><small>دهون</small><b>${A(t.f)} جم</b></div><div><small>مية</small><b>${A1(t.w*0.033)} لتر</b></div></div>
+  <p class="pdsrc">الحرق وقت الراحة ${src2(t)}، ومتوسط النظام الفعلي ${A(avg[0])} سعر و${A(avg[1])} جم بروتين في اليوم.</p>
+  <div class="iban"><h3>قراءة تحليلك</h3><ul>${ana.join('')}</ul></div>
+  ${fast}
+  <h3 class="ibt">نظامك لمدة ٧ أيام</h3>
+  <p class="note">الكميات بعد الطبخ. الخضار والسلطة مفتوحة، والزيت محسوب، فماتزودوش. وتقدر تبدّل يوم مكان يوم.</p>
+  ${dayTbl}
+  <div class="ibtips"><h3>عشان النظام يجيب نتيجة</h3><ul>
+   <li>بدائل بنفس القيمة: الفراخ ↔ البلطي أو التونة، الرز ↔ المكرونة أو البطاطس أو العيش (١٠٠ جم رز ≈ ربعين رغيف).</li>
+   <li>${goal==='muscle'||goal==='recomp'?'تمرين مقاومة ٣–٤ أيام في الأسبوع وزوّد الأوزان تدريجيًا.':'امشي ٨–١٠ آلاف خطوة يوميًا، وتمرين مقاومة ٢–٣ أيام عشان تحافظ على عضلك.'}</li>
+   <li>نام ٧ ساعات أو أكتر، واعمل InBody تاني بعد ٤ أسابيع بنفس الظروف.</li></ul></div>
+  <p class="note pdis">النظام استرشادي ومحسوب تلقائيًا من بياناتك للأشخاص الأصحاء، ومش بديل عن الاستشارة الفردية. القيم الغذائية تقريبية من USDA FoodData Central.</p>
+  </td></tr></tbody></table></article>
+  <div class="ibcta noprint"><div><h3>عايز تكمل رحلة التغيير؟</h3><p>د. محمد هيراجع تحليلك ويظبط النظام على ذوقك وحالتك، ويتابعك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
+  <div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات</button></div>`;
   $('ibplan').hidden=false;show('ibplan');
-  $('ibprint').addEventListener('click',()=>{document.querySelectorAll('.ibday').forEach(x=>x.open=true);window.print()});
+  $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
   $('ibredo').addEventListener('click',()=>show('ibform'));
 }
+function src2(t){return `${A(t.bmr)} سعر، ${t.src}`}
+window.NFIB={targets:()=>targets(),plan:t=>plan(t),solve,FD,T,setStyle:v=>{style=v},setGoal:v=>{goal=v}};
+pv();
 
 /* prefill from calculator / assistant */
 try{const c=JSON.parse(localStorage.getItem('nut-calc')||'{}');if(c.age)F.age=c.age;if(c.h)F.h=c.h;if(c.w)F.w=c.w;if(c.sex==='m'||c.sex==='f')F.sex=c.sex;
