@@ -29,3 +29,7 @@ b.classList.add('done');b.querySelector('.pcopy').textContent='✓ اتنسخ';i
 for(let i=0;i<18;i++){const c=document.createElement('i');c.className='pconf';c.style.setProperty('--x',(Math.random()*240-120)+'px');c.style.setProperty('--y',(-60-Math.random()*120)+'px');c.style.setProperty('--r',(Math.random()*540)+'deg');c.style.background=['#259D4E','#ffd23f','#ff5a1f','#fff'][i%4];b.appendChild(c);setTimeout(()=>c.remove(),1000)}
 if(!location.pathname.includes('pricing'))setTimeout(()=>{location.href='pricing.html#plans'},1100);
 setTimeout(()=>{b.classList.remove('done');b.querySelector('.pcopy').textContent='انسخ الكود'},3000)})})})();
+
+/* reveal tips on scroll */
+(function(){const t=document.querySelectorAll('.tip');if(!t.length)return;if(!('IntersectionObserver' in window)){t.forEach(x=>x.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*90);io.unobserve(e.target)}}),{threshold:.15});t.forEach(x=>io.observe(x))})();
