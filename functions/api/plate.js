@@ -3,7 +3,7 @@ const PROMPT = `You are a clinical dietitian estimating the nutrition of ONE mea
 Identify each distinct food on the plate, estimate its cooked weight in grams from the plate size and visual cues, and estimate its nutrition for that weight.
 Return ONLY minified JSON, no prose, exactly this shape:
 {"is_food":true,"confidence":"high|medium|low","items":[{"name":"Arabic name","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"type":"protein|carb|veg|fruit|fat|dairy|sweet|drink|mixed","fried":false,"fat_quality":"healthy|mixed|less_healthy"}]}
-Rules: names in Arabic (Egyptian wording). Use realistic USDA-like values. Count visible oil/sauce/dressing as its own item when obvious. If the photo is not food, return {"is_food":false,"items":[]}.`;
+Rules: use common, correctly spelled Arabic dish names as people in Egypt/Saudi say them (e.g. شكشوكة، رز أبيض، فراخ مشوية، فول مدمس، سلطة خضرا). If the whole dish is a known recipe, name its main parts clearly. Count every egg, piece, slice or bread you see and do not underestimate portions or cooking oil. Use realistic USDA-like values. Count visible oil/sauce/dressing as its own item when obvious. If the photo is not food, return {"is_food":false,"items":[]}.`;
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const hits = new Map();
 const limited = ip => { const n = Date.now(), a = (hits.get(ip) || []).filter(t => n - t < 6e5); a.push(n); hits.set(ip, a); if (hits.size > 5000) hits.clear(); return a.length > 20; };
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   if (!out && env.AI) {
     const model = env.NF_VISION_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct';
     const tries = [
-      () => env.AI.run(model, { messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: img } }] }], max_tokens: 900, temperature: 0.2 }),
+      () => env.AI.run(model, { messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: img } }] }], max_tokens: 700, temperature: 0.1 }),
       () => env.AI.run(model, { messages: [{ role: 'system', content: PROMPT }, { role: 'user', content: 'Analyze this meal photo and return the JSON.' }], image: img, max_tokens: 900, temperature: 0.2 }),
     ];
     for (const t of tries) {

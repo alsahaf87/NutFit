@@ -6,11 +6,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* quick-add foods per 100 g: kcal, protein, carbs, fat, fiber, type */
 const ADD={'رز أبيض مطبوخ':[130,2.7,28,.3,.4,'carb'],'عيش بلدي':[250,9,50,1.5,4,'carb'],'مكرونة مطبوخة':[158,5.8,31,.9,1.8,'carb'],'بطاطس مسلوقة':[87,1.9,20,.1,1.8,'carb'],'بطاطس محمرة':[312,3.4,41,15,3.8,'carb'],'صدور فراخ مشوية':[165,31,0,3.6,0,'protein'],'فراخ محمرة':[260,25,8,15,.4,'protein'],'لحمة مشوية':[250,26,0,15,0,'protein'],'سمك مشوي':[128,26,0,2.7,0,'protein'],'بيض مسلوق':[155,13,1.1,11,0,'protein'],'فول مدمس':[110,7.6,19.6,.5,5.4,'protein'],'عدس مطبوخ':[116,9,20,.4,7.9,'protein'],'جبنة قريش':[98,11,3.4,4.3,0,'dairy'],'زبادي':[63,5.3,7,1.6,0,'dairy'],'سلطة خضرا':[20,1,4,.2,1.5,'veg'],'خضار مطبوخ':[45,2.5,8,.3,2.5,'veg'],'طحينة':[595,17,21,54,9,'fat'],'زيت زيتون':[884,0,0,100,0,'fat'],'فاكهة':[55,.6,14,.2,2.2,'fruit']};
 let items=[],base=[],conf='medium';
-function resize(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=u})}
+function resize(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=u})}
 let tm;function prog(p,t){$('plbar').style.width=p+'%';if(t)$('plmsg').textContent=t}
 async function go(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   $('plout').hidden=true;$('plwork').hidden=false;const img=await resize(f);$('plprev').src=img;$('plwork').scrollIntoView({behavior:'smooth',block:'start'});
-  let p=5;prog(p,'بنتعرف على الأكل اللي في طبقك…');clearInterval(tm);tm=setInterval(()=>{p=Math.min(92,p+(92-p)*.08);prog(p,p>55?'بنحسب السعرات والبروتين والألياف…':null)},400);
+  let p=5;prog(p,'بنتعرف على الأكل اللي في طبقك…');clearInterval(tm);tm=setInterval(()=>{p=Math.min(92,p+(92-p)*.08);prog(p,p>70?'لسه شوية… التحليل بياخد لحد ٣٠ ثانية':p>40?'بنحسب السعرات والبروتين والألياف…':null)},400);
   try{const r=await fetch('/api/plate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:img})});
     const j=await r.json();clearInterval(tm);
     if(r.status===429){prog(100,'جربت كتير في وقت قصير. استنى كام دقيقة وجرب تاني.');return}
