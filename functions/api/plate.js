@@ -2,8 +2,8 @@
 const PROMPT = `You are a clinical dietitian estimating the nutrition of ONE meal from a photo. Typical foods are Egyptian/Gulf home and restaurant meals.
 Identify each distinct food on the plate, estimate its cooked weight in grams from the plate size and visual cues, and estimate its nutrition for that weight.
 Return ONLY minified JSON, no prose, exactly this shape:
-{"is_food":true,"confidence":"high|medium|low","items":[{"name":"Arabic name","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"type":"protein|carb|veg|fruit|fat|dairy|sweet|drink|mixed","fried":false,"fat_quality":"healthy|mixed|less_healthy"}]}
-Rules: use common, correctly spelled Arabic dish names as people in Egypt/Saudi say them (e.g. شكشوكة، رز أبيض، فراخ مشوية، فول مدمس، سلطة خضرا). If the whole dish is a known recipe, name its main parts clearly. Count every egg, piece, slice or bread you see and do not underestimate portions or cooking oil. Use realistic USDA-like values. Count visible oil/sauce/dressing as its own item when obvious. If the photo is not food, return {"is_food":false,"items":[]}.`;
+{"is_food":true,"confidence":"high|medium|low","items":[{"name":"short English food name","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"type":"protein|carb|veg|fruit|fat|dairy|sweet|drink|mixed","fried":false,"fat_quality":"healthy|mixed|less_healthy"}]}
+Rules: name each item in simple English (e.g. shakshuka eggs, white rice, grilled chicken breast, fava beans, green salad, olive oil). Count every egg, piece, slice or bread you see and do not underestimate portions or cooking oil. Use realistic USDA-like values. Count visible oil/sauce/dressing as its own item when obvious. If the photo is not food, return {"is_food":false,"items":[]}.`;
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const hits = new Map();
 const limited = ip => { const n = Date.now(), a = (hits.get(ip) || []).filter(t => n - t < 6e5); a.push(n); hits.set(ip, a); if (hits.size > 5000) hits.clear(); return a.length > 20; };
@@ -54,5 +54,17 @@ export async function onRequestPost({ request, env }) {
     }
   }
   if (!out) return J({ error: 'analysis_failed' }, 502);
+  // translate item names to Egyptian Arabic
+  if (env.AI && out.items.some(i => /[A-Za-z]/.test(i.name))) {
+    try {
+      const names = out.items.map(i => i.name);
+      const r = await env.AI.run(env.NF_FREE_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [
+        { role: 'system', content: 'Translate food names to the common Arabic name used in Egypt and Saudi Arabia (e.g. white rice → رز أبيض، grilled chicken breast → صدور فراخ مشوية، fava beans → فول مدمس، shakshuka → شكشوكة، olive oil → زيت زيتون، green salad → سلطة خضرا، labneh → لبنة، parsley → بقدونس). Return ONLY a JSON array of Arabic strings in the same order.' },
+        { role: 'user', content: JSON.stringify(names) }], max_tokens: 300, temperature: 0 });
+      const txt = r && (r.response ?? '');
+      const a = Array.isArray(txt) ? txt : JSON.parse(String(txt).slice(String(txt).indexOf('['), String(txt).lastIndexOf(']') + 1));
+      if (Array.isArray(a) && a.length === names.length) out.items.forEach((it, k) => { if (typeof a[k] === 'string' && a[k].trim() && !/[A-Za-z]/.test(a[k])) it.name = a[k].trim().slice(0, 40); });
+    } catch (e) { }
+  }
   return J({ ...out, mode });
 }
