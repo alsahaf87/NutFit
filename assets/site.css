@@ -973,3 +973,8 @@ nav a.l .sw{display:none;font-style:normal}@media(max-width:600px){nav a.l .sw{d
 .g2 .sgh{background:linear-gradient(135deg,#fff1f1,#fffafa);border:1px solid #f3d3d3;margin-top:26px}
 .svd{grid-column:1/-1;font-size:13.5px;font-weight:800;padding:7px 10px;border-radius:12px;line-height:1.5}
 .svd.ok{background:#e6f6ea;color:#1d5c33}.svd.no{background:#fff4e5;color:#8a5200}
+/* iOS: no auto-zoom on focus (inputs must be >=16px) */
+input,select,textarea{font-size:16px}
+@media(max-width:600px){input,select,textarea{font-size:16px!important}.af input{font-size:16px!important}}
+.asst{height:min(600px,calc(var(--vvh,100vh) - 36px))}
+@media(max-width:600px){.asst{height:calc(var(--vvh,100dvh) * .92);bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100dvh) * .08)}}

@@ -108,5 +108,7 @@ function close(){box.hidden=true;launch.hidden=false;launch.focus()}
 launch.onclick=open;box.querySelector('.ax').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 document.querySelectorAll('[data-asst]').forEach(b=>b.addEventListener('click',open));
+/* keep panel inside the visible area when the phone keyboard opens */
+(function(){const vv=window.visualViewport;if(!vv)return;const set=()=>{document.documentElement.style.setProperty('--vvh',vv.height+'px');document.documentElement.style.setProperty('--vvt',vv.offsetTop+'px');if(!box.hidden)B.scrollTop=B.scrollHeight};vv.addEventListener('resize',set);vv.addEventListener('scroll',set);set()})();
 window.NFAssistant={open,ask:t=>{const first=!started;open();setTimeout(()=>{say(esc(t),'u');answer(t)},first?1400:150)}};
 })();
