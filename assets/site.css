@@ -966,3 +966,10 @@ nav a.l .sw{display:none;font-style:normal}@media(max-width:600px){nav a.l .sw{d
 .sdid{text-align:center;margin-top:12px;font-weight:700}.sdid button{margin:4px;border:1.5px solid #259D4E;background:#eaf7ef;color:#1d5c33;border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}
 #sch{gap:6px}
 .stage .rimg{filter:drop-shadow(0 14px 18px rgba(0,0,0,.22))}
+.sgrp{margin-top:22px}.sgrp[hidden]{display:none}
+.sgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 18px;border-radius:18px;margin-bottom:4px}
+.sgh h2{margin:0;font-size:clamp(18px,2.4vw,24px);flex:1 1 auto}.sgh small{flex-basis:100%;color:#567;font-size:13.5px}
+.g1 .sgh{background:linear-gradient(135deg,#e6f6ea,#f6fbf7);border:1px solid #cfe9d7}
+.g2 .sgh{background:linear-gradient(135deg,#fff1f1,#fffafa);border:1px solid #f3d3d3;margin-top:26px}
+.svd{grid-column:1/-1;font-size:13.5px;font-weight:800;padding:7px 10px;border-radius:12px;line-height:1.5}
+.svd.ok{background:#e6f6ea;color:#1d5c33}.svd.no{background:#fff4e5;color:#8a5200}
