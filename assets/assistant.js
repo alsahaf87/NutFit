@@ -108,5 +108,5 @@ function close(){box.hidden=true;launch.hidden=false;launch.focus()}
 launch.onclick=open;box.querySelector('.ax').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 document.querySelectorAll('[data-asst]').forEach(b=>b.addEventListener('click',open));
-window.NFAssistant={open};
+window.NFAssistant={open,ask:t=>{const first=!started;open();setTimeout(()=>{say(esc(t),'u');answer(t)},first?1400:150)}};
 })();

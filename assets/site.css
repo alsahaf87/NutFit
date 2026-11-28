@@ -947,3 +947,21 @@ nav a.l .sw{display:none;font-style:normal}@media(max-width:600px){nav a.l .sw{d
 @media(max-width:600px){.supg,.t2g{grid-template-columns:1fr}.sut{flex-wrap:nowrap;overflow-x:auto}}
 .simg{grid-row:1}.sup .sev,.stt{grid-row:2!important}
 .t2i img[src*="inbody-sheet"]{object-position:top}
+.sut2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sut2 a{position:relative;display:block;height:120px;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12);transition:transform .2s;border:3px solid transparent}
+.sut2 a:hover{transform:translateY(-3px)}.sut2 a.on{border-color:#259D4E}
+.sut2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 5s}.sut2 a:hover img{transform:scale(1.12)}
+.sut2 a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.78))}
+.sut2 span{position:absolute;inset-inline:12px;bottom:10px;z-index:1;display:flex;flex-direction:column;line-height:1.25}.sut2 b{font-size:16px}.sut2 small{font-size:12px;color:#bff0cf;font-weight:700}
+.sunav .wrap{grid-template-columns:1.6fr 1fr}
+@media(max-width:980px){.sunav .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.sut2{gap:8px}.sut2 a{height:104px;border-radius:16px}.sut2 b{font-size:13px}.sut2 small{font-size:10.5px}.sut2 span{inset-inline:8px;bottom:8px}}
+.simg.tile{display:grid;place-items:center;background:linear-gradient(135deg,#eaf7ef,#bfe5cc)}
+.simg.tile::after{display:none}.tic{font-size:64px;animation:bob 3.5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.ten{position:absolute;bottom:10px;inset-inline-end:12px;font-style:normal;font-weight:800;font-size:13px;color:rgba(0,0,0,.45)}
+.simg.tile.c-sport{background:linear-gradient(135deg,#fff1e0,#ffc98f)}.simg.tile.c-vit{background:linear-gradient(135deg,#fffbe0,#ffe27a)}.simg.tile.c-herb{background:linear-gradient(135deg,#eef8e4,#b9e09a)}.simg.tile.c-sleep{background:linear-gradient(135deg,#e8ebff,#aeb8f2)}
+.simg.tile.c-gut{background:linear-gradient(135deg,#e6f7f7,#9edfd9)}.simg.tile.c-wl{background:linear-gradient(135deg,#ffecec,#ffb3b3)}.simg.tile.c-heart{background:linear-gradient(135deg,#ffe9ee,#f7a8bb)}.simg.tile.c-skin{background:linear-gradient(135deg,#fff0f7,#f5c6e0)}
+.simg.tile.c-joint{background:linear-gradient(135deg,#f3efe8,#d8c8ae)}.simg.tile.c-hormone{background:linear-gradient(135deg,#f1ecff,#cbb8f5)}
+.snf{background:#fff;border:2px dashed #259D4E;border-radius:20px;padding:18px;text-align:center;margin-top:16px}.snf p{margin:6px 0 10px;color:#456}.snf .ibact{justify-content:center}
+.sdid{text-align:center;margin-top:12px;font-weight:700}.sdid button{margin:4px;border:1.5px solid #259D4E;background:#eaf7ef;color:#1d5c33;border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}
+#sch{gap:6px}
