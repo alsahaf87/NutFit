@@ -1,4 +1,4 @@
-/* NutFit — InBody photo → 7-day meal plan. All processing happens on the visitor's device. */
+/* NutFit — InBody photo → review → 7-day meal plan. The photo is read by AI (/api/inbody, not stored) with on-device OCR as fallback. */
 {
 const $=id=>document.getElementById(id);
 const A=n=>Math.round(n).toLocaleString('ar-EG');
@@ -7,6 +7,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const R=window.RECIPES||[];
 
 /* ---------- 1. read the photo ---------- */
+const keys=['age','h','w','pbf','smm','bfm','bmr','vfl'];
 const F={sex:'m',age:'',h:'',w:'',pbf:'',bfm:'',smm:'',bmr:'',vfl:'',score:''};
 const toNum=s=>s==null?'':String(s).replace(',','.');
 function parse(raw){
@@ -29,35 +30,80 @@ function parse(raw){
   if(!o.pbf&&o.bfm&&o.w)o.pbf=(o.bfm/o.w*100).toFixed(1);
   return o;
 }
-let worker=null;
-async function ocr(file){
-  $('ibprog').hidden=false;setProg(5,'بنجهز قارئ الصور…');
-  try{
-    if(!worker){
-      worker=await Tesseract.createWorker('eng',1,{workerPath:'assets/ocr/worker.min.js',corePath:'assets/ocr/',langPath:'assets/ocr/',gzip:false,
-        logger:m=>{if(m.status==='recognizing text')setProg(30+m.progress*65,'بنقرا الأرقام من الورقة…');else if(m.progress)setProg(5+m.progress*25,'بنجهز قارئ الصور…')}});
-    }
-    const img=await prep(file);
-    const {data}=await worker.recognize(img);
-    const o=parse(data.text);
-    const found=Object.entries(o).filter(([k,v])=>v&&k!=='sex').length;
-    Object.assign(F,Object.fromEntries(Object.entries(o).filter(([,v])=>v)));
-    fill();setProg(100,found>=3?`قرينا ${A(found)} قيم من الورقة. راجعها وصحّح أي رقم غلط.`:'ما قدرناش نقرا الورقة كويس. اكتب الأرقام بنفسك، أو صوّر تاني في إضاءة أحسن والورقة مفرودة.');
-    $('ibprog').classList.toggle('warn',found<3);
-  }catch(e){setProg(100,'حصلت مشكلة في قراءة الصورة. اكتب الأرقام بنفسك تحت.');$('ibprog').classList.add('warn')}
-  show('ibform');
+let worker=null,AUTO=new Set(),lastFile=null;
+async function tess(file){
+  if(!window.Tesseract)throw new Error('no-ocr');
+  if(!worker){
+    worker=await Tesseract.createWorker('eng',1,{workerPath:'assets/ocr/worker.min.js',corePath:'assets/ocr/',langPath:'assets/ocr/',gzip:false,
+      logger:m=>{if(m.status==='recognizing text')setProg(55+m.progress*40,'بنقرا الأرقام من الورقة…');else if(m.progress)setProg(45+m.progress*10,'بنجهز قارئ الصور…')}});
+  }
+  const img=await prep(file,true);const {data}=await worker.recognize(img);return parse(data.text);
 }
-function prep(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{
-  const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
-  const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=rej;im.src=u})}
+async function aiRead(file){
+  const c=await prep(file,false);const img=c.toDataURL('image/jpeg',.85);
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+  try{const r=await fetch('/api/inbody',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:img}),signal:ctl.signal});
+    if(!r.ok)return null;return await r.json()}catch(_){return null}finally{clearTimeout(tm)}
+}
+async function ocr(file){
+  lastFile=file;$('ibprog').hidden=false;$('ibprog').classList.remove('warn');
+  let o={},notIB=false,pct=8;setProg(pct,'بنحلل صورة الورقة بالذكاء الاصطناعي…');
+  const tick=setInterval(()=>{pct=Math.min(42,pct+2);setProg(pct,'بنحلل صورة الورقة بالذكاء الاصطناعي…')},700);
+  const d=await aiRead(file);clearInterval(tick);
+  if(d&&d.is_inbody===false)notIB=true;
+  if(d&&d.fields)o=d.fields;
+  const n=()=>Object.keys(o).filter(k=>k!=='sex'&&o[k]).length;
+  if(n()<3&&!notIB){try{const t=await tess(file);Object.keys(t).forEach(k=>{if(t[k]&&!o[k])o[k]=t[k]})}catch(_){}}
+  if(!o.pbf&&o.bfm&&o.w)o.pbf=(o.bfm/o.w*100).toFixed(1);
+  keys.forEach(k=>F[k]='');AUTO=new Set();
+  Object.entries(o).forEach(([k,v])=>{if(v&&k in F){F[k]=String(v);if(k!=='sex'&&k!=='score')AUTO.add(k)}});
+  const found=AUTO.size;fill();
+  if(notIB)setProg(100,'الصورة دي مش باينة إنها ورقة InBody. صوّر الورقة نفسها، أو اكتب الأرقام بنفسك.');
+  else setProg(100,found>=3?`قرينا ${A(found)} أرقام من الورقة ✅ راجعها تحت قبل ما نعمل النظام.`:'ما قدرناش نقرا الورقة كويس. اكتب الأرقام بنفسك، أو صوّر تاني في إضاءة أحسن والورقة مفرودة.');
+  $('ibprog').classList.toggle('warn',notIB||found<3);
+  $('ibrev').hidden=found<1;$('ibrevn').textContent=A(found);
+  $('ibthumb').src=$('ibprev').src;$('ibthumbw').hidden=false;$('ibprev').hidden=true;
+  show('ibform');check();
+}
+function prep(file,gray){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{
+  const s=Math.min(1,(gray?2000:1600)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+  const x=c.getContext('2d');if(gray)x.filter='grayscale(1) contrast(1.4)';else{x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=rej;im.src=u})}
 function setProg(p,t){$('ibbar').style.width=p+'%';$('ibmsg').textContent=t}
 function onFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;
-  $('ibprev').src=URL.createObjectURL(f);$('ibprev').hidden=false;$('ibprog').classList.remove('warn');ocr(f);e.target.value=''}
-$('ibcam').addEventListener('change',onFile);$('ibgal').addEventListener('change',onFile);
-$('ibmanual').addEventListener('click',()=>{$('ibprog').hidden=true;fill();show('ibform')});
+  $('ibprev').src=URL.createObjectURL(f);$('ibprev').hidden=false;$('ibform').hidden=true;$('ibprev').scrollIntoView({behavior:'smooth',block:'center'});ocr(f);e.target.value=''}
+$('ibcam').addEventListener('change',onFile);$('ibgal').addEventListener('change',onFile);$('ibre').addEventListener('change',onFile);
+$('ibmanual').addEventListener('click',()=>{$('ibprog').hidden=true;AUTO=new Set();$('ibrev').hidden=true;$('ibthumbw').hidden=true;fill();show('ibform');check()});
+$('ibthumb').addEventListener('click',()=>$('ibthumbw').classList.toggle('big'));
+
+/* ---------- review: highlight auto-read values and flag numbers that don't add up ---------- */
+const LBL={age:'العمر',h:'الطول',w:'الوزن',pbf:'نسبة الدهون',smm:'كتلة العضلات',bfm:'كتلة الدهون',bmr:'الحرق وقت الراحة',vfl:'دهون الأحشاء'};
+let warned=false;
+function check(){
+  const v={};keys.forEach(k=>{const x=$('i_'+k).value.trim();v[k]=x===''?null:+x});
+  const W={};const add=(k,m)=>{(W[k]=W[k]||[]).push(m)};
+  if(v.age==null)add('age','مطلوب');else if(v.age<10||v.age>95)add('age','العمر مش منطقي');
+  if(v.h==null)add('h','مطلوب');else if(v.h<120||v.h>230)add('h','الطول بالسنتيمتر، مثلًا ١٧٢');
+  if(v.w==null)add('w','مطلوب');else if(v.w<30||v.w>300)add('w','الوزن بالكيلو، مثلًا ٨٤.٥');
+  if(v.pbf!=null&&(v.pbf<3||v.pbf>70))add('pbf','لازم تكون بين ٣ و٧٠٪');
+  if(v.w&&v.h&&v.h>=120){const bmi=v.w/((v.h/100)**2);if(bmi<13||bmi>65){add('w','الطول والوزن مع بعض مش منطقيين');add('h','الطول والوزن مع بعض مش منطقيين')}}
+  if(v.w&&v.pbf!=null&&v.bfm!=null){const calc=v.w*v.pbf/100;if(Math.abs(calc-v.bfm)>Math.max(1.5,v.bfm*.12)){const m=`مش متوافقة: ${A1(v.pbf)}٪ من ${A1(v.w)} كجم = ${A1(calc)} كجم دهون`;add('bfm',m);add('pbf',m)}}
+  if(v.w&&v.smm!=null&&(v.smm>v.w*.62||v.smm<v.w*.18))add('smm','الرقم ده مش منطقي مع وزنك، غالبًا اتقرا غلط');
+  if(v.w&&v.bfm!=null&&v.bfm>=v.w)add('bfm','كتلة الدهون أكبر من الوزن');
+  if(v.bmr!=null){if(v.bmr<800||v.bmr>4000)add('bmr','بين ٨٠٠ و٤٠٠٠ سعر');
+    else if(v.w&&(v.bfm!=null||v.pbf!=null)){const ffm=v.bfm!=null?v.w-v.bfm:v.w*(1-v.pbf/100),e=370+21.6*ffm;if(Math.abs(e-v.bmr)>Math.max(120,e*.1))add('bmr',`المتوقع مع أرقامك حوالي ${A(e)} سعر، راجعه`)}}
+  if(v.vfl!=null&&(v.vfl<1||v.vfl>30))add('vfl','من ١ لـ ٣٠');
+  keys.forEach(k=>{const inp=$('i_'+k),lab=inp.closest('label');let t=lab.querySelector('.chk');
+    if(!t){t=document.createElement('small');t.className='chk';lab.appendChild(t)}
+    const w=W[k];lab.classList.toggle('bad',!!w);lab.classList.toggle('auto',AUTO.has(k)&&!w);
+    t.textContent=w?'⚠️ '+w[0]:(AUTO.has(k)?'✓ من الصورة، قارنه بالورقة':'');});
+  const bad=Object.keys(W).filter(k=>!(W[k].length===1&&W[k][0]==='مطلوب'&&!['age','h','w'].includes(k)));
+  $('ibwarn').hidden=!bad.length;$('ibwarn').textContent=bad.length?`⚠️ فيه ${A(bad.length)} ${bad.length>2?'أرقام محتاجة':'رقم محتاج'} مراجعة: ${bad.map(k=>LBL[k]).join('، ')}. صحّحها من الورقة.`:'';
+  try{pv()}catch(_){}
+  return W;
+}
+keys.forEach(k=>$('i_'+k).addEventListener('input',()=>{AUTO.delete(k);warned=false;check()}));
 
 /* ---------- 2. form ---------- */
-const keys=['age','h','w','pbf','smm','bfm','bmr','vfl'];
 function fill(){keys.forEach(k=>{$('i_'+k).value=F[k]||''});setSeg('ibsex',F.sex)}
 function setSeg(id,v){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 $('ibsex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.sex=b.dataset.v;setSeg('ibsex',F.sex)}});
@@ -190,7 +236,9 @@ $('ibsex').addEventListener('click',()=>setTimeout(pv));$('ibgoal').addEventList
 $('ibform').addEventListener('submit',e=>{e.preventDefault();
   keys.forEach(k=>F[k]=$('i_'+k).value.trim());F.name=$('i_name').value.trim();
   const w=+F.w,h=+F.h,a=+F.age;
-  if(!(w>=30&&w<=300&&h>=120&&h<=230&&a>=10)){$('iberr').textContent='محتاجين على الأقل: العمر والطول والوزن.';$('iberr').hidden=false;return}
+  if(!(w>=30&&w<=300&&h>=120&&h<=230&&a>=10)){$('iberr').textContent='محتاجين على الأقل: العمر والطول والوزن.';$('iberr').hidden=false;check();$('ibform').scrollIntoView({behavior:'smooth'});return}
+  const W=check(),soft=Object.keys(W).filter(k=>!['age','h','w'].includes(k)||W[k][0]!=='مطلوب');
+  if(soft.length&&!warned){warned=true;$('iberr').textContent='فيه أرقام عليها ⚠️. صحّحها من الورقة، ولو متأكد إنها صح دوس «اعمل نظامي» تاني.';$('iberr').hidden=false;$('ibwarn').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(F.pbf&&(+F.pbf<3||+F.pbf>70)){$('iberr').textContent='نسبة الدهون لازم تكون بين ٣ و٧٠٪. راجعها.';$('iberr').hidden=false;return}
   $('iberr').hidden=true;
   try{localStorage.setItem('nut-calc',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('nut-calc')||'{}'),{sex:F.sex,age:a,h,w})))}catch(_){}

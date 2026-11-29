@@ -978,3 +978,11 @@ input,select,textarea{font-size:16px}
 @media(max-width:600px){input,select,textarea{font-size:16px!important}.af input{font-size:16px!important}}
 .asst{height:min(600px,calc(var(--vvh,100vh) - 36px))}
 @media(max-width:600px){.asst{height:calc(var(--vvh,100dvh) * .92);bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100dvh) * .08)}}
+/* InBody review step */
+.ibrev{background:#eef9f0;border:1px solid #bfe5c8;border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}.ibrev b{color:#1e7d3a}
+.ibthumbw{display:flex;gap:14px;align-items:center}.ibthumbw img{width:96px;height:120px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;transition:all .3s}
+.ibthumbw div{display:grid;gap:6px}.ibthumbw .linkb{cursor:pointer;font-weight:700}
+.ibthumbw.big{flex-direction:column;align-items:stretch}.ibthumbw.big img{width:100%;height:auto;max-height:none;cursor:zoom-out}
+.ibwarn{margin:0;background:#fff6e5;border:1px solid #f3c77a;color:#8a5a00;border-radius:12px;padding:10px 14px;font-weight:700}
+.ibform label.auto input{border-color:#3aa55a;background:#f1fbf3}.ibform label.bad input{border-color:#e0a020;background:#fffaf0}
+.ibform .chk{display:block;font-size:12.5px;margin-top:4px;min-height:0}.ibform label.auto .chk{color:#1e7d3a}.ibform label.bad .chk{color:#a56a00;font-weight:700}

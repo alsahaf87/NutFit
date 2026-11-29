@@ -43,7 +43,7 @@
       <label class="btn ghost"><input id="ibgal" type="file" accept="image/*" hidden>ارفع صورة من الموبايل</label>
       <button class="linkb" type="button" id="ibmanual">مش معايا صورة؟ اكتب الأرقام بنفسك</button>
     </div>
-    <p class="note">الصورة بتتقري على موبايلك نفسه، ومش بتترفع على أي سيرفر.</p>
+    <p class="note">الذكاء الاصطناعي بيقرا الأرقام من الصورة، وبعدين إنت بتراجعها وتعدّلها قبل ما النظام يتعمل. الصورة مش بتتحفظ عندنا.</p>
   </div>
   <div class="ibvis" aria-hidden="true">
     <div class="ring"></div>
@@ -62,6 +62,9 @@
   <div class="ibprog" id="ibprog" hidden><div class="qprog"><i id="ibbar"></i></div><p id="ibmsg"></p></div>
   <form class="ibform" id="ibform" hidden novalidate>
     <h2>راجع أرقامك وحدد هدفك</h2>
+    <div class="ibrev full" id="ibrev" hidden><b>الأرقام اللي قريناها من الصورة متعلّمة بالأخضر (<span id="ibrevn"></span>).</b><span>قارن كل رقم بالورقة، ولو فيه رقم غلط أو ناقص اكتبه صح بنفسك. الأرقام اللي عليها ⚠️ مش متوافقة مع بعض ومحتاجة مراجعة.</span></div>
+    <div class="ibthumbw full" id="ibthumbw" hidden><img id="ibthumb" alt="صورة ورقة InBody بتاعتك" title="دوس عشان تكبّر الصورة"><div><small>دوس على الصورة عشان تكبّرها وتقارن الأرقام.</small><label class="linkb"><input id="ibre" type="file" accept="image/*" hidden>📷 صوّر تاني</label></div></div>
+    <p class="ibwarn full" id="ibwarn" hidden></p>
     <label class="full">اسمك (هيتكتب على الـ PDF)<input id="i_name" type="text" autocomplete="name" maxlength="40" placeholder="مثلًا: أحمد محمد"></label>
     <label class="full">النوع<div class="seg" id="ibsex"><button type="button" data-v="m" aria-pressed="true">ذكر</button><button type="button" data-v="f" aria-pressed="false">أنثى</button></div></label>
     <label>العمر<input id="i_age" type="number" inputmode="numeric"></label>
