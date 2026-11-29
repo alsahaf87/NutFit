@@ -21,7 +21,7 @@ let wait=null;
 function say(h,who='b'){const m=el('div','am '+who,h);if(who==='b'){m.prepend(el('img','mav'))};const im=m.querySelector('.mav');if(im){im.src=AV;im.alt=''}B.append(m);B.scrollTop=B.scrollHeight;return m}
 function bot(h,opts,delay=380){Q.innerHTML='';const t=say('<span class="typing"><i></i><i></i><i></i></span>');return new Promise(r=>setTimeout(()=>{t.lastChild.remove();t.insertAdjacentHTML('beforeend',`<div>${h}</div>`);B.scrollTop=B.scrollHeight;if(opts)chips(opts);r()},delay))}
 function chips(opts){Q.innerHTML='';opts.forEach(([t,f])=>{const b=el('button','chip2',t);b.type='button';b.onclick=()=>{say(t,'u');Q.innerHTML='';typeof f==='string'?location.href=f:f()};Q.append(b)})}
-const MENU=()=>[['🔥 احسب سعراتي',calc],['🥗 اعمل نظام أكل',meal],['💪 تمارين جيم وبيت','exercises.html'],['🏋️ صمّم برنامج تمرين',train],['📸 صوّر طبقك','plate.html'],['💊 دليل المكملات','supplements.html'],['📄 نظام من ورقة InBody',inbody],['🍳 وصفات بالسعرات',recipes],['💬 كلّم د. محمد',human]];
+const MENU=()=>[['🔥 احسب سعراتي',calc],['🥗 اعمل نظام أكل',meal],['💪 تمارين جيم وبيت','exercises.html'],['🩹 إصابات وآلام المفاصل','injuries.html'],['🏋️ صمّم برنامج تمرين',train],['📸 صوّر طبقك','plate.html'],['💊 دليل المكملات','supplements.html'],['📄 نظام من ورقة InBody',inbody],['🍳 وصفات بالسعرات',recipes],['💬 كلّم د. محمد',human]];
 function home(msg){bot(msg||'تحب أساعدك في إيه؟',MENU())}
 
 /* ---- calories ---- */
