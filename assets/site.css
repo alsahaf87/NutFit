@@ -1062,3 +1062,17 @@ input,select,textarea{font-size:16px}
  #trdoc .trsig,#trdoc .trsig *,#trdoc .trweek span,#trdoc .exrx span,#trdoc .trday summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #trdoc .trday{break-inside:auto!important}#trdoc .exr{break-inside:avoid}#trdoc .pdh img{height:52px}#trdoc .note{display:block!important}
 }
+/* trend cards: real video thumbnails */
+.tvid{position:relative;display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#111;text-decoration:none}
+.tvid img{width:100%;height:100%;object-fit:cover;display:block;animation:tkb 7s ease-in-out infinite alternate}
+@keyframes tkb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.tvid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%)}
+.tplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,0,51,.92);box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:1}
+.tplay::before{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.tvid small{position:absolute;right:10px;bottom:9px;z-index:1;background:rgba(0,0,0,.6);color:#fff;font-weight:800;padding:3px 10px;border-radius:999px;font-size:12px}
+.tvid.big{aspect-ratio:16/9;border-radius:18px}.tvid.big .tplay{width:70px;height:70px;margin:-35px 0 0 -35px}.tvid.big .tplay::before{left:27px;top:21px;border-width:14px 0 14px 22px}
+@media (prefers-reduced-motion:reduce){.tvid img{animation:none}}
+a.tvid,.tvid{padding:0!important}
+.tcard .tplay{width:42px;height:42px;margin:-21px 0 0 -21px}.tcard .tplay::before{left:16px;top:12px;border-width:9px 0 9px 14px}
+.tvid::after{background:linear-gradient(to top,rgba(0,0,0,.35),transparent 40%)}
+.tcard .tplay{display:none}.tcard .tvid small{background:#ff0033}
