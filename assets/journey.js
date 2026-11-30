@@ -80,7 +80,7 @@ function check(){if(!S)return;const st=streak();if(st>S.bestStreak)S.bestStreak=
   if(S.name)newB.forEach((b,i)=>setTimeout(()=>toast(`<span class="njbi">${b[0]}</span> بادج جديد: <b>${b[1]}</b>`),i*2700));
   document.dispatchEvent(new CustomEvent('nfj'))}
 function award(a,meta){
-  if(!S){S=blank()}const def=ACT[a];if(!def)return 0;const d=today();S.day[d]=S.day[d]||{};
+  if(!S){S=blank()}const def=ACT[a];if(!def)return 0;try{window.NFT&&NFT(a)}catch(e){}const d=today();S.day[d]=S.day[d]||{};
   const used=S.day[d][a]||0;if(used>=def[1]){S.c[a]=(S.c[a]||0)+1;if(a==='rescue'&&meta&&meta.place==='hotel')S.c.rescue_hotel=(S.c.rescue_hotel||0)+1;save();check();return 0}
   S.day[d][a]=used+1;S.c[a]=(S.c[a]||0)+1;if(a==='rescue'&&meta&&meta.place==='hotel')S.c.rescue_hotel=(S.c.rescue_hotel||0)+1;
   const now=new Date();if(now>=new Date(2027,1,7)&&now<new Date(2027,2,10))S.c.ramadan=1;

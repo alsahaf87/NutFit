@@ -29,7 +29,7 @@ function clean(o) {
 export async function onRequestGet({ env }) { return J({ ok: !!(env.ANTHROPIC_API_KEY || env.AI) }); }
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('origin') || '';
-  if (origin && !/^https:\/\/([a-z0-9-]+\.)?nutfit\.pages\.dev$/.test(origin) && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
+  if (origin && !/^https:\/\/([a-z0-9-]+\.)?nutfit\.pages\.dev$/.test(origin) && origin !== new URL(request.url).origin && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
   if (limited(request.headers.get('cf-connecting-ip') || 'x')) return J({ error: 'rate' }, 429);
   let b; try { b = await request.json(); } catch { return J({ error: 'bad_json' }, 400); }
   const img = String(b.image || '');

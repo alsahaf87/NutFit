@@ -1,4 +1,4 @@
-/* NutFit — «د. محمد الصحاف» guided assistant (rule-based, runs in the browser; nothing is sent to a server) */
+/* NutFit — «د. محمد الصحاف» assistant: guided menus in the browser + AI answers via /api/chat */
 (function(){
 if(window.__nfA)return;window.__nfA=1;
 const AV='assets/brand/dr-avatar.webp';
@@ -89,6 +89,7 @@ async function aiAnswer(txt){
   hist.push({role:'user',content:txt});
   Q.innerHTML='';const t=say('<span class="typing"><i></i><i></i><i></i></span>');
   try{
+    try{window.NFT&&NFT('chat')}catch(e){}
     const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!j.text)throw new Error('empty');

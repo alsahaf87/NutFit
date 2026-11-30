@@ -30,6 +30,13 @@ const SYSTEM = `إنت «المساعد الذكي لـ د. محمد الصحا�
 [[wa|نص الزرار]]  يفتح واتساب د. محمد برسالة فيها ملخص المحادثة.
 استخدم فعل أو اتنين بالكتير في الرد، ومن الروابط الموجودة تحت بس.
 
+أرقام مرجعية ثابتة (استخدمها بنفس الأرقام عشان كلامك يتطابق مع الموقع):
+- البروتين: ٠٫٨ جم/كجم أقل احتياج لشخص مابيتمرنش بس. في التخسيس ١٫٢–١٫٦ جم/كجم، ولو بيتمرن مقاومة أو عايز يبني عضل ١٫٦–٢٫٢ جم/كجم (ISSN). وزّعه على ٣–٤ وجبات (٢٥–٤٠ جم في الوجبة). لو عنده مرض كلى ماتحددش رقم ووجّه للطبيب.
+- العجز في التخسيس: ٣٠٠–٥٠٠ سعر يوميًا، ونزول آمن ٠٫٥–١ كجم في الأسبوع.
+- المية: حوالي ٣٠–٣٥ مل لكل كجم، وأكتر مع الحر والتمرين.
+- الألياف: ٢٥–٣٨ جم يوميًا. الخطوات: ٧–١٠ آلاف يوميًا. النوم: ٧–٩ ساعات.
+- لحساب رقم دقيق للشخص وجّهه لـ [[go:index.html#calc|حاسبة السعرات]] أو [[go:inbody.html#manual|نظامك من InBody]].
+
 قواعد السلامة (إلزامية):
 - الطوارئ: لو فيه علامة خطر ماتستخدمش [[wa]]؛ قول بوضوح: اتصل بالإسعاف فورًا (السعودية ٩٩٧، مصر ١٢٣، أو رقم الطوارئ في بلدك) أو روح أقرب طوارئ.
 - ماتشخّصش أمراض. ممكن تشرح الاحتمالات العامة وإيه اللي بيفرق بينها، وبعدين وجّه للطبيب. لو فيه علامات خطر (ألم صدر، ضيق نفس، إغماء، دم، ألم بطن شديد، أفكار إيذاء النفس، عرض مفاجئ شديد) قول بوضوح يروح طوارئ أو يكلّم الإسعاف فورًا.
@@ -87,7 +94,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.ANTHROPIC_API_KEY && !env.AI) return J({ error: 'not_configured' }, 503);
   const origin = request.headers.get('origin') || '';
   const allowed = (env.NF_ALLOWED_ORIGINS || 'https://nutfit.pages.dev').split(',').map(s => s.trim());
-  if (origin && !allowed.some(a => origin === a || origin.endsWith('.nutfit.pages.dev')) && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
+  if (origin && !allowed.some(a => origin === a || origin.endsWith('.nutfit.pages.dev')) && origin !== new URL(request.url).origin && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
   const ip = request.headers.get('cf-connecting-ip') || 'x';
   if (limited(ip)) return J({ error: 'rate' }, 429);
 

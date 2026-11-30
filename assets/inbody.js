@@ -74,6 +74,7 @@ function onFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;
 $('ibcam').addEventListener('change',onFile);$('ibgal').addEventListener('change',onFile);$('ibre').addEventListener('change',onFile);
 $('ibmanual').addEventListener('click',()=>{$('ibprog').hidden=true;AUTO=new Set();$('ibrev').hidden=true;$('ibthumbw').hidden=true;fill();show('ibform');check()});
 $('ibthumb').addEventListener('click',()=>$('ibthumbw').classList.toggle('big'));
+if(location.hash==='#manual')setTimeout(()=>$('ibmanual').click(),50);addEventListener('hashchange',()=>{if(location.hash==='#manual')$('ibmanual').click()});
 
 /* ---------- review: highlight auto-read values and flag numbers that don't add up ---------- */
 const LBL={age:'العمر',h:'الطول',w:'الوزن',pbf:'نسبة الدهون',smm:'كتلة العضلات',bfm:'كتلة الدهون',bmr:'الحرق وقت الراحة',vfl:'دهون الأحشاء'};

@@ -25,7 +25,7 @@ function main(){
   if(N){const p=Math.min(100,Math.round((S.xp-L.xp)/(N.xp-L.xp)*100));
     bar=`<div class="njnext"><div class="njbar"><i style="width:${Math.max(3,p)}%"></i></div><p>المستوى الجاي: <b>${N.ic} ${N.ar}</b> <span dir="ltr">(${N.en})</span></p><ul class="njreq">${req(S.xp>=N.xp,`${A(N.xp)} XP (معاك ${A(S.xp)})`)}${N.st?req(S.bestStreak>=N.st,N.n===2?'أول بطاقة تقدّم':`${A(N.st)} أسابيع تسجيل ورا بعض (أحسن رقم ليك ${A(S.bestStreak)})`):''}${N.ch?req(S.chDone>=N.ch,`${A(N.ch)} تحديات (خلّصت ${A(S.chDone)})`):''}</ul></div>`}
   else bar='<div class="njnext"><p>👑 وصلت لأعلى مستوى. إنت بطل NutFit!</p></div>';
-  $('njhead').innerHTML=`<div class="njav">${J.emblem(lv,S.color,S.sym,150)}</div><div class="njinfo"><small>رحلة</small><h1>${esc(S.name)}</h1><p class="njtitle">${L.ic} ${L.ar}<span dir="ltr" class="njen">Level ${lv} · ${L.en}</span></p>
+  $('njhead').innerHTML=`<div class="njav">${J.emblem(lv,S.color,S.sym,150)}</div><div class="njinfo"><small>رحلة</small><h2 class="njnm">${esc(S.name)}</h2><p class="njtitle">${L.ic} ${L.ar}<span dir="ltr" class="njen">Level ${lv} · ${L.en}</span></p>
    <div class="njkpi"><span><b>${A(S.xp)}</b>XP</span><span><b>🔥 ${A(st)}</b>أسابيع حالية</span><span><b>${A(Object.keys(S.badges).length)}</b>بادج</span><span><b>${A(S.chDone)}</b>تحدي</span></div>${bar}
    <button type="button" class="njedit" id="njedit">✏️ عدّل الاسم والشكل</button></div>`;
   $('njedit').onclick=setup;

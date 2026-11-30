@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfit.pages.dev/tools">
+<meta property="og:url" content="https://nutfit.pages.dev/tools">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
 <meta property="og:title" content="حاسبات التغذية | NutFit — Dr. Mohamed Alsahaf">
@@ -65,6 +67,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/assistant.js" defer></script>
 <script src="assets/journey.js"></script>
+<script src="assets/t.js" defer></script>
 <script>{const $=i=>document.getElementById(i),A=n=>n.toLocaleString('ar-EG',{maximumFractionDigits:1});let sex='m';
 $('fsex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sex=b.dataset.v;$('fsex').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fhipL').hidden=sex!=='f';calc()});
 function calc(){const h=+$('fh').value,n=+$('fn').value,w=+$('fw').value,hp=+$('fhip').value;let bf=NaN;
