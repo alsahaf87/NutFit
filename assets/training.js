@@ -47,7 +47,12 @@ function render(o){
   const cardio=o.goal==='lose'||o.goal==='recomp'?`<li>كارديو: مشي سريع ٢٠–٣٠ دقيقة بعد التمرين أو في أيام الراحة، و٨–١٠ آلاف خطوة في اليوم.</li>`:`<li>كارديو خفيف ١٠–٢٠ دقيقة يومين في الأسبوع لصحة القلب.</li>`;
   const msg=`أهلًا د. محمد، عملت نظام تمرين على NutFit وعايز تكمل معايا.\nالهدف: ${GOAL[o.goal]}، المكان: ${PLACE[o.place]}، ${n} أيام في الأسبوع.`;
   const WL=window.NF&&NF.waLink?NF.waLink(msg):'book.html';
-  $('trout').innerHTML=`<div class="trhead"><span class="eyebrow">برنامجك جاهز</span><h2>${A(n)} أيام، ${GOAL[o.goal]}، ${PLACE[o.place]}</h2>
+  const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+  if(!document.getElementById('sigfont')){const l=document.createElement('link');l.id='sigfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
+  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfit.pages.dev · WhatsApp +966 56 861 7682</span></div>`;
+  $('trout').innerHTML=`<article id="trdoc"><table class="ptbl"><tfoot class="pronly"><tr><td>${FOOT}</td></tr></tfoot><tbody><tr><td>
+  <header class="pdh pronly"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>برنامج تمرين أسبوعي</b><small>مدربك في جيبك · ${today}</small></div></header>
+  <div class="trhead"><span class="eyebrow">برنامجك جاهز</span><h2>${A(n)} أيام، ${GOAL[o.goal]}، ${PLACE[o.place]}</h2>
   <div class="trweek">${DAYS.map(d=>{const x=P.find(p=>p.day===d);return `<span class="${x?'on':''}"><b>${d}</b>${x?x.title.split(' (')[0]:'راحة'}</span>`}).join('')}</div></div>
   <div class="trdays">${days}</div>
   <div class="iban"><h3>قواعد البرنامج</h3><ul>
@@ -55,11 +60,17 @@ function render(o){
    <li>اختار وزن تقدر تعمل بيه العدات المطلوبة وفاضلك تقريبًا ٢–٣ عدات قبل ما تتعب خالص.</li>
    <li>زوّد الوزن أو العدات شوية كل أسبوع أو اتنين (Progressive Overload).</li>${cardio}
    <li>لو حسيت بألم في المفاصل (مش تعب العضلة) وقّف التمرينة.</li></ul></div>
-  <div class="ibcta"><div><h3>عايز برنامج متابَع ومعدّل على حالتك؟</h3><p>د. محمد يظبط البرنامج مع نظامك الغذائي ويتابع تقدمك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
-  <div class="ibact"><button class="btn ghost" type="button" id="trprint">احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a></div>
-  <p class="note">البرنامج استرشادي للأشخاص الأصحاء، ومبني على توصيات ACSM ومنظمة الصحة العالمية ودراسات حجم التمرين. لو عندك إصابة أو مرض في القلب أو ضغط غير منتظم، استشر طبيبك الأول. <a href="references.html#training">المصادر العلمية</a>. صور التمارين من <bdi>free-exercise-db</bdi> (ملكية عامة).</p>`;
+  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ البرنامج على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>
+  <div class="ibcta noprint"><div><h3>عايز برنامج متابَع ومعدّل على حالتك؟</h3><p>د. محمد يظبط البرنامج مع نظامك الغذائي ويتابع تقدمك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
+  <div class="ibact noprint"><button class="btn" type="button" id="trprint">⬇ احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a></div>
+  <p class="note">البرنامج استرشادي للأشخاص الأصحاء، ومبني على توصيات ACSM ومنظمة الصحة العالمية ودراسات حجم التمرين. لو عندك إصابة أو مرض في القلب أو ضغط غير منتظم، استشر طبيبك الأول. <a href="references.html#training">المصادر العلمية</a>. صور التمارين من <bdi>free-exercise-db</bdi> (ملكية عامة).</p>
+  </td></tr></tbody></table></article>`;
   $('trout').hidden=false;$('trout').scrollIntoView({behavior:'smooth',block:'start'});
-  $('trprint').addEventListener('click',()=>{document.querySelectorAll('.trday').forEach(x=>x.open=true);window.print()});
+  $('trprint').addEventListener('click',async()=>{document.querySelectorAll('.trday').forEach(x=>x.open=true);
+    const ims=[...document.querySelectorAll('#trdoc img')];ims.forEach(i=>i.loading='eager');
+    await Promise.race([Promise.all(ims.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,4000))]);
+    try{await document.fonts.ready}catch(e){}
+    const o=document.title;document.title='NutFit - برنامج تمرين - د. محمد الصحاف';window.print();setTimeout(()=>document.title=o,800)});
 }
 const st={goal:'lose',place:'g',level:'beg',days:'3'};
 document.querySelectorAll('#trf .seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[s.dataset.k]=b.dataset.v;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
