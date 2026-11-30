@@ -109,8 +109,9 @@ export async function onRequestPost({ request, env }) {
   const ictx = injCtx(msgs.filter(m=>m.role==='user').slice(-3).map(m=>m.content).join(' '));
   if (EMERG.test(last)) return J({ text: EMERG_TEXT, sources: [], mode: 'guard' });
   if (!env.ANTHROPIC_API_KEY) {
-    const models = [env.NF_FREE_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
+    const models = [env.NF_FREE_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-3.1-8b-instruct-fast', '@cf/qwen/qwen3-30b-a3b-fp8'];
     const t0 = Date.now(); const tried = [];
+    const pick = parseInt(new URL(request.url).searchParams.get('m')); if (pick > 0 && pick < models.length) models.unshift(models.splice(pick, 1)[0]);
     for (const m of models) {
       try { tried.push(m.split('/').pop());
         const out = await env.AI.run(m, { messages: [{ role: 'system', content: SYS_FREE + ictx }, ...msgs], max_tokens: 900, temperature: 0.4 });
