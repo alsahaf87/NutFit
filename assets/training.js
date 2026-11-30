@@ -65,6 +65,7 @@ function render(o){
   <div class="ibact noprint"><button class="btn" type="button" id="trprint">⬇ احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a><a class="btn ghost" href="progress.html">📈 سجّل تقدّمك كل أسبوع</a></div>
   <p class="note">البرنامج استرشادي للأشخاص الأصحاء، ومبني على توصيات ACSM ومنظمة الصحة العالمية ودراسات حجم التمرين. لو عندك إصابة أو مرض في القلب أو ضغط غير منتظم، استشر طبيبك الأول. <a href="references.html#training">المصادر العلمية</a>. صور التمارين من <bdi>free-exercise-db</bdi> (ملكية عامة).</p>
   </td></tr></tbody></table></article>`;
+  window.NFJ&&NFJ.award('train');
   $('trout').hidden=false;$('trout').scrollIntoView({behavior:'smooth',block:'start'});
   $('trprint').addEventListener('click',async()=>{document.querySelectorAll('.trday').forEach(x=>x.open=true);
     const ims=[...document.querySelectorAll('#trdoc img')];ims.forEach(i=>i.loading='eager');

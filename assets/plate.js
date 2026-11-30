@@ -16,7 +16,7 @@ async function go(e){const f=e.target.files&&e.target.files[0];e.target.value=''
     if(r.status===429){prog(100,'جربت كتير في وقت قصير. استنى كام دقيقة وجرب تاني.');return}
     if(!r.ok||!j.items){prog(100,'ماقدرناش نحلل الصورة دلوقتي. جرّب صورة أوضح أو بعد شوية.');return}
     if(!j.is_food){prog(100,'الصورة دي مش باين فيها أكل. صوّر طبقك من فوق وفي إضاءة كويسة.');return}
-    prog(100,'تم التحليل ✅');conf=j.confidence;items=j.items.map(x=>({...x,g0:x.grams}));render();
+    prog(100,'تم التحليل ✅');conf=j.confidence;items=j.items.map(x=>({...x,g0:x.grams}));render();window.NFJ&&NFJ.award('plate');
   }catch(_){clearInterval(tm);prog(100,'حصلت مشكلة في الاتصال. جرّب تاني.')}}
 $('plcam').addEventListener('change',go);$('plgal').addEventListener('change',go);
 const val=(it,k)=>it[k]*it.grams/it.g0;

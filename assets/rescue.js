@@ -91,7 +91,7 @@ function show(){
 }
 function go(i){if(i>=seq.length){done();return}idx=Math.max(0,i);show();if(seq[idx].ph==='work')beep(1040,.25)}
 function loop(){if(paused)return;left--;if(left<=3&&left>0)beep(660,.1);if(left<=0){go(idx+1);return}$('rxtnum').textContent=A(left)}
-function done(){clearInterval(tick);beep(1200,.4);setTimeout(()=>beep(1500,.5),250);
+function done(){clearInterval(tick);window.NFJ&&NFJ.award('rescue',{place:st.place});beep(1200,.4);setTimeout(()=>beep(1500,.5),250);
   $('rxt').dataset.ph='done';$('rxtphase').textContent='خلّصت! 🎉';$('rxtname').textContent='برافو، حافظت على يومك';$('rxttip').textContent='اشرب مية، وسجّل يومك في بطاقة تقدّمك.';$('rxtnum').textContent='✓';$('rxtnext').innerHTML='<a class="btn" href="progress.html">📈 سجّل تقدّمك</a>';$('rxtimg').innerHTML='';$('rxtprog').style.width='100%';$('rxtpause').hidden=true}
 async function startT(){
   seq=[{k:PLANX.ex[0],ph:'prep',s:10,r:0},...PLANX.steps];paused=false;$('rxtpause').hidden=false;$('rxtpause').textContent='⏸ إيقاف مؤقت';

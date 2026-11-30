@@ -107,7 +107,7 @@ $('pgf').addEventListener('submit',e=>{e.preventDefault();
   const max=st.per==='m'?30:7;let d=$('pgd').value===''?'':Math.max(0,Math.min(max,parseInt($('pgd').value)));
   const en={t:Date.now(),per:st.per,goal:st.goal,n:$('pgn').value.trim().slice(0,22),w,wa:parseFloat($('pgwa').value)||null,d,l:$('pgl').value.trim().slice(0,34),note:$('pgnote').value.trim().slice(0,60)};
   const L=H[H.length-1];if(L&&new Date(L.t).toDateString()===new Date(en.t).toDateString())H[H.length-1]=en;else H.push(en);
-  save(H);hist();draw(en);$('pgout').hidden=false;$('pgout').scrollIntoView({behavior:'smooth',block:'start'});
+  save(H);hist();draw(en);window.NFJ&&NFJ.award('prog');$('pgout').hidden=false;$('pgout').scrollIntoView({behavior:'smooth',block:'start'});
   const msg='سجّلت تقدّمي على NutFit 💪 جرّب تعمل بطاقتك: '+location.origin+'/progress';$('pgwa2').href='https://wa.me/?text='+encodeURIComponent(msg);
 });
 const blob=()=>new Promise(r=>$('pgc').toBlob(r,'image/png'));
