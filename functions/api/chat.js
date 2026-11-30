@@ -110,11 +110,12 @@ export async function onRequestPost({ request, env }) {
   if (EMERG.test(last)) return J({ text: EMERG_TEXT, sources: [], mode: 'guard' });
   if (!env.ANTHROPIC_API_KEY) {
     const models = [env.NF_FREE_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
+    const t0 = Date.now(); const tried = [];
     for (const m of models) {
-      try {
+      try { tried.push(m.split('/').pop());
         const out = await env.AI.run(m, { messages: [{ role: 'system', content: SYS_FREE + ictx }, ...msgs], max_tokens: 900, temperature: 0.4 });
         const text = (out && (out.response || (out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content))) || '';
-        if (text.trim()) return J({ text: fixLinks(String(text).trim()), sources: [], mode: 'free' });
+        if (text.trim()) return J({ text: fixLinks(String(text).trim()), sources: [], mode: 'free', m: tried.join('>'), ms: Date.now() - t0 });
       } catch (e) { /* try next model */ }
     }
     return J({ error: 'upstream' }, 502);
