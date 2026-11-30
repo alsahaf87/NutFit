@@ -37,17 +37,17 @@ function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless
 function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
 function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
 var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-var BEATS=[[.726,1],[.978,.72],[1.626,1],[1.878,.72]];
-function thumps(ac,offset){var t0=ac.currentTime+.03;BEATS.forEach(function(b){var at=t0+b[0]-offset;if(at<ac.currentTime)return;var o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=200;o.type='sine';o.frequency.setValueAtTime(80,at);o.frequency.exponentialRampToValueAtTime(38,at+.16);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.95*b[1],at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.24);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.27)})}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a)return;try{a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function show(){
  if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
  var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
  d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><button type="button" class="sp-snd" aria-label="شغّل صوت النبض">🔊 <span>اسمع النبض</span></button><div class="sp-skip">اضغط في أي مكان للدخول</div>';
  (document.body||H).appendChild(d);
- var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,ac=null;
- function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);try{var C=window.AudioContext||window.webkitAudioContext;if(C){ac=new C();if(ac.state==='running')thumps(ac,0)}}catch(e){}}
- function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);try{ac&&ac.close()}catch(e){}},750)}
- d.querySelector('.sp-snd').addEventListener('click',function(e){e.stopPropagation();this.classList.add('on');try{var C=window.AudioContext||window.webkitAudioContext;if(!ac&&C)ac=new C();var p=ac.resume?ac.resume():null;var run=function(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950);thumps(ac,0)};p&&p.then?p.then(run):run()}catch(err){}});
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au)}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ d.querySelector('.sp-snd').addEventListener('click',function(e){e.stopPropagation();this.classList.add('on');d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950);playA(au)});
  for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
  if(n>=ims.length)go();setTimeout(go,900);
  d.addEventListener('click',end);setTimeout(end,9000);
