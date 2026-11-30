@@ -1076,3 +1076,4 @@ a.tvid,.tvid{padding:0!important}
 .tcard .tplay{width:42px;height:42px;margin:-21px 0 0 -21px}.tcard .tplay::before{left:16px;top:12px;border-width:9px 0 9px 14px}
 .tvid::after{background:linear-gradient(to top,rgba(0,0,0,.35),transparent 40%)}
 .tcard .tplay{display:none}.tcard .tvid small{background:#ff0033}
+.injhero .plbtns{flex-wrap:nowrap}.injhero .plbtns .btn{flex:1 1 0;justify-content:center;text-align:center;white-space:nowrap;padding-inline:12px;min-width:0}@media(max-width:600px){.injhero .plbtns .btn{font-size:14px;padding-inline:8px}}
