@@ -299,7 +299,7 @@ function build(){
   <p class="note pdis">النظام استرشادي ومحسوب تلقائيًا من بياناتك للأشخاص الأصحاء، ومش بديل عن الاستشارة الفردية. القيم الغذائية تقريبية من USDA FoodData Central.</p>
   </td></tr></tbody></table></article>
   <div class="ibcta noprint"><div><h3>عايز تكمل رحلة التغيير؟</h3><p>د. محمد هيراجع تحليلك ويظبط النظام على ذوقك وحالتك، ويتابعك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
-  <div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات</button></div>`;
+  <div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات</button><a class="btn ghost" href="progress.html">📈 سجّل تقدّمك كل أسبوع</a></div>`;
   $('ibplan').hidden=false;show('ibplan');
   $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
   $('ibredo').addEventListener('click',()=>show('ibform'));

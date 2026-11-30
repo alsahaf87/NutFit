@@ -62,7 +62,7 @@ function render(o){
    <li>لو حسيت بألم في المفاصل (مش تعب العضلة) وقّف التمرينة.</li></ul></div>
   <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ البرنامج على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>
   <div class="ibcta noprint"><div><h3>عايز برنامج متابَع ومعدّل على حالتك؟</h3><p>د. محمد يظبط البرنامج مع نظامك الغذائي ويتابع تقدمك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
-  <div class="ibact noprint"><button class="btn" type="button" id="trprint">⬇ احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a></div>
+  <div class="ibact noprint"><button class="btn" type="button" id="trprint">⬇ احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a><a class="btn ghost" href="progress.html">📈 سجّل تقدّمك كل أسبوع</a></div>
   <p class="note">البرنامج استرشادي للأشخاص الأصحاء، ومبني على توصيات ACSM ومنظمة الصحة العالمية ودراسات حجم التمرين. لو عندك إصابة أو مرض في القلب أو ضغط غير منتظم، استشر طبيبك الأول. <a href="references.html#training">المصادر العلمية</a>. صور التمارين من <bdi>free-exercise-db</bdi> (ملكية عامة).</p>
   </td></tr></tbody></table></article>`;
   $('trout').hidden=false;$('trout').scrollIntoView({behavior:'smooth',block:'start'});
