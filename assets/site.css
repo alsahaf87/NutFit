@@ -1077,3 +1077,5 @@ a.tvid,.tvid{padding:0!important}
 .tvid::after{background:linear-gradient(to top,rgba(0,0,0,.35),transparent 40%)}
 .tcard .tplay{display:none}.tcard .tvid small{background:#ff0033}
 .injhero .plbtns{flex-wrap:nowrap}.injhero .plbtns .btn{flex:1 1 0;justify-content:center;text-align:center;white-space:nowrap;padding-inline:12px;min-width:0}@media(max-width:600px){.injhero .plbtns .btn{font-size:14px;padding-inline:8px}}
+#tip-fat .tvis img{position:absolute;left:0;bottom:0;width:100%;height:auto;transform-origin:50% 100%}
+@media(max-width:600px){#tip-fat .tvis img{bottom:-22px}}
