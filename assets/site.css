@@ -1251,3 +1251,16 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .sp-wm{aspect-ratio:1288/259}.sp-sc{aspect-ratio:1376/207}
 .sp-wm img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.18)) drop-shadow(0 12px 16px rgba(15,42,26,.22))}
 .sp-sc img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.15)) drop-shadow(0 8px 10px rgba(15,42,26,.15))}
+/* splash v3: sound button, reduced-motion version */
+.sp-snd{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;display:flex;align-items:center;gap:6px;border:1.5px solid #cfe5d7;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:#1d4d2e;border-radius:999px;padding:9px 14px;font:700 14px Cairo,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(15,42,26,.12);opacity:0;animation:spTag .4s ease-out .4s forwards;z-index:5}
+.sp-snd.on{background:#259D4E;color:#fff;border-color:#259D4E}
+.sp-skip{font-size:13.5px}
+#nfsplash.rm .sp-logo,#nfsplash.rm .sp-wm,#nfsplash.rm .sp-sc,#nfsplash.rm .sp-tag{transform:none!important}
+#nfsplash.rm.go .sp-logo{animation:spFade .5s ease-out forwards}
+#nfsplash.rm.go .sp-wm,#nfsplash.rm.go .sp-sc,#nfsplash.rm.go .sp-tag{animation:spFade .5s ease-out .5s forwards}
+#nfsplash.rm .r1,#nfsplash.rm .r2,#nfsplash.rm .sp-shine{display:none}
+#nfsplash.rm.go .sp-heart{animation:spBeatRM .9s ease-in-out .6s 2}
+#nfsplash.rm.out .sp-stage{transform:none;filter:none}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+@keyframes spBeatRM{0%,100%{transform:scale(1)}14%{transform:scale(1.08)}42%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#nfsplash.rm.go .sp-ecg path{animation-duration:.01s}}
