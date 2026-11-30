@@ -1189,3 +1189,43 @@ a.tvid,.tvid{padding:0!important}
 /* desktop nav: logo + actions on one row, links centered below (was 3 rows) */
 @media(min-width:1101px){nav .wrap{justify-content:space-between;row-gap:8px}nav .links{order:3;width:100%;justify-content:center;margin:0!important}nav .wrap>.btn,nav .njchip{order:2}nav .wrap>.btn{margin-inline-start:auto}}
 body:has(.adm) .alaunch,body:has(.adm) .fab,body:has(.adm) .wafab{display:none!important}
+/* ===== Splash: 3D logo with beating heart ===== */
+html.sp-on,html.sp-on body{overflow:hidden}
+#nfsplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;cursor:pointer;background:radial-gradient(120% 90% at 50% 42%,#ffffff 0,#eef8f1 45%,#d6efdf 100%);transition:opacity .65s ease,visibility .65s;-webkit-tap-highlight-color:transparent}
+#nfsplash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(37,157,78,.10),transparent 35%),radial-gradient(circle at 85% 80%,rgba(37,157,78,.12),transparent 40%)}
+#nfsplash.out{opacity:0;visibility:hidden}#nfsplash.out .sp-stage{transform:scale(1.18);filter:blur(4px);transition:transform .7s cubic-bezier(.5,0,.75,0),filter .7s}
+.sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;perspective:900px}
+.sp-logo{position:relative;width:min(48vw,240px);aspect-ratio:600/479;transform-style:preserve-3d;opacity:0}
+.sp-logo img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(15,42,26,.28))}
+.sp-heart{transform-origin:50% 70%;z-index:1}.sp-body{z-index:2;transform-origin:50% 60%}
+.sp-glow{position:absolute;left:50%;top:calc(min(48vw,240px)*.798*.70);width:min(40vw,200px);height:min(40vw,200px);margin:calc(min(40vw,200px)/-2) 0 0 calc(min(40vw,200px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(46,204,113,.55),rgba(46,204,113,0) 65%);opacity:0;filter:blur(6px)}
+.sp-ring{position:absolute;left:50%;top:calc(min(48vw,240px)*.798*.70);width:min(26vw,130px);height:min(26vw,130px);margin:calc(min(26vw,130px)/-2) 0 0 calc(min(26vw,130px)/-2);border-radius:50%;border:3px solid rgba(37,157,78,.55);opacity:0}
+.sp-ecg{width:min(84vw,460px);height:56px;margin-top:6px;overflow:visible}
+.sp-ecg path{fill:none;stroke:#259D4E;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 6px rgba(46,204,113,.7))}
+.sp-word{display:flex;gap:2px;font-family:Cairo,"Segoe UI",Arial,sans-serif;font-weight:900;font-size:min(13vw,64px);line-height:1;letter-spacing:.02em;margin-top:2px}
+.sp-word b{display:inline-block;opacity:0;transform:translateY(24px) rotateX(70deg)}
+.sp-word .n{background:linear-gradient(180deg,#4fd27e,#259D4E 55%,#1b7a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #1d7a3e) drop-shadow(0 2px 0 #1a6f37) drop-shadow(0 3px 0 #165f2f) drop-shadow(0 4px 0 #134f28) drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.sp-word .f{background:linear-gradient(180deg,#4a4a4a,#1d1d1d 55%,#000);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #111) drop-shadow(0 2px 0 #0a0a0a) drop-shadow(0 3px 0 #000) drop-shadow(0 4px 0 #000) drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.sp-tag{margin-top:12px;font-family:Cairo,sans-serif;font-weight:700;font-size:min(4.4vw,19px);color:#1d4d2e;opacity:0;transform:translateY(8px)}.sp-tag span{color:#259D4E;margin:0 4px}
+.sp-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:600 13px Cairo,sans-serif;color:#6b8a76;opacity:0}
+#nfsplash.go .sp-logo{animation:spIn .7s cubic-bezier(.2,1.3,.4,1) forwards,spSway 2.4s ease-in-out .7s infinite alternate}
+#nfsplash.go .sp-heart{animation:spBeat .9s ease-in-out .6s 2}
+#nfsplash.go .sp-body{animation:spBeatS .9s ease-in-out .6s 2}
+#nfsplash.go .sp-glow{animation:spGlow .9s ease-in-out .6s 2}
+#nfsplash.go .r1{animation:spRing 1s ease-out .62s 1 forwards}#nfsplash.go .r2{animation:spRing 1s ease-out 1.52s 1 forwards}
+#nfsplash.go .sp-ecg path{animation:spEcg 1.9s cubic-bezier(.45,.05,.55,.95) .25s forwards}
+#nfsplash.go .sp-word .n{animation:spWord .6s cubic-bezier(.2,1.4,.4,1) 1.05s forwards}#nfsplash.go .sp-word .f{animation:spWord .6s cubic-bezier(.2,1.4,.4,1) 1.2s forwards}
+#nfsplash.go .sp-tag{animation:spTag .5s ease-out 1.5s forwards}#nfsplash.go .sp-skip{animation:spTag .4s ease-out 1.2s forwards}
+@keyframes spIn{0%{opacity:0;transform:translateY(26px) scale(.55) rotateX(35deg);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes spSway{from{transform:rotateY(-12deg) rotateX(4deg)}to{transform:rotateY(12deg) rotateX(-2deg)}}
+@keyframes spBeat{0%{transform:scale(1)}14%{transform:scale(1.24)}28%{transform:scale(.98)}42%{transform:scale(1.14)}60%,100%{transform:scale(1)}}
+@keyframes spBeatS{0%{transform:scale(1)}14%{transform:scale(1.04)}28%{transform:scale(.995)}42%{transform:scale(1.025)}60%,100%{transform:scale(1)}}
+@keyframes spGlow{0%,100%{opacity:.15;transform:scale(.8)}14%{opacity:1;transform:scale(1.15)}42%{opacity:.7;transform:scale(1.05)}}
+@keyframes spRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes spEcg{to{stroke-dashoffset:0}}
+@keyframes spWord{to{opacity:1;transform:none}}
+@keyframes spTag{to{opacity:1;transform:none}}
+.sp-logo::after{content:"";position:absolute;left:18%;right:18%;bottom:-14px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,42,26,.32),transparent);transform:translateZ(-40px)}
+#nfsplash.go .sp-logo::after{animation:spShadow .9s ease-in-out .6s 2}
+@keyframes spShadow{14%{transform:scaleX(.88);opacity:.7}42%{transform:scaleX(.93)}}
+.sp-stage{margin-top:-6vh}
