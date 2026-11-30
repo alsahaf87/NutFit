@@ -21,7 +21,7 @@ const fixLinks = s => PIDS.reduce((a, id) => a.split('exercises.html#' + id + '|
   .replace(/\n{3,}/g, '\n\n');
 ;
 const LEAK = /^(ممنوع تقترح|ملحوظة:|أمثلة لطريقة|س:|ج:)/;
-const tidy = s => { const acts = []; const out = []; for (let line of s.split('\n')) { if (LEAK.test(line.trim())) continue; const tk = line.match(/\[\[(?:go:[^\]]+|wa\|[^\]]+)\]\]/g); if (tk) { tk.forEach(t => { if (!acts.includes(t)) acts.push(t); }); let r = line.replace(/\[\[(?:go:[^\]]+|wa\|[^\]]+)\]\]/g, '').replace(/[\s،,:.]*(أو|و)?[\s،,:.]*$/, '').trim(); if (r.replace(/[^\u0621-\u064Aa-z]/gi, '').length < 25) r = ''; if (r) out.push(r); } else out.push(line); } let t = out.join('\n').replace(/\n{3,}/g, '\n\n').trim(); if (acts.length) t += '\n\n' + acts.slice(0, 3).join('\n'); return t; };
+const tidy = s => { const acts = []; const out = []; for (let line of s.split('\n')) { if (LEAK.test(line.trim())) continue; line = line.replace(/\[\[wa\]\]/g, '[[wa|كلّم د. محمد]]').replace(/\[\[go:[^\]|]+\]\]/g, ''); const tk = line.match(/\[\[(?:go:[^\]]+|wa\|[^\]]+)\]\]/g); if (tk) { tk.forEach(t => { const key = t.startsWith('[[wa') ? 'wa' : t.split('|')[0]; if (!acts.some(x => (x.startsWith('[[wa') ? 'wa' : x.split('|')[0]) === key)) acts.push(t); }); let r = line.replace(/\[\[(?:go:[^\]]+|wa\|[^\]]+)\]\]/g, '').replace(/[\s،,:.]*(أو|و)?[\s،,:.]*$/, '').trim(); if (r.replace(/[^\u0621-\u064Aa-z]/gi, '').length < 25) r = ''; if (r) out.push(r); } else out.push(line); } let t = out.join('\n').replace(/\n{3,}/g, '\n\n').trim(); if (acts.length) t += '\n\n' + acts.slice(0, 3).join('\n'); return t; };
 const SCIENCE = ['pubmed.ncbi.nlm.nih.gov','pmc.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov','nih.gov','ods.od.nih.gov','who.int','cdc.gov','fda.gov','nhs.uk','mayoclinic.org','clevelandclinic.org','medlineplus.gov','eatright.org','acsm.org','jissn.biomedcentral.com','nejm.org','thelancet.com','bmj.com','jamanetwork.com','diabetesjournals.org','heart.org','fdc.nal.usda.gov','examine.com','sfda.gov.sa','moh.gov.sa'];
 
 const SYSTEM = `إنت «المساعد الذكي لـ د. محمد الصحاف» على موقع NutFit (nutfit.pages.dev).
@@ -83,9 +83,15 @@ const EMERG_TEXT = `⚠️ **الأعراض دي ممكن تكون خطيرة و
 - أو روح أقرب طوارئ على طول، وماتسوقش بنفسك لو تقدر.
 - لو حد جنبك، قوله يفضل معاك.
 
-لو بتفكر تأذي نفسك: إنت مش لوحدك، كلّم الطوارئ أو حد قريب منك دلوقتي.
-
 المساعد ده مش بديل عن الطبيب، ومش هقدر أشخّص الحالة.`;
+const SELF = /عايز\s*(اموت|أموت|انتحر|أنتحر)|انتحار|أؤذي نفسي|اذي نفسي|suicid/i;
+const SELF_TEXT = `أنا آسف إنك حاسس بكده، وشكرًا إنك قلت. إنت مش لوحدك، واللي إنت فيه يستاهل مساعدة حقيقية دلوقتي.
+
+- لو حاسس إنك ممكن تأذي نفسك دلوقتي: اتصل بالطوارئ (**السعودية ٩٩٧** · **مصر ١٢٣**) أو روح أقرب طوارئ.
+- كلّم حد بتثق فيه وقوله يفضل معاك، حتى لو مكالمة.
+- لو تقدر، احكي لطبيب أو أخصائي نفسي، الكلام مع متخصص بيفرق فعلًا.
+
+أنا مساعد آلي ومش بديل عن حد يقدر يساعدك بشكل مباشر، بس لو حابب تكتبلي إنت حاسس بإيه، أنا هنا.`;
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const hits = new Map(); // best-effort per-instance limiter
 function limited(ip) {
@@ -118,6 +124,7 @@ export async function onRequestPost({ request, env }) {
   const last = msgs[msgs.length - 1].content;
   const _ut = msgs.filter(m=>m.role==='user').slice(-3).map(m=>m.content).join(' ');
   const ictx = injCtx(_ut) + supCtx(msgs[msgs.length-1].content);
+  if (SELF.test(last)) return J({ text: SELF_TEXT, sources: [], mode: 'guard' });
   if (EMERG.test(last)) return J({ text: EMERG_TEXT, sources: [], mode: 'guard' });
   if (!env.ANTHROPIC_API_KEY) {
     const models = [env.NF_FREE_MODEL || '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct'];
