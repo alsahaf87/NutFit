@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد الخطوات: احسب خطواتك وسعراتك والمسافة من موبايلك | NutFit</title>
+<meta name="description" content="حط موبايلك في جيبك وامشي، والموقع يعدّ خطواتك ويحسب المسافة والسعرات المحروقة ووقت النشاط، مع ملخص يومي وأسبوعي من غير تطبيق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfit.pages.dev/steps">
+<meta property="og:url" content="https://nutfit.pages.dev/steps">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="عدّاد الخطوات: احسب خطواتك وسعراتك والمسافة من موبايلك | NutFit">
+<meta property="og:description" content="حط موبايلك في جيبك وامشي، والموقع يعدّ خطواتك ويحسب المسافة والسعرات المحروقة ووقت النشاط، مع ملخص يومي وأسبوعي من غير تطبيق.">
+<meta property="og:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
+<meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="القائمة الرئيسية"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="NutFit — الرئيسية"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="index.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span>الرئيسية</span></a><a class="l" href="pricing.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span>الاشتراكات</span></a><a class="l" href="recipes.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span>الوصفات</span></a><a class="l" href="exercises.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span>التمارين</span></a><a class="l" href="injuries.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span>الإصابات</span></a><a class="l" href="supplements.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">المكملات الغذائية والأدوات</i><i class="sw">المكملات</i></span></a><a class="l" href="articles.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg></span><span>المقالات</span></a><a class="l" href="about.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">عن </i>الدكتور</span></a></div>
+  <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
+</div></nav>
+<header class="band sthero"><div class="wrap">
+<div class="sttop"><div><span class="eyebrow">جديد · من غير تطبيق</span><h1>عدّاد الخطوات</h1>
+<p class="lead">حط الموبايل في جيبك وامشي، والموقع يعدّلك خطواتك والمسافة والسعرات اللي حرقتها ووقت نشاطك، ويجمعلك ملخص يومك وأسبوعك.</p></div></div>
+<div class="stdash">
+<div class="string"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" class="trk"/><circle cx="100" cy="100" r="86" class="val" id="stArc"/></svg>
+<div class="stc"><b id="stSteps">٠</b><small>خطوة النهارده</small><span id="stGoalTxt">الهدف ٧٬٠٠٠</span></div></div>
+<div class="stkpis">
+<div><span>📍</span><b id="stKm">٠</b><small>كيلو</small></div>
+<div><span>🔥</span><b id="stKcal">٠</b><small>سعر محروق</small></div>
+<div><span>⏱️</span><b id="stMin">٠</b><small>دقيقة نشاط</small></div>
+</div></div>
+<div class="stbtns"><button type="button" class="btn stgo" id="stStart">🚶 ابدأ المشي دلوقتي</button><button type="button" class="btn ghost" id="stAddBtn">➕ أضف خطوات من موبايلك</button></div>
+<p class="stmsg" id="stMsg" role="status" aria-live="polite"></p>
+</div></header>
+
+<section class="band"><div class="wrap narrow">
+<div class="stnote"><b>📱 إزاي تستخدمه صح</b><ol>
+<li>دوس «ابدأ المشي» واسمح للموقع يستخدم حساس الحركة لو الموبايل سألك.</li>
+<li>حط الموبايل في جيب البنطلون أو امسكه في إيدك، وامشي عادي.</li>
+<li><b>سيب الشاشة منوّرة</b> وماتقفلش الصفحة. إحنا بنمنع الشاشة إنها تقفل لوحدها طول المشوار.</li>
+<li>لما تخلص، اضغط مطوّل على زرار «إنهاء» ثانية، عشان مايتقفلش بالغلط في جيبك.</li>
+</ol>
+<p>⚠️ <b>للأمانة:</b> أي موقع على النت مايقدرش يعدّ خطواتك وإنت قافل الشاشة أو الصفحة، ومايقدرش يقرا Apple Health أو Google Fit لوحده. العدّاد هنا بيعد المشاوير اللي بتشغّله فيها. ولو عايز إجمالي يومك كله، اكتب الرقم اللي في تطبيق الصحة على موبايلك من زرار «أضف خطوات».</p></div>
+</div></section>
+
+<section class="band peach"><div class="wrap">
+<div class="center"><span class="eyebrow">أسبوعك</span><h2>آخر ٧ أيام</h2></div>
+<div class="stweek" id="stWeek"></div>
+<div class="stsum" id="stSum"></div>
+<h3 class="sthh">مشاوير النهارده</h3>
+<div class="stlog" id="stLog"></div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+<div class="center"><span class="eyebrow">بياناتك</span><h2>عشان الحساب يبقى أدق</h2><p class="lead">الوزن والطول بيفرقوا في طول خطوتك والسعرات اللي بتحرقها. البيانات بتفضل على موبايلك بس.</p></div>
+<form class="stprof" id="stProf" onsubmit="return false">
+<label>الوزن (كجم)<input type="number" inputmode="decimal" id="pW" min="30" max="250" placeholder="٧٥"></label>
+<label>الطول (سم)<input type="number" inputmode="numeric" id="pH" min="120" max="220" placeholder="١٧٠"></label>
+<label>النوع<select id="pS"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+<label>هدفك اليومي<select id="pG"><option value="5000">٥٬٠٠٠ خطوة</option><option value="7000" selected>٧٬٠٠٠ خطوة</option><option value="8000">٨٬٠٠٠ خطوة</option><option value="10000">١٠٬٠٠٠ خطوة</option><option value="12000">١٢٬٠٠٠ خطوة</option></select></label>
+</form>
+<div class="itips"><h3>💡 ليه المشي مهم كده؟</h3><ul>
+<li>الدراسات الحديثة بتقول إن حوالي ٧٬٠٠٠ خطوة في اليوم مرتبطة بصحة أحسن وعمر أطول بشكل واضح، واللي أكتر من كده فايدة زيادة.</li>
+<li>مشي ١٠ دقايق بعد الأكل بيقلل ارتفاع السكر. لو عندك مقاومة إنسولين شوف كمان <a href="hiit.html">تمارين HIIT</a>.</li>
+<li>لو بتبدأ من الصفر، زوّد ١٠٠٠ خطوة كل أسبوع لحد ما توصل لهدفك.</li>
+<li>المشي السريع اللي يخليك تتكلم بالعافية بيحرق سعرات أكتر بكتير من المشي الهادي في نفس الوقت.</li>
+</ul></div>
+<p class="note">الأرقام تقديرية. السعرات محسوبة بمعادلة الكلية الأمريكية للطب الرياضي (ACSM) للمشي والجري من سرعتك ووزنك، وهي السعرات اللي حرقتها بالحركة فوق معدل الراحة.</p>
+</div></section>
+
+<div class="stlive" id="stLive" hidden role="dialog" aria-modal="true" aria-label="عدّاد المشي">
+ <div class="stlph" id="stLph">🚶 بنعدّ خطواتك…</div>
+ <div class="stlbig"><b id="lSteps">٠</b><small>خطوة</small></div>
+ <div class="stlgrid">
+  <div><b id="lKm">٠٫٠٠</b><small>كيلو</small></div>
+  <div><b id="lKcal">٠</b><small>سعر</small></div>
+  <div><b id="lTime">٠:٠٠</b><small>الوقت</small></div>
+  <div><b id="lCad">–</b><small>خطوة/دقيقة</small></div>
+ </div>
+ <p class="stlhint" id="lHint">حط الموبايل في جيبك وامشي. سيب الشاشة منوّرة.</p>
+ <div class="stlbtns"><button type="button" class="btn ghost" id="lPause">⏸ إيقاف مؤقت</button><button type="button" class="btn stend" id="lEnd"><i></i><span>اضغط مطوّل للإنهاء</span></button></div>
+</div>
+
+<div class="stadd" id="stAdd" hidden role="dialog" aria-modal="true" aria-label="أضف خطوات">
+ <form class="stadc" id="stAddF">
+ <h3>➕ أضف خطوات</h3>
+ <p>افتح تطبيق الصحة (Apple Health أو Google Fit أو Samsung Health) واكتب عدد خطوات النهارده، أو اكتب خطوات مشوار عملته من غير الموقع.</p>
+ <label>عدد الخطوات<input type="number" inputmode="numeric" id="aS" min="1" max="100000" required placeholder="مثلًا ٤٥٠٠"></label>
+ <div class="seg" id="aMode"><button type="button" data-v="total" aria-pressed="true">ده إجمالي يومي كله</button><button type="button" data-v="add" aria-pressed="false">زوّدهم على اللي عندي</button></div>
+ <label>اليوم<select id="aDay"></select></label>
+ <div class="stadb"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" id="aCancel">إلغاء</button></div>
+ </form>
+</div>
+<footer><div class="wrap">
+  <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about.html">عن د. محمد</a><a href="start.html">ابدأ رحلتك</a><a href="pricing.html">الاشتراكات</a><a href="book.html">احجز استشارة</a><a href="nutrition.html">نظام التغذية</a></div>
+  <div><h4>مجانًا</h4><a href="index.html#calc">حاسبة السعرات</a><a href="inbody.html">نظامك من InBody</a><a href="plate.html">صوّر طبقك واعرف سعراته</a><a href="hiit.html">HIIT ومقاومة الإنسولين</a><a href="steps.html">عدّاد الخطوات</a><a href="supplements.html">دليل المكملات الغذائية</a><a href="exercises.html">التمارين وبرامج الجيم والبيت</a><a href="training.html">صمّم برنامج تمرينك</a><a href="rescue.html">خطة الإنقاذ (يوم مضغوط أو سفر)</a><a href="progress.html">بطاقة تقدّمك</a><a href="me.html">رحلتي (المستويات والبادجات)</a><a href="tools.html">حاسبات التغذية</a><a href="foods.html">جدول الأكلات</a><a href="recipes.html">الوصفات</a><a href="articles.html">المقالات</a><a href="assets/NutFit-7-day-guide.pdf" download>دليل الأسبوع الصحي</a><a href="references.html">المراجع العلمية</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/assistant.js" defer></script>
+<script src="assets/journey.js"></script>
+<script src="assets/t.js" defer></script>
+<script src="assets/steps.js"></script>
+</body>
+</html>
