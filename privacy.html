@@ -37,19 +37,21 @@ function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}
 function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
 var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
-function playA(a){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a)return;try{a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
 function show(){
  if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
  var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
- d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><button type="button" class="sp-snd" aria-label="شغّل صوت النبض">🔊 <span>اسمع النبض</span></button><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
  (document.body||H).appendChild(d);
  var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
- function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au)}
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
  function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
- d.querySelector('.sp-snd').addEventListener('click',function(e){e.stopPropagation();this.classList.add('on');d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950);playA(au)});
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
  for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
  if(n>=ims.length)go();setTimeout(go,900);
- d.addEventListener('click',end);setTimeout(end,9000);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
 }
 if(bot()&&!Q)return;
 if(Q||due())show();
@@ -66,7 +68,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <p>خصوصيتك مهمة لينا. الصفحة دي بتوضح إيه البيانات اللي بنتعامل معاها في موقع NutFit وإزاي.</p>
 <h2>البيانات اللي بتدخلها في الموقع</h2><p>الحاسبات والاختبار وجدول الأكلات بتشتغل على جهازك. البيانات زي الوزن والطول بتتحفظ في متصفحك بس عشان ما تكتبهاش تاني، ومش بتتبعت لأي سيرفر.</p>
 <h2>تحليل الصور والمساعد الذكي</h2><p>لما تصوّر ورقة InBody أو طبق أكل، أو تسأل المساعد الذكي، الصورة أو السؤال بيتبعت لخدمة ذكاء اصطناعي عشان يتحلل ويرجعلك النتيجة. ما بنحفظش الصور ولا الأسئلة، وما بنطلبش اسمك أو رقمك عشان كده.</p><h2>الحجز والتواصل</h2><p>لما تملأ نموذج الحجز أو تبعت نتيجة الاختبار، البيانات بتتحط في رسالة واتساب إنت اللي بتبعتها بنفسك. بنستخدم البيانات دي عشان نرد عليك ونعمل خطتك بس، وما بنبيعهاش ولا بنشاركها مع حد.</p>
-<h2>إحصائيات الزيارات</h2><p>بنعدّ الزيارات بشكل مجهول عشان نعرف أكتر الصفحات والأدوات استخدامًا ونحسّن الموقع: الصفحة اللي اتفتحت، والموقع اللي جيت منه (زي جوجل أو إنستجرام)، ونوع الجهاز، والدولة. مش بنستخدم كوكيز، ومش بنحفظ عنوان الـIP ولا اسمك ولا رقمك، ومفيش أي رقم تعريفي ليك. بنحتفظ بالأرقام دي لمدة أقصاها ١٣ شهر.</p>
+<h2>إحصائيات الزيارات</h2><p>بنعدّ الزيارات بشكل مجهول عشان نعرف أكتر الصفحات والأدوات استخدامًا ونحسّن الموقع: الصفحة اللي اتفتحت، والموقع اللي جيت منه (زي جوجل أو إنستجرام)، ونوع الجهاز، والدولة. مش بنستخدم كوكيز، ومش بنحفظ عنوان الـIP ولا اسمك ولا رقمك، ومفيش أي رقم تعريفي ليك. بنحتفظ بالأرقام دي لمدة أقصاها ١٣ شهر.</p><h2>حقوق الصوت</h2><p>صوت نبض القلب في مقدمة الموقع تسجيل حقيقي من HerbertBoland على Freesound (<a href="https://freesound.org/people/HerbertBoland/sounds/32731/" rel="nofollow noopener" target="_blank">المصدر</a>)، بترخيص <a href="https://creativecommons.org/licenses/by/3.0/" rel="nofollow noopener" target="_blank">CC BY 3.0</a>، واتعدّل (قصّ وتعلية للصوت) عشان يناسب سماعة الموبايل.</p>
 <h2>البيانات الصحية</h2><p>أي معلومات صحية بتبعتها، زي التحاليل والأدوية، بنتعامل معاها بسرية تامة ونستخدمها لمتابعتك بس.</p>
 <h2>الصور والنتايج</h2><p>ما بننشرش صور أو نتايج أي عميل غير بموافقة مكتوبة منه.</p>
 <h2>حقوقك</h2><p>تقدر في أي وقت تطلب مسح بياناتك اللي عندنا، أو تمسح بيانات الموقع من متصفحك.</p>

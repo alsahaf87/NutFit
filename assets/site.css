@@ -1266,3 +1266,5 @@ html.sp-on,html.sp-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#nfsplash.rm.go .sp-ecg path{animation-duration:.01s}}
 .sp-snd{font-size:15px;padding:10px 16px;animation:spTag .4s ease-out .3s forwards,spSndPulse 1.2s ease-in-out .8s 3}
 @keyframes spSndPulse{50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(37,157,78,.18),0 6px 16px rgba(15,42,26,.12)}}
+/* splash v4: no sound button; tap anywhere replays beat with sound */
+#nfsplash.mute .sp-skip{color:#259D4E;font-weight:700;font-size:15px}
