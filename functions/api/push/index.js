@@ -1,7 +1,7 @@
 // /api/push  GET -> VAPID public key ; POST -> save/update subscription ; DELETE -> remove
 import { J, ensure, vapid } from './_lib.js';
 
-export async function onRequestGet({ env }) {
+async function _onRequestGet({ env }) {
   if (!env.DB) return J({ error: 'setup' }, 503);
   await ensure(env.DB);
   const v = await vapid(env.DB);
@@ -11,7 +11,7 @@ function okOrigin(request) {
   const o = request.headers.get('Origin');
   return !o || o === new URL(request.url).origin;
 }
-export async function onRequestPost({ request, env }) {
+async function _onRequestPost({ request, env }) {
   if (!env.DB) return J({ error: 'setup' }, 503);
   if (!okOrigin(request)) return J({ error: 'origin' }, 403);
   let b; try { b = await request.json(); } catch (e) { return J({ error: 'json' }, 400); }
@@ -30,10 +30,14 @@ export async function onRequestPost({ request, env }) {
     .bind(s.endpoint, sub, hm, tzo, goal, last, Date.now()).run();
   return J({ ok: true });
 }
-export async function onRequestDelete({ request, env }) {
+async function _onRequestDelete({ request, env }) {
   if (!env.DB) return J({ error: 'setup' }, 503);
   if (!okOrigin(request)) return J({ error: 'origin' }, 403);
   let b; try { b = await request.json(); } catch (e) { return J({ error: 'json' }, 400); }
   if (b && typeof b.endpoint === 'string') { await ensure(env.DB); await env.DB.prepare('DELETE FROM push WHERE ep=?').bind(b.endpoint).run(); }
   return J({ ok: true });
 }
+
+export async function onRequestGet(c) { try { return await _onRequestGet(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }
+export async function onRequestPost(c) { try { return await _onRequestPost(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }
+export async function onRequestDelete(c) { try { return await _onRequestDelete(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }

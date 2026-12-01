@@ -3,7 +3,7 @@
 import { J, ensure, vapid, send, localNow, dailyMsg } from './_lib.js';
 const MAX = 40; // stay under the per-request subrequest limit
 
-export async function onRequest({ env }) {
+async function _onRequest({ env }) {
   if (!env.DB) return J({ error: 'setup' }, 503);
   await ensure(env.DB);
   const v = await vapid(env.DB);
@@ -22,3 +22,5 @@ export async function onRequest({ env }) {
   }
   return J({ subs: results.length, due, sent, gone });
 }
+
+export async function onRequest(c) { try { return await _onRequest(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }

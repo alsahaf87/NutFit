@@ -4,7 +4,7 @@ import { J, ensure, vapid, send } from './_lib.js';
 const PAGE = 40;
 function same(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
 
-export async function onRequestGet({ request, env }) {
+async function _onRequestGet({ request, env }) {
   if (!env.DB || !env.ADMIN_KEY) return J({ error: 'setup' }, 503);
   const k = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!k || !same(k, env.ADMIN_KEY)) return J({ error: 'auth' }, 401);
@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
   const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM push WHERE fails < 5').first();
   return J({ subs: r ? r.n : 0 });
 }
-export async function onRequestPost({ request, env }) {
+async function _onRequestPost({ request, env }) {
   if (!env.DB || !env.ADMIN_KEY) return J({ error: 'setup' }, 503);
   const k = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!k || !same(k, env.ADMIN_KEY)) return J({ error: 'auth' }, 401);
@@ -32,3 +32,6 @@ export async function onRequestPost({ request, env }) {
   }
   return J({ sent, gone, next: results.length === PAGE ? results[results.length - 1].ep : null });
 }
+
+export async function onRequestGet(c) { try { return await _onRequestGet(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }
+export async function onRequestPost(c) { try { return await _onRequestPost(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }
