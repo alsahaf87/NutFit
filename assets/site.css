@@ -1404,3 +1404,24 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .stlive>#lEnd{align-self:stretch;max-width:520px;width:100%;margin:0 auto}
 .stgo:disabled{animation:none;opacity:.85;cursor:default}
 .stlive .stlbtns .btn.ghost{border:2px solid rgba(255,255,255,.55)!important;color:#fff!important}
+.strem{background:linear-gradient(135deg,#fff7e6,#ffeccc);border:1.5px solid #ffd99a;border-radius:24px;padding:20px;color:#2a1d05}
+@media(prefers-color-scheme:dark){.strem{background:linear-gradient(135deg,#2b2112,#3a2a10);border-color:#6b4d16;color:#f6ead2}}
+.strh{display:flex;gap:14px;align-items:flex-start}.strh h2{margin:.1em 0}.strh p{margin:0;line-height:1.8}
+.strbell{font-size:44px;animation:strRing 3s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes strRing{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(14deg)}78%{transform:rotate(-12deg)}82%{transform:rotate(8deg)}86%{transform:rotate(-5deg)}}
+.strt{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.strt label{display:flex;align-items:center;gap:10px;font-weight:800}
+.strt input{font:800 20px system-ui,sans-serif;padding:8px 12px;border:2px solid #ffd99a;border-radius:12px;background:#fff;color:#2a1d05}
+.strq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.strq button{border:1.5px solid #ffd99a;background:#fff;color:#5a3d06;border-radius:12px;padding:8px 4px;font:700 13.5px "Cairo",sans-serif;cursor:pointer;min-height:44px}
+.strq button[aria-pressed=true]{background:#e08a00;border-color:#e08a00;color:#fff}
+@media(max-width:560px){.strq{grid-template-columns:repeat(2,1fr)}}
+.strb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.strb{grid-template-columns:1fr}}
+.strem .note{margin:12px 0 0}
+.stgo1{position:fixed;inset:0;z-index:9100;background:rgba(5,20,35,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+.stgo1[hidden]{display:none}
+.stgo1>div{background:linear-gradient(160deg,#0b2540,#1d7a3e);color:#fff;border-radius:26px;padding:28px 22px;max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.stgo1 span{font-size:64px;animation:spSway 1.2s ease-in-out infinite alternate}.stgo1 h2{color:#fff;margin:0}.stgo1 p{margin:0;line-height:1.8;color:#dfeef7}
+.stgo1x{background:none;border:0;color:#cfe3f0;font:700 15px "Cairo",sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+.strbell{flex:none;line-height:1;display:inline-block}.strh>div{min-width:0;flex:1}@media(max-width:560px){.strh{flex-direction:column;align-items:center;text-align:center}}

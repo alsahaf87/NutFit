@@ -112,6 +112,26 @@ $('stAddF').addEventListener('submit',e=>{e.preventDefault();const n=Math.round(
   const before={...d};if(mode==='total')setTotal(k,n);else addManual(k,n);
   const add=d.s-before.s;if(add>0)(d.ses=d.ses||[]).push({t:Date.now(),s:Math.round(add),man:1,km:d.km-before.km,k:d.k-before.k});
   save();$('stAdd').hidden=true;$('aS').value='';render();msg(mode==='total'?'✅ اتسجّل إجمالي اليوم.':'✅ اتضافت الخطوات.')});
+/* ---------- daily reminder (calendar) ---------- */
+function remLinks(){const t=$('rT').value||'18:00',g=S.p.g||7000,[hh,mm]=t.split(':');
+  $('rIcs').href='/api/ics?t='+encodeURIComponent(t)+'&g='+g;
+  const d=new Date();d.setDate(d.getDate()+1);const ymd=dk(d).replace(/-/g,'');const e=new Date(d);e.setHours(+hh,+mm+30);
+  const st=ymd+'T'+hh+mm+'00',en=dk(e).replace(/-/g,'')+'T'+String(e.getHours()).padStart(2,'0')+String(e.getMinutes()).padStart(2,'0')+'00';
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}
+  const link=location.origin+'/steps?go=1';
+  $('rGcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🚶 وقت المشي مع NutFit')+'&dates='+st+'/'+en+(tz?'&ctz='+encodeURIComponent(tz):'')+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('وقت المشي اليومي 💚\nهدفك '+A(g)+' خطوة.\nافتح عدّاد الخطوات: '+link)+'&location='+encodeURIComponent(link);
+  try{localStorage.setItem('nf_walk_t',t)}catch(x){}}
+try{const t=localStorage.getItem('nf_walk_t');if(t)$('rT').value=t}catch(x){}
+$('rT').addEventListener('change',()=>{$('rQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===$('rT').value));remLinks()});
+$('rQ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('rT').value=b.dataset.t;$('rQ').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));remLinks()});
+$('rQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===$('rT').value));
+['rIcs','rGcal'].forEach(id=>$(id).addEventListener('click',()=>{window.NFT&&NFT('walk_reminder');setTimeout(()=>msg('✅ لو ظهرلك «إضافة للتقويم» دوس عليها، وهيوصلك التذكير كل يوم.'),600)}));
+document.getElementById('pG').addEventListener('change',remLinks);
+remLinks();
+/* opened from the reminder: steps?go=1 */
+try{if(new URLSearchParams(location.search).get('go')){history.replaceState(null,'',location.pathname);const t=day(dk()),g=S.p.g||7000;
+  $('stGo1p').textContent=t.s>0?`عملت ${A(Math.round(t.s))} خطوة لحد دلوقتي، فاضلك ${A(Math.max(0,g-Math.round(t.s)))} لهدفك. يلا نكمّل!`:`هدفك النهارده ${A(g)} خطوة. حط الموبايل في جيبك وابدأ.`;
+  $('stGo1').hidden=false;$('stGo1b').addEventListener('click',()=>{$('stGo1').hidden=true;start()});$('stGo1x').addEventListener('click',()=>$('stGo1').hidden=true)}}catch(x){}
 render();
 window.NFSTEP={burn,det,onMotion,get L(){return L}};
 }

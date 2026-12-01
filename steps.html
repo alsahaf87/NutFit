@@ -88,6 +88,15 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <p>⚠️ <b>للأمانة:</b> أي موقع على النت مايقدرش يعدّ خطواتك وإنت قافل الشاشة أو الصفحة، ومايقدرش يقرا Apple Health أو Google Fit لوحده. العدّاد هنا بيعد المشاوير اللي بتشغّله فيها. ولو عايز إجمالي يومك كله، اكتب الرقم اللي في تطبيق الصحة على موبايلك من زرار «أضف خطوات».</p></div>
 </div></section>
 
+<section class="band"><div class="wrap narrow">
+<div class="strem">
+<div class="strh"><span class="strbell">⏰</span><div><span class="eyebrow">تذكير يومي</span><h2>فكّرني أمشي كل يوم</h2><p>اختار ميعاد يناسبك، وموبايلك هيفكّرك كل يوم في نفس الوقت. لما توصلك التنبيه، دوس عليه يفتحلك عدّاد الخطوات على طول.</p></div></div>
+<div class="strt"><label>الميعاد<input type="time" id="rT" value="18:00"></label>
+<div class="strq" id="rQ"><button type="button" data-t="07:00">🌅 الصبح بدري</button><button type="button" data-t="14:30">🍽️ بعد الغدا</button><button type="button" data-t="18:00" aria-pressed="true">🌇 العصر</button><button type="button" data-t="21:30">🌙 بعد العشا</button></div></div>
+<div class="strb"><a class="btn" id="rIcs" href="/api/ics?t=18:00">🍎 أضف التذكير (آيفون)</a><a class="btn ghost" id="rGcal" href="#" target="_blank" rel="noopener">📅 أضف التذكير (أندرويد / جوجل)</a></div>
+<p class="note">💡 المشي ١٠–١٥ دقيقة بعد الأكل من أحسن الأوقات لتنظيم السكر. التذكير بيتضاف كحدث يومي في تقويم موبايلك، وتقدر تمسحه أو تغيّر ميعاده من التقويم في أي وقت.</p>
+</div></div></section>
+
 <section class="band peach"><div class="wrap">
 <div class="center"><span class="eyebrow">أسبوعك</span><h2>آخر ٧ أيام</h2></div>
 <div class="stweek" id="stWeek"></div>
@@ -126,6 +135,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
  <p class="stlhint" id="lHint">حط الموبايل في جيبك وامشي. سيب الشاشة منوّرة.</p>
  <div class="stlbtns"><button type="button" class="btn ghost" id="lPause">⏸ إيقاف مؤقت</button></div>
 </div>
+
+<div class="stgo1" id="stGo1" hidden role="dialog" aria-modal="true" aria-label="ابدأ المشي"><div><span>🚶</span><h2>يلا نمشي!</h2><p id="stGo1p">هدفك النهارده ٧٬٠٠٠ خطوة. حط الموبايل في جيبك وابدأ.</p><button type="button" class="btn stgo" id="stGo1b">ابدأ المشي دلوقتي</button><button type="button" class="stgo1x" id="stGo1x">مش دلوقتي</button></div></div>
 
 <div class="stadd" id="stAdd" hidden role="dialog" aria-modal="true" aria-label="أضف خطوات">
  <form class="stadc" id="stAddF">
