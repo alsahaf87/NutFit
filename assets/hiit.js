@@ -29,8 +29,11 @@ function show(){
   const s=seq[idx],e=HI.ex[s.k];
   const ph={warm:'إحماء 🚶 · حركات خفيفة',work:`شغل 🔥 · الدورة ${A(s.r+1)} من ${A(P.k)}`,rest:'راحة 😮‍💨 · امشي في المكان · الجاي:',cool:'تهدئة 🧘 · مشي هادي وتنفّس'}[s.ph];
   $('rxtphase').textContent=ph;$('rxt').dataset.ph=s.ph==='work'?'work':s.ph==='rest'?'rest':'prep';
-  if(s.ph==='warm'||s.ph==='cool'){$('rxtimg').innerHTML='';$('rxtname').textContent=s.ph==='warm'?'سخّن جسمك':'هدّي نَفَسك';$('rxttip').textContent=s.ph==='warm'?'امشي في المكان، ولف كتافك ووسطك، وسكوات خفيف. ارفع المجهود بالتدريج.':'امشي ببطء، وخد نَفَس عميق من مناخيرك، ومدّد رجلك.'}
-  else{$('rxtimg').innerHTML=`<img src="assets/ex/${s.k}-0.webp" alt=""><img src="assets/ex/${s.k}-1.webp" alt="">`;$('rxtname').textContent=e.n;$('rxttip').textContent=s.ph==='work'?e.t+' المجهود: ٨ من ١٠.':e.t}
+  const im=k=>`<img src="assets/ex/${k}-0.webp" alt=""><img src="assets/ex/${k}-1.webp" alt="">`;
+  $('rxtimg').parentNode.hidden=false;
+  if(s.ph==='warm'){$('rxtimg').innerHTML=im(s.k);$('rxtname').textContent='سخّن جسمك: '+e.n+' بالراحة';$('rxttip').textContent='اعمل الحركة دي بنص سرعتك، وامشي في المكان ولف كتافك ووسطك. ارفع المجهود بالتدريج.'}
+  else if(s.ph==='cool'){$('rxtimg').innerHTML=im('wgs');$('rxtname').textContent='هدّي نَفَسك ومدّد';$('rxttip').textContent='امشي ببطء، وخد نَفَس عميق من مناخيرك، واعمل إطالة لرجلك ووسطك زي الصورة.'}
+  else{$('rxtimg').innerHTML=im(s.k);$('rxtname').textContent=e.n;$('rxttip').textContent=s.ph==='work'?e.t+' المجهود: ٨ من ١٠.':e.t}
   const nx=seq.slice(idx+1).find(x=>x.ph==='work');$('rxtnext').textContent=(s.ph==='work'||s.ph==='warm')&&nx?'بعدها: '+HI.ex[nx.k].n:'';
   left=s.s;$('rxtnum').textContent=fmt(left);
   $('rxtprog').style.width=(idx/seq.length*100)+'%';
@@ -39,7 +42,7 @@ function fmt(t){return t>=60?A(Math.floor(t/60))+':'+A(String(t%60).padStart(2,'
 function go(i){if(i>=seq.length){done();return}idx=Math.max(0,i);show();if(seq[idx].ph==='work')beep(1040,.3);else if(seq[idx].ph==='rest')beep(520,.3)}
 function loop(){if(paused)return;left--;if(left<=3&&left>0)beep(660,.1);if(left<=0){go(idx+1);return}$('rxtnum').textContent=fmt(left)}
 function done(){clearInterval(tick);window.NFJ&&NFJ.award('hiit');beep(1200,.4);setTimeout(()=>beep(1500,.5),250);
-  $('rxt').dataset.ph='done';$('rxtphase').textContent='خلّصت! 🎉';$('rxtname').textContent='برافو، عضلاتك دلوقتي بتسحب السكر من دمك';$('rxttip').textContent='اشرب مية، وكُل وجبة فيها بروتين لو جه ميعادها.';$('rxtnum').textContent='✓';$('rxtnext').innerHTML='<a class="btn" href="progress.html">📈 سجّل تقدّمك</a>';$('rxtimg').innerHTML='';$('rxtprog').style.width='100%';$('rxtpause').hidden=true}
+  $('rxt').dataset.ph='done';$('rxtphase').textContent='خلّصت! 🎉';$('rxtname').textContent='برافو، عضلاتك دلوقتي بتسحب السكر من دمك';$('rxttip').textContent='اشرب مية، وكُل وجبة فيها بروتين لو جه ميعادها.';$('rxtnum').textContent='✓';$('rxtnext').innerHTML='<a class="btn" href="progress.html">📈 سجّل تقدّمك</a>';$('rxtimg').innerHTML='';$('rxtimg').parentNode.hidden=true;$('rxtprog').style.width='100%';$('rxtpause').hidden=true}
 async function startT(){
   try{localStorage.setItem('nf_hiit',JSON.stringify(st))}catch(e){}
   build();paused=false;$('rxtpause').hidden=false;$('rxtpause').textContent='⏸ إيقاف مؤقت';

@@ -1469,3 +1469,8 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .fxtabs .itab.on i{background:var(--ia);color:#fff}
 .fxpt{margin:18px 0 4px;font-size:21px;scroll-margin-top:90px}.fxpt small{display:block;font-size:14px;color:var(--mute);font-weight:700}
 .ipane[id^=fx-]{scroll-margin-top:90px}
+.hmva{position:relative;display:block}
+.hmva .ani{pointer-events:none}
+.hmv .iplay{width:46px;height:32px;font-size:16px}
+.hmv .iyt{display:inline-block;margin-top:6px;font-size:13.5px}
+.rxtimg[hidden]{display:none}
