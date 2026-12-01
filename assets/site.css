@@ -1437,3 +1437,4 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .strcal .strb{margin-top:8px}
 .adpush form{display:grid;gap:8px}.adpush input,.adpush textarea,.adpush select{font:600 16px "Cairo",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .adpush h3 small{font-size:14px;color:var(--mute);font-weight:700}
+.adrem{display:flex;gap:8px;align-items:center;font-weight:700}

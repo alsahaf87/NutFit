@@ -6,12 +6,12 @@ const EV={wa:'💬 ضغطات واتساب',chat:'🤖 رسايل للمساعد
 const PG={'/':'الرئيسية','/inbody':'نظامك من InBody','/exercises':'التمارين','/recipes':'الوصفات','/injuries':'الإصابات','/training':'صمّم برنامجك','/pricing':'الاشتراكات','/supplements':'المكملات','/articles':'المقالات','/about':'عن الدكتور','/start':'ابدأ رحلتك','/plate':'صوّر طبقك','/foods':'جدول الأكلات','/tools':'الحاسبات','/rescue':'خطة الإنقاذ','/progress':'بطاقة التقدّم','/me':'رحلتي','/book':'احجز','/nutrition':'نظام التغذية','/privacy':'الخصوصية','/terms':'الشروط','/references':'المراجع'};
 const CT={SA:'🇸🇦 السعودية',EG:'🇪🇬 مصر',AE:'🇦🇪 الإمارات',KW:'🇰🇼 الكويت',QA:'🇶🇦 قطر',BH:'🇧🇭 البحرين',OM:'🇴🇲 عمان',JO:'🇯🇴 الأردن',US:'🇺🇸 أمريكا',GB:'🇬🇧 بريطانيا',DE:'🇩🇪 ألمانيا',IQ:'🇮🇶 العراق',LY:'🇱🇾 ليبيا',MA:'🇲🇦 المغرب',DZ:'🇩🇿 الجزائر',TN:'🇹🇳 تونس',SD:'🇸🇩 السودان',YE:'🇾🇪 اليمن',LB:'🇱🇧 لبنان',SY:'🇸🇾 سوريا',PS:'🇵🇸 فلسطين',TR:'🇹🇷 تركيا','':'غير معروف'};
 let days=7;
-const key=()=>{try{return sessionStorage.getItem('nf_adm')||''}catch(e){return''}};
+const key=()=>{try{return sessionStorage.getItem('nf_adm')||localStorage.getItem('nf_adm')||''}catch(e){return''}};
 async function load(){
   const k=key();if(!k){$('adlogin').hidden=false;$('adbody').hidden=true;return}
   $('admsg').textContent='بنحمّل الأرقام…';
   let r,j;try{r=await fetch('/api/stats?days='+days,{headers:{authorization:'Bearer '+k},cache:'no-store'});j=await r.json()}catch(e){$('admsg').textContent='مشكلة في الاتصال.';return}
-  if(r.status===401){try{sessionStorage.removeItem('nf_adm')}catch(e){}$('adlogin').hidden=false;$('adbody').hidden=true;$('aderr').textContent='كلمة السر غلط.';return}
+  if(r.status===401){try{sessionStorage.removeItem('nf_adm');localStorage.removeItem('nf_adm')}catch(e){}$('adlogin').hidden=false;$('adbody').hidden=true;$('aderr').textContent='كلمة السر غلط.';return}
   if(r.status===429){$('aderr').textContent='محاولات كتير غلط. استنى ١٥ دقيقة.';$('adlogin').hidden=false;return}
   if(j.setup){$('adlogin').hidden=true;$('adbody').hidden=false;$('admsg').innerHTML='⚙️ لوحة التحكم لسه محتاجة إعداد في Cloudflare: '+(j.setup.db?'':'<b>قاعدة البيانات (DB) مش متوصّلة.</b> ')+(j.setup.key?'':'<b>كلمة السر ADMIN_KEY مش متضافة.</b>');return}
   if(!r.ok){$('admsg').textContent='حصل خطأ: '+(j.detail||j.error);return}
@@ -35,16 +35,16 @@ function render(j){
   $('addev').innerHTML=`<div class="addv"><span style="width:${(dv.m||0)/dt*100}%" class="m"></span><span style="width:${(dv.d||0)/dt*100}%" class="d"></span><span style="width:${(dv.t||0)/dt*100}%" class="t"></span></div><p>📱 موبايل ${A(Math.round((dv.m||0)/dt*100))}٪ · 💻 كمبيوتر ${A(Math.round((dv.d||0)/dt*100))}٪ · تابلت ${A(Math.round((dv.t||0)/dt*100))}٪</p>`;
   $('adupd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 }
-$('adf').addEventListener('submit',e=>{e.preventDefault();const v=$('adk').value.trim();if(!v)return;try{sessionStorage.setItem('nf_adm',v)}catch(err){}$('aderr').textContent='';$('adk').value='';load()});
+$('adf').addEventListener('submit',e=>{e.preventDefault();const v=$('adk').value.trim();if(!v)return;try{sessionStorage.setItem('nf_adm',v);if(document.getElementById('adremember')&&document.getElementById('adremember').checked)localStorage.setItem('nf_adm',v);else localStorage.removeItem('nf_adm')}catch(err){}$('aderr').textContent='';$('adk').value='';load()});
 $('adrange').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;$('adrange').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));load()});
 $('adref').addEventListener('click',load);
-$('adout').addEventListener('click',()=>{try{sessionStorage.removeItem('nf_adm')}catch(e){}location.reload()});
+$('adout').addEventListener('click',()=>{try{sessionStorage.removeItem('nf_adm');localStorage.removeItem('nf_adm')}catch(e){}location.reload()});
 load();setInterval(()=>{if(!document.hidden&&key())load()},120000);
 }
 
 /* ---- push broadcast ---- */
 (function(){const f=document.getElementById('adpf');if(!f)return;const $=i=>document.getElementById(i);
-const K=()=>{try{return sessionStorage.getItem('nf_adm')||''}catch(e){return''}};
+const K=()=>{try{return sessionStorage.getItem('nf_adm')||localStorage.getItem('nf_adm')||''}catch(e){return''}};
 const H=()=>({'Authorization':'Bearer '+K(),'Content-Type':'application/json'});
 async function count(){try{const r=await fetch('/api/push/broadcast',{headers:H()});if(r.ok){const j=await r.json();$('adpsubs').textContent='· '+Number(j.subs).toLocaleString('ar-EG')+' مشترك'}}catch(e){}}
 setTimeout(count,800);
