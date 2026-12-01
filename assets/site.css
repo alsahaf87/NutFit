@@ -1425,3 +1425,15 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .stgo1 span{font-size:64px;animation:spSway 1.2s ease-in-out infinite alternate}.stgo1 h2{color:#fff;margin:0}.stgo1 p{margin:0;line-height:1.8;color:#dfeef7}
 .stgo1x{background:none;border:0;color:#cfe3f0;font:700 15px "Cairo",sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
 .strbell{flex:none;line-height:1;display:inline-block}.strh>div{min-width:0;flex:1}@media(max-width:560px){.strh{flex-direction:column;align-items:center;text-align:center}}
+.strpush{margin:6px 0 10px}
+.strpush #rPushBtn{font-size:17px;padding-block:14px;background:#e08a00;border-color:#e08a00}
+.strpok{background:#fff;border:1.5px solid #9fdcb5;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;color:#1b2a21}
+.strpok>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.stlink{background:none;border:0;color:#a11d1d;font:700 14px "Cairo",sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+.strios{background:#fff;border:1.5px dashed #e08a00;border-radius:16px;padding:12px 14px;color:#2a1d05}
+.strios ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9}
+.strpm{min-height:1.2em;margin:8px 0 0;font-weight:800}
+.strcal{margin-top:6px}.strcal summary{cursor:pointer;font-weight:800;padding:8px 0;color:#7a5200}
+.strcal .strb{margin-top:8px}
+.adpush form{display:grid;gap:8px}.adpush input,.adpush textarea,.adpush select{font:600 16px "Cairo",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.adpush h3 small{font-size:14px;color:var(--mute);font-weight:700}

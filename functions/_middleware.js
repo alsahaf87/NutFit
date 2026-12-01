@@ -1,7 +1,8 @@
 // Site-wide password gate. Password comes from the SITE_PASS secret if set, otherwise the default below.
 const DEFAULT_PASS = '123456789';
 const COOKIE = 'nf_gate';
-const OPEN = [/^\/assets\/brand\//, /^\/favicon\.ico$/, /^\/site\.webmanifest$/, /^\/robots\.txt$/];
+import { onRequest as pushTick } from './api/push/tick.js';
+const OPEN = [/^\/api\/push\/tick$/, /^\/assets\/brand\//, /^\/favicon\.ico$/, /^\/site\.webmanifest$/, /^\/robots\.txt$/];
 
 async function token(pass) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nutfit-gate-v1:' + pass));
@@ -62,6 +63,19 @@ function html(body, status = 200) {
   return new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }
 
+// backup scheduler: visitors' page views also run the reminder tick, at most every 10 minutes
+let lastTick = 0;
+async function maybeTick(env) {
+  try {
+    if (Date.now() - lastTick < 600000) return; lastTick = Date.now();
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)').run();
+    const r = await env.DB.prepare("SELECT v FROM kv WHERE k='tick_at'").first();
+    if (r && Date.now() - Number(r.v) < 600000) return;
+    await env.DB.prepare("INSERT INTO kv (k,v) VALUES ('tick_at',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(String(Date.now())).run();
+    await pushTick({ env });
+  } catch (e) {}
+}
+
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
@@ -86,6 +100,7 @@ export async function onRequest(ctx) {
 
   if (OPEN.some(r => r.test(url.pathname))) return next();
   if (getCookie(request, COOKIE) === good) {
+    if (env.DB && request.method === 'GET' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/assets/')) ctx.waitUntil(maybeTick(env));
     const res = await next();
     const r = new Response(res.body, res);
     r.headers.set('X-Robots-Tag', 'noindex');

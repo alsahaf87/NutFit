@@ -41,3 +41,16 @@ $('adref').addEventListener('click',load);
 $('adout').addEventListener('click',()=>{try{sessionStorage.removeItem('nf_adm')}catch(e){}location.reload()});
 load();setInterval(()=>{if(!document.hidden&&key())load()},120000);
 }
+
+/* ---- push broadcast ---- */
+(function(){const f=document.getElementById('adpf');if(!f)return;const $=i=>document.getElementById(i);
+const K=()=>{try{return sessionStorage.getItem('nf_adm')||''}catch(e){return''}};
+const H=()=>({'Authorization':'Bearer '+K(),'Content-Type':'application/json'});
+async function count(){try{const r=await fetch('/api/push/broadcast',{headers:H()});if(r.ok){const j=await r.json();$('adpsubs').textContent='· '+Number(j.subs).toLocaleString('ar-EG')+' مشترك'}}catch(e){}}
+setTimeout(count,800);
+f.addEventListener('submit',async e=>{e.preventDefault();const t=$('adpt').value.trim(),b=$('adpb').value.trim();if(!t||!b)return;
+ if(!confirm('هيتبعت الإشعار ده لكل المشتركين. متأكد؟'))return;
+ $('adpgo').disabled=true;let sent=0,gone=0,after='';$('adpmsg').textContent='بنبعت…';
+ try{for(let i=0;i<200;i++){const r=await fetch('/api/push/broadcast',{method:'POST',headers:H(),body:JSON.stringify({title:t,body:b,url:$('adpu').value,after})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);sent+=j.sent;gone+=j.gone;$('adpmsg').textContent='اتبعت لـ '+sent.toLocaleString('ar-EG')+'…';if(!j.next)break;after=j.next}
+  $('adpmsg').textContent='✅ اتبعت لـ '+sent.toLocaleString('ar-EG')+' مشترك'+(gone?' (واتشال '+gone.toLocaleString('ar-EG')+' اشتراك قديم)':'');f.reset();count()}
+ catch(err){$('adpmsg').textContent='حصلت مشكلة: '+err.message}finally{$('adpgo').disabled=false}});})();

@@ -90,11 +90,18 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 
 <section class="band"><div class="wrap narrow">
 <div class="strem">
-<div class="strh"><span class="strbell">⏰</span><div><span class="eyebrow">تذكير يومي</span><h2>فكّرني أمشي كل يوم</h2><p>اختار ميعاد يناسبك، وموبايلك هيفكّرك كل يوم في نفس الوقت. لما توصلك التنبيه، دوس عليه يفتحلك عدّاد الخطوات على طول.</p></div></div>
+<div class="strh"><span class="strbell">⏰</span><div><span class="eyebrow">تذكير يومي</span><h2>فكّرني أمشي كل يوم</h2><p>اختار ميعاد يناسبك، وهيوصلك إشعار من NutFit كل يوم في نفس الوقت. دوس على الإشعار يفتحلك عدّاد الخطوات على طول.</p></div></div>
 <div class="strt"><label>الميعاد<input type="time" id="rT" value="18:00"></label>
 <div class="strq" id="rQ"><button type="button" data-t="07:00">🌅 الصبح بدري</button><button type="button" data-t="14:30">🍽️ بعد الغدا</button><button type="button" data-t="18:00" aria-pressed="true">🌇 العصر</button><button type="button" data-t="21:30">🌙 بعد العشا</button></div></div>
-<div class="strb"><a class="btn" id="rIcs" href="/api/ics?t=18:00">🍎 أضف التذكير (آيفون)</a><a class="btn ghost" id="rGcal" href="#" target="_blank" rel="noopener">📅 أضف التذكير (أندرويد / جوجل)</a></div>
-<p class="note">💡 المشي ١٠–١٥ دقيقة بعد الأكل من أحسن الأوقات لتنظيم السكر. التذكير بيتضاف كحدث يومي في تقويم موبايلك، وتقدر تمسحه أو تغيّر ميعاده من التقويم في أي وقت.</p>
+<div class="strpush" id="rPush">
+<button type="button" class="btn full" id="rPushBtn">🔔 فعّل إشعارات المشي اليومية</button>
+<div class="strpok" id="rPushOk" hidden><b>✅ الإشعارات شغالة</b><span>هيوصلك تذكير كل يوم الساعة <b id="rPushT">٦:٠٠ م</b>، حتى والموقع مقفول.</span><div><button type="button" class="btn ghost" id="rPushTest">ابعتلي إشعار تجربة</button><button type="button" class="stlink" id="rPushOff">إيقاف الإشعارات</button></div></div>
+<div class="strios" id="rIos" hidden><b>📱 على الآيفون الأول:</b><ol><li>من سفاري دوس زرار المشاركة <span aria-hidden="true">⬆️</span></li><li>اختار «إضافة إلى الشاشة الرئيسية»</li><li>افتح NutFit من الأيقونة الجديدة، وارجع هنا ودوس «فعّل الإشعارات»</li></ol></div>
+<p class="strpm" id="rPushMsg" role="status" aria-live="polite"></p>
+</div>
+<details class="strcal"><summary>أو ضيف التذكير لتقويم موبايلك بدل الإشعارات</summary>
+<div class="strb"><a class="btn" id="rIcs" href="/api/ics?t=18:00">🍎 أضف التذكير (آيفون)</a><a class="btn ghost" id="rGcal" href="#" target="_blank" rel="noopener">📅 أضف التذكير (أندرويد / جوجل)</a></div></details>
+<p class="note">💡 المشي ١٠–١٥ دقيقة بعد الأكل من أحسن الأوقات لتنظيم السكر. تقدر تغيّر الميعاد أو توقف الإشعارات من هنا في أي وقت.</p>
 </div></div></section>
 
 <section class="band peach"><div class="wrap">

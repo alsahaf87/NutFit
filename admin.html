@@ -72,6 +72,10 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
  <div class="adtools"><small id="adupd"></small><button type="button" class="btn ghost" id="adref">↻ تحديث</button><button type="button" class="btn ghost" id="adout">خروج</button></div></div>
  <p id="admsg" class="admsg"></p>
  <div class="adkpi" id="adkpi"></div>
+ <div class="adcard adpush"><h3>🔔 إشعار لكل المشتركين <small id="adpsubs"></small></h3>
+ <form id="adpf"><input id="adpt" maxlength="80" required placeholder="العنوان، مثلًا: 🔥 تحدي الأسبوع"><textarea id="adpb" maxlength="240" rows="2" required placeholder="الرسالة، مثلًا: اعمل ٥٠ ألف خطوة الأسبوع ده وخد شارة البطل!"></textarea>
+ <select id="adpu"><option value="/steps?go=1">يفتح: عدّاد الخطوات</option><option value="/">يفتح: الرئيسية</option><option value="/hiit">يفتح: HIIT</option><option value="/rescue">يفتح: اليوم المزدحم</option><option value="/me">يفتح: رحلتي</option><option value="/articles">يفتح: المقالات</option></select>
+ <button class="btn" type="submit" id="adpgo">ابعت الإشعار</button><p id="adpmsg" class="admsg"></p></form></div>
  <div class="adcard"><h3>الزوار يوم بيوم</h3><div id="adchart"></div></div>
  <div class="adgrid">
   <div class="adcard"><h3>أكتر الصفحات زيارة</h3><ul class="adbars" id="adpages"></ul></div>

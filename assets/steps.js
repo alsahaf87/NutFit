@@ -128,6 +128,31 @@ $('rQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.da
 ['rIcs','rGcal'].forEach(id=>$(id).addEventListener('click',()=>{window.NFT&&NFT('walk_reminder');setTimeout(()=>msg('✅ لو ظهرلك «إضافة للتقويم» دوس عليها، وهيوصلك التذكير كل يوم.'),600)}));
 document.getElementById('pG').addEventListener('change',remLinks);
 remLinks();
+/* ---------- push notifications ---------- */
+const PS={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ios:/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pwa:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
+const pmsg=t=>{$('rPushMsg').textContent=t};
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))};
+function fmtT(t){let[h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return A(h)+':'+A(m).padStart(2,'٠')+(pm?' م':' ص')}
+async function getSub(){if(!PS.ok)return null;const r=await navigator.serviceWorker.getRegistration('/');return r?r.pushManager.getSubscription():null}
+async function saveSub(sub){const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),t:$('rT').value||'18:00',tzo:new Date().getTimezoneOffset(),goal:S.p.g||7000})});if(!r.ok)throw new Error('save '+r.status)}
+async function pushUI(){const sub=await getSub().catch(()=>null),on=!!sub&&Notification.permission==='granted';
+  $('rPushBtn').hidden=on;$('rPushOk').hidden=!on;$('rPushT').textContent=fmtT($('rT').value||'18:00');
+  $('rIos').hidden=!(PS.ios&&!PS.pwa);if(PS.ios&&!PS.pwa)$('rPushBtn').hidden=true;
+  if(!PS.ok&&!(PS.ios&&!PS.pwa)){$('rPushBtn').hidden=true;pmsg('متصفحك مش بيدعم الإشعارات. استخدم تذكير التقويم تحت.')}
+  if(PS.ok&&Notification.permission==='denied'&&!on)pmsg('الإشعارات مقفولة للموقع من إعدادات المتصفح. فعّلها من إعدادات الموقع وارجع دوس الزرار.');}
+$('rPushBtn').addEventListener('click',async()=>{const b=$('rPushBtn');b.disabled=true;pmsg('');
+  try{const p=await Notification.requestPermission();if(p!=='granted'){pmsg('محتاجين توافق على الإشعارات عشان التذكير يوصلك.');return}
+    const reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'});await navigator.serviceWorker.ready;
+    const k=await (await fetch('/api/push')).json();if(!k.key)throw new Error('key');
+    let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k.key)});
+    await saveSub(sub);window.NFT&&NFT('push_on');pmsg('🎉 تمام! هيوصلك أول تذكير في ميعادك.');}
+  catch(e){pmsg('حصلت مشكلة في التفعيل. جرّب تاني بعد شوية، أو استخدم تذكير التقويم تحت.')}
+  finally{b.disabled=false;pushUI()}});
+$('rPushOff').addEventListener('click',async()=>{try{const sub=await getSub();if(sub){await fetch('/api/push',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}pmsg('اتوقفت الإشعارات.');pushUI()});
+$('rPushTest').addEventListener('click',async()=>{const sub=await getSub();if(!sub)return;pmsg('بنبعت…');try{const r=await fetch('/api/push/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});pmsg(r.ok?'✅ اتبعت! بص على إشعارات موبايلك.':'ماوصلش. جرّب توقف الإشعارات وتفعّلها تاني.')}catch(e){pmsg('ماوصلش. اتأكد إن النت شغال.')}});
+async function resaveIfOn(){const sub=await getSub().catch(()=>null);if(sub){try{await saveSub(sub);pmsg('✅ اتغيّر ميعاد التذكير.')}catch(e){}}pushUI()}
+$('rT').addEventListener('change',resaveIfOn);$('rQ').addEventListener('click',()=>setTimeout(resaveIfOn,0));$('pG').addEventListener('change',resaveIfOn);
+pushUI();
 /* opened from the reminder: steps?go=1 */
 try{if(new URLSearchParams(location.search).get('go')){history.replaceState(null,'',location.pathname);const t=day(dk()),g=S.p.g||7000;
   $('stGo1p').textContent=t.s>0?`عملت ${A(Math.round(t.s))} خطوة لحد دلوقتي، فاضلك ${A(Math.max(0,g-Math.round(t.s)))} لهدفك. يلا نكمّل!`:`هدفك النهارده ${A(g)} خطوة. حط الموبايل في جيبك وابدأ.`;

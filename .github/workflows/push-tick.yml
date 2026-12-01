@@ -1,0 +1,13 @@
+name: Daily walk reminders
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send due reminders
+        run: curl -fsS -m 60 https://nutfit.pages.dev/api/push/tick
