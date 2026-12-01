@@ -74,7 +74,9 @@ function clock(){if(!L||L.paused)return;L.el++;const s=L.el;$('lTime').textConte
 let wl=null;
 async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!L)return;if(document.hidden){L.hid=Date.now()}else{lock();if(L.hid&&Date.now()-L.hid>3000){$('lHint').textContent='⚠️ العد وقف وإنت برا الصفحة. سيب الشاشة منوّرة والصفحة مفتوحة.';$('lHint').classList.add('warn')}L.hid=0}});
+let endedAt=0;
 async function start(){
+  if(Date.now()-endedAt<2500)return;
   const DME=window.DeviceMotionEvent;
   if(!DME){msg('موبايلك أو متصفحك مش بيدعم حساس الحركة. تقدر تضيف خطواتك يدوي.');return}
   if(typeof DME.requestPermission==='function'){try{const r=await DME.requestPermission();if(r!=='granted'){msg('محتاجين إذن حساس الحركة عشان نعدّ. اقفل الصفحة وافتحها تاني واختار «سماح».');return}}catch(e){msg('محتاجين إذن حساس الحركة. دوس الزرار تاني واختار «سماح».');return}}
@@ -84,7 +86,10 @@ async function start(){
   $('stLive').hidden=false;document.body.style.overflow='hidden';liveUI();lock();
 }
 function finish(){
-  if(!L)return;removeEventListener('devicemotion',onMotion);clearInterval(L.iv);try{wl&&wl.release()}catch(e){}
+  if(!L)return;endedAt=Date.now();
+  /* swallow the release/click of the long-press so it can't hit the start button underneath */
+  const eat=e=>{e.stopPropagation();e.preventDefault()};['click','pointerup','touchend'].forEach(x=>document.addEventListener(x,eat,true));setTimeout(()=>['click','pointerup','touchend'].forEach(x=>document.removeEventListener(x,eat,true)),900);
+  const sb=$('stStart');sb.disabled=true;sb.textContent='✅ اتسجّل المشوار';setTimeout(()=>{sb.disabled=false;sb.textContent='🚶 ابدأ مشوار جديد'},2500);removeEventListener('devicemotion',onMotion);clearInterval(L.iv);try{wl&&wl.release()}catch(e){}
   $('stLive').hidden=true;document.body.style.overflow='';
   if(L.steps>0){const b=burn(L.steps,Math.max(L.act,1)),d=day(dk());d.s+=L.steps;d.m+=L.act;d.km+=b.km;d.k+=b.k;(d.ses=d.ses||[]).push({t:L.t,s:L.steps,sec:Math.round(L.act),km:b.km,k:b.k});save();
     if(L.steps>=300&&window.NFJ)NFJ.award('walk');msg(`👏 برافو! ${A(L.steps)} خطوة، ${A(b.km,2)} كم، و${A(Math.round(b.k))} سعر.`)}

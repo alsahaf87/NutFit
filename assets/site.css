@@ -1400,3 +1400,7 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .stadb{display:flex;gap:8px}.stadb .btn{flex:1}
 
 #lTime{direction:ltr;unicode-bidi:isolate}
+.stlive{justify-content:space-between;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.stlive>#lEnd{align-self:stretch;max-width:520px;width:100%;margin:0 auto}
+.stgo:disabled{animation:none;opacity:.85;cursor:default}
+.stlive .stlbtns .btn.ghost{border:2px solid rgba(255,255,255,.55)!important;color:#fff!important}
