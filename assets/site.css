@@ -1460,3 +1460,12 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .fxim .iplay{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
 .fxfood li{margin-bottom:6px}
 .fxtabs{max-width:none}
+.fxtabs{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+@media(max-width:900px){.fxtabs{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:620px){.fxtabs{grid-template-columns:repeat(2,1fr)!important}}
+.fxtabs .itab{padding:10px 8px;align-items:flex-start;min-height:0}
+.fxtabs .itab small{font-size:11.5px;line-height:1.5}
+.fxtabs .itab i{display:inline-block;margin-top:4px;font-style:normal;font-size:11px;font-weight:800;color:var(--ia);background:var(--ib);border-radius:99px;padding:1px 8px}
+.fxtabs .itab.on i{background:var(--ia);color:#fff}
+.fxpt{margin:18px 0 4px;font-size:21px;scroll-margin-top:90px}.fxpt small{display:block;font-size:14px;color:var(--mute);font-weight:700}
+.ipane[id^=fx-]{scroll-margin-top:90px}
