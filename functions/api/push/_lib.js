@@ -7,6 +7,7 @@ export const ub64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s
 const cat = (...a) => { const n = a.reduce((x, y) => x + y.length, 0), o = new Uint8Array(n); let p = 0; for (const x of a) { o.set(x, p); p += x.length; } return o; };
 
 export async function ensure(db) {
+  if (!db || typeof db.prepare !== 'function') throw new Error('DB binding is not D1 (type=' + typeof db + (db && typeof db === 'object' ? ', has get=' + (typeof db.get) + ', ctor=' + (db.constructor && db.constructor.name) : '') + ')');
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS push (ep TEXT PRIMARY KEY, sub TEXT NOT NULL, hm INTEGER NOT NULL, tzo INTEGER NOT NULL, goal INTEGER DEFAULT 7000, last_day TEXT, created INTEGER, fails INTEGER DEFAULT 0)')
