@@ -1438,3 +1438,25 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .adpush form{display:grid;gap:8px}.adpush input,.adpush textarea,.adpush select{font:600 16px "Cairo",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .adpush h3 small{font-size:14px;color:var(--mute);font-weight:700}
 .adrem{display:flex;gap:8px;align-items:center;font-weight:700}
+/* ===== Fractures ===== */
+.fxsec{border-top:1px solid var(--line)}
+.fxrule{background:#fff7da;border:1.5px solid #f0d27a;border-radius:16px;padding:14px 16px;margin:14px 0;color:#3d2e00;line-height:1.85}
+.fxrule p{margin:4px 0 0}
+@media(prefers-color-scheme:dark){.fxrule{background:#2e2610;border-color:#6b5a1a;color:#f4e7c0}}
+.fxps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
+.fxp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:center;position:relative}
+.fxp span{font-size:30px;display:block}.fxp b{display:block;font-size:16px}.fxp small{display:inline-block;margin:4px 0;font-weight:800;border-radius:99px;padding:2px 10px;font-size:12px}
+.fxp p{margin:4px 0 0;font-size:13.5px;color:var(--mute);line-height:1.6}
+.fxp1 small{background:#ffe8ee;color:#b0304d}.fxp2 small{background:#fff3d6;color:#8a5a00}.fxp3 small{background:#e5f6eb;color:#1d7a3e}
+@media(max-width:620px){.fxps{grid-template-columns:1fr}.fxp{display:grid;grid-template-columns:44px 1fr;text-align:start;column-gap:8px}.fxp span{grid-row:span 3;align-self:center}.fxp small{justify-self:start}}
+.fxtabs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.fxtabs{grid-template-columns:1fr}}
+.fxh{margin:18px 0 8px;font-size:17px}.fxh small{color:var(--mute);font-weight:700}
+.fxex{position:relative}
+.fxb{position:absolute;top:8px;right:8px;z-index:2;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.fxb1{color:#b0304d}.fxb2{color:#8a5a00}.fxb3{color:#1d7a3e}
+.fxim{position:relative;display:block}
+.fxim .ani{pointer-events:none}
+.fxim .iplay{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fxfood li{margin-bottom:6px}
+.fxtabs{max-width:none}
