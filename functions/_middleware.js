@@ -41,6 +41,7 @@ body{font-family:Cairo,Tahoma,system-ui,sans-serif;background:radial-gradient(ci
 h1{font-size:20px;margin:6px 0 4px}p{margin:0 0 18px;color:#5b6f63;font-size:14.5px;line-height:1.7}
 input{width:100%;font:700 22px/1 system-ui,sans-serif;letter-spacing:4px;text-align:center;padding:14px;border:2px solid #cfe5d7;border-radius:14px;outline:none;direction:ltr}
 input:focus{border-color:#259D4E}
+input::placeholder{letter-spacing:0;font:600 17px Cairo,Tahoma,sans-serif;color:#9bb1a3}
 button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:#259D4E;color:#fff;font:700 17px Cairo,Tahoma,sans-serif;cursor:pointer}
 .err{color:#c0392b;font-weight:700;font-size:14px;margin:10px 0 0}
 small{display:block;margin-top:16px;color:#8aa093;font-size:12.5px}
