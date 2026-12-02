@@ -11,10 +11,11 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 
 const box=el('div','asst');box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','المساعد الذكي د. محمد الصحاف');
 box.innerHTML=`<div class="ah"><img src="${AV}" alt="" width="44" height="44"><div><b>د. محمد الصحاف</b><small><i class="dot"></i>مساعد ذكي آلي، بيرد فورًا</small></div><button type="button" class="ax" aria-label="إغلاق">×</button></div>
-<div class="ab" aria-live="polite"></div><div class="aq"></div>
+<label class="actx"><input type="checkbox" id="nfAiCtx"> 🔒 خلّي المساعد يشوف ملخص يومي (أكلي، ومياهي، وخطواتي، وتمريني) عشان يرد عليّا شخصيًا</label><div class="ab" aria-live="polite"></div><div class="aq"></div>
 <form class="af"><input type="text" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك"><button type="submit" aria-label="إرسال">‹</button></form>`;
 const launch=el('button','alaunch',`<img src="${AV}" alt="" width="52" height="52"><span><b>اسأل د. محمد</b><small>المساعد الذكي</small></span>`);launch.type='button';
 document.body.append(box,launch);
+{const cb=box.querySelector('#nfAiCtx');if(cb){try{cb.checked=localStorage.getItem('nf_ai_ctx')!=='0'}catch(e){}cb.addEventListener('change',()=>{try{localStorage.setItem('nf_ai_ctx',cb.checked?'1':'0')}catch(e){}})}}
 const B=box.querySelector('.ab'),Q=box.querySelector('.aq'),F=box.querySelector('.af'),I=F.querySelector('input');
 let wait=null;
 
@@ -79,18 +80,19 @@ fetch('/api/chat',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{AI=!!
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function md(t){
   const acts=[];
-  t=t.replace(/\[\[go:([^\]|]+)\|([^\]]+)\]\]/g,(_,u,l)=>{if(/^(https?:|javascript:|\/\/)/i.test(u.trim())||!/^(index|inbody|recipes|exercises|training|tools|foods|articles|pricing|about|references|book|injuries|supplements|plate|rescue|progress|me|start|nutrition)\.html|^assets\/pdf\//.test(u.trim()))return '';acts.push(['go',u.trim(),l]);return ''})
+  t=t.replace(/\[\[go:([^\]|]+)\|([^\]]+)\]\]/g,(_,u,l)=>{if(/^(https?:|javascript:|\/\/)/i.test(u.trim())||!/^(index|inbody|recipes|exercises|training|tools|foods|articles|pricing|about|references|book|injuries|supplements|plate|rescue|progress|me|start|nutrition|today|diary|lift|reps|steps|hiit)\.html|^assets\/pdf\//.test(u.trim()))return '';acts.push(['go',u.trim(),l]);return ''})
      .replace(/\[\[wa\|([^\]]+)\]\]/g,(_,l)=>{acts.push(['wa','',l]);return ''});
   let h=esc(t.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.split(/\n{2,}/).map(p=>{const ls=p.split('\n');if(ls.every(l=>/^\s*([-•*]|\d+[.)])\s+/.test(l)))return '<ul>'+ls.map(l=>'<li>'+l.replace(/^\s*([-•*]|\d+[.)])\s+/,'')+'</li>').join('')+'</ul>';return '<p>'+ls.join('<br>')+'</p>'}).join('');
   return {h,acts};
 }
+function useCtx(){try{if(localStorage.getItem('nf_ai_ctx')==='0'||!window.NFD)return '';return NFD.summary()}catch(e){return ''}}
 async function aiAnswer(txt){
   hist.push({role:'user',content:txt});
   Q.innerHTML='';const t=say('<span class="typing"><i></i><i></i><i></i></span>');
   try{
     try{window.NFT&&NFT('chat')}catch(e){}
-    const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
+    const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-12),ctx:useCtx()})});
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!j.text)throw new Error('empty');
     hist.push({role:'assistant',content:j.text});

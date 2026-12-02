@@ -45,6 +45,7 @@ function render(){const t=totals();const pc=t.kcal?Math.round(t.protein*4/t.kcal
    <div class="plk"><small>إجمالي الطبق</small><b>${A(t.kcal)}</b><span>سعر حراري</span>${goal}${conf==='low'?'<small class="plwarn">الصورة مش واضحة قوي، راجع الأصناف.</small>':''}</div>
    <div class="plmac"><div class="donut" style="--p:${pc};--c:${cc}"><span>${A(pc)}٪<small>بروتين</small></span></div>
     <ul><li class="mp"><i></i>بروتين <b>${A(t.protein)} جم</b><small>${A(pc)}٪ من السعرات</small></li><li class="mc"><i></i>كارب <b>${A(t.carbs)} جم</b><small>${A(cc)}٪</small></li><li class="mf"><i></i>دهون <b>${A(t.fat)} جم</b><small>${A(fc)}٪، منها صحية ${A(t.healthyFat)} جم</small></li><li class="mx"><i></i>ألياف <b>${A(t.fiber)} جم</b><small>${t.fiber>=8?'ممتاز':t.fiber>=5?'كويس':'قليل'}</small></li></ul></div></div>
+  <div class="pldiary"><b>📒 سجّل الطبق في يومياتك</b><select id="plMeal" aria-label="الوجبة"><option value="b">الفطار</option><option value="l">الغدا</option><option value="d">العشا</option><option value="s">سناكس</option></select><button type="button" class="btn" id="plToDiary">➕ أضف لليوميات</button></div>
   <h3>اللي في طبقك</h3><p class="note">عدّل الجرامات أو شيل أي صنف غلط، أو ضيف صنف ناقص.</p>
   <div class="pltw"><table class="pltab"><thead><tr><th>الصنف</th><th>جم</th><th>سعر</th><th>بروتين</th><th>كارب</th><th>دهون</th><th>ألياف</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="pladd"><select id="pladd"><option value="">+ ضيف صنف ناقص…</option>${Object.keys(ADD).map(k=>`<option>${k}</option>`).join('')}</select></div>
@@ -54,6 +55,8 @@ function render(){const t=totals();const pc=t.kcal?Math.round(t.protein*4/t.kcal
   <div class="ibact"><label class="btn ghost"><input type="file" accept="image/*" capture="environment" hidden class="again">📷 حلّل طبق تاني</label><a class="btn ghost" href="inbody.html#manual">اعمل نظام أسبوع</a></div>
   <p class="note">التحليل تقديري بالذكاء الاصطناعي ومش بديل عن الوزن الفعلي للأكل. لو عندك سكر أو مرض مزمن، راجع نظامك مع د. محمد.</p>`;
   $('plout').hidden=false;
+  {const h=new Date().getHours(),m=$('plMeal');if(m)m.value=h<11?'b':h<17?'l':'d';
+   const b=$('plToDiary');if(b)b.onclick=()=>{try{localStorage.setItem('nf_plate_last',JSON.stringify({t:Date.now(),items:items.map(it=>({n:it.name,g:Math.round(it.grams),k:val(it,'kcal'),p:val(it,'protein'),c:val(it,'carbs'),f:val(it,'fat')}))}))}catch(e){}location.href='diary.html?from=plate&m='+$('plMeal').value}}
   $('plout').querySelectorAll('.gq input').forEach(x=>x.addEventListener('change',e=>{const i=+e.target.dataset.i;items[i].grams=Math.max(0,+e.target.value||0);render()}));
   $('plout').querySelectorAll('.gq button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;items[i].grams=Math.max(0,items[i].grams+(b.dataset.d==='+'?10:-10));render()}));
   $('plout').querySelectorAll('.rm').forEach(b=>b.addEventListener('click',()=>{items.splice(+b.dataset.rm,1);render()}));

@@ -12,7 +12,17 @@ export async function ensure(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS push (ep TEXT PRIMARY KEY, sub TEXT NOT NULL, hm INTEGER NOT NULL, tzo INTEGER NOT NULL, goal INTEGER DEFAULT 7000, last_day TEXT, created INTEGER, fails INTEGER DEFAULT 0)')
   ]);
+  if (!migrated) {
+    for (const q of ['ALTER TABLE push ADD COLUMN prefs TEXT', 'ALTER TABLE push ADD COLUMN wlast INTEGER DEFAULT 0']) { try { await db.prepare(q).run(); } catch (e) {} }
+    migrated = true;
+  }
 }
+let migrated = false;
+// prefs: {walk:boolean, water:{on:boolean, from:hour, to:hour, every:minutes}}
+export function parsePrefs(s) { let p = null; try { p = s ? JSON.parse(s) : null; } catch (e) {} if (!p || typeof p !== 'object') p = { walk: true }; return p; }
+export function cleanWater(w) { if (!w || typeof w !== 'object') return null; const from = Math.max(5, Math.min(23, parseInt(w.from, 10) || 9)), to = Math.max(from + 1, Math.min(24, parseInt(w.to, 10) || 22)), every = [60, 90, 120, 180].includes(+w.every) ? +w.every : 120; return { on: !!w.on, from, to, every }; }
+const WMSG = [['💧 وقت كوباية مية', 'اشرب كوباية دلوقتي (٢٥٠ مل) وسجّلها في يومك.'], ['💧 جسمك عطشان؟', 'كوباية مية دلوقتي بتفرق في تركيزك وطاقتك.'], ['💧 فكّرناك بالمية', 'خطوة صغيرة لهدفك: كوباية مية دلوقتي.'], ['💧 استراحة مية', 'قوم اشرب كوباية، وخد نَفَس عميق 😊']];
+export function waterMsg(n) { const [t, b] = WMSG[n % WMSG.length]; return { title: t, body: b, url: '/today#water', tag: 'nf-water' }; }
 export async function vapid(db) {
   const row = await db.prepare("SELECT v FROM kv WHERE k='vapid'").first();
   if (row) return JSON.parse(row.v);
