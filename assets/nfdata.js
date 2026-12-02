@@ -75,6 +75,7 @@ function summary(){
   if(days)lines.push(`متوسط السعرات آخر ${days} أيام مسجّلة: ${Math.round(wk/days)} سعر.`);
   const W=weightLog();if(W.length>=2){const a=W[Math.max(0,W.length-8)],b=W[W.length-1];lines.push(`الوزن: ${b.w} كجم (${b.d})، وكان ${a.w} كجم (${a.d}).`)}
   const L=lifts().sessions.slice(-3);if(L.length)lines.push('آخر تمارين حديد: '+L.map(s=>new Date(s.t).toISOString().slice(0,10)+': '+s.ex.map(e=>e.n+' '+e.sets.map(x=>x.w+'×'+x.r).join('/')).join('، ')).join(' | ')+'.');
+  try{const LB=get('nf_labs',[]);if(LB.length){const x=LB.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),r=x.r||{};const ks=Object.keys(r).sort((a,b)=>r[b][3]-r[a][3]);if(ks.length)lines.splice(Math.min(2,lines.length),0,`آخر تحاليل دم (${x.d}): `+ks.slice(0,10).map(k=>`${r[k][4]} ${r[k][0]} ${r[k][1]} (${r[k][2]})`).join('، ')+'. (تفاصيل وخطة في [[go:labs.html|صوّر تحاليلك]])')}}catch(e){}
   return lines.join('\n').slice(0,1800);
 }
 
