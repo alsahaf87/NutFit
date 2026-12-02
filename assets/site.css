@@ -1627,3 +1627,7 @@ html.sp-on,html.sp-on body{overflow:hidden}
 @media(max-width:440px){nav .links{gap:2px!important}nav .l{padding:6px 0 5px!important;min-width:0;overflow:hidden}nav .l span{font-size:clamp(8.5px,2.55vw,11px)!important;letter-spacing:-.2px;white-space:nowrap;max-width:100%}nav .l svg{width:clamp(28px,8.6vw,36px);height:clamp(28px,8.6vw,36px)}}
 html{overflow-x:clip}
 .artcard>span{position:static!important;flex:none;line-height:1;transform:none!important}.artcard>div{flex:1;min-width:0}
+.rpban{padding-block:22px 0}
+.rpbx{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0b2540,#13385e 55%,#1d7a3e);border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(11,37,64,.25);transition:transform .2s}
+.rpbx:hover{transform:translateY(-3px)}.rpbx h2{color:#fff;margin:.15em 0;font-size:26px}.rpbx p{color:#dfeef7;margin:0 0 12px;line-height:1.75}.rpbx .eyebrow{color:#9fe0b4}.rpbx .ani{border-radius:16px;background:#fff}.rpbx .btn{pointer-events:none}
+@media(max-width:700px){.rpbx{grid-template-columns:1fr}.rpbx .ani{max-width:100%}}
