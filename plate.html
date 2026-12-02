@@ -67,11 +67,16 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div><span class="eyebrow">جديد · بالذكاء الاصطناعي</span><h1>صوّر طبقك واعرف سعراته</h1>
 <p class="lead">صوّر الأكل اللي قدامك، والذكاء الاصطناعي هيقولك السعرات والبروتين والكارب والدهون والألياف، ونصيحة من د. محمد تظبط بيها طبقك.</p>
 <div class="plbtns"><label class="btn"><input type="file" id="plcam" accept="image/*" capture="environment" hidden>📷 صوّر طبقك</label><label class="btn ghost"><input type="file" id="plgal" accept="image/*" hidden>🖼️ اختار صورة</label></div>
-<small class="plpriv">الصورة بتتحلل وماتتحفظش. النتيجة تقديرية (± ٢٠–٣٠٪)، وتقدر تعدّل الكميات بنفسك.</small></div>
+<small class="plpriv">🔒 الصورة بتتحلل لحظيًا وماتتحفظش عندنا. النتائج تقديرية، وتقدر تعدّل الكميات بنفسك.</small></div>
 <div class="plshow" aria-hidden="true"><div class="plring"><img src="assets/food/grilled-chicken-rice.webp" alt=""><span class="plscan"></span></div>
 <span class="plchip plc1">🔥 ٦٢٠ سعر</span><span class="plchip plc2">💪 ٤٥ جم بروتين</span><span class="plchip plc3">🥦 ٦ جم ألياف</span></div>
 </div></header>
 <section class="band"><div class="wrap narrow">
+<aside class="pldisc" role="note" aria-labelledby="pldiscT"><h2 id="pldiscT">ℹ️ تنويه مهم عن دقة النتائج</h2>
+<p>السعرات والعناصر الغذائية اللي بتظهر هنا <b>قيم تقديرية</b>، بيحسبها الذكاء الاصطناعي من صورة الطبق. وممكن تختلف عن القيمة الفعلية لأسباب، منها:</p>
+<ul><li><b>طريقة الطبخ:</b> سلق، أو شوي، أو قلي، أو تسبيك.</li><li><b>نوع وكمية الدهون المستخدمة:</b> زيت، أو سمن، أو زبدة. وغالبًا مش بتبان في الصورة.</li><li><b>حجم الحصة ووزن الأكل الحقيقي.</b></li><li><b>المكونات اللي مش باينة:</b> زي الصوصات، والتتبيلات، والسكر المضاف.</li><li><b>زاوية التصوير والإضاءة.</b></li></ul>
+<p>عشان كده النتيجة <b>إرشادية</b> تساعدك تتابع أكلك، ومش بديل عن وزن الأكل بميزان المطبخ أو عن تقييم أخصائي التغذية.</p>
+<p class="pltip">💡 <b>لأدق نتيجة:</b> اوزن أكلك وعدّل الجرامات لكل صنف بعد التحليل، ولو الأكل متطبوخ بزيت مش باين في الصورة ضيفه.</p></aside>
 <div id="plwork" hidden><img id="plprev" alt="صورة الطبق"><div class="ibprog"><div class="qprog"><i id="plbar"></i></div><p id="plmsg">بنحلل طبقك…</p></div></div>
 <div id="plout" hidden></div>
 <div class="plhow"><h2>إزاي تاخد أدق نتيجة؟</h2><ul>

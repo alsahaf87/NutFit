@@ -53,7 +53,7 @@ function render(){const t=totals();const pc=t.kcal?Math.round(t.protein*4/t.kcal
    <div class="plplate"><div class="pp"><span class="q v">خضار<br>النص</span><span class="q p">بروتين<br>ربع</span><span class="q c">نشويات<br>ربع</span></div><p><b>الطبق المثالي:</b> نص خضار، وربع بروتين، وربع نشويات، ومعلقة دهون صحية.</p></div></div>
   <div class="ibcta"><div><h3>عايز نظام كامل بدل ما تحسب كل طبق؟</h3><p>ابعت تحليل طبقك لد. محمد، أو اعمل نظام أسبوع مجاني من InBody.</p></div><a class="btn" href="${WL}">ابعت التحليل لد. محمد</a></div>
   <div class="ibact"><label class="btn ghost"><input type="file" accept="image/*" capture="environment" hidden class="again">📷 حلّل طبق تاني</label><a class="btn ghost" href="inbody.html#manual">اعمل نظام أسبوع</a></div>
-  <p class="note">التحليل تقديري بالذكاء الاصطناعي ومش بديل عن الوزن الفعلي للأكل. لو عندك سكر أو مرض مزمن، راجع نظامك مع د. محمد.</p>`;
+  <p class="note pldnote">ℹ️ <b>الأرقام دي تقديرية.</b> ممكن تختلف عن الحقيقة حسب طريقة الطبخ، وكمية الزيت أو السمن، والمكونات اللي مش باينة في الصورة. لأدق نتيجة اوزن الأكل وعدّل الجرامات فوق. ولو عندك سكر أو أي مرض مزمن، راجع نظامك مع د. محمد.</p>`;
   $('plout').hidden=false;
   {const h=new Date().getHours(),m=$('plMeal');if(m)m.value=h<11?'b':h<17?'l':'d';
    const b=$('plToDiary');if(b)b.onclick=()=>{try{localStorage.setItem('nf_plate_last',JSON.stringify({t:Date.now(),items:items.map(it=>({n:it.name,g:Math.round(it.grams),k:val(it,'kcal'),p:val(it,'protein'),c:val(it,'carbs'),f:val(it,'fat')}))}))}catch(e){}location.href='diary.html?from=plate&m='+$('plMeal').value}}
