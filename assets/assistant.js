@@ -38,10 +38,10 @@ async function calc(){
   await ask('نشاطك اليومي؟','act',{opts:[['قليل الحركة',1.2],['تمرين ١–٣ أيام',1.375],['تمرين ٣–٥ أيام',1.55],['تمرين ٦–٧ أيام',1.725]]});
   await ask('هدفك؟','goal',{opts:[['خسارة دهون','lose'],['تثبيت الوزن','keep'],['بناء عضل / زيادة','gain']]});
   const bmr=10*c.w+6.25*c.h-5*c.age+(c.sex==='m'?5:-161),tdee=bmr*c.act;
-  let k=c.goal==='lose'?tdee-500:c.goal==='gain'?tdee+300:tdee;k=Math.round(Math.max(k,c.sex==='m'?1500:1200)/10)*10;
-  const p=Math.round(c.w*(c.goal==='keep'?1.4:c.goal==='lose'?1.8:1.8)),f=Math.round(k*.28/9),cb=Math.max(0,Math.round((k-p*4-f*9)/4));
+  let k=c.goal==='lose'?tdee-500:c.goal==='gain'?tdee+300:tdee;k=Math.round(Math.max(k,c.sex==='m'?1500:1200));
+  const p=Math.round(c.w*(c.goal==='lose'?2:c.goal==='gain'?1.8:1.6)),f=Math.round(k*.25/9),cb=Math.max(0,Math.round((k-p*4-f*9)/4));
   const bmi=c.w/((c.h/100)**2);
-  set('nut-calc',Object.assign(get('nut-calc',{}),{sex:c.sex,age:c.age,h:c.h,w:c.w,act:String(c.act),goal:c.goal==='gain'?'gain':'lose',kcal:k}));
+  set('nut-calc',Object.assign(get('nut-calc',{}),{sex:c.sex,age:c.age,h:c.h,w:c.w,act:String(c.act),goal:c.goal,kcal:k}));
   await bot(`<div class="ares"><span>احتياجك اليومي</span><b>${A(k)}</b><small>سعر حراري</small></div>
   <div class="amac"><span>بروتين<b>${A(p)} جم</b></span><span>كارب<b>${A(cb)} جم</b></span><span>دهون<b>${A(f)} جم</b></span></div>
   <small class="anote">الحرق وقت الراحة ≈ ${A(Math.round(bmr))}، مؤشر كتلة الجسم ${A(bmi.toFixed(1))}${c.goal==='lose'?'، عجز ٥٠٠ سعر ≈ نص كيلو في الأسبوع':''}. الأرقام تقديرية للأصحاء.</small>`,null,700);

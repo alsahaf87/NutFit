@@ -86,11 +86,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('qnext').disabled
 function result(){
   const w=+A.w,h=+A.h,a=+A.age,fat=+A.fat||0,n=A.days.length;
   const act=n<=1?1.2:n<=3?1.375:n<=5?1.55:1.725;
-  const bmr=fat>0?370+21.6*w*(1-fat/100):10*w+6.25*h-5*a+(A.sex==='m'?5:-161);
+  const bmr=10*w+6.25*h-5*a+(A.sex==='m'?5:-161); // Mifflin-St Jeor — same formula as the home calculator and «يومي»
   let k=bmr*act+(A.goal==='lose'?-500:300);
   const floor=A.sex==='m'?1500:1200;if(k<floor)k=floor;
   let p,f,c;
-  if(A.goal==='gain'){p=k*.4/4;f=k*.3/9;c=k*.3/4}else{p=w*2;f=k*.25/9;c=Math.max(0,(k-p*4-f*9)/4)}
+  p=w*(A.goal==='gain'?1.8:2);f=k*.25/9;c=Math.max(0,(k-p*4-f*9)/4); // ISSN 2017: 1.6–2.2 g/kg
   store.set('nut-calc',Object.assign(store.get('nut-calc',{}),{sex:A.sex,age:A.age,h:A.h,w:A.w,act:String(act),goal:A.goal==='gain'?'gain':'lose',kcal:k}));
   const lab=(k,v)=>{const s=STEPS.find(x=>x.k===k);return (s.o.find(o=>o[0]===v)||[])[1]||''};
   const chips=[lab('goal',A.goal),lab('place',A.place),lab('level',A.level),lab('time',A.time),`${fmt(n)} أيام تمرين`,...A.tools].filter(Boolean);
@@ -112,7 +112,7 @@ function result(){
    <div class="qmac"><div><b>${fmt(p)}</b>جم بروتين</div><div><b>${fmt(c)}</b>جم كارب</div><div><b>${fmt(f)}</b>جم دهون</div></div></div>
   <div class="qsum">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <div class="qend">${wl?`<a class="btn" href="${wl}">ابعت نتيجتك لد. محمد على الواتساب</a>`:`<a class="btn" href="book.html">احجز متابعتك مع د. محمد</a>`}<a class="btn ghost" href="pricing.html">شوف باقات المتابعة</a></div>
-  <p class="note">التاريخ والأرقام تقديرية${fat?' ومحسوبة بنسبة الدهون (معادلة Katch-McArdle)':' (معادلة Mifflin-St Jeor)'}، والنتيجة بتختلف من شخص للتاني. <button class="linkb" id="qagain" type="button">عدّل إجاباتك</button></p>`;
+  <p class="note">التاريخ والأرقام تقديرية (معادلة Mifflin-St Jeor، ونفس الأرقام اللي هتلاقيها في «يومي» والحاسبة)، والنتيجة بتختلف من شخص للتاني. <button class="linkb" id="qagain" type="button">عدّل إجاباتك</button></p>`;
 }
 render();
 }

@@ -286,7 +286,7 @@ function build(){
    <span>النوع<b>${F.sex==='m'?'ذكر':'أنثى'}</b></span><span>العمر<b>${A(t.a)} سنة</b></span><span>الطول<b>${A(t.h)} سم</b></span><span>الوزن<b>${A1(t.w)} كجم</b></span>
    <span>نسبة الدهون<b>${pbf?A1(pbf)+'٪':'—'}</b></span><span>كتلة العضلات<b>${+F.smm?A1(+F.smm)+' كجم':'—'}</b></span><span>الحرق وقت الراحة<b>${A(t.bmr)} سعر</b></span><span>دهون الأحشاء<b>${+F.vfl?A(+F.vfl):'—'}</b></span>
    <span>الهدف<b>${GOALS[goal]}</b></span><span>النشاط<b>${ACT[$('i_act').value]}</b></span><span class="w2">نظام الأكل<b>${STY[style]}</b></span></div>
-  <div class="pdtg"><div><small>السعرات اليومية</small><b>${A(t.k)}</b></div><div><small>بروتين</small><b>${A(t.p)} جم</b></div><div><small>كارب</small><b>${A(t.c)} جم</b></div><div><small>دهون</small><b>${A(t.f)} جم</b></div><div><small>مية</small><b>${A1(t.w*0.033)} لتر</b></div></div>
+  <div class="pdtg"><div><small>السعرات اليومية</small><b>${A(t.k)}</b></div><div><small>بروتين</small><b>${A(t.p)} جم</b></div><div><small>كارب</small><b>${A(t.c)} جم</b></div><div><small>دهون</small><b>${A(t.f)} جم</b></div><div><small>مية</small><b>${A1(t.w*0.035)} لتر</b></div></div>
   <p class="pdsrc">الحرق وقت الراحة ${src2(t)}، ومتوسط النظام الفعلي ${A(avg[0])} سعر و${A(avg[1])} جم بروتين في اليوم.</p>
   <div class="iban"><h3>قراءة تحليلك</h3><ul>${ana.join('')}</ul></div>
   ${fast}

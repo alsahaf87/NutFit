@@ -105,7 +105,7 @@ function calc(){const h=+$('fh').value,n=+$('fn').value,w=+$('fw').value,hp=+$('
  if(isFinite(bf)&&bf>2&&bf<70){$('fout').textContent=A(bf)+'٪';const t=sex==='m'?[6,14,18,25]:[14,21,25,32];$('fcat').textContent=bf<t[0]?'أقل من الطبيعي':bf<t[1]?'رياضي':bf<t[2]?'لياقة جيدة':bf<t[3]?'متوسط':'أعلى من الطبيعي'}else{$('fout').textContent='—';$('fcat').textContent='راجع القياسات'}
  const ih=+$('ih').value/100;$('iout').textContent=ih>1?'من '+A(18.5*ih*ih)+' لـ '+A(24.9*ih*ih):'—';
  const pw=+$('pw').value;$('pout').textContent=pw>0?A(Math.round(pw*+$('pa').value)):'—';
- const ww=+$('ww').value;const L=ww*0.033+(+$('wt').value||0)/30*0.35+ +$('wc').value;$('wout').textContent=ww>0?A(Math.round(L*10)/10):'—';$('wcup').textContent=ww>0?'حوالي '+A(Math.round(L*4))+' كوباية':''}
+ const ww=+$('ww').value;const L=ww*0.035+(+$('wt').value||0)/30*0.35+ +$('wc').value;$('wout').textContent=ww>0?A(Math.round(L*10)/10):'—';$('wcup').textContent=ww>0?'حوالي '+A(Math.round(L*4))+' كوباية':''}
 document.querySelectorAll('.tool input,.tool select').forEach(x=>x.addEventListener('input',calc));calc();}</script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
