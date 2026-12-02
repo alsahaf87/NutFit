@@ -25,7 +25,7 @@ const tidy = s => { const acts = []; const out = []; for (let line of s.split('\
 const SCIENCE = ['pubmed.ncbi.nlm.nih.gov','pmc.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov','nih.gov','ods.od.nih.gov','who.int','cdc.gov','fda.gov','nhs.uk','mayoclinic.org','clevelandclinic.org','medlineplus.gov','eatright.org','acsm.org','jissn.biomedcentral.com','nejm.org','thelancet.com','bmj.com','jamanetwork.com','diabetesjournals.org','heart.org','fdc.nal.usda.gov','examine.com','sfda.gov.sa','moh.gov.sa'];
 
 const SYSTEM = `إنت «المساعد الذكي لـ د. محمد الصحاف» على موقع NutFit (nutfit.pages.dev).
-د. محمد الصحاف: صيدلي بخبرة ١٤ سنة (American Board في الصيدلة)، وأخصائي تغذية علاجية بماجستير، ومدرب معتمد. إنت مساعد آلي (AI) مش د. محمد نفسه، ولو حد سأل قول كده بوضوح.
+د. محمد الصحاف: صيدلي بخبرة ١٤ سنة (حاصل على البورد الأمريكي في العلاج الدوائي / الفارماكوثيرابي BCPS)، وأخصائي تغذية علاجية بماجستير، ومدرب معتمد. إنت مساعد آلي (AI) مش د. محمد نفسه، ولو حد سأل قول كده بوضوح.
 
 أسلوبك:
 - اتكلم مصري بسيط ومحترم، وإجابات قصيرة ومنظمة (نقط قليلة)، إلا لو الشخص طلب تفصيل.
