@@ -1621,3 +1621,9 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .rpbtns{display:flex;gap:10px;justify-content:center}.rpbtns .btn{flex:1;max-width:220px}.rplive .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.3)}
 .actx{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;padding:8px 12px;background:var(--peach);color:var(--ink);font-weight:700;cursor:pointer}.actx input{margin-top:3px;flex:none}
 .tdr{min-width:0;overflow:hidden}.tdrings>*{min-width:0}
+.artcard{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#eefaf2,#fff7e6);border:1.5px solid #9fdcb5;border-radius:22px;padding:16px 18px;box-shadow:0 6px 18px rgba(37,157,78,.08)}
+.artcard>span{font-size:38px}.artcard b{display:block;font-size:20px}.artcard small{color:var(--mute);line-height:1.7}.artcard i{font-style:normal;font-size:24px;font-weight:900;color:#259D4E;margin-inline-start:auto}
+@media(prefers-color-scheme:dark){.artcard{background:linear-gradient(135deg,#123222,#2a2210);border-color:#2d6b45}}
+@media(max-width:440px){nav .links{gap:2px!important}nav .l{padding:6px 0 5px!important;min-width:0;overflow:hidden}nav .l span{font-size:clamp(8.5px,2.55vw,11px)!important;letter-spacing:-.2px;white-space:nowrap;max-width:100%}nav .l svg{width:clamp(28px,8.6vw,36px);height:clamp(28px,8.6vw,36px)}}
+html{overflow-x:clip}
+.artcard>span{position:static!important;flex:none;line-height:1;transform:none!important}.artcard>div{flex:1;min-width:0}
