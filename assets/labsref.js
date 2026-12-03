@@ -2,7 +2,9 @@
    Pure data + functions (also loadable in Node for tests). Sources listed in REFS and on references.html. */
 (function (root) {
   'use strict';
-  const n = v => { v = parseFloat(String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫', '.').replace(',', '.')); return isFinite(v) ? v : NaN; };
+  const n = v => { v = String(v == null ? '' : v).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    if (/^\d{1,3}([,،٬]\d{3})+$/.test(v)) v = v.replace(/[,،٬]/g, ''); // thousands separator: 1,250 → 1250
+    v = parseFloat(v.replace(/[٫،,]/g, '.')); return isFinite(v) ? v : NaN; };
   const normU = u => String(u || '').toLowerCase().replace(/\s+/g, '').replace(/[µμ]/g, 'u').replace('mcg', 'ug').replace('iu/ml', 'iu/ml').replace('/litre', '/l').replace('/liter', '/l');
   // unit: [id, label, toStd(v)]
   const MGDL = (f, lbl = 'mmol/L') => [['mg/dL', 'mg/dL', v => v], [lbl, lbl, v => v * f]];

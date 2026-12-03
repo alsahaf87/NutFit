@@ -64,6 +64,7 @@ function analyse(save){
   if(bad.length){note('warn','فيه أرقام مش منطقية (متعلّمة بالأحمر). صحّحها أو امسحها.');bad[0].scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!Object.keys(v).length){note('warn','اكتب رقم تحليل واحد على الأقل.');return}
   const d=$('lbDate').value||today(),md=meds();
+  if(d>today()){note('warn','تاريخ التحليل في المستقبل. صحّح التاريخ من الورقة.');$('lbDate').focus();return}
   const R=L.analyse(v,sex,md),H=get().filter(h=>h.d<d||(h.d===d&&!save)).sort((a,b)=>a.d<b.d?-1:1);
   const prevFor=k=>{for(let i=H.length-1;i>=0;i--)if(H[i].v&&H[i].v[k]!=null&&H[i].d!==d)return H[i];return null};
   const c=R.counts;
