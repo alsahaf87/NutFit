@@ -82,7 +82,7 @@ async function gen(keepSeed) {
   const err = validate(c); $('clmsg').textContent = err; if (err) { $('clmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const kz = kidZ(c); if (kz) c.kz = Math.round(kz.zBMI * 100) / 100;
   const tg = C.targets(c); if (tg.error === 'under2') { $('clmsg').textContent = 'الأداة دي من سن سنتين وطالع. تحت سنتين التغذية بتتبع الرضاعة وإدخال الأكل التدريجي مع دكتور الأطفال.'; return; }
-  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; render(); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
+  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; ready = null; $('clshare').textContent = '📄 جهّز الـ PDF للمشاركة'; $('clshare').classList.remove('pulse'); $('clpmsg').textContent = ''; render(); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
 }
 function dateOf(i) { const s = last.c.start ? new Date(last.c.start + 'T12:00:00') : new Date(); s.setDate(s.getDate() + i); return s; }
 const DAYN = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
@@ -129,23 +129,26 @@ function head(logo, av) {
   return `<header class="ph"><div class="phdr"><img src="${av}" class="phav" alt=""><div><b>${DR.name}</b><small>${DR.title}</small><small>${DR.board}</small></div></div><img src="${logo}" class="phlogo" alt=""></header>`;
 }
 function foot(i, n) { return `<footer class="pf"><span>${DR.site}</span><span>صفحة ${AR(i)} من ${AR(n)}</span></footer>`; }
+function short(n) { return n.replace(' / عربي', '').replace('سلطة خضراء بدون زيت', 'سلطة خضرا').replace(/ (مطبوخ|مطبوخة)$/, ''); }
+function itemC(it) { const g = AR(Math.round(it.g)), m = it.m ? ` <i>(${AR(esc(it.m))})</i>` : ''; return `<span class="pdi">${esc(short(it.n))} <b>${g} جم</b></span>${m}`; }
 function pagesHTML(logo, av) {
-  const { c, tg, pl } = last, P = [], dd = pl.days;
+  const { c, tg, pl } = last, dd = pl.days;
   const info = [['الاسم', esc(c.name)], ['السن', c.age < 18 ? `${AR(c.age)} سنة${c.kmonths ? ' و' + AR(c.kmonths) + ' شهور' : ''}` : AR(c.age) + ' سنة'], ['الطول', AR(c.h) + ' سم'], ['الوزن', fmt(c.w, 1) + ' كجم']];
   if (c.pbf) info.push(['نسبة الدهون', fmt(c.pbf, 1) + '٪']); if (c.smm) info.push(['كتلة العضلات', fmt(c.smm, 1) + ' كجم']);
   if (c.preg) info.push(['الحالة', c.preg === 'lact' ? 'رضاعة' : 'حمل - الثلث ' + { t1: 'الأول', t2: 'التاني', t3: 'التالت' }[c.preg]]);
   const condN = (c.cond || []).map(k => (CONDS.find(x => x[0] === k) || [])[1]).filter(Boolean), alg = (c.allergy || []).map(k => C.ALG[k]);
   const adv = (c.cond || []).map(k => C.COND[k]).filter(Boolean);
+  // page 1: client + targets + condition advice + doctor notes
   let p1 = `<h1 class="ptitle">النظام الغذائي لمدة أسبوعين</h1><p class="psub">من ${AR(dateOf(0).toLocaleDateString('en-GB'))} لحد ${AR(dateOf(13).toLocaleDateString('en-GB'))}</p>
   <div class="pinfo">${info.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
   ${condN.length ? `<p class="pline"><b>الحالة الصحية:</b> ${condN.join('، ')}</p>` : ''}${alg.length ? `<p class="pline"><b>حساسية (اتشالت من النظام):</b> ${alg.join('، ')}</p>` : ''}${c.dislike ? `<p class="pline"><b>أكلات مش بيحبها (اتشالت):</b> ${esc(c.dislike)}</p>` : ''}
   <h2 class="psec">الاحتياج اليومي</h2>${summaryHTML()}`;
   if (adv.length) p1 += `<h2 class="psec">تعليمات خاصة بحالتك</h2><ul class="padv">${adv.map(a => `<li><b>${esc(a[0])}:</b> ${esc(a[1])}</li>`).join('')}</ul>`;
   if (c.notes) p1 += `<h2 class="psec">ملاحظات الدكتور</h2><p class="pnote">${esc(c.notes).replace(/\n/g, '<br>')}</p>`;
-  P.push(p1);
-  const dayH = (d, i) => `<section class="pday"><h3>${dayLabel(i)}<span>${fmt(d.tot[0])} سعر · بروتين ${fmt(d.tot[1])} جم</span></h3><table class="pmt">${d.meals.map(m => `<tr><th>${C.SLOT[m.slot]}<small>${esc(m.name)}</small></th><td>${m.items.map(itemTxt).join('<br>')}</td></tr>`).join('')}</table></section>`;
-  for (let i = 0; i < dd.length; i += 2) P.push(dayH(dd[i], i) + (dd[i + 1] ? dayH(dd[i + 1], i + 1) : ''));
-  P.push(`<h2 class="psec">بدائل مسموحة (بنفس الكمية تقريبًا)</h2><table class="ctab psubs">
+  // pages 2–3: one week per page, each day a compact row
+  const week = w => { const ds = dd.slice(w * 7, w * 7 + 7); return `<h2 class="psec pwk">الأسبوع ${w ? 'التاني' : 'الأول'} <small>· الكميات بالجرام بعد الطبخ</small></h2><div class="pweek">${ds.map((d, k) => { const i = w * 7 + k, dt = dateOf(i);
+    return `<div class="pdr"><div class="pdl"><b>اليوم ${AR(i + 1)}</b><small>${DAYN[dt.getDay()]} ${AR(dt.getDate())}/${AR(dt.getMonth() + 1)}</small><i>${fmt(d.tot[0])} سعر</i></div><div class="pdm m${d.meals.length}">${d.meals.map(m => `<div><h5>${C.SLOT[m.slot]}</h5><p>${m.items.map(itemC).join(' · ')}</p></div>`).join('')}</div></div>`; }).join('')}</div>`; };
+  const p4 = `<h2 class="psec">بدائل مسموحة (بنفس الكمية تقريبًا)</h2><table class="ctab psubs">
   <tr><th>عيش بلدي (رغيف صغير ٩٠ جم)</th><td>٦ معالق أرز مطبوخ · ٢ بطاطس مسلوقة متوسطة · ٣ شرايح توست أسمر · ٦ معالق شوفان</td></tr>
   <tr><th>صدر فراخ ١٠٠ جم</th><td>سمك بلطي ١٢٠ جم · تونة مصفاة علبة صغيرة · لحمة حمرا قليلة الدهن ٩٠ جم · ٣ بيضات (لو مسموح)</td></tr>
   <tr><th>زبادي علبة</th><td>كوباية لبن خالي الدسم · لبن رايب كوباية · ٤ معالق جبنة قريش</td></tr>
@@ -159,35 +162,48 @@ function pagesHTML(logo, av) {
   <li>اشرب مية كفاية على مدار اليوم${tg.water ? ` (حوالي ${fmt(tg.water / 1000, 1)} لتر)` : ' حسب تعليمات الدكتور'}، وقلل العصاير والمشروبات المحلاة.</li>
   <li>${tg.child ? 'الطفل محتاج ساعة نشاط بدني في اليوم، ونوم كفاية، وأكل مع العيلة من غير شاشات.' : 'نوم ٧–٩ ساعات، ومشي ٨–١٠ آلاف خطوة، وتمارين مقاومة ٢–٣ مرات في الأسبوع لو حالتك تسمح.'}</li>
   <li>لو حسيت بأي تعب أو دوخة أو هبوط سكر، كلّم الدكتور فورًا.</li></ul>
-  <div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ.<br>المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · Dietary Guidelines for Americans 2020–2025.</div>`);
+  <div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ.<br>المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · Dietary Guidelines for Americans 2020–2025.</div>`;
+  const P = [p1, week(0), week(1), p4];
   return P.map((b, i) => `<div class="pg">${head(logo, av)}<main class="pb">${b}</main>${foot(i + 1, P.length)}</div>`);
 }
-async function makePDF() {
-  if (!last) return null; const btns = [$('clpdf'), $('clshare')]; btns.forEach(b => b.disabled = true); $('clpmsg').textContent = '⏳ بنجهز الـ PDF…';
-  try {
-    await Promise.all([load('assets/vendor/pdf/html2canvas.min.js'), load('assets/vendor/pdf/jspdf.umd.min.js')]);
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const [logo, av] = await Promise.all([imgData('assets/brand/logo-h.webp'), imgData('assets/brand/dr-avatar.webp', true)]);
-    const box = document.createElement('div'); box.className = 'pdfroot'; box.innerHTML = pagesHTML(logo, av).join(''); document.body.appendChild(box);
-    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.pg');
-    for (let i = 0; i < pages.length; i++) {
-      $('clpmsg').textContent = `⏳ صفحة ${AR(i + 1)} من ${AR(pages.length)}…`;
-      const cv = await window.html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
-      if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
-    }
-    box.remove(); const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-نظام-أسبوعين.pdf`;
-    const blob = pdf.output('blob'); $('clpmsg').textContent = `✅ جاهز (${AR(pages.length)} صفحات)`; return { blob, fn };
-  } catch (e) { $('clpmsg').textContent = 'حصلت مشكلة في عمل الـ PDF. جرّب تاني.'; console.error(e); return null; }
-  finally { btns.forEach(b => b.disabled = false); }
+function fitPages(box) { // shrink each page's text until it fits A4 (never below 8.5px)
+  box.querySelectorAll('.pg').forEach(pg => { const mb = pg.querySelector('.pb'), avail = 1123 - mb.offsetTop - 46; let fs = 13;
+    mb.style.fontSize = fs + 'px'; while (mb.scrollHeight > avail && fs > 8.5) { fs -= 0.25; mb.style.fontSize = fs + 'px'; } });
 }
-function download(r) { const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
-$('clpdf').addEventListener('click', async () => { const r = await makePDF(); if (r) download(r); });
-$('clshare').addEventListener('click', async () => {
-  const r = await makePDF(); if (!r) return; const file = new File([r.blob], r.fn, { type: 'application/pdf' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'النظام الغذائي', text: `النظام الغذائي لـ ${last.c.name} من ${DR.name}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+let ready = null;
+const wait = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+async function makePDF() {
+  if (!last) return null; if (ready && ready.key === JSON.stringify(last.c)) return ready;
+  const btns = [$('clpdf'), $('clshare')]; btns.forEach(b => b.disabled = true); $('clpmsg').textContent = '⏳ بنجهز الـ PDF…'; let box = null;
+  try {
+    await wait(Promise.all([load('assets/vendor/pdf/html2canvas.min.js'), load('assets/vendor/pdf/jspdf.umd.min.js')]), 30000);
+    if (document.fonts && document.fonts.ready) { try { await wait(document.fonts.ready, 4000); } catch (_) { } }
+    const [logo, av] = await Promise.all([imgData('assets/brand/logo-h.webp'), imgData('assets/brand/dr-avatar.webp', true)]);
+    box = document.createElement('div'); box.className = 'pdfroot'; box.innerHTML = pagesHTML(logo, av).join(''); document.body.appendChild(box);
+    await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    fitPages(box);
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.pg');
+    const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1.5));
+    for (let i = 0; i < pages.length; i++) {
+      $('clpmsg').textContent = `⏳ صفحة ${AR(i + 1)} من ${AR(pages.length)}…`; await new Promise(r => setTimeout(r, 30));
+      const cv = await wait(window.html2canvas(pages[i], { scale, backgroundColor: '#ffffff', logging: false, imageTimeout: 8000,
+        ignoreElements: el => el.parentNode === document.body && el !== box && el.tagName !== 'HEAD' }), 60000);
+      if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297); cv.width = cv.height = 0;
+    }
+    const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-نظام-أسبوعين.pdf`, blob = pdf.output('blob');
+    ready = { blob, fn, key: JSON.stringify(last.c) }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات). دوس «شارك» أو «نزّل».`; return ready;
+  } catch (e) { $('clpmsg').textContent = 'حصلت مشكلة في عمل الـ PDF. اقفل التطبيقات المفتوحة وجرّب تاني.'; console.error(e); return null; }
+  finally { if (box) box.remove(); btns.forEach(b => b.disabled = false); }
+}
+function download(r) { const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000); }
+async function share(r) {
+  const file = new File([r.blob], r.fn, { type: 'application/pdf' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'النظام الغذائي' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   download(r); $('clpmsg').textContent = '✅ الملف اتنزّل. افتح واتساب وابعته كمرفق (مستند).';
-});
+}
+// The phone only allows sharing right after a tap, so: first tap builds the PDF, the next tap shares it instantly.
+$('clpdf').addEventListener('click', async () => { const r = await makePDF(); if (r) download(r); });
+$('clshare').addEventListener('click', async () => { const had = ready && ready.key === JSON.stringify(last && last.c); const r = await makePDF(); if (!r) return; if (had) share(r); else { $('clshare').textContent = '📤 شارك على واتساب'; $('clshare').classList.add('pulse'); } });
 
 check();
 })();
