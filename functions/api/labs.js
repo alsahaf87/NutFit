@@ -18,12 +18,12 @@ tsh = TSH
 alt = ALT / SGPT
 uric = uric acid
 creat = creatinine (serum)
-For every test also return "raw": the result copied EXACTLY character-by-character as printed, keeping Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and the Arabic decimal sign (٫) unchanged. In "value" give the same number with Western digits (٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9, ٫ or , = decimal point).
+If a result is printed with Arabic-Indic digits, convert each digit exactly: ٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9, and ٫ is the decimal point.
 Copy the unit exactly as printed next to the result (e.g. "mg/dL", "mmol/L", "%", "mmol/mol", "ng/mL", "nmol/L", "pg/mL", "pmol/L", "g/dL", "g/L", "uIU/mL", "mIU/L", "U/L", "umol/L"). If no unit is printed use null.
 Never guess, calculate or convert. Skip any test that is not clearly readable.
 Also return the sample/report date if printed (YYYY-MM-DD) else null.
 Return ONLY minified JSON, no prose, exactly this shape:
-{"is_lab":true,"date":null,"tests":[{"key":"ldl","raw":"131","value":131,"unit":"mg/dL"}]}
+{"is_lab":true,"date":null,"tests":[{"key":"ldl","value":131,"unit":"mg/dL"}]}
 If the photo is not a lab report return {"is_lab":false}.`;
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const hits = new Map();
@@ -38,7 +38,9 @@ function clean(o) {
   if (!o || typeof o !== 'object') return null;
   if (o.is_lab === false) return { is_lab: false, tests: {} };
   const out = {};
-  for (const t of Array.isArray(o.tests) ? o.tests : []) {
+  let list = o.tests || o.results || [];
+  if (!Array.isArray(list) && typeof list === 'object') list = Object.entries(list).map(([key, x]) => (x && typeof x === 'object') ? { key, ...x } : { key, value: x });
+  for (const t of Array.isArray(list) ? list : []) {
     if (!t || !KEYS.includes(t.key) || out[t.key]) continue;
     const num = x => { if (/^\s*-/.test(String(x ?? ''))) return NaN; let q = String(x ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); if (/\d{1,3}([,،٬]\d{3})+(?!\d)/.test(q) && !/[.٫]/.test(q)) q = q.replace(/(\d)[,،٬](?=\d{3}(?!\d))/g, '$1'); const m = q.replace(/[٫،,]/g, '.').match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };
     // prefer the exact printed characters (converted here), fall back to the model's own conversion
