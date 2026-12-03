@@ -16,7 +16,7 @@ const LV=[
  {n:4,en:'Performance Athlete',ar:'رياضي محترف',ic:'🏋️',xp:2500,st:8,ch:3},
  {n:5,en:'NUTFIT Champion',ar:'بطل NutFit',ic:'👑',xp:5000,st:12,ch:10}];
 const REWARDS={3:'كود خصم ١٠٪ على الاشتراك',4:'استشارة مجانية ١٥ دقيقة على الواتساب',5:'خصم ٢٠٪ + لقب NUTFIT Champion'};
-const ACT={prog:[100,1,'سجّلت بطاقة تقدّمك'],labs:[60,1,'حلّلت تحاليلك'],rescue:[60,2,'كمّلت خطة الإنقاذ'],hiit:[50,1,'كمّلت تمرين HIIT'],steps:[40,1,'وصلت لهدف خطواتك'],diary:[10,3,'سجّلت أكلك'],water:[20,1,'كمّلت هدف المية'],lift:[40,1,'سجّلت تمرين حديد'],reps:[20,2,'عدّيت عدّاتك بالكاميرا'],walk:[15,2,'سجّلت مشوار مشي'],train:[40,1,'عملت برنامج تمرين'],inbody:[40,1,'عملت نظام أكل'],plate:[20,3,'حللت طبقك'],read:[10,2,'قريت وتعلّمت'],ch:[0,9,'خلّصت تحدي'],streak:[50,1,'أسبوع ورا أسبوع']};
+const ACT={prog:[100,1,'سجّلت بطاقة تقدّمك'],labs:[60,1,'حلّلت تحاليلك'],kids:[30,3,'تابعت نمو طفلك'],rescue:[60,2,'كمّلت خطة الإنقاذ'],hiit:[50,1,'كمّلت تمرين HIIT'],steps:[40,1,'وصلت لهدف خطواتك'],diary:[10,3,'سجّلت أكلك'],water:[20,1,'كمّلت هدف المية'],lift:[40,1,'سجّلت تمرين حديد'],reps:[20,2,'عدّيت عدّاتك بالكاميرا'],walk:[15,2,'سجّلت مشوار مشي'],train:[40,1,'عملت برنامج تمرين'],inbody:[40,1,'عملت نظام أكل'],plate:[20,3,'حللت طبقك'],read:[10,2,'قريت وتعلّمت'],ch:[0,9,'خلّصت تحدي'],streak:[50,1,'أسبوع ورا أسبوع']};
 /* weekly streak from progress history */
 function progHist(){try{return JSON.parse(localStorage.getItem('nf_prog')||'[]')}catch(e){return[]}}
 function streak(){const h=progHist();if(!h.length)return 0;let n=1;for(let i=h.length-1;i>0;i--){const g=(h[i].t-h[i-1].t)/864e5;if(g<=(h[i].per==='m'?40:10))n++;else break}

@@ -20,12 +20,12 @@ function targets(){
   let k=tdee+(p.goal==='lose'?-500:p.goal==='gain'?300:0);
   const floor=p.sex==='m'?1500:1200;if(k<floor)k=floor;
   const ov=get('nf_targets',{}); // manual overrides
-  if(ov.kcal>0)k=ov.kcal;
+  if(ov.kcal>0)k=ov.kcal;else if(ov.adj&&isFinite(ov.adj)&&Math.abs(ov.adj)<=1000)k+=+ov.adj; // weekly adaptive adjustment (weight-gain plan)
   const pk=p.goal==='lose'?2:p.goal==='gain'?1.8:1.6;
   const prot=ov.p>0?ov.p:w*pk,fat=ov.f>0?ov.f:k*.25/9,carb=ov.c>0?ov.c:Math.max(0,(k-prot*4-fat*9)/4);
   const water=ov.water>0?ov.water:Math.round(w*35/50)*50;
   const steps=(get('nf_steps',{}).p||{}).g||7000;
-  return {kcal:Math.round(k),p:Math.round(prot),c:Math.round(carb),f:Math.round(fat),water,steps,bmr:Math.round(bmr),tdee:Math.round(tdee),goal:p.goal,w};
+  return {adj:+(ov.adj||0),kcal:Math.round(k),p:Math.round(prot),c:Math.round(carb),f:Math.round(fat),water,steps,bmr:Math.round(bmr),tdee:Math.round(tdee),goal:p.goal,w};
 }
 
 /* ---------- food diary ---------- */
