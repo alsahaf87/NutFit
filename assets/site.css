@@ -1797,3 +1797,23 @@ html{overflow-x:clip}
 .pulse{animation:clp 1.2s ease-in-out 3}@keyframes clp{50%{transform:scale(1.06);box-shadow:0 0 0 6px #259d4e33}}
 .pdi{white-space:nowrap}.pdm p{line-height:1.7}
 .pg p,.pg li,.pg td,.pg th{font-size:inherit}.pg .pnote{font-size:.95em}
+/* clinic v3: supplements + attractive tips + bigger week text */
+#spsel{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff}
+.splist{display:grid;gap:8px;margin-top:8px}.sprow{display:grid;grid-template-columns:1.1fr 1fr 1.4fr auto;gap:8px;align-items:end;background:#f6faf7;border:1px solid #dcebe1;border-radius:12px;padding:8px 10px}
+.sprow b{align-self:center}.sprow label{font-size:13px}.sprow input{padding:7px 9px}.sprow .btn{padding:6px 12px;min-height:0}
+@media(max-width:640px){.sprow{grid-template-columns:1fr 1fr}.sprow b{grid-column:1/-1}.sprow .btn{grid-column:1/-1}}
+.pg{padding:0 32px}.pgw .ph{padding:12px 0 8px}.pgw .phav{width:46px;height:46px}.pgw .phdr b{font-size:16px}.pgw .phlogo{height:36px}.pgw .pb{padding-top:6px}
+.pdl{width:78px}.pdm h5{font-size:.82em}.pdm p{font-size:.78em;line-height:1.6}
+.psico{width:1.5em;height:1.5em;vertical-align:middle;margin-inline-end:6px}
+.ptips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ptip{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#f3faf5,#fff);border:1px solid #d6eadc;border-radius:14px;padding:9px 10px;text-align:right}
+.ptip img{width:3em;height:3em;flex:none}.ptip b{display:block;color:#1d7a3e;font-size:1.02em;line-height:1.4}.ptip p{margin:2px 0 0;font-size:.88em;line-height:1.6;color:#334}.ptip p b{display:inline;color:#123}
+.psup{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d6eadc;border-radius:12px;overflow:hidden;font-size:.95em;margin-bottom:4px}
+.psup th{background:#259D4E;color:#fff;padding:6px 8px;text-align:right}.psup td{padding:6px 8px;border-top:1px solid #e6efe9;text-align:right;vertical-align:top}.psup tr:nth-child(odd) td{background:#f6faf7}
+.psubs th{white-space:nowrap}
+/* week pages v4: one meal per line, full width */
+.pdm,.pdm.m3,.pdm.m6{display:block}.pdm>div{display:flex;gap:8px;align-items:baseline;padding:3px 8px 4px;border-inline-start:0;border-top:1px dashed #e3eee7}.pdm>div:first-child{border-top:0}
+.pdm h5{flex:none;width:3.4em;font-size:.86em}.pdm p{flex:1;font-size:.84em;line-height:1.6}.pdl{width:70px}
+.pg p{max-width:none;color:inherit}.pdm p{color:#223}.ptip p{color:#334}.pg .note{color:#567}
+.pgw{padding:0 24px}.pgw .phdr small:last-child{display:none}.pgw .ph{padding:10px 0 6px}.pgw .phav{width:40px;height:40px}.pgw .phlogo{height:30px}.pgw .pf{inset-inline:24px}
+.pgw .pdl{width:58px;padding:4px 2px}.pgw .pdm>div{padding:2px 6px 3px}.pgw .pwk{margin:2px 0 4px}
+@media(max-width:640px){.sprow{grid-template-columns:1fr 1fr auto;grid-template-areas:"n n x" "d t t"}.sprow b{grid-area:n;grid-column:auto}.sprow .btn{grid-area:x;grid-column:auto;padding:4px 10px;border-width:1px}.sprow label:nth-of-type(1){grid-area:d}.sprow label:nth-of-type(2){grid-area:t}}
