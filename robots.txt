@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin
+Disallow: /clinic
 
 Sitemap: https://nutfit.pages.dev/sitemap.xml
