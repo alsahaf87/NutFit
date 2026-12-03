@@ -82,7 +82,7 @@ async function gen(keepSeed) {
   const err = validate(c); $('clmsg').textContent = err; if (err) { $('clmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const kz = kidZ(c); if (kz) c.kz = Math.round(kz.zBMI * 100) / 100;
   const tg = C.targets(c); if (tg.error === 'under2') { $('clmsg').textContent = 'الأداة دي من سن سنتين وطالع. تحت سنتين التغذية بتتبع الرضاعة وإدخال الأكل التدريجي مع دكتور الأطفال.'; return; }
-  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; ready = null; $('clshare').textContent = '📄 جهّز الـ PDF للمشاركة'; $('clshare').classList.remove('pulse'); $('clpmsg').textContent = ''; render(); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
+  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; ready = null; building = null; render(); btnState('busy'); setTimeout(prebuild, 400); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
 }
 function dateOf(i) { const s = last.c.start ? new Date(last.c.start + 'T12:00:00') : new Date(); s.setDate(s.getDate() + i); return s; }
 const DAYN = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
@@ -173,8 +173,8 @@ function fitPages(box) { // shrink each page's text until it fits A4 (never belo
 let ready = null;
 const wait = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 async function makePDF() {
-  if (!last) return null; if (ready && ready.key === JSON.stringify(last.c)) return ready;
-  const btns = [$('clpdf'), $('clshare')]; btns.forEach(b => b.disabled = true); $('clpmsg').textContent = '⏳ بنجهز الـ PDF…'; let box = null;
+  if (!last) return null; const key = JSON.stringify(last.c); if (ready && ready.key === key) return ready;
+  $('clpmsg').textContent = '⏳ بنجهز الـ PDF…'; let box = null;
   try {
     await wait(Promise.all([load('assets/vendor/pdf/html2canvas.min.js'), load('assets/vendor/pdf/jspdf.umd.min.js')]), 30000);
     if (document.fonts && document.fonts.ready) { try { await wait(document.fonts.ready, 4000); } catch (_) { } }
@@ -191,19 +191,29 @@ async function makePDF() {
       if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297); cv.width = cv.height = 0;
     }
     const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-نظام-أسبوعين.pdf`, blob = pdf.output('blob');
-    ready = { blob, fn, key: JSON.stringify(last.c) }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات). دوس «شارك» أو «نزّل».`; return ready;
+    if (!last || JSON.stringify(last.c) !== key) return null; ready = { blob, fn, key }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات)`; return ready;
   } catch (e) { $('clpmsg').textContent = 'حصلت مشكلة في عمل الـ PDF. اقفل التطبيقات المفتوحة وجرّب تاني.'; console.error(e); return null; }
-  finally { if (box) box.remove(); btns.forEach(b => b.disabled = false); }
+  finally { if (box) box.remove(); }
 }
 function download(r) { const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000); }
-async function share(r) {
+function share(r) {
   const file = new File([r.blob], r.fn, { type: 'application/pdf' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'النظام الغذائي' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'النظام الغذائي' }).catch(e => { if (!e || e.name !== 'AbortError') { download(r); $('clpmsg').textContent = '✅ الملف اتنزّل. افتح واتساب وابعته كمرفق (مستند).'; } }); return; }
   download(r); $('clpmsg').textContent = '✅ الملف اتنزّل. افتح واتساب وابعته كمرفق (مستند).';
 }
-// The phone only allows sharing right after a tap, so: first tap builds the PDF, the next tap shares it instantly.
-$('clpdf').addEventListener('click', async () => { const r = await makePDF(); if (r) download(r); });
-$('clshare').addEventListener('click', async () => { const had = ready && ready.key === JSON.stringify(last && last.c); const r = await makePDF(); if (!r) return; if (had) share(r); else { $('clshare').textContent = '📤 شارك على واتساب'; $('clshare').classList.add('pulse'); } });
+// The PDF is built automatically right after the plan appears, so one tap shares or opens it instantly
+// (phones only allow sharing/opening a file directly from a tap, not after a long wait).
+let building = null;
+function btnState(st) { const sh = $('clshare'), pd = $('clpdf');
+  if (st === 'busy') { sh.disabled = pd.disabled = true; sh.textContent = '⏳ بنجهز الـ PDF…'; pd.textContent = '👁️ اعرض PDF'; }
+  else if (st === 'ok') { sh.disabled = pd.disabled = false; sh.textContent = '📤 شارك PDF على واتساب'; pd.textContent = '👁️ اعرض / نزّل PDF'; }
+  else { sh.disabled = pd.disabled = false; sh.textContent = '🔁 جرّب تجهيز الـ PDF تاني'; pd.textContent = '👁️ اعرض PDF'; } }
+function prebuild() { if (!last) return; const key = JSON.stringify(last.c); if (building && building.key === key) return building.p; btnState('busy');
+  const p = makePDF().then(r => { if (!r && building && building.key === key) building = null; if (last && JSON.stringify(last.c) === key) btnState(r ? 'ok' : 'err'); return r; }); building = { key, p }; return p; }
+const isReady = () => ready && last && ready.key === JSON.stringify(last.c);
+$('clshare').addEventListener('click', () => { if (isReady()) share(ready); else prebuild(); });
+$('clpdf').addEventListener('click', () => { if (!isReady()) { prebuild(); return; } const u = URL.createObjectURL(ready.blob);
+  const w = window.open(u, '_blank'); if (!w) download(ready); setTimeout(() => URL.revokeObjectURL(u), 120000); });
 
 check();
 })();
