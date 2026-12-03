@@ -1817,3 +1817,14 @@ html{overflow-x:clip}
 .pgw{padding:0 24px}.pgw .phdr small:last-child{display:none}.pgw .ph{padding:10px 0 6px}.pgw .phav{width:40px;height:40px}.pgw .phlogo{height:30px}.pgw .pf{inset-inline:24px}
 .pgw .pdl{width:58px;padding:4px 2px}.pgw .pdm>div{padding:2px 6px 3px}.pgw .pwk{margin:2px 0 4px}
 @media(max-width:640px){.sprow{grid-template-columns:1fr 1fr auto;grid-template-areas:"n n x" "d t t"}.sprow b{grid-area:n;grid-column:auto}.sprow .btn{grid-area:x;grid-column:auto;padding:4px 10px;border-width:1px}.sprow label:nth-of-type(1){grid-area:d}.sprow label:nth-of-type(2){grid-area:t}}
+/* shopping list */
+.shgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:6px 0 10px}
+.shg h5{margin:0 0 4px;color:#1d7a3e;font-size:15px}.shg ul{list-style:none;margin:0;padding:0}.shg li{display:flex;align-items:center;gap:6px;border-bottom:1px dashed #e3eee7;padding:3px 0;font-size:14px}.shg li b{margin-inline-start:auto;color:#123;white-space:nowrap}
+.shbox{width:12px;height:12px;border:1.5px solid #259D4E;border-radius:3px;flex:none}
+.pshop{columns:3;column-gap:14px;margin-bottom:4px}.pshop .shg{break-inside:avoid;margin-bottom:6px;background:#f8fbf9;border:1px solid #e0eee5;border-radius:10px;padding:5px 8px}
+.pshop .shg h5{font-size:.95em}.pshop .shg li{font-size:.82em;padding:1px 0;text-align:right}.pss{font-size:.6em;color:#678;font-weight:600}
+.ptips{grid-template-columns:1fr 1fr 1fr}.ptip{flex-direction:column;align-items:center;text-align:center}.ptip div{text-align:center}.ptip img{width:2.6em;height:2.6em}
+.psb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.psb div{background:#f8fbf9;border:1px solid #e0eee5;border-radius:10px;padding:5px 8px;font-size:.8em;line-height:1.55;text-align:right}.psb b{display:block;color:#1d7a3e;font-size:1.05em}
+.ptips{grid-template-columns:1fr 1fr 1fr;gap:6px}.ptip{flex-direction:row;align-items:flex-start;text-align:right;padding:6px 8px;gap:7px}.ptip div{text-align:right}.ptip img{width:2.3em;height:2.3em}.ptip b{font-size:.92em}.ptip p{font-size:.78em;line-height:1.5}
+.pshop .shg li{font-size:.9em}.pshop .shg h5{font-size:1em}.pg .pdisc{font-size:.72em;margin-top:8px}
+.pg .psico{display:inline-block;width:1.4em;height:1.4em;vertical-align:-0.3em;margin:0 0 0 6px}
