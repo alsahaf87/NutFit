@@ -321,7 +321,7 @@ function pagesHTML(logo, av) {
   ${tipCard('scale', 'الكميات بعد الطبخ', 'كل الجرامات مكتوبة للأكل <b>بعد الطبخ</b>. ميزان مطبخ صغير بيفرق جدًا في الدقة.')}
   ${tipCard('pan', 'طريقة الطبخ', 'شوي أو سلق أو فرن أو تسبيك بمعلقة الزيت المكتوبة بس. <b>ممنوع القلي الغزير.</b>')}
   ${tipCard('alert', 'لو حسيت بتعب', 'دوخة أو تعب شديد أو هبوط سكر؟ <b>كلّم الدكتور فورًا</b>.')}</div>`);
-  S3.push(`<div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ. المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · DGA 2020–2025.</div>`);
+  S3.push(`<div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ. المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · DGA 2025–2030.</div>`);
   return [S1.concat(S2, S3)];
 }
 function paginate(box, sections, logo, av) { // continuous flow; splittable blocks (days, shopping groups) continue on the next page with «(تكملة)»

@@ -1,7 +1,7 @@
 /* NutFit Clinic — targets + 14-day meal-plan engine (pure; browser + Node).
    Energy: adults Mifflin-St Jeor (1990) or Katch-McArdle when InBody body-fat % is known; children 2–18 IOM/NASEM EER (2005);
    overweight children: IOM weight-maintenance TEE equations. Pregnancy/lactation: IOM increments. Protein, fat, fibre, sodium:
-   ISSN 2017, ESPEN 2019 (older adults), KDOQI 2020 (CKD), ADA 2026 (diabetes), DASH/AHA (hypertension, lipids), DGA 2020–2025.
+   ISSN 2017, ESPEN 2019 (older adults), KDOQI 2020 (CKD), ADA 2026 (diabetes), DASH/AHA (hypertension, lipids), DGA 2025–2030.
    Foods & nutrients: NutFit food table (per 100 g). */
 (function (root) {
   'use strict';
