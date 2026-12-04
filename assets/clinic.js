@@ -307,7 +307,7 @@ function pagesHTML(logo, av) {
 }
 function paginate(box, sections, logo, av) { // continuous flow; splittable blocks (days, shopping groups) continue on the next page with «(تكملة)»
   const pages = []; let mb = null, avail = 0;
-  const newPage = () => { const pg = document.createElement('div'); pg.className = 'xpg' + (pages.length ? ' xpgw' : ''); pg.innerHTML = head(logo, av) + '<main class="xpb"></main><footer class="xpf"></footer>'; box.appendChild(pg); pages.push(pg); mb = pg.querySelector('.xpb'); avail = 1123 - mb.offsetTop - 46; };
+  const newPage = () => { const pg = document.createElement('div'); pg.className = 'xpg' + (pages.length ? ' xpgw' : ''); pg.innerHTML = head(logo, av) + '<main class="xpb"></main><footer class="xpf"></footer>'; box.appendChild(pg); pages.push(pg); mb = pg.querySelector('.xpb'); avail = 1123 - mb.offsetTop - 58; };
   const over = () => mb.scrollHeight > avail;
   const put = html => { const w = document.createElement('div'); w.className = 'pbk'; w.innerHTML = html; mb.appendChild(w); return w; };
   sections.forEach(sec => { newPage(); sec.forEach(b => {
@@ -333,7 +333,10 @@ async function makePDF() {
   $('clpmsg').textContent = '⏳ بنجهز الـ PDF…'; let box = null;
   try {
     await wait(Promise.all([load('assets/vendor/pdf/html2canvas.min.js'), load('assets/vendor/pdf/jspdf.umd.min.js')]), 30000);
-    if (document.fonts && document.fonts.ready) { try { await wait(document.fonts.ready, 4000); } catch (_) { } }
+    // Load every Cairo weight the PDF uses (Arabic + Latin subsets) BEFORE measuring pages, so the layout we measure = the text we draw.
+    if (document.fonts && document.fonts.load) { const smp = 'النظام الغذائي ٠١٢٣ أسبوعين 0123 InBody BCPS';
+      try { await wait(Promise.all([400, 600, 700, 800, 900].map(w => document.fonts.load(`${w} 16px Cairo`, smp))), 8000); } catch (_) { }
+      try { await wait(document.fonts.ready, 4000); } catch (_) { } }
     const [logo, av] = await Promise.all([imgData('assets/brand/logo-h.webp'), imgData('assets/brand/dr-avatar.webp', true)]);
     await rasterIcons();
     box = document.createElement('div'); box.className = 'pdfroot'; document.body.appendChild(box);
@@ -342,12 +345,12 @@ async function makePDF() {
     // largest text that still fits in 6 pages (pages are always filled top to bottom)
     for (const k of [1, .94, .88, .83, .78, .74, .7]) { box.innerHTML = ''; box.style.setProperty('--k', k); if (paginate(box, secs, logo, av) <= 6) break; }
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.xpg');
-    const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1.5));
+    const scale = 2.6; // sharp text when zoomed on the phone (A4 ≈ 2064×2920 px)
     for (let i = 0; i < pages.length; i++) {
       $('clpmsg').textContent = `⏳ صفحة ${AR(i + 1)} من ${AR(pages.length)}…`; await new Promise(r => setTimeout(r, 30));
       const cv = await wait(window.html2canvas(pages[i], { scale, backgroundColor: '#ffffff', logging: false, imageTimeout: 8000,
         ignoreElements: el => el.parentNode === document.body && el !== box && el.tagName !== 'HEAD' }), 60000);
-      if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297); cv.width = cv.height = 0;
+      if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
     }
     const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-نظام-أسبوعين.pdf`, blob = pdf.output('blob');
     if (!last || JSON.stringify(last.c) !== key) return null; ready = { blob, fn, key }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات)`; return ready;

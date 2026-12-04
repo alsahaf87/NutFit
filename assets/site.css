@@ -1863,3 +1863,11 @@ html{overflow-x:clip}
 .pdfroot .pdc{margin-bottom:calc(8px*var(--k,1))}
 .pdfroot .pshg h5{font-size:calc(17px*var(--k,1))}.pdfroot .pshg li{font-size:calc(15px*var(--k,1))}.pdfroot .psr{font-size:calc(14.5px*var(--k,1))}
 .pdfroot .psb div{font-size:calc(14px*var(--k,1))}.pdfroot .psb b{font-size:calc(15px*var(--k,1))}.pdfroot .ptip b{font-size:calc(15.5px*var(--k,1))}.pdfroot .ptip p{font-size:calc(14px*var(--k,1))}
+/* PDF v7: no clipped headings — generous line boxes, nothing overlaps text */
+.pdfroot .psec{line-height:1.9;padding:0 8px 4px 0;overflow:visible}.pdfroot .psec small{line-height:1.6}
+.pdfroot .pdc h3{line-height:1.8;padding-top:calc(4px*var(--k,1));padding-bottom:calc(9px*var(--k,1))}
+.pdfroot .psr{line-height:1.7;padding-top:6px;padding-bottom:8px}.pdfroot .psr.psh{padding-top:5px;padding-bottom:9px}
+.pdfroot .xnote{line-height:1.8;padding:8px 12px 12px;background:#f3f8ff;border-radius:10px}
+.pdfroot .ct{padding:8px 6px 10px}.pdfroot .ct b,.pdfroot .ct small,.pdfroot .ct i{line-height:1.6}
+.pdfroot .pml p,.pdfroot .pml h5{line-height:1.8}.pdfroot .pbk{padding-bottom:4px}
+.pdfroot .psec{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.pdfroot .psec .psico{margin:0}
