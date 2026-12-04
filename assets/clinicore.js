@@ -173,7 +173,7 @@
     }
     // macros
     let fat = o.kcal * o.fatPct / 9, carbK = o.kcal - o.p * 4 - fat * 9;
-    if (!child && (cond.has('diabetes') || cond.has('prediabetes') || cond.has('pcos'))) { const cap = o.kcal * 0.45; if (carbK > cap) { fat += (carbK - cap) / 9; carbK = cap; } o.notes.push('السكر / مقاومة الإنسولين: الكارب أقل من ٤٥٪ من السعرات، وموزّع على الوجبات، ومن مصادر غنية بالألياف (ADA).'); }
+    if (!child && (cond.has('diabetes') || cond.has('prediabetes') || cond.has('pcos'))) { const capP = cond.has('ckd') ? 0.5 : 0.45, cap = o.kcal * capP; if (carbK > cap) { fat += (carbK - cap) / 9; carbK = cap; } const fatMax = o.kcal * 0.35 / 9; if (fat > fatMax) { carbK += (fat - fatMax) * 9; fat = fatMax; } o.notes.push((cond.has('ckd') ? 'السكر مع الكلى: الكارب حوالي ٥٠٪ عشان البروتين قليل والدهون ماتعديش ٣٥٪، ' : 'السكر / مقاومة الإنسولين: الكارب أقل من ٤٥٪ من السعرات، ') + 'وموزّع على الوجبات، ومن مصادر غنية بالألياف (ADA).'); }
     o.f = r0(fat); o.c = r0(Math.max(0, carbK / 4)); o.fiber = Math.max(child ? 19 : 25, r0(o.kcal / 1000 * 14));
     o.sodium = cond.has('htn') || cond.has('ckd') ? 'أقل من ١٥٠٠–٢٠٠٠ مجم' : 'أقل من ٢٣٠٠ مجم';
     o.satfat = cond.has('dyslip') ? 'أقل من ٧٪ من السعرات' : 'أقل من ١٠٪ من السعرات';
@@ -186,13 +186,13 @@
       if (+c.tw > 0) { tw = +c.tw; o.twMethod = 'محدد من الدكتور'; }
       if (!tw) { tw = bmi > 24.9 ? Math.max(o.healthy[1], w * 0.9) : bmi < 18.5 ? o.healthy[0] + 1 : w; o.twMethod = bmi > 24.9 ? 'هدف مرحلي: نزول ١٠٪ أو الوصول للوزن الصحي' : bmi < 18.5 ? 'الوصول لأول الوزن الصحي' : 'الحفاظ على الوزن'; }
       o.tw = Math.round(tw * 2) / 2; const diff = w - o.tw;
-      if (c.preg) o.weeks = null;
+      if (c.preg) { o.weeks = null; o.tw = null; o.twMethod = ''; }
       else if (diff > 0.5) { const kgwk = Math.max(0.25, Math.min(1, (o.tdee - o.kcal) * 7 / 7700)); o.kgwk = kgwk; o.weeks = Math.ceil(diff / kgwk); }
       else if (diff < -0.5) { const kgwk = w * 0.004; o.kgwk = -kgwk; o.weeks = Math.ceil(-diff / kgwk); }
       else o.weeks = 0;
       if (bmi >= 30 && c.goal === 'gain') o.warn.push('العميل عنده سمنة (BMI ٣٠+) وهدفه زيادة وزن. اتأكد إن الهدف زيادة عضل مش دهون، والأفضل الحفاظ على الوزن مع تمارين مقاومة.');
       if (bmi < 18.5 && goal === 'lose') o.warn.push('العميل وزنه أقل من الطبيعي، ومش مناسب ينزل وزن.');
-      if (age >= 65 && goal === 'lose') o.notes.push('سن ٦٥+: نزول الوزن يكون بطيء، مع بروتين ١٫٢ جم لكل كيلو وتمارين مقاومة عشان نحافظ على العضل (ESPEN).');
+      if (age >= 65 && goal === 'lose') o.notes.push(cond.has('ckd') ? 'سن ٦٥+: نزول الوزن يكون بطيء، مع تمارين مقاومة عشان نحافظ على العضل. البروتين محدود بسبب الكلى.' : 'سن ٦٥+: نزول الوزن يكون بطيء، مع بروتين ١٫٢ جم لكل كيلو وتمارين مقاومة عشان نحافظ على العضل (ESPEN).');
     }
     return o;
   }
