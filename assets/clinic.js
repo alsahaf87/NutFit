@@ -339,7 +339,8 @@ async function makePDF() {
     box = document.createElement('div'); box.className = 'pdfroot'; document.body.appendChild(box);
     const secs = pagesHTML(logo, av); await new Promise(r => setTimeout(r, 0));
     await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-    paginate(box, secs, logo, av);
+    // largest text that still fits in 6 pages (pages are always filled top to bottom)
+    for (const k of [1, .94, .88, .83, .78, .74, .7]) { box.innerHTML = ''; box.style.setProperty('--k', k); if (paginate(box, secs, logo, av) <= 6) break; }
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.xpg');
     const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1.5));
     for (let i = 0; i < pages.length; i++) {

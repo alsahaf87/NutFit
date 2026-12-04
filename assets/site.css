@@ -1853,3 +1853,13 @@ html{overflow-x:clip}
 .pdc{margin:0 0 8px}.pml{padding:4px 12px 6px}.pml p{line-height:1.75}
 .psupg{border:1px solid #d6eadc;border-radius:12px;overflow:hidden}.psr{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:8px;padding:5px 10px;border-top:1px solid #e6efe9;font-size:14.5px;text-align:right}.psr:nth-child(even){background:#f6faf7}
 .psr.psh{background:#259D4E;color:#fff;border-top:0;padding:3px 10px 7px}
+/* PDF v6: one scale knob (--k) so the whole plan fits 5–6 full pages */
+.pdfroot .xpb{font-size:calc(15.5px*var(--k,1))}
+.pdfroot .ptitle{font-size:calc(28px*var(--k,1))}.pdfroot .pinfo b{font-size:calc(16px*var(--k,1))}.pdfroot .pline,.pdfroot .padv li,.pdfroot .xnote{font-size:calc(15px*var(--k,1))}
+.pdfroot .psec{font-size:calc(19px*var(--k,1));margin:calc(10px*var(--k,1)) 0 calc(5px*var(--k,1))}.pdfroot .pss{font-size:calc(12.5px*var(--k,1))}
+.pdfroot .ct b{font-size:calc(20px*var(--k,1))}.pdfroot .ctab{font-size:calc(14.5px*var(--k,1))}.pdfroot .ctab th,.pdfroot .ctab td{padding:calc(5px*var(--k,1)) 8px}
+.pdfroot .pdc h3{font-size:calc(16px*var(--k,1));padding:calc(2px*var(--k,1)) 12px calc(8px*var(--k,1))}.pdfroot .pdc h3 b{font-size:calc(17px*var(--k,1))}.pdfroot .pdc h3 span{font-size:calc(14px*var(--k,1))}
+.pdfroot .pml{padding:calc(4px*var(--k,1)) 12px calc(6px*var(--k,1))}.pdfroot .pml h5{font-size:calc(15px*var(--k,1));width:calc(52px*var(--k,1))}.pdfroot .pml p{font-size:calc(15px*var(--k,1))}.pdfroot .pml p i{font-size:calc(13.5px*var(--k,1))}
+.pdfroot .pdc{margin-bottom:calc(8px*var(--k,1))}
+.pdfroot .pshg h5{font-size:calc(17px*var(--k,1))}.pdfroot .pshg li{font-size:calc(15px*var(--k,1))}.pdfroot .psr{font-size:calc(14.5px*var(--k,1))}
+.pdfroot .psb div{font-size:calc(14px*var(--k,1))}.pdfroot .psb b{font-size:calc(15px*var(--k,1))}.pdfroot .ptip b{font-size:calc(15.5px*var(--k,1))}.pdfroot .ptip p{font-size:calc(14px*var(--k,1))}
