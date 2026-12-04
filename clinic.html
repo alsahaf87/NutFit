@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=d308ba4f">
+<link rel="stylesheet" href="assets/site.css?v=a8e72076">
 </head>
 <body>
 
@@ -89,6 +89,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <label>بداية النظام<input id="fstart" type="date"></label>
   <fieldset class="full clfs" id="wib"><legend>٢. InBody <small>(اختياري، بيخلّي الحساب أدق)</small></legend>
    <div class="clib"><label class="btn ghost clup">📷 صوّر / ارفع ورقة InBody<input id="fibimg" type="file" accept="image/*" hidden></label><small id="fibmsg" class="note"></small></div>
+   <div class="cl3"><label>تاريخ القياس<input id="fibd" type="date"></label><label>كتلة الدهون BFM كجم<input id="fbfm" inputmode="decimal"></label><label>الحرق BMR<input id="fbmr" inputmode="numeric"></label></div>
    <div class="cl3"><label>نسبة الدهون ٪<input id="fpbf" inputmode="decimal"></label><label>كتلة العضلات (SMM) كجم<input id="fsmm" inputmode="decimal"></label><label>الدهون الحشوية<input id="fvfl" inputmode="decimal"></label></div></fieldset>
   <fieldset class="full clfs"><legend>٣. الحالة الصحية</legend><div class="chks" id="fcond"></div></fieldset>
   <fieldset class="full clfs"><legend>٤. حساسية من أكل</legend><div class="chks" id="falg"></div>
@@ -106,6 +107,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <div class="adcard" id="clsum"></div>
   <div class="clact"><button type="button" class="btn" id="clshare" disabled>⏳ بنجهز الـ PDF…</button><button type="button" class="btn ghost" id="clpdf" disabled>👁️ اعرض PDF</button><button type="button" class="btn ghost" id="clshuffle">🔄 غيّر الأكلات</button><button type="button" class="btn ghost" id="clsave">💾 احفظ العميل</button></div>
   <p id="clpmsg" class="admsg"></p>
+  <div class="adcard" id="clib" hidden><h2>📈 تطور InBody للعميل</h2><div id="clibrep"></div><div id="clibchart"></div>
+   <details class="ibhlistw"><summary>كل القياسات (<span id="clibn"></span>) · إضافة قياس قديم</summary><div id="clibl"></div>
+   <form id="clibf" class="cl3 clibf" onsubmit="return false"><label>التاريخ<input id="ob_d" type="date"></label><label>الوزن<input id="ob_w" inputmode="decimal"></label><label>العضل SMM<input id="ob_smm" inputmode="decimal"></label><label>الدهون BFM<input id="ob_bfm" inputmode="decimal"></label><label>نسبة الدهون ٪<input id="ob_pbf" inputmode="decimal"></label><label>الأحشاء<input id="ob_vfl" inputmode="decimal"></label><button type="button" class="btn ghost" id="ob_add">＋ أضف القياس القديم</button></form></details></div>
   <div id="clshop"></div>
   <div id="cldays"></div>
  </div>
@@ -128,6 +132,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script src="assets/whogrowth.js?v=69376bf0" defer></script>
 <script src="assets/kidscore.js?v=dd84c700" defer></script>
 <script src="assets/clinicore.js?v=32866318" defer></script>
-<script src="assets/clinic.js?v=e296c149" defer></script>
+<script src="assets/ibcompare.js?v=8ea25e0f" defer></script>
+<script src="assets/clinic.js?v=6456ccf8" defer></script>
 </body>
 </html>

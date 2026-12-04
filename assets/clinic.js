@@ -29,7 +29,7 @@ function init() {
   $('fcond').innerHTML = CONDS.map(([k, t]) => `<label class="chk"><input type="checkbox" name="cond" value="${k}"> ${t}</label>`).join('');
   $('falg').innerHTML = Object.entries(C.ALG).map(([k, t]) => `<label class="chk"><input type="checkbox" name="alg" value="${k}"> ${t}</label>`).join('');
   $('fact').innerHTML = ACTS.map(([v, t]) => `<option value="${v}"${v === 1.375 ? ' selected' : ''}>${t}</option>`).join('');
-  const d = new Date(); $('fstart').value = d.toISOString().slice(0, 10);
+  const d = new Date(); $('fstart').value = d.toISOString().slice(0, 10); $('fibd').value = todayISO(); $('fibd').max = todayISO();
   ['fsex', 'fage'].forEach(id => $(id).addEventListener('input', vis)); $('fcond').addEventListener('change', spRender); vis(); listClients(); spRender();
 }
 function vis() {
@@ -42,7 +42,7 @@ function read() {
   const c = { name: v('fname') || 'العميل', phone: v('fphone'), sex: $('fsex').value, age: num('fage'), h: num('fh'), w: num('fw'), act: +$('fact').value, goal: $('fgoal').value, meals: $('fmeals').value,
     preg: $('fpreg').value || '', pbf: num('fpbf'), smm: num('fsmm'), vfl: num('fvfl'), tw: num('ftw'), kcalOverride: num('fkcal'),
     cond: [...document.querySelectorAll('input[name=cond]:checked')].map(x => x.value), allergy: [...document.querySelectorAll('input[name=alg]:checked')].map(x => x.value),
-    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm') };
+    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), bfm: num('fbfm'), bmr: num('fbmr'), ibh: IBH.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm') };
   if (c.age && c.age < 18) { c.act = c.act; c.pbf = c.smm = c.vfl = null; }
   return c;
 }
@@ -131,6 +131,23 @@ $('spsel').addEventListener('change', () => { const x = SUPP.find(y => y[0] === 
 $('splist').addEventListener('input', e => { const t = e.target; if (t.dataset.i != null) SP[+t.dataset.i][t.dataset.f] = t.value; });
 $('splist').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { SP.splice(+b.dataset.del, 1); spRender(); } });
 
+/* ---------- InBody history per client ---------- */
+let IBH = [], ibDirty = false;
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+['fw', 'fpbf', 'fsmm', 'fvfl', 'fbfm', 'fbmr', 'fibd'].forEach(id => document.getElementById(id) && document.getElementById(id).addEventListener('input', () => { ibDirty = true; }));
+function ibRender() {
+  const box = $('clib'); if (!window.NFIB || !last || last.c.age < 18 || !IBH.length) { box.hidden = true; return; } box.hidden = false;
+  $('clibn').textContent = AR(IBH.length); $('clibl').innerHTML = NFIB.historyHTML(IBH, { del: true });
+  if (IBH.length >= 2) { const A = IBH[IBH.length - 2], B = IBH[IBH.length - 1]; $('clibrep').innerHTML = NFIB.reportHTML(NFIB.compare(A, B, { sex: last.c.sex, goal: last.c.goal === 'keep' ? '' : last.c.goal }), { doctor: true }); $('clibchart').innerHTML = NFIB.chartSVG(IBH); }
+  else { $('clibrep').innerHTML = '<p class="note">ده أول قياس للعميل. في الزيارة الجاية اختار العميل من «العملاء المحفوظين»، ودخّل أرقام InBody الجديدة وتاريخها، والمقارنة هتطلع هنا وفي الـ PDF. وتقدر تضيف قياس قديم من تحت.</p>'; $('clibchart').innerHTML = ''; }
+}
+$('clibl') && $('clibl').addEventListener('click', e => { const b = e.target.closest('.ibh-del'); if (!b || !confirm('تمسح القياس ده من سجل العميل؟')) return; IBH = IBH.filter(m => m.d !== b.dataset.d); if (last) { last.c.ibh = IBH.map(x => ({ ...x })); autosave(); ready = null; ibRender(); btnState('busy'); setTimeout(prebuild, 300); } });
+$('ob_add') && $('ob_add').addEventListener('click', () => { const n = id => { const x = parseFloat(String($(id).value).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
+  const m = { d: $('ob_d').value, w: n('ob_w'), smm: n('ob_smm'), bfm: n('ob_bfm'), pbf: n('ob_pbf'), vfl: n('ob_vfl') };
+  if (!m.d || !m.w || (!m.smm && !m.pbf && !m.bfm)) { toast('اكتب التاريخ والوزن والعضل أو الدهون'); return; } if (m.d > todayISO()) { toast('التاريخ لازم يكون قبل النهارده'); return; }
+  Object.keys(m).forEach(k => m[k] == null && delete m[k]); IBH = NFIB.upsert(IBH, m); $('clibf').reset(); if (last) { last.c.ibh = IBH.map(x => ({ ...x })); autosave(); ready = null; ibRender(); btnState('busy'); setTimeout(prebuild, 300); } toast('✅ اتضاف للسجل'); });
+function autosave() { if (!last) return; try { const L = getL().filter(x => x.c.name !== last.c.name || x.c.phone !== last.c.phone); L.unshift({ t: Date.now(), c: last.c }); localStorage.setItem(LS, JSON.stringify(L.slice(0, 200))); listClients(); } catch (e) { } }
+
 /* ---------- InBody photo ---------- */
 function prep(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = im.width * s; cv.height = im.height * s; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); res(cv.toDataURL('image/jpeg', .85)); }; im.onerror = rej; im.src = u; }); }
 $('fibimg').addEventListener('change', async e => {
@@ -139,7 +156,7 @@ $('fibimg').addEventListener('change', async e => {
     const r = await fetch('/api/inbody', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ image: img }), signal: ctl.signal }); clearTimeout(t);
     const j = r.ok ? await r.json() : null; if (!j || j.is_inbody === false || !j.fields) { m.textContent = 'مقدرناش نقرا الورقة. اكتب الأرقام بإيدك.'; return; }
     const F = j.fields, put = (id, v) => { if (v != null && v !== '' && isFinite(+v)) { $(id).value = +v; $(id).classList.add('auto'); } };
-    put('fage', F.age); put('fh', F.h); put('fw', F.w); put('fpbf', F.pbf || (F.bfm && F.w ? (F.bfm / F.w * 100).toFixed(1) : null)); put('fsmm', F.smm); put('fvfl', F.vfl); if (F.sex) $('fsex').value = F.sex; vis();
+    put('fage', F.age); put('fh', F.h); put('fw', F.w); put('fpbf', F.pbf || (F.bfm && F.w ? (F.bfm / F.w * 100).toFixed(1) : null)); put('fsmm', F.smm); put('fvfl', F.vfl); put('fbfm', F.bfm); put('fbmr', F.bmr); ibDirty = true; if (F.sex) $('fsex').value = F.sex; vis();
     m.textContent = '✅ اتقرت. راجع الأرقام اللي باللون الأخضر قبل ما تكمّل.';
   } catch (_) { m.textContent = 'مقدرناش نقرا الورقة. اكتب الأرقام بإيدك.'; }
 });
@@ -151,9 +168,10 @@ $('clshuffle').addEventListener('click', () => { if (!cur) return; cur.seed = (c
 async function gen(keepSeed) {
   const c = read(); if (!keepSeed) c.seed = cur && cur.name === c.name && cur.seed ? cur.seed : 1; else c.seed = cur.seed;
   const err = validate(c); $('clmsg').textContent = err; if (err) { $('clmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  if (ibDirty && !(c.age < 18) && (c.smm || c.pbf || c.bfm)) { const m = { d: $('fibd').value || todayISO(), w: c.w }; ['smm', 'bfm', 'pbf', 'vfl', 'bmr'].forEach(k => { if (c[k]) m[k] = c[k]; }); IBH = NFIB.upsert(IBH, m); c.ibh = IBH.map(x => ({ ...x })); ibDirty = false; }
   const kz = kidZ(c); if (kz) c.kz = Math.round(kz.zBMI * 100) / 100;
   const tg = C.targets(c); if (tg.error === 'under2') { $('clmsg').textContent = 'الأداة دي من سن سنتين وطالع. تحت سنتين التغذية بتتبع الرضاعة وإدخال الأكل التدريجي مع دكتور الأطفال.'; return; }
-  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; ready = null; building = null; render(); btnState('busy'); setTimeout(prebuild, 400); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
+  const pl = C.plan(c, tg, await foods(), 14); cur = c; last = { c, tg, pl, kz }; ready = null; building = null; render(); ibRender(); autosave(); btnState('busy'); setTimeout(prebuild, 400); $('clres').hidden = false; $('clres').scrollIntoView({ behavior: 'smooth' });
 }
 function dateOf(i) { const s = last.c.start ? new Date(last.c.start + 'T12:00:00') : new Date(); s.setDate(s.getDate() + i); return s; }
 const DAYN = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
@@ -228,11 +246,11 @@ function listClients() { const L = getL(); $('clsaved').innerHTML = '<option val
 $('clsave').addEventListener('click', () => { if (!last) return; const L = getL().filter(x => x.c.name !== last.c.name || x.c.phone !== last.c.phone); L.unshift({ t: Date.now(), c: last.c }); try { localStorage.setItem(LS, JSON.stringify(L.slice(0, 200))); toast('✅ اتحفظ على الجهاز ده'); } catch (e) { toast('مساحة الجهاز مليانة'); } listClients(); });
 $('clsaved').addEventListener('change', () => { const x = getL()[+$('clsaved').value]; if (!x) return; fill(x.c); cur = x.c; gen(true); });
 $('cldel').addEventListener('click', () => { const i = $('clsaved').value; if (i === '') { toast('اختار العميل الأول'); return; } const L = getL(); L.splice(+i, 1); localStorage.setItem(LS, JSON.stringify(L)); listClients(); toast('اتمسح'); });
-$('clnew').addEventListener('click', () => { $('clform').reset(); document.querySelectorAll('#clform .auto').forEach(x => x.classList.remove('auto')); cur = null; last = null; SP = []; spRender(); $('clres').hidden = true; init(); $('fstart').value = new Date().toISOString().slice(0, 10); vis(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('clnew').addEventListener('click', () => { $('clform').reset(); document.querySelectorAll('#clform .auto').forEach(x => x.classList.remove('auto')); cur = null; last = null; SP = []; spRender(); IBH = []; ibDirty = false; $('fibd').value = todayISO(); $('clres').hidden = true; init(); $('fstart').value = new Date().toISOString().slice(0, 10); vis(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 function fill(c) {
   const set = (id, v) => { $(id).value = v == null ? '' : v; };
   set('fname', c.name); set('fphone', c.phone); set('fsex', c.sex); set('fage', c.age); set('fkm', c.kmonths); set('fh', c.h); set('fw', c.w); set('fact', c.act); set('fgoal', c.goal); set('fmeals', c.meals); set('fpbf', c.pbf); set('fsmm', c.smm); set('fvfl', c.vfl); set('ftw', c.tw); set('fkcal', c.kcalOverride); set('fdis', c.dislike); set('fnotes', c.notes); set('fstart', c.start); vis(); set('fpreg', c.preg);
-  SP = (c.supps || []).map(x => ({ ...x })); spRender();
+  SP = (c.supps || []).map(x => ({ ...x })); spRender(); IBH = (c.ibh || []).map(x => ({ ...x })); set('fbfm', c.bfm); set('fbmr', c.bmr); $('fibd').value = todayISO(); ibDirty = false;
   document.querySelectorAll('input[name=cond]').forEach(x => x.checked = (c.cond || []).includes(x.value)); document.querySelectorAll('input[name=alg]').forEach(x => x.checked = (c.allergy || []).includes(x.value));
 }
 function toast(t) { const el = $('cltoast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
@@ -278,6 +296,7 @@ function pagesHTML(logo, av) {
   <div class="pinfo">${info.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
   ${condN.length ? `<p class="pline"><b>الحالة الصحية:</b> ${condN.join('، ')}</p>` : ''}${alg.length ? `<p class="pline"><b>حساسية (اتشالت من النظام):</b> ${alg.join('، ')}</p>` : ''}${c.dislike ? `<p class="pline"><b>أكلات مش بيحبها (اتشالت):</b> ${esc(c.dislike)}</p>` : ''}`,
   `<h2 class="psec">الاحتياج اليومي</h2>${summaryHTML()}`];
+  if (window.NFIB && !(c.age < 18) && (c.ibh || []).length >= 2) { const H = c.ibh, cmp = NFIB.compare(H[H.length - 2], H[H.length - 1], { sex: c.sex, goal: c.goal === 'keep' ? '' : c.goal }); if (cmp) { const parts = NFIB.reportParts(cmp); parts[0] = `<h2 class="psec">📈 تطورك من آخر InBody</h2>` + parts[0]; parts.forEach(x => S1.push(x)); } }
   if (adv.length) S1.push(`<h2 class="psec">تعليمات خاصة بحالتك</h2><ul class="padv">${adv.map(a => `<li><b>${esc(a[0])}:</b> ${esc(a[1]).replace(/&lt;(\/?)b&gt;/g, '<$1b>')}</li>`).join('')}</ul>`);
   if (c.notes) S1.push(`<h2 class="psec">ملاحظات الدكتور</h2><p class="xnote">${esc(c.notes).replace(/\n/g, '<br>')}</p>`);
   const sp = c.supps || [];

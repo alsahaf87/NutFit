@@ -103,6 +103,7 @@ function check(){
   return W;
 }
 keys.forEach(k=>$('i_'+k).addEventListener('input',()=>{AUTO.delete(k);warned=false;check()}));
+try{const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('i_date').value=t.toISOString().slice(0,10);$('i_date').max=$('i_date').value}catch(_){}
 
 /* ---------- 2. form ---------- */
 function fill(){keys.forEach(k=>{$('i_'+k).value=F[k]||''});setSeg('ibsex',F.sex)}
@@ -243,6 +244,7 @@ $('ibform').addEventListener('submit',e=>{e.preventDefault();
   if(F.pbf&&(+F.pbf<3||+F.pbf>70)){$('iberr').textContent='نسبة الدهون لازم تكون بين ٣ و٧٠٪. راجعها.';$('iberr').hidden=false;return}
   $('iberr').hidden=true;
   try{localStorage.setItem('nut-calc',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('nut-calc')||'{}'),{sex:F.sex,age:a,h,w})))}catch(_){}
+  try{if($('i_save').checked&&window.NFIBH&&(+F.smm||+F.pbf||+F.bfm)){const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());const d=$('i_date').value||t.toISOString().slice(0,10);const m={d,w};['smm','bfm','pbf','vfl','bmr'].forEach(k=>{if(+F[k]>0)m[k]=+F[k]});window.NFIBH.add(m)}}catch(_){}
   const cond=$('i_cond').value;
   if(cond!=='none'||a<18){$('ibplan').hidden=false;$('ibplanbody').innerHTML=refer(cond,a);show('ibplan');return}
   build();

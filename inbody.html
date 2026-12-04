@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=d308ba4f">
+<link rel="stylesheet" href="assets/site.css?v=a8e72076">
 </head>
 <body>
 
@@ -114,10 +114,34 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
     <label class="full">نشاطك<select id="i_act"><option value="1.2">قليل الحركة (مكتب)</option><option value="1.375" selected>تمرين ١–٣ أيام</option><option value="1.55">تمرين ٣–٥ أيام</option><option value="1.725">تمرين ٦–٧ أيام</option></select></label>
     <label class="full">عندك أي حالة من دول؟<select id="i_cond"><option value="none">لا، مفيش</option><option value="preg">حامل أو مرضعة</option><option value="insulin">سكر وباخد إنسولين أو أدوية سكر</option><option value="kidney">مشكلة في الكلى</option><option value="other">حالة صحية تانية أو أدوية مزمنة</option></select></label>
     <p class="note full" id="iberr" hidden></p>
+    <label class="full ibsave"><input type="checkbox" id="i_save" checked> احفظ القياس ده في «سجل InBody» عشان أقارنه بعدين <input id="i_date" type="date" aria-label="تاريخ الورقة"></label>
     <div class="ibpv full" id="ibpv" aria-live="polite"></div>
     <button class="btn full" type="submit">اعمل نظامي</button>
   </form>
   <div id="ibplan" hidden><div id="ibplanbody"></div></div>
+</div></section>
+<section class="band ibhist" id="ibh"><div class="wrap">
+  <h2>📈 سجل InBody وقارن تطورك <small id="ibhn"></small></h2>
+  <p class="lead">احفظ كل ورقة InBody بتعملها، والموقع يقارن القديم بالجديد ويقولك إيه اللي اتحسن وإيه اللي محتاج تعديل في الأكل والتمرين.</p>
+  <div id="ibhempty" class="ibhempty"><p>لسه مفيش قياسات محفوظة. أول ما تعمل نظامك من InBody، القياس بيتحفظ هنا تلقائيًا. وتقدر تضيف ورقة قديمة كمان.</p></div>
+  <div class="ibhact"><button type="button" class="btn" id="ibhaddb">＋ أضف قياس InBody (جديد أو قديم)</button></div>
+  <form id="ibhf" class="ibform ibhf" hidden novalidate>
+    <div class="full clib"><label class="btn ghost"><input id="ibhimg" type="file" accept="image/*" hidden>📷 اقرا الأرقام من صورة الورقة</label><small id="ibhmsg" class="note"></small></div>
+    <label>تاريخ القياس<input id="h_d" type="date" required></label>
+    <label>الوزن (كجم)<input id="h_w" inputmode="decimal" required></label>
+    <label>كتلة العضلات SMM (كجم)<input id="h_smm" inputmode="decimal"></label>
+    <label>كتلة الدهون BFM (كجم)<input id="h_bfm" inputmode="decimal"></label>
+    <label>نسبة الدهون PBF (٪)<input id="h_pbf" inputmode="decimal"></label>
+    <label>دهون الأحشاء<input id="h_vfl" inputmode="decimal"></label>
+    <label>الحرق وقت الراحة BMR<input id="h_bmr" inputmode="numeric"></label>
+    <p class="full aderr" id="ibhferr"></p><button class="btn full" type="submit">💾 احفظ القياس</button></form>
+  <div id="ibhbody" hidden>
+    <div id="ibhone" class="note">ضيف قياس تاني (قديم أو جديد) عشان نقارن بينهم.</div>
+    <div id="ibhcmp"><div class="ibhsel"><label>قارن من<select id="ibha"></select></label><label>لـ<select id="ibhb"></select></label></div>
+      <div id="ibhrep"></div><div id="ibhchart"></div></div>
+    <details class="ibhlistw"><summary>كل القياسات المحفوظة</summary><div id="ibhlist"></div></details>
+  </div>
+  <p class="note">🔒 القياسات بتتحفظ على موبايلك بس. لو مسحت بيانات المتصفح هتتمسح.</p>
 </div></section>
 <footer><div class="wrap">
   <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
@@ -135,7 +159,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script src="assets/t.js?v=d7290cbc" defer></script>
 <script>window.RECIPES=[{"id": "foul-eggs", "n": "فول بالبيض والطماطم", "m": "فطار", "k": 380, "p": 24, "c": 38, "f": 14}, {"id": "oats-banana", "n": "شوفان باللبن والموز", "m": "فطار", "k": 420, "p": 18, "c": 62, "f": 11}, {"id": "greek-yogurt-bowl", "n": "زبادي يوناني بالفواكه والشيا", "m": "فطار", "k": 310, "p": 22, "c": 34, "f": 9}, {"id": "egg-white-wrap", "n": "راب بياض البيض بالخضار", "m": "فطار", "k": 330, "p": 27, "c": 32, "f": 9}, {"id": "shakshuka", "n": "شكشوكة خفيفة", "m": "فطار", "k": 300, "p": 17, "c": 22, "f": 16}, {"id": "grilled-chicken-rice", "n": "فراخ مشوية مع أرز بسمتي وسلطة", "m": "غدا", "k": 620, "p": 48, "c": 62, "f": 17}, {"id": "kofta-tray", "n": "صينية كفتة بالخضار", "m": "غدا", "k": 560, "p": 38, "c": 35, "f": 29}, {"id": "tilapia-potato", "n": "سمك بلطي مشوي مع بطاطس", "m": "غدا", "k": 480, "p": 42, "c": 45, "f": 12}, {"id": "lentil-soup", "n": "شوربة عدس بالخضار", "m": "غدا", "k": 290, "p": 16, "c": 46, "f": 5}, {"id": "molokhia-chicken", "n": "ملوخية بالفراخ وأرز", "m": "غدا", "k": 540, "p": 40, "c": 55, "f": 16}, {"id": "pasta-mince", "n": "مكرونة باللحمة المفرومة", "m": "غدا", "k": 590, "p": 36, "c": 68, "f": 18}, {"id": "chicken-kabsa", "n": "كبسة دجاج خفيفة", "m": "غدا", "k": 610, "p": 42, "c": 70, "f": 15}, {"id": "tuna-salad", "n": "سلطة تونة بالجبنة القريش", "m": "عشا", "k": 320, "p": 36, "c": 14, "f": 12}, {"id": "cottage-sandwich", "n": "ساندوتش جبنة قريش بالخيار", "m": "عشا", "k": 260, "p": 18, "c": 32, "f": 6}, {"id": "yogurt-cucumber", "n": "زبادي بالخيار مع خبز أسمر", "m": "عشا", "k": 230, "p": 13, "c": 28, "f": 7}, {"id": "omelette-veg", "n": "أومليت خضار بالجبنة", "m": "عشا", "k": 310, "p": 22, "c": 8, "f": 21}, {"id": "grilled-halloumi", "n": "سلطة جرجير بالفراخ الجريل", "m": "عشا", "k": 350, "p": 34, "c": 12, "f": 18}, {"id": "protein-shake", "n": "سموذي بروتين بالموز", "m": "سناك", "k": 260, "p": 27, "c": 30, "f": 4}, {"id": "dates-nuts", "n": "تمر بالمكسرات", "m": "سناك", "k": 180, "p": 4, "c": 26, "f": 8}, {"id": "apple-pb", "n": "تفاح بزبدة الفول السوداني", "m": "سناك", "k": 200, "p": 5, "c": 25, "f": 9}, {"id": "hummus-veg", "n": "حمص بالخضار", "m": "سناك", "k": 190, "p": 7, "c": 20, "f": 9}, {"id": "popcorn", "n": "فشار في البيت", "m": "سناك", "k": 130, "p": 4, "c": 24, "f": 3}, {"id": "rice-pudding-light", "n": "رز بلبن دايت", "m": "سناك", "k": 210, "p": 8, "c": 38, "f": 3}, {"id": "overnight-oats", "n": "شوفان الليلة (أوفرنايت)", "m": "فطار", "k": 390, "p": 22, "c": 52, "f": 10}, {"id": "egg-muffins", "n": "مافن البيض بالخضار", "m": "فطار", "k": 270, "p": 24, "c": 6, "f": 17}, {"id": "protein-pancake", "n": "بان كيك الشوفان بالبروتين", "m": "فطار", "k": 400, "p": 36, "c": 45, "f": 9}, {"id": "labneh-zaatar", "n": "لبنة بالزعتر وخيار وعيش أسمر", "m": "فطار", "k": 290, "p": 12, "c": 30, "f": 13}, {"id": "chia-pudding", "n": "بودنج الشيا بالمانجا", "m": "فطار", "k": 290, "p": 18, "c": 32, "f": 10}, {"id": "avocado-egg-toast", "n": "توست أفوكادو بالبيض", "m": "فطار", "k": 390, "p": 19, "c": 28, "f": 22}, {"id": "spinach-eggs", "n": "بيض بالسبانخ وعيش أسمر", "m": "فطار", "k": 300, "p": 24, "c": 16, "f": 15}, {"id": "cottage-scramble", "n": "بيض مخفوق بالجبنة القريش", "m": "فطار", "k": 280, "p": 26, "c": 15, "f": 13}, {"id": "salmon-quinoa", "n": "سالمون مشوي بالكينوا والسلطة", "m": "غدا", "k": 450, "p": 35, "c": 30, "f": 21}, {"id": "beef-stirfry", "n": "لحمة ستير فراي بالخضار والرز", "m": "غدا", "k": 520, "p": 45, "c": 52, "f": 15}, {"id": "chicken-shawarma-bowl", "n": "بول شاورما الفراخ", "m": "غدا", "k": 480, "p": 51, "c": 40, "f": 12}, {"id": "stuffed-peppers", "n": "فلفل محشي باللحمة والرز", "m": "غدا", "k": 400, "p": 30, "c": 44, "f": 11}, {"id": "shrimp-rice", "n": "صيادية جمبري بالرز البني", "m": "غدا", "k": 410, "p": 44, "c": 38, "f": 9}, {"id": "grain-bowl-chicken", "n": "بول الفريك بالفراخ والخضار", "m": "غدا", "k": 470, "p": 47, "c": 40, "f": 13}, {"id": "beef-veg-tray", "n": "صينية لحمة بالخضار في الفرن", "m": "غدا", "k": 470, "p": 43, "c": 36, "f": 17}, {"id": "chicken-caesar", "n": "سلطة سيزر لايت بالفراخ", "m": "عشا", "k": 360, "p": 43, "c": 14, "f": 14}, {"id": "lentil-salad", "n": "سلطة العدس بالفيتا والنعناع", "m": "عشا", "k": 340, "p": 19, "c": 34, "f": 14}, {"id": "chicken-soup", "n": "شوربة فراخ بالخضار", "m": "عشا", "k": 330, "p": 40, "c": 28, "f": 6}, {"id": "shrimp-veg", "n": "جمبري بالخضار", "m": "عشا", "k": 290, "p": 41, "c": 14, "f": 8}, {"id": "protein-bowl", "n": "بول البروتين: بيض وحلوم وخضار", "m": "عشا", "k": 380, "p": 26, "c": 20, "f": 22}, {"id": "greek-chicken-salad", "n": "سلطة يوناني بالفراخ", "m": "عشا", "k": 400, "p": 44, "c": 12, "f": 20}, {"id": "zucchini-noodles", "n": "مكرونة كوسة بالفراخ", "m": "عشا", "k": 340, "p": 45, "c": 16, "f": 11}, {"id": "protein-balls", "n": "كرات الشوفان والتمر بالبروتين (٢ كورة)", "m": "سناك", "k": 200, "p": 11, "c": 28, "f": 5}, {"id": "yogurt-berries", "n": "زبادي يوناني بالتوت", "m": "سناك", "k": 170, "p": 17, "c": 22, "f": 1}, {"id": "boiled-eggs", "n": "بيضتين مسلوقين وخيار", "m": "سناك", "k": 155, "p": 13, "c": 3, "f": 10}, {"id": "green-smoothie", "n": "سموذي أخضر بالبروتين", "m": "سناك", "k": 210, "p": 26, "c": 20, "f": 3}, {"id": "roasted-chickpeas", "n": "حمص محمص بالبهارات", "m": "سناك", "k": 240, "p": 10, "c": 32, "f": 8}]</script>
 <script src="assets/ocr/tesseract.min.js?v=762c4256" defer></script>
-<script src="assets/inbody.js?v=4a56bc2d" defer></script>
+<script src="assets/inbody.js?v=0ec28f34" defer></script>
+<script src="assets/ibcompare.js?v=8ea25e0f" defer></script>
+<script src="assets/ibhist.js?v=a27f0071" defer></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
