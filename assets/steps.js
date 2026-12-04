@@ -135,7 +135,7 @@ const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';con
 function fmtT(t){let[h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return A(h)+':'+A(m).padStart(2,'٠')+(pm?' م':' ص')}
 async function getSub(){if(!PS.ok)return null;const r=await navigator.serviceWorker.getRegistration('/');return r?r.pushManager.getSubscription():null}
 async function saveSub(sub){const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),t:$('rT').value||'18:00',tzo:new Date().getTimezoneOffset(),goal:S.p.g||7000})});if(!r.ok)throw new Error('save '+r.status)}
-async function pushUI(){const sub=await getSub().catch(()=>null),on=!!sub&&Notification.permission==='granted';
+async function pushUI(){const sub=await getSub().catch(()=>null);let on=!!sub&&Notification.permission==='granted';if(on&&sub){try{const r=await fetch('/api/push',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});if(r.ok){const j=await r.json();if(j.prefs&&j.prefs.walk===false)on=false}}catch(e){}}
   $('rPushBtn').hidden=on;$('rPushOk').hidden=!on;$('rPushT').textContent=fmtT($('rT').value||'18:00');
   $('rIos').hidden=!(PS.ios&&!PS.pwa);if(PS.ios&&!PS.pwa)$('rPushBtn').hidden=true;
   if(!PS.ok&&!(PS.ios&&!PS.pwa)){$('rPushBtn').hidden=true;pmsg('متصفحك مش بيدعم الإشعارات. استخدم تذكير التقويم تحت.')}
@@ -148,7 +148,7 @@ $('rPushBtn').addEventListener('click',async()=>{const b=$('rPushBtn');b.disable
     await saveSub(sub);window.NFT&&NFT('push_on');pmsg('🎉 تمام! هيوصلك أول تذكير في ميعادك.');}
   catch(e){pmsg('حصلت مشكلة في التفعيل. جرّب تاني بعد شوية، أو استخدم تذكير التقويم تحت.')}
   finally{b.disabled=false;pushUI()}});
-$('rPushOff').addEventListener('click',async()=>{try{const sub=await getSub();if(sub){await fetch('/api/push',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}pmsg('اتوقفت الإشعارات.');pushUI()});
+$('rPushOff').addEventListener('click',async()=>{try{const sub=await getSub();if(sub){await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),walk:false,t:$('rT').value||'18:00',tzo:new Date().getTimezoneOffset()})})}}catch(e){}pmsg('اتوقف تذكير المشي. باقي تذكيراتك (المية والدوا) شغالة، وتقدر تتحكم فيها من «يومي».');pushUI()});
 $('rPushTest').addEventListener('click',async()=>{const sub=await getSub();if(!sub)return;pmsg('بنبعت…');try{const r=await fetch('/api/push/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});pmsg(r.ok?'✅ اتبعت! بص على إشعارات موبايلك.':'ماوصلش. جرّب توقف الإشعارات وتفعّلها تاني.')}catch(e){pmsg('ماوصلش. اتأكد إن النت شغال.')}});
 async function resaveIfOn(){const sub=await getSub().catch(()=>null);if(sub){try{await saveSub(sub);pmsg('✅ اتغيّر ميعاد التذكير.')}catch(e){}}pushUI()}
 $('rT').addEventListener('change',resaveIfOn);$('rQ').addEventListener('click',()=>setTimeout(resaveIfOn,0));$('pG').addEventListener('change',resaveIfOn);

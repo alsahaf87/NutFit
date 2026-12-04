@@ -8,7 +8,7 @@ async function _onRequestPost({ request, env }) {
   const r = await env.DB.prepare('SELECT sub, goal FROM push WHERE ep=?').bind(String(b.endpoint || '')).first();
   if (!r) return J({ error: 'unknown' }, 404);
   const v = await vapid(env.DB);
-  const st = await send(v, JSON.parse(r.sub), { title: '✅ الإشعارات شغالة!', body: 'هيوصلك تذكير المشي كل يوم في ميعادك. يلا نبدأ؟ 🚶', url: '/steps?go=1', tag: 'nf-test' }, 600);
+  const st = await send(v, JSON.parse(r.sub), { title: '✅ الإشعارات شغالة!', body: 'هيوصلك تذكيراتك من NutFit في مواعيدها 💚', url: '/today#rem', tag: 'nf-test' }, 600);
   return J({ status: st }, st >= 200 && st < 300 ? 200 : 502);
 }
 

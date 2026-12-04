@@ -37,7 +37,7 @@ $('tdWeightF').addEventListener('submit',e=>{e.preventDefault();const v=D.num($(
 /* water reminders (push) */
 const P=window.NFPUSH;
 async function remUI(){
-  const box=$('tdRem');if(!P){box.hidden=true;return}
+  const box=$('tdRem');if(!box)return;if(!P){box.hidden=true;return}
   if(P.needInstall){$('tdRemIos').hidden=false;$('tdRemOn').disabled=true;return}
   if(!P.ok){$('tdRemMsg').textContent='متصفحك مش بيدعم الإشعارات.';$('tdRemOn').disabled=true;return}
   const pr=await P.prefs();const w=pr&&pr.prefs&&pr.prefs.water;

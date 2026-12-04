@@ -1,6 +1,6 @@
 // /api/push/tick — called every ~15 min by a scheduler. Sends each subscriber's daily walk reminder once per local day,
 // within 3 hours after their chosen time. Idempotent, so calling it more often can't spam anyone.
-import { J, ensure, vapid, send, localNow, dailyMsg, parsePrefs, waterMsg } from './_lib.js';
+import { J, ensure, vapid, send, localNow, dailyMsg, parsePrefs, waterMsg, medMsg, foodMsg, weighMsg } from './_lib.js';
 const MAX = 40; // stay under the per-request subrequest limit
 
 async function _onRequest({ env }) {
@@ -33,6 +33,20 @@ async function _onRequest({ env }) {
       const res = await handle(r, waterMsg(Math.floor(n.min / 60)), () => env.DB.prepare('UPDATE push SET wlast=?, fails=0 WHERE ep=?').bind(nowMs, r.ep).run());
       if (res === 'ok') { sent++; wsent++; }
     }
+    // medicines: each chosen time once per local day, up to 2h late (scheduler may run late)
+    let changed = false;
+    if (P.meds && P.meds.on && Array.isArray(P.meds.times)) {
+      if (!P.ms || P.ms.d !== n.day) P.ms = { d: n.day, s: [] };
+      for (const t of P.meds.times) { if (sent + gone >= MAX) break;
+        if (n.min >= t && n.min - t <= 120 && !P.ms.s.includes(t)) { due++; const res = await handle(r, medMsg(t), async () => {}); if (res === 'gone') break; P.ms.s.push(t); changed = true; if (res === 'ok') sent++; } }
+    }
+    // daily food-log reminder
+    if (P.food && P.food.on && P.fd !== n.day && n.min >= P.food.hm && n.min - P.food.hm <= 180 && sent + gone < MAX) {
+      due++; const res = await handle(r, foodMsg(n.day), async () => {}); if (res !== 'gone') { P.fd = n.day; changed = true; if (res === 'ok') sent++; } }
+    // weekly weigh-in
+    if (P.weigh && P.weigh.on && n.dow === P.weigh.dow && P.wd !== n.day && n.min >= P.weigh.hm && n.min - P.weigh.hm <= 240 && sent + gone < MAX) {
+      due++; const res = await handle(r, weighMsg(), async () => {}); if (res !== 'gone') { P.wd = n.day; changed = true; if (res === 'ok') sent++; } }
+    if (changed) await env.DB.prepare('UPDATE push SET prefs=? WHERE ep=?').bind(JSON.stringify(P), r.ep).run();
   }
   return J({ subs: results.length, due, sent, wsent, gone });
 }

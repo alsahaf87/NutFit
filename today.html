@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=7db96d85">
+<link rel="stylesheet" href="assets/site.css?v=aaa839a6">
 </head>
 <body>
 
@@ -72,13 +72,24 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="tdc"><h2>🍽️ أكلك النهارده</h2><p class="tdleft" id="tdLeft"></p><div class="tdms" id="tdMeals"></div><a class="btn full" href="diary.html">📒 افتح يوميات الأكل</a><a class="tdsub" href="plate.html">📸 أو صوّر طبقك وضيفه</a></div>
 <div class="tdc tdwater" id="water"><h2>💧 المية</h2><div class="tdwv"><b id="tdW">٠</b> / <span id="tdWt">٠</span> مل</div><div class="dmb big"><i id="tdWbar"></i></div><div class="tdcups" id="tdCups" aria-hidden="true"></div>
 <div class="tdwb"><button type="button" class="btn" data-wml="250">+ كوباية ٢٥٠ مل</button><button type="button" class="btn ghost" data-wml="500">+ ٥٠٠ مل</button><button type="button" class="btn ghost sm" data-wml="-250" aria-label="شيل ٢٥٠ مل">−</button></div>
-<div class="tdrem" id="tdRem"><label class="sw"><input type="checkbox" id="tdRemOn"><span></span> 🔔 فكّرني أشرب مية</label>
-<div class="tdremo" id="tdRemOpts" hidden><label>من<select id="tdRemFrom"><option value="5">٥ ص</option><option value="6">٦ ص</option><option value="7">٧ ص</option><option value="8">٨ ص</option><option value="9" selected>٩ ص</option><option value="10">١٠ ص</option><option value="11">١١ ص</option><option value="12">١٢ م</option><option value="13">١ م</option><option value="14">٢ م</option><option value="15">٣ م</option><option value="16">٤ م</option><option value="17">٥ م</option><option value="18">٦ م</option><option value="19">٧ م</option><option value="20">٨ م</option><option value="21">٩ م</option><option value="22">١٠ م</option></select></label><label>لحد<select id="tdRemTo"><option value="8">٨ ص</option><option value="9">٩ ص</option><option value="10">١٠ ص</option><option value="11">١١ ص</option><option value="12">١٢ م</option><option value="13">١ م</option><option value="14">٢ م</option><option value="15">٣ م</option><option value="16">٤ م</option><option value="17">٥ م</option><option value="18">٦ م</option><option value="19">٧ م</option><option value="20">٨ م</option><option value="21">٩ م</option><option value="22" selected>١٠ م</option><option value="23">١١ م</option><option value="24">١٢ م</option></select></label><label>كل<select id="tdRemEvery"><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120" selected>ساعتين</option><option value="180">٣ ساعات</option></select></label></div>
-<p class="tdremi" id="tdRemIos" hidden>📱 على الآيفون: ضيف الموقع للشاشة الرئيسية الأول (زرار المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»)، وافتحه من الأيقونة وفعّل التذكير.</p>
-<p class="strpm" id="tdRemMsg" role="status" aria-live="polite"></p></div>
+<a class="tdremlink" href="#rem">🔔 فكّرني أشرب مية (وتذكيرات الدوا والمشي) ←</a>
 <p class="note">هدفك محسوب ٣٥ مل لكل كيلو من وزنك. لو بتتمرن أو الجو حر زوّد كوبايتين ٣. لو عندك مشكلة في الكلى أو القلب اسأل دكتورك عن الكمية المناسبة.</p></div>
 <div class="tdc"><h2>💪 تمرينك</h2><p class="tdleft" id="tdWo"></p><div class="tdwk"><a href="lift.html"><span>🏋️</span><b>سجل الحديد</b><small>الموقع يقولك تزوّد الوزن إمتى</small></a><a href="reps.html"><span>📷</span><b>عدّاد العدات</b><small>الكاميرا تعدّ وتصحّح حركتك</small></a><a href="hiit.html"><span>🔥</span><b>HIIT</b><small>تايمر جاهز ١٠–٢٥ دقيقة</small></a><a href="steps.html"><span>👟</span><b>المشي</b><small>عدّاد الخطوات</small></a><a href="labs.html"><span>🩸</span><b>تحاليلك</b><small>صوّرها وافهمها</small></a></div></div>
 <div class="tdc"><h2>⚖️ وزنك</h2><form class="tdwf" id="tdWeightF"><input id="tdWeight" inputmode="decimal" placeholder="وزنك النهارده (كجم)" aria-label="وزنك بالكيلو"><button class="btn" type="submit">سجّل</button></form><p class="tdleft" id="tdWeightLast"></p><div class="tdsp" id="tdWsp"></div><p class="strpm" id="tdWeightMsg" role="status"></p><p class="note">اوزن نفسك الصبح بعد الحمام وقبل الأكل، عشان الأرقام تبقى قابلة للمقارنة.</p></div>
+<div class="tdc rem" id="rem"><h2>🔔 تذكيراتي</h2>
+<p class="note">فعّل التذكيرات اللي تحتاجها، وهتوصلك على موبايلك حتى لو الموقع مقفول.</p>
+<p class="remios" id="remIos" hidden>📱 <b>على الآيفون:</b> التذكيرات بتشتغل بس لما الموقع يكون على الشاشة الرئيسية. اضغط زرار المشاركة <b>⬆️</b> تحت ← «<b>إضافة إلى الشاشة الرئيسية</b>»، وبعدين افتح الموقع من الأيقونة وفعّل التذكيرات من هنا.</p>
+<p class="remst" id="remSt" role="status" aria-live="polite"></p>
+<div class="remrow"><label class="sw"><input type="checkbox" id="rW"><span></span> 💧 <b>اشرب مية</b></label><div class="remo">من <select id="rWf"><option value="5">٥ ص</option><option value="6">٦ ص</option><option value="7">٧ ص</option><option value="8">٨ ص</option><option value="9" selected>٩ ص</option><option value="10">١٠ ص</option><option value="11">١١ ص</option><option value="12">١٢ الضهر</option><option value="13">١ م</option><option value="14">٢ م</option><option value="15">٣ م</option><option value="16">٤ م</option><option value="17">٥ م</option><option value="18">٦ م</option><option value="19">٧ م</option><option value="20">٨ م</option><option value="21">٩ م</option><option value="22">١٠ م</option></select> لـ <select id="rWt"><option value="6">٦ ص</option><option value="7">٧ ص</option><option value="8">٨ ص</option><option value="9">٩ ص</option><option value="10">١٠ ص</option><option value="11">١١ ص</option><option value="12">١٢ الضهر</option><option value="13">١ م</option><option value="14">٢ م</option><option value="15">٣ م</option><option value="16">٤ م</option><option value="17">٥ م</option><option value="18">٦ م</option><option value="19">٧ م</option><option value="20">٨ م</option><option value="21">٩ م</option><option value="22" selected>١٠ م</option><option value="23">١١ م</option><option value="24">نص الليل</option></select> كل <select id="rWe"><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120" selected>ساعتين</option><option value="180">٣ ساعات</option></select></div></div>
+<div class="remrow"><label class="sw"><input type="checkbox" id="rK"><span></span> 🚶 <b>امشي</b> (مرة في اليوم)</label><div class="remo">الساعة <input type="time" id="rKt" value="18:00" step="60"></div></div>
+<div class="remrow"><label class="sw"><input type="checkbox" id="rF"><span></span> 🍽️ <b>سجّل أكلك</b> (مرة في اليوم)</label><div class="remo">الساعة <input type="time" id="rFt" value="21:00" step="60"></div></div>
+<div class="remrow"><label class="sw"><input type="checkbox" id="rG"><span></span> ⚖️ <b>اتوزن</b> (مرة في الأسبوع)</label><div class="remo">يوم <select id="rGd"><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاتنين</option><option value="2">التلات</option><option value="3">الأربع</option><option value="4">الخميس</option><option value="5" selected>الجمعة</option></select> الساعة <input type="time" id="rGt" value="09:00" step="60"></div></div>
+<div class="remrow remmeds"><label class="sw"><input type="checkbox" id="rM"><span></span> 💊 <b>مواعيد أدويتي</b></label>
+ <div id="rMdue" class="remdue" hidden></div><div id="rMl" class="reml"></div>
+ <form id="rMf" class="remadd"><input id="rMn" maxlength="40" placeholder="اسم الدوا (مثلًا: فيتامين د)" aria-label="اسم الدوا"><input type="time" id="rMt" value="09:00" step="60" aria-label="الميعاد"><button class="btn ghost" type="submit">＋ أضف</button></form>
+ <p class="note">اسم الدوا بيتحفظ على موبايلك بس. الإشعار بيوصل فيه الميعاد بس من غير اسم الدوا، عشان خصوصيتك.</p></div>
+<div class="remact"><button type="button" class="btn" id="rTest">📨 جرّب إشعار</button><button type="button" class="btn ghost" id="rOff">⏸️ وقّف كل التذكيرات</button></div>
+</div>
 </div></section>
 <footer><div class="wrap">
   <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
@@ -94,7 +105,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script src="assets/assistant.js?v=2296bf01" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
 <script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=7d27b01a" defer></script>
 <script src="assets/push.js?v=000ab9e1"></script>
-<script src="assets/today.js?v=a4eb59b5"></script>
+<script src="assets/today.js?v=07de5a35"></script>
 </body>
 </html>

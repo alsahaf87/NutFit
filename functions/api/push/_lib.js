@@ -88,3 +88,15 @@ export function dailyMsg(day, goal) {
   const [t, b] = MSGS[i];
   return { title: t, body: b.replace('{g}', g), url: '/steps?go=1', tag: 'nf-walk' };
 }
+
+// ---- extra reminders: medicines (times only — names stay on the user's phone), daily food log, weekly weigh-in ----
+const HM = v => { if (typeof v === 'string') { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(v); return m ? (+m[1]) * 60 + (+m[2]) : null; } return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1440 ? v : null; };
+export function cleanMeds(m) { if (!m || typeof m !== 'object') return null; const times = [...new Set((Array.isArray(m.times) ? m.times : []).map(HM).filter(x => x != null))].sort((a, b) => a - b).slice(0, 12); return { on: !!m.on && times.length > 0, times }; }
+export function cleanDaily(x, def) { if (!x || typeof x !== 'object') return null; const hm = HM(x.hm != null ? x.hm : x.t); return { on: !!x.on, hm: hm != null ? hm : def }; }
+export function cleanWeigh(x) { if (!x || typeof x !== 'object') return null; const hm = HM(x.hm != null ? x.hm : x.t), dow = Math.max(0, Math.min(6, parseInt(x.dow, 10))); return { on: !!x.on, dow: Number.isFinite(dow) ? dow : 5, hm: hm != null ? hm : 540 }; }
+const hhmm = m => { const h = Math.floor(m / 60), mm = m % 60, p = h < 12 ? 'ص' : 'م', h12 = h % 12 || 12; return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${p}`.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); };
+export function medMsg(t) { return { title: '💊 ميعاد الدوا', body: `ميعاد دواك (${hhmm(t)}). افتح عشان تشوف اسمه وتسجّل إنك خدته.`, url: '/today?med=' + t + '#rem', tag: 'nf-med-' + t }; }
+const FMSG = [['🍽️ سجّلت أكلك النهارده؟', 'دقيقة واحدة تسجّل فيها وجباتك، وتعرف فاضل لك كام سعر وبروتين.'], ['📒 يومياتك مستنياك', 'سجّل أكلك ومياهك النهارده، الالتزام بيبان في الأرقام 💚'], ['✍️ قبل ما اليوم يخلص', 'سجّل آخر وجبة وشوف ملخص يومك في NutFit.']];
+export function foodMsg(day) { const [t, b] = FMSG[Math.floor(Date.parse(day) / 864e5) % FMSG.length]; return { title: t, body: b, url: '/diary', tag: 'nf-food' }; }
+export function weighMsg() { return { title: '⚖️ ميعاد الوزن الأسبوعي', body: 'اتوزن الصبح على الريق بعد الحمام، وسجّل الرقم في يومك عشان نتابع تطورك.', url: '/today#weight', tag: 'nf-weigh' }; }
+export { HM };
