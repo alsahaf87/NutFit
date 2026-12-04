@@ -241,7 +241,7 @@ function toast(t) { const el = $('cltoast'); el.textContent = t; el.hidden = fal
 function load(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 function imgData(src, round) { return new Promise(res => { const im = new Image(); im.onload = () => { const s = Math.min(im.width, im.height), cv = document.createElement('canvas'), z = round ? 240 : Math.min(900, im.width); cv.width = z; cv.height = round ? z : Math.round(im.height * z / im.width); const x = cv.getContext('2d'); if (round) { x.beginPath(); x.arc(z / 2, z / 2, z / 2, 0, Math.PI * 2); x.clip(); x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2 * 0.4, s, s, 0, 0, z, z); } else x.drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/png')); }; im.onerror = () => res(''); im.src = src; }); }
 function head(logo, av) {
-  return `<header class="ph"><div class="phdr"><img src="${av}" class="phav" alt=""><div><b>${DR.name}</b><small>${DR.title}</small><small>${DR.board}</small></div></div><img src="${logo}" class="phlogo" alt=""></header>`;
+  return `<header class="xph"><div class="phdr"><img src="${av}" class="phav" alt=""><div><b>${DR.name}</b><small>${DR.title}</small><small>${DR.board}</small></div></div><img src="${logo}" class="phlogo" alt=""></header>`;
 }
 function foot(i, n) { return `<footer class="pf"><span>${DR.site}</span><span>صفحة ${AR(i)} من ${AR(n)}</span></footer>`; }
 
@@ -273,39 +273,58 @@ function pagesHTML(logo, av) {
   if (c.preg) info.push(['الحالة', c.preg === 'lact' ? 'رضاعة' : 'حمل - الثلث ' + { t1: 'الأول', t2: 'التاني', t3: 'التالت' }[c.preg]]);
   const condN = (c.cond || []).map(k => (CONDS.find(x => x[0] === k) || [])[1]).filter(Boolean), alg = (c.allergy || []).map(k => C.ALG[k]);
   const adv = (c.cond || []).map(k => C.COND[k]).filter(Boolean);
-  // page 1: client + targets + condition advice + doctor notes
-  let p1 = `<h1 class="ptitle">النظام الغذائي لمدة أسبوعين</h1><p class="psub">من ${AR(dateOf(0).toLocaleDateString('en-GB'))} لحد ${AR(dateOf(13).toLocaleDateString('en-GB'))}</p>
+  // Sections start on a new page; blocks flow onto extra pages when a page is full (font never shrinks).
+  const S1 = [`<h1 class="ptitle">النظام الغذائي لمدة أسبوعين</h1><p class="psub">من ${AR(dateOf(0).toLocaleDateString('en-GB'))} لحد ${AR(dateOf(13).toLocaleDateString('en-GB'))}</p>
   <div class="pinfo">${info.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
-  ${condN.length ? `<p class="pline"><b>الحالة الصحية:</b> ${condN.join('، ')}</p>` : ''}${alg.length ? `<p class="pline"><b>حساسية (اتشالت من النظام):</b> ${alg.join('، ')}</p>` : ''}${c.dislike ? `<p class="pline"><b>أكلات مش بيحبها (اتشالت):</b> ${esc(c.dislike)}</p>` : ''}
-  <h2 class="psec">الاحتياج اليومي</h2>${summaryHTML()}`;
-  if (adv.length) p1 += `<h2 class="psec">تعليمات خاصة بحالتك</h2><ul class="padv">${adv.map(a => `<li><b>${esc(a[0])}:</b> ${esc(a[1]).replace(/&lt;(\/?)b&gt;/g, '<$1b>')}</li>`).join('')}</ul>`;
-  if (c.notes) p1 += `<h2 class="psec">ملاحظات الدكتور</h2><p class="pnote">${esc(c.notes).replace(/\n/g, '<br>')}</p>`;
-  // pages 2–3: one week per page, each day a compact row
-  const week = w => { const ds = dd.slice(w * 7, w * 7 + 7); return `<h2 class="psec pwk">الأسبوع ${w ? 'التاني' : 'الأول'} <small>· الكميات بالجرام بعد الطبخ</small></h2><div class="pweek">${ds.map((d, k) => { const i = w * 7 + k, dt = dateOf(i);
-    return `<div class="pdr"><div class="pdl"><b>اليوم ${AR(i + 1)}</b><small>${DAYN[dt.getDay()]} ${AR(dt.getDate())}/${AR(dt.getMonth() + 1)}</small><i>${fmt(d.tot[0])} سعر</i></div><div class="pdm m${d.meals.length}">${d.meals.map(m => `<div><h5>${C.SLOT[m.slot]}</h5><p>${m.items.map(itemC).join(' · ')}</p></div>`).join('')}</div></div>`; }).join('')}</div>`; };
+  ${condN.length ? `<p class="pline"><b>الحالة الصحية:</b> ${condN.join('، ')}</p>` : ''}${alg.length ? `<p class="pline"><b>حساسية (اتشالت من النظام):</b> ${alg.join('، ')}</p>` : ''}${c.dislike ? `<p class="pline"><b>أكلات مش بيحبها (اتشالت):</b> ${esc(c.dislike)}</p>` : ''}`,
+  `<h2 class="psec">الاحتياج اليومي</h2>${summaryHTML()}`];
+  if (adv.length) S1.push(`<h2 class="psec">تعليمات خاصة بحالتك</h2><ul class="padv">${adv.map(a => `<li><b>${esc(a[0])}:</b> ${esc(a[1]).replace(/&lt;(\/?)b&gt;/g, '<$1b>')}</li>`).join('')}</ul>`);
+  if (c.notes) S1.push(`<h2 class="psec">ملاحظات الدكتور</h2><p class="xnote">${esc(c.notes).replace(/\n/g, '<br>')}</p>`);
   const sp = c.supps || [];
-  if (sp.length) p1 += `<h2 class="psec"><img class="psico" src="${IC('pill')}" alt="">المكملات الغذائية اللي رشّحها الدكتور</h2><table class="psup"><tr><th>المكمل</th><th>الجرعة</th><th>الميعاد</th></tr>${sp.map(x => `<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.dose)}</td><td>${esc(x.time)}</td></tr>`).join('')}</table><p class="note">المكملات بتكمّل الأكل ومابتعوضوش. خدها بالجرعة دي بس، وبلّغ الدكتور لو بتاخد أدوية تانية.</p>`;
-  const p4 = `<h2 class="psec"><img class="psico" src="${IC('cart')}" alt="">قائمة المشتريات للأسبوعين <small class="pss">كميات تقريبية قبل الطبخ · ممكن تشتري نصها كل أسبوع</small></h2>${shopHTML('pshop')}
-  <h2 class="psec"><img class="psico" src="${IC('swap')}" alt="">بدائل بنفس الكمية تقريبًا <small class="pss">لو حاجة مش موجودة أو زهقت منها (إلا لو ممنوعة عليك)</small></h2><div class="psb">
+  if (sp.length) S1.push({ pre: `<h2 class="psec"><img class="psico" src="${IC('pill')}" alt="">المكملات الغذائية اللي رشّحها الدكتور</h2>`, head: '<div class="psr psh"><b>المكمل</b><b>الجرعة</b><b>الميعاد</b></div>', cont: '<div class="psr psh"><b>المكمل (تكملة)</b><b>الجرعة</b><b>الميعاد</b></div>', cls: 'psupg', items: sp.map(x => `<div class="psr"><b>${esc(x.n)}</b><span>${esc(x.dose)}</span><span>${esc(x.time)}</span></div>`) }, '<p class="note">المكملات بتكمّل الأكل ومابتعوضوش. خدها بالجرعة دي بس، وبلّغ الدكتور لو بتاخد أدوية تانية.</p>');
+  // days: one full-width card per day
+  const S2 = dd.map((d, i) => { const dt = dateOf(i), wk = i === 0 || i === 7 ? `<h2 class="psec pwk">الأسبوع ${i ? 'التاني' : 'الأول'} <small class="pss">الكميات بالجرام للأكل بعد الطبخ</small></h2>` : '';
+    const hd = c2 => `<h3><b>اليوم ${AR(i + 1)}</b> · ${DAYN[dt.getDay()]} ${AR(dt.getDate())}/${AR(dt.getMonth() + 1)}${c2 ? ' <small>(تكملة)</small>' : ''}<span>${fmt(d.tot[0])} سعر · بروتين ${fmt(d.tot[1])} جم</span></h3>`;
+    return { pre: wk, head: hd(false), cont: hd(true), cls: 'pdc', items: d.meals.map(m => `<div class="pml"><h5>${C.SLOT[m.slot]}</h5><p>${m.items.map(itemC).join(' <i class="dot">•</i> ')}</p></div>`) }; });
+  // end: shopping (one block per group), substitutions, tips, disclaimer
+  const groups = shopping();
+  const S3 = groups.map(([t, L], gi) => ({ pre: gi === 0 ? `<h2 class="psec"><img class="psico" src="${IC('cart')}" alt="">قائمة المشتريات للأسبوعين <small class="pss">كميات تقريبية قبل الطبخ · ممكن تشتري نصها كل أسبوع</small></h2>` : '', head: `<h5>${t}</h5>`, cont: `<h5>${t} <small>(تكملة)</small></h5>`, cls: 'pshg', wrap: 'ul', items: L.map(([n, q]) => `<li><span class="shbox"></span>${esc(n)}<b>${DEC(q)}</b></li>`) }));
+  S3.push(`<h2 class="psec"><img class="psico" src="${IC('swap')}" alt="">بدائل بنفس الكمية تقريبًا <small class="pss">لو حاجة مش موجودة أو زهقت منها (إلا لو ممنوعة عليك)</small></h2><div class="psb">
   <div><b>🍞 رغيف بلدي صغير</b>٦ معالق أرز · ٢ بطاطس متوسطة · ٣ شرايح توست · ٦ معالق شوفان</div>
   <div><b>🍗 صدر فراخ ١٠٠ جم</b>بلطي ١٢٠ جم · علبة تونة صغيرة · لحمة قليلة الدهن ٩٠ جم · ٣ بيضات</div>
   <div><b>🥛 علبة زبادي</b>كوباية لبن خالي الدسم · كوباية رايب · ٤ معالق جبنة قريش</div>
   <div><b>🍎 حصة فاكهة</b>تفاحة · برتقالة · موزة صغيرة · كوباية فراولة · ٢ يوسفي</div>
-  <div><b>🫒 معلقة زيت</b>١٠ حبات لوز · معلقة طحينة · ربع أفوكادو</div></div>
-  <h2 class="psec">نصايح هتفرق معاك</h2><div class="ptips">
+  <div><b>🫒 معلقة زيت</b>١٠ حبات لوز · معلقة طحينة · ربع أفوكادو</div></div>`);
+  S3.push(`<h2 class="psec">نصايح هتفرق معاك</h2><div class="ptips">
   ${tipCard('water', 'اشرب مية كفاية', tg.water ? `حوالي <b>${fmt(tg.water / 1000, 1)} لتر</b> في اليوم، موزعين على اليوم. قلل العصاير والمشروبات المحلاة.` : 'كمية المية حسب تعليمات الدكتور بالظبط (مهم لحالتك).')}
   ${tipCard('run', tg.child ? 'نشاط كل يوم' : 'اتحرك واتمرن', tg.child ? 'ساعة لعب ونشاط بدني في اليوم، وقلل الشاشات لأقل من ساعتين.' : 'امشي <b>٨–١٠ آلاف خطوة</b>، وتمارين مقاومة <b>٢–٣ مرات</b> في الأسبوع لو حالتك تسمح.')}
   ${tipCard('sleep', 'نام كويس', tg.child ? 'نوم كفاية حسب السن (٩–١٢ ساعة لسن المدرسة) ومواعيد ثابتة.' : 'من <b>٧ لـ ٩ ساعات</b> في الليلة. قلة النوم بتزود الجوع والرغبة في الحلويات.')}
   ${tipCard('scale', 'الكميات بعد الطبخ', 'كل الجرامات مكتوبة للأكل <b>بعد الطبخ</b>. ميزان مطبخ صغير بيفرق جدًا في الدقة.')}
   ${tipCard('pan', 'طريقة الطبخ', 'شوي أو سلق أو فرن أو تسبيك بمعلقة الزيت المكتوبة بس. <b>ممنوع القلي الغزير.</b>')}
-  ${tipCard('alert', 'لو حسيت بتعب', 'دوخة أو تعب شديد أو هبوط سكر؟ <b>كلّم الدكتور فورًا</b>.')}</div>
-  <div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ. المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · DGA 2020–2025.</div>`;
-  const P = [p1, week(0), week(1), p4];
-  return P.map((b, i) => `<div class="pg${i === 1 || i === 2 ? ' pgw' : ''}">${head(logo, av)}<main class="pb">${b}</main>${foot(i + 1, P.length)}</div>`);
+  ${tipCard('alert', 'لو حسيت بتعب', 'دوخة أو تعب شديد أو هبوط سكر؟ <b>كلّم الدكتور فورًا</b>.')}</div>`);
+  S3.push(`<div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ. المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · DGA 2020–2025.</div>`);
+  return [S1.concat(S2, S3)];
 }
-function fitPages(box) { // shrink each page's text until it fits A4 (never below 8.5px)
-  box.querySelectorAll('.pg').forEach(pg => { const mb = pg.querySelector('.pb'), avail = 1123 - mb.offsetTop - 44; let fs = pg.classList.contains('pgw') ? 17 : 14;
-    mb.style.fontSize = fs + 'px'; while (mb.scrollHeight > avail && fs > 8.5) { fs -= 0.25; mb.style.fontSize = fs + 'px'; } });
+function paginate(box, sections, logo, av) { // continuous flow; splittable blocks (days, shopping groups) continue on the next page with «(تكملة)»
+  const pages = []; let mb = null, avail = 0;
+  const newPage = () => { const pg = document.createElement('div'); pg.className = 'xpg' + (pages.length ? ' xpgw' : ''); pg.innerHTML = head(logo, av) + '<main class="xpb"></main><footer class="xpf"></footer>'; box.appendChild(pg); pages.push(pg); mb = pg.querySelector('.xpb'); avail = 1123 - mb.offsetTop - 46; };
+  const over = () => mb.scrollHeight > avail;
+  const put = html => { const w = document.createElement('div'); w.className = 'pbk'; w.innerHTML = html; mb.appendChild(w); return w; };
+  sections.forEach(sec => { newPage(); sec.forEach(b => {
+    if (typeof b === 'string') { const w = put(b); if (over() && mb.children.length > 1) { mb.removeChild(w); newPage(); mb.appendChild(w); } return; }
+    // splittable block: try whole; else fill row by row
+    const mk = (first) => { const w = put((first && b.pre ? b.pre : '') + `<div class="${b.cls}">${first ? b.head : b.cont}${b.wrap ? `<${b.wrap}></${b.wrap}>` : ''}</div>`); const box2 = w.querySelector('.' + b.cls), into = b.wrap ? box2.querySelector(b.wrap) : box2; return { w, into }; };
+    let cur = mk(true), first = true, placed = 0;
+    if (over() && mb.children.length > 1) { mb.removeChild(cur.w); newPage(); cur = mk(true); }
+    // if even the header (+1 row) won't fit at the bottom, move it
+    for (let k = 0; k < b.items.length; k++) {
+      const t = document.createElement('template'); t.innerHTML = b.items[k]; const el = t.content.firstElementChild; cur.into.appendChild(el);
+      if (over()) { cur.into.removeChild(el);
+        if (placed === 0 && first) { mb.removeChild(cur.w); newPage(); cur = mk(true); cur.into.appendChild(el); placed = 1; continue; }
+        newPage(); first = false; cur = mk(false); cur.into.appendChild(el); placed = 1; continue; }
+      placed++; } }); });
+  pages.forEach((pg, i) => { pg.querySelector('.xpf').innerHTML = `<span>${DR.site}</span><span>صفحة ${AR(i + 1)} من ${AR(pages.length)}</span>`; });
+  return pages.length;
 }
 let ready = null;
 const wait = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
@@ -317,10 +336,11 @@ async function makePDF() {
     if (document.fonts && document.fonts.ready) { try { await wait(document.fonts.ready, 4000); } catch (_) { } }
     const [logo, av] = await Promise.all([imgData('assets/brand/logo-h.webp'), imgData('assets/brand/dr-avatar.webp', true)]);
     await rasterIcons();
-    box = document.createElement('div'); box.className = 'pdfroot'; box.innerHTML = pagesHTML(logo, av).join(''); document.body.appendChild(box);
+    box = document.createElement('div'); box.className = 'pdfroot'; document.body.appendChild(box);
+    const secs = pagesHTML(logo, av); await new Promise(r => setTimeout(r, 0));
     await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-    fitPages(box);
-    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.pg');
+    paginate(box, secs, logo, av);
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.xpg');
     const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1.5));
     for (let i = 0; i < pages.length; i++) {
       $('clpmsg').textContent = `⏳ صفحة ${AR(i + 1)} من ${AR(pages.length)}…`; await new Promise(r => setTimeout(r, 30));
