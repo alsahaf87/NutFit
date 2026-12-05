@@ -36,12 +36,14 @@ async function start(){
   catch(e){$('rpMsg').textContent='محتاجين إذن الكاميرا. اسمح للموقع يستخدم الكاميرا وجرّب تاني.';return}
   const v=$('rpVid');v.srcObject=stream;await v.play().catch(()=>{});
   counter=R.Counter(type);goodReps=0;lastCue='';t0=performance.now();running=true;
-  $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpN').textContent='٠';$('rpTgt').textContent='من '+A(target);$('rpCue').textContent='اتحرك مكانك لحد ما جسمك كله يبان';$('rpCue').className='rpcue';
+  $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpN').textContent='يلا';$('rpN').classList.add('idle');$('rpTgt').textContent='من '+A(target);$('rpCue').textContent='اتحرك مكانك لحد ما جسمك كله يبان';$('rpCue').className='rpcue';
   document.body.style.overflow='hidden';try{await navigator.wakeLock.request('screen')}catch(e){}
   speak('جاهز؟ يلا نبدأ');loop();
 }
 const EDGES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
-function draw(l){const c=$('rpCv'),v=$('rpVid'),x=c.getContext('2d');c.width=v.videoWidth;c.height=v.videoHeight;x.clearRect(0,0,c.width,c.height);if(!l)return;
+function draw(l){const c=$('rpCv'),v=$('rpVid'),x=c.getContext('2d');if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight}
+  // paint the camera frame ourselves: on iPhone the <video> can turn black while MediaPipe reads it on the GPU
+  try{x.drawImage(v,0,0,c.width,c.height)}catch(e){x.clearRect(0,0,c.width,c.height)}if(!l)return;
   x.lineWidth=Math.max(3,c.width/160);x.strokeStyle='rgba(61,220,132,.9)';x.fillStyle='#fff';
   EDGES.forEach(([a,b])=>{if(l[a].visibility>.5&&l[b].visibility>.5){x.beginPath();x.moveTo(l[a].x*c.width,l[a].y*c.height);x.lineTo(l[b].x*c.width,l[b].y*c.height);x.stroke()}});
   [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i=>{if(l[i].visibility>.5){x.beginPath();x.arc(l[i].x*c.width,l[i].y*c.height,x.lineWidth*1.3,0,7);x.fill()}})}
@@ -51,7 +53,7 @@ function loop(){
     let res=null;try{res=lm.detectForVideo(v,ts)}catch(e){}
     const l=res&&res.landmarks&&res.landmarks[0];draw(l);
     if(l){const ev=counter.step(R.merge(l,res.worldLandmarks&&res.worldLandmarks[0]),ts);
-      if(ev.rep){$('rpN').textContent=A(ev.count);$('rpN').classList.remove('pop');void $('rpN').offsetWidth;$('rpN').classList.add('pop');
+      if(ev.rep){$('rpN').classList.remove('idle');$('rpN').textContent=A(ev.count);$('rpN').classList.remove('pop');void $('rpN').offsetWidth;$('rpN').classList.add('pop');
         if(ev.cues.length){$('rpCue').textContent='⚠️ '+ev.cues[0];$('rpCue').className='rpcue warn';beep(440,.18);speak(ev.cues[0])}
         else{goodReps++;$('rpCue').textContent='✅ عدة ممتازة';$('rpCue').className='rpcue good';beep(990,.1);speak(NUM[ev.count]||String(ev.count))}
         if(ev.count>=target){setTimeout(()=>finish(true),700)}}
@@ -71,7 +73,7 @@ function finish(auto){if(!running)return;const n=counter?counter.count:0,sec=Mat
   renderLog()}
 $('rpGo').addEventListener('click',start);
 $('rpStop').addEventListener('click',()=>finish(false));
-$('rpFlip').addEventListener('click',async()=>{cam=cam==='user'?'environment':'user';if(!running)return;stream&&stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cam,width:{ideal:640},height:{ideal:480}},audio:false});$('rpVid').srcObject=stream;$('rpLive').classList.toggle('mirror',cam==='user')}catch(e){}});
+$('rpFlip').addEventListener('click',async()=>{cam=cam==='user'?'environment':'user';if(!running)return;$('rpCue').textContent='⏳ بنبدّل الكاميرا…';$('rpCue').className='rpcue';cueAt=performance.now();stream&&stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cam,width:{ideal:640},height:{ideal:480}},audio:false});const v=$('rpVid');v.srcObject=stream;await v.play().catch(()=>{});$('rpLive').classList.toggle('mirror',cam==='user')}catch(e){$('rpCue').textContent='ماقدرناش نبدّل الكاميرا.';}});
 function renderLog(){const H=(()=>{try{return JSON.parse(localStorage.getItem('nf_reps_log')||'[]')}catch(e){return[]}})().slice(-6).reverse();
   $('rpLog').innerHTML=H.length?H.map(x=>`<li><b>${R.EXS[x.type]?R.EXS[x.type].n:x.type}</b> ${A(x.n)} عدة · أداء صح ${A(Math.round(x.good/x.n*100))}٪ <small>${new Date(x.t).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}</small></li>`).join(''):'<li class="dempty">لسه مفيش جلسات.</li>'}
 renderLog();

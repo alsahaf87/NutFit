@@ -1924,3 +1924,5 @@ html{overflow-x:clip}
 .nfremi{line-height:1.9;background:#f6faf7;border-radius:12px;padding:10px;margin:6px 0}.nfremok{width:100%}
 .rem .remo select,.rem .remo input[type=time],.rem .remadd input[type=time]{width:auto!important;min-width:0;display:inline-block;margin:0;height:auto;padding:6px 8px;font-size:15px}
 .rem .remadd .btn{padding:8px 14px}.rem .remrow .sw b{font-weight:800}
+.rpn.idle,#rpN.idle{font-size:44px!important}
+.ibcmplink{display:block;margin:12px 0 4px;background:#fff;border:1.5px solid #bfe2cb;border-radius:14px;padding:10px 14px;color:#1d4d2f;font-size:15.5px;text-decoration:none;box-shadow:0 2px 8px rgba(20,60,35,.06)}.ibcmplink b{color:#1d7a3e}
