@@ -32,6 +32,7 @@ $('tch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('tmore').addEventListener('click',()=>{tall=true;tshow()});tshow();
 /* ---- exercise dialog ---- */
 const d=$('xd');
+function camKey(k){const R=window.NFREP;if(!R)return null;const hit=Object.entries(R.EXS).find(([key,x])=>x.img===k);return hit?hit[0]:null}
 function open(k){const e=E[k];if(!e)return;
   const yt=e.yt?'https://www.youtube.com/watch?v='+e.yt:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise proper form');
   const TG={sci:'🔬 مدعوم بالدراسات',viral:'🔥 ترند على الريلز',new:'✨ جديد وغريب',hyrox:'🏁 ترند Hyrox',home:'⚡ سريع وفي أي مكان'};
@@ -42,6 +43,7 @@ function open(k){const e=E[k];if(!e)return;
   <div class="pchips"><span>💪 ${M[e.m]}</span>${[...e.p].map(c=>`<span>${PL[c]}</span>`).join('')}</div>
   <h3>طريقة الأداء</h3><ol class="cues">${e.c.map(c=>`<li>${c}</li>`).join('')}</ol>
   <div class="mist"><b>⚠️ الغلط الشائع:</b> ${e.x}</div>
+  ${camKey(k)?`<a class="btn xcam" href="reps.html?ex=${camKey(k)}">📷 جرّبها بعدّاد الكاميرا: يعدّ ويراجع أداءك ←</a>`:''}
   <a class="btn ghost yt" href="${yt}" target="_blank" rel="noopener">${e.yt?'▶ شوف فيديو الحركة على يوتيوب':'▶ شوف فيديوهات للحركة على يوتيوب'}</a>`;
   try{d.showModal()}catch(_){d.setAttribute('open','')}
 }

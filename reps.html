@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عدّاد العدات بالكاميرا: الذكاء الاصطناعي يعدّ ويصحّح حركتك | NutFit</title>
-<meta name="description" content="حط موبايلك قدامك واعمل سكوات أو ضغط أو بايسبس أو لانجز، والكاميرا تعدّ عداتك وتنبّهك على الأداء، والفيديو مش بيخرج من موبايلك.">
+<meta name="description" content="مكتبة ٥٠ تمرين (صدر، ضهر، كتف، دراع، رجل، مؤخرة، بطن، كارديو): الكاميرا تعدّ عداتك وتراجع أداءك وتديك تقرير، والفيديو مش بيخرج من موبايلك.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -18,14 +18,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
 <meta property="og:title" content="عدّاد العدات بالكاميرا: الذكاء الاصطناعي يعدّ ويصحّح حركتك | NutFit">
-<meta property="og:description" content="حط موبايلك قدامك واعمل سكوات أو ضغط أو بايسبس أو لانجز، والكاميرا تعدّ عداتك وتنبّهك على الأداء، والفيديو مش بيخرج من موبايلك.">
+<meta property="og:description" content="مكتبة ٥٠ تمرين (صدر، ضهر، كتف، دراع، رجل، مؤخرة، بطن، كارديو): الكاميرا تعدّ عداتك وتراجع أداءك وتديك تقرير، والفيديو مش بيخرج من موبايلك.">
 <meta property="og:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=012a9b0e">
+<link rel="stylesheet" href="assets/site.css?v=1bedbe1d">
 </head>
 <body>
 
@@ -69,16 +69,20 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div></header>
 <section class="band"><div class="wrap narrow">
 <div id="rpSetup">
-<h2>١. اختار التمرين</h2><div class="rpex" id="rpEx"><button type="button" data-v="squat"><span class="ani"><img src="assets/ex/bwsquat-0.webp" alt=""><img src="assets/ex/bwsquat-1.webp" alt=""></span><b>🏋️ سكوات</b></button><button type="button" data-v="pushup"><span class="ani"><img src="assets/ex/pushup-0.webp" alt=""><img src="assets/ex/pushup-1.webp" alt=""></span><b>💪 ضغط</b></button><button type="button" data-v="curl"><span class="ani"><img src="assets/ex/curl-0.webp" alt=""><img src="assets/ex/curl-1.webp" alt=""></span><b>🦾 بايسبس</b></button><button type="button" data-v="lunge"><span class="ani"><img src="assets/ex/revlunge-0.webp" alt=""><img src="assets/ex/revlunge-1.webp" alt=""></span><b>🦵 لانجز</b></button></div>
+<h2>١. اختار التمرين</h2>
+<div class="rpgrp" id="rpG" role="tablist" aria-label="العضلة"></div>
+<input class="rpq" id="rpQ" type="search" placeholder="🔎 دوّر على تمرين… (بنش، سكوات، بايسبس)" aria-label="دوّر على تمرين">
+<div class="rpex rplib" id="rpEx"></div>
+<div class="rpinfo" id="rpInfo"></div>
 <h2>٢. هدفك كام عدة؟</h2><div class="seg rpt" id="rpT"><button type="button" data-v="5">٥</button><button type="button" data-v="10">١٠</button><button type="button" data-v="15">١٥</button><button type="button" data-v="20">٢٠</button></div>
-<div class="rptip">📱 <span id="rpTip"></span> النور يبقى كويس، واللبس مش واسع قوي.</div>
+<div class="rptip">📱 <span id="rpTip"></span> النور يبقى كويس، واللبس مش واسع قوي، والموبايل ثابت (على حامل أو مسنود).</div>
 <label class="dmchk"><input type="checkbox" id="rpVoice" checked> 🔊 عدّ بصوت عالي</label>
 <button type="button" class="btn full rpgo" id="rpGo">📷 ابدأ</button>
 <p class="strpm" id="rpMsg" role="status" aria-live="polite"></p>
 <div class="rpload" id="rpLoad" hidden><i></i> بنجهّز الذكاء الاصطناعي على موبايلك… (أول مرة بس بتاخد ثواني)</div>
 <div class="rpres" id="rpRes" hidden></div>
 <h2>آخر جلساتك</h2><ul class="rplog" id="rpLog"></ul>
-<div class="isci"><span>🔬 بيشتغل إزاي؟</span><p>بنستخدم نموذج MediaPipe Pose من Google. بيحدد ٣٣ نقطة على جسمك، ويحسب زوايا الركبة والكوع والوسط في كل لحظة. بنعدّ العدة لما الزاوية تنزل تحت حد معيّن وترجع تاني، وبعدها نراجع العمق ووضع الضهر والكوع ونقولك ملاحظة. الكاميرا مش زي المدرب، فخد الملاحظات كإرشاد بس، ولو عندك ألم وقّف التمرين.</p></div>
+<div class="isci"><span>🔬 بيشتغل إزاي؟</span><p>بنستخدم نموذج MediaPipe Pose من Google. بيحدد ٣٣ نقطة على جسمك في ٣ أبعاد، ويحسب زاوية المفصل اللي شغّال في التمرين (الكوع أو الركبة أو الوسط أو الكتف) في كل لحظة. بنعدّ العدة لما المفصل يكمّل الحركة كاملة ويرجع، وبعدها نراجع مدى الحركة، وفرد الدراع أو الرجل للآخر، وثبات الضهر والكوع، والتمرجح، والسرعة، والتوازن بين الناحيتين. «دقة الكاميرا» جنب كل تمرين بتقولك قد إيه الكاميرا بتشوف التمرين ده كويس. الكاميرا مش زي المدرب، فخد الملاحظات كإرشاد، ولو عندك ألم وقّف التمرين.</p></div>
 </div>
 </div></section>
 <div class="rplive mirror" id="rpLive" hidden role="dialog" aria-modal="true" aria-label="العدّاد شغال"><div class="rpv"><video id="rpVid" playsinline muted autoplay></video><canvas id="rpCv"></canvas></div>
@@ -99,7 +103,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script src="assets/t.js?v=d7290cbc" defer></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=7d27b01a" defer></script>
-<script src="assets/repcore.js?v=14509eb2"></script>
-<script src="assets/reps.js?v=757f0228"></script>
+<script src="assets/repcore.js?v=e789d731"></script>
+<script src="assets/reps.js?v=443d2706"></script>
 </body>
 </html>
