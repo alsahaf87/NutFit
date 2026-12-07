@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=69a313af">
+<link rel="stylesheet" href="assets/site.css?v=c0b4cf02">
 </head>
 <body>
 
@@ -66,6 +66,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <nav aria-label="القائمة الرئيسية"><div class="wrap">
   <a class="logo" href="index.html" aria-label="NutFit — الرئيسية"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
   <div class="links"><a class="l" href="index.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span>الرئيسية</span></a><a class="l" href="today.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>يومي</span></a><a class="l" href="pricing.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">الاشتراكات</i><i class="sw">الباقات</i></span></a><a class="l" href="recipes.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span>الوصفات</span></a><a class="l" href="exercises.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span>التمارين</span></a><a class="l" href="injuries.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span>الإصابات</span></a><a class="l" href="supplements.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">المكملات الغذائية والأدوات</i><i class="sw">المكملات</i></span></a><a class="l" href="about.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">عن </i>الدكتور</span></a></div>
+  <a class="nfacct" href="account.html" aria-label="تسجيل الدخول أو حساب جديد"><i aria-hidden="true">👤</i><span>دخول</span></a>
   <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
 </div></nav>
 <section class="band adm"><div class="wrap">
@@ -80,6 +81,12 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
  <form id="adpf"><input id="adpt" maxlength="80" required placeholder="العنوان، مثلًا: 🔥 تحدي الأسبوع"><textarea id="adpb" maxlength="240" rows="2" required placeholder="الرسالة، مثلًا: اعمل ٥٠ ألف خطوة الأسبوع ده وخد شارة البطل!"></textarea>
  <select id="adpu"><option value="/steps?go=1">يفتح: عدّاد الخطوات</option><option value="/">يفتح: الرئيسية</option><option value="/hiit">يفتح: HIIT</option><option value="/rescue">يفتح: اليوم المزدحم</option><option value="/me">يفتح: رحلتي</option><option value="/articles">يفتح: المقالات</option></select>
  <button class="btn" type="submit" id="adpgo">ابعت الإشعار</button><p id="adpmsg" class="admsg"></p></form></div>
+ <div class="adcard adcl"><h3>👥 العملاء المسجلين <small id="adcN"></small></h3>
+  <input id="adcQ" type="search" placeholder="دوّر بالاسم أو الرقم">
+  <div id="adcList" class="adclist"><p class="note">بيحمّل…</p></div>
+  <div id="adcView" class="adcview" hidden></div>
+  <p class="note">بيانات العميل (الوزن، InBody، التمارين، الأكل) بتظهر بس لو هو وافق على المتابعة من صفحة حسابه. الباسورد متشفّر ومحدش يقدر يشوفه؛ لو عميل نسيه اعمله «باسورد مؤقت» وابعتهوله.</p>
+ </div>
  <div class="adcard"><h3>الزوار يوم بيوم</h3><div id="adchart"></div></div>
  <div class="adgrid">
   <div class="adcard"><h3>أكتر الصفحات زيارة</h3><ul class="adbars" id="adpages"></ul></div>
@@ -99,12 +106,13 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
 </footer>
 <script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56f1bfde"></script>
 <script src="assets/common.js?v=90b6628a"></script>
 <script src="assets/nfdata.js?v=a65e270e"></script>
 <script src="assets/assistant.js?v=2296bf01" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=7d27b01a" defer></script>
-<script src="assets/admin.js?v=499aa38d" defer></script>
+<script src="assets/admin.js?v=499aa38d" defer></script><script src="assets/adclients.js?v=87eb4cbf" defer></script>
 </body>
 </html>

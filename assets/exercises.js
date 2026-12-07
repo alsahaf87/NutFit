@@ -34,7 +34,7 @@ $('tmore').addEventListener('click',()=>{tall=true;tshow()});tshow();
 const d=$('xd');
 function camKey(k){const R=window.NFREP;if(!R)return null;const hit=Object.entries(R.EXS).find(([key,x])=>x.img===k);return hit?hit[0]:null}
 function open(k){const e=E[k];if(!e)return;
-  const yt=e.yt?'https://www.youtube.com/watch?v='+e.yt:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise proper form');
+  const yt=e.yt?'https://www.youtube.com/watch?v='+e.yt:e.v?'https://www.youtube.com/watch?v='+e.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise proper form');
   const TG={sci:'🔬 مدعوم بالدراسات',viral:'🔥 ترند على الريلز',new:'✨ جديد وغريب',hyrox:'🏁 ترند Hyrox',home:'⚡ سريع وفي أي مكان'};
   const pics=e.yt?`<a class="tvid big" href="${yt}" target="_blank" rel="noopener"><img src="assets/ex/${k}-yt.webp" alt="${e.n}"><i class="tplay" aria-hidden="true"></i><small>▶ اضغط وشوف الحركة فيديو</small></a>`:e.ni?`<a class="tph big" href="${yt}" target="_blank" rel="noopener"><b>${e.ic}</b><small>▶ اضغط وشوف الحركة فيديو</small></a>`:`<div class="xdimg"><span class="ani big"><img src="assets/ex/${k}-0.webp" alt="${e.n} — البداية"><img src="assets/ex/${k}-1.webp" alt="${e.n} — النهاية"></span></div>
   <div class="xdframes"><figure><img src="assets/ex/${k}-0.webp" alt=""><figcaption>البداية</figcaption></figure><figure><img src="assets/ex/${k}-1.webp" alt=""><figcaption>النهاية</figcaption></figure></div>`;
@@ -44,7 +44,7 @@ function open(k){const e=E[k];if(!e)return;
   <h3>طريقة الأداء</h3><ol class="cues">${e.c.map(c=>`<li>${c}</li>`).join('')}</ol>
   <div class="mist"><b>⚠️ الغلط الشائع:</b> ${e.x}</div>
   ${camKey(k)?`<a class="btn xcam" href="reps.html?ex=${camKey(k)}">📷 جرّبها بعدّاد الكاميرا: يعدّ ويراجع أداءك ←</a>`:''}
-  <a class="btn ghost yt" href="${yt}" target="_blank" rel="noopener">${e.yt?'▶ شوف فيديو الحركة على يوتيوب':'▶ شوف فيديوهات للحركة على يوتيوب'}</a>`;
+  <a class="btn ghost yt" href="${yt}" target="_blank" rel="noopener">${e.yt||e.v?'▶ شوف فيديو الأداء الصحيح على يوتيوب':'▶ شوف فيديوهات للحركة على يوتيوب'}</a>`;
   try{d.showModal()}catch(_){d.setAttribute('open','')}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('.xcard,.how,.pimg,.tcard');if(!t)return;const k=t.dataset.k||t.closest('[data-k]').dataset.k;open(k)});

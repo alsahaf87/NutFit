@@ -40,9 +40,11 @@ const GOAL={lose:'خسارة دهون',muscle:'بناء عضل',recomp:'خسار
 const PLACE={g:'الجيم',d:'البيت بدمبلز',b:'البيت من غير أدوات'};
 function render(o){
   const P=plan(o);const n=P.length;
-  const card=e=>`<li class="exr"><div class="exi"><img src="assets/ex/${e.k}-0.webp" alt="${e.n} — البداية" loading="lazy" width="360" height="240"><img src="assets/ex/${e.k}-1.webp" alt="${e.n} — النهاية" loading="lazy" width="360" height="240"></div>
+  const YT=e=>e.v?'https://youtu.be/'+e.v:'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise proper form');
+  const card=e=>`<li class="exr"><a class="exi" href="${YT(e)}" target="_blank" rel="noopener" aria-label="فيديو ${e.n} على يوتيوب"><img src="assets/ex/${e.k}-0.webp" alt="${e.n} — البداية" loading="lazy" width="360" height="240"><img src="assets/ex/${e.k}-1.webp" alt="${e.n} — النهاية" loading="lazy" width="360" height="240"><i class="explay" aria-hidden="true">▶</i></a>
     <div class="ext"><b>${e.n}</b><small dir="ltr">${e.en}</small><span class="exm">${e.m}</span>
-    <div class="exrx"><span><b>${A(e.sets)}</b> مجموعات</span><span><b>${e.reps}</b> عدة</span><span>راحة <b>${e.rest}</b></span></div></div></li>`;
+    <div class="exrx"><span><b>${A(e.sets)}</b> مجموعات</span><span><b>${e.reps}</b> عدة</span><span>راحة <b>${e.rest}</b></span></div>
+    <a class="exyt" href="${YT(e)}" target="_blank" rel="noopener">▶ اضغط وشوف الأداء الصحيح بالفيديو على يوتيوب${e.v?` <span dir="ltr" class="exyu">youtu.be/${e.v}</span>`:''}</a></div></li>`;
   const days=P.map((d,i)=>`<details class="trday"${i===0?' open':''}><summary><span class="dn">${d.day}</span><b>${d.title}</b><small>${A(d.ex.length)} تمارين</small></summary><ol class="exl">${d.ex.map(card).join('')}</ol></details>`).join('');
   const cardio=o.goal==='lose'||o.goal==='recomp'?`<li>كارديو: مشي سريع ٢٠–٣٠ دقيقة بعد التمرين أو في أيام الراحة، و٨–١٠ آلاف خطوة في اليوم.</li>`:`<li>كارديو خفيف ١٠–٢٠ دقيقة يومين في الأسبوع لصحة القلب.</li>`;
   const msg=`أهلًا د. محمد، عملت نظام تمرين على NutFit وعايز تكمل معايا.\nالهدف: ${GOAL[o.goal]}، المكان: ${PLACE[o.place]}، ${n} أيام في الأسبوع.`;

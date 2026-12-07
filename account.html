@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | NutFit</title>
+<meta name="description" content="سجّل دخولك برقم موبايلك عشان بياناتك (الوزن، InBody، التمارين، الأكل) تفضل محفوظة وتلاقيها على أي جهاز، أو كمّل كزائر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfit.pages.dev/account">
+<meta property="og:url" content="https://nutfit.pages.dev/account">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="حسابي | NutFit">
+<meta property="og:description" content="سجّل دخولك برقم موبايلك عشان بياناتك (الوزن، InBody، التمارين، الأكل) تفضل محفوظة وتلاقيها على أي جهاز، أو كمّل كزائر.">
+<meta property="og:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
+<meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=c0b4cf02">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="القائمة الرئيسية"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="NutFit — الرئيسية"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="index.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span>الرئيسية</span></a><a class="l" href="today.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>يومي</span></a><a class="l" href="pricing.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">الاشتراكات</i><i class="sw">الباقات</i></span></a><a class="l" href="recipes.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span>الوصفات</span></a><a class="l" href="exercises.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span>التمارين</span></a><a class="l" href="injuries.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span>الإصابات</span></a><a class="l" href="supplements.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">المكملات الغذائية والأدوات</i><i class="sw">المكملات</i></span></a><a class="l" href="about.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">عن </i>الدكتور</span></a></div>
+  <a class="nfacct" href="account.html" aria-label="تسجيل الدخول أو حساب جديد"><i aria-hidden="true">👤</i><span>دخول</span></a>
+  <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
+</div></nav>
+<section class="hero sm"><div class="wrap"><span class="eyebrow">حسابك في NutFit</span><h1 id="acH">احفظ بياناتك في حسابك</h1><p id="acP">سجّل برقم موبايلك عشان وزنك وقياسات InBody وتمارينك وأكلك يفضلوا محفوظين وتلاقيهم على أي جهاز. أو كمّل كزائر عادي.</p></div></section>
+<section class="sec"><div class="wrap acwrap">
+<div id="acGuest">
+ <div class="actabs" role="tablist"><button type="button" role="tab" data-t="login" aria-selected="true">تسجيل الدخول</button><button type="button" role="tab" data-t="reg" aria-selected="false">حساب جديد</button></div>
+ <form class="acform" id="acLogin" data-t="login" novalidate>
+  <label>رقم الموبايل<span class="acph"><select id="lgPc" aria-label="الدولة"><option value="+20">🇪🇬 مصر +20</option><option value="+966">🇸🇦 السعودية +966</option><option value="+965">🇰🇼 الكويت +965</option><option value="+971">🇦🇪 الإمارات +971</option><option value="+974">🇶🇦 قطر +974</option><option value="+973">🇧🇭 البحرين +973</option><option value="+968">🇴🇲 عمان +968</option><option value="+962">🇯🇴 الأردن +962</option><option value="+964">🇮🇶 العراق +964</option><option value="+212">🇲🇦 المغرب +212</option><option value="+213">🇩🇿 الجزائر +213</option><option value="+216">🇹🇳 تونس +216</option><option value="+218">🇱🇾 ليبيا +218</option><option value="+249">🇸🇩 السودان +249</option><option value="+961">🇱🇧 لبنان +961</option><option value="+963">🇸🇾 سوريا +963</option><option value="+970">🇵🇸 فلسطين +970</option><option value="+967">🇾🇪 اليمن +967</option><option value="+1">🇺🇸 أمريكا/كندا +1</option><option value="+44">🇬🇧 بريطانيا +44</option><option value="+49">🇩🇪 ألمانيا +49</option><option value="+33">🇫🇷 فرنسا +33</option><option value="+90">🇹🇷 تركيا +90</option></select><input id="lgP" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="رقم الموبايل" required dir="ltr"></span></label><label>الباسورد<span class="acpw"><input id="lgW" type="password" autocomplete="current-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="lgW" aria-label="إظهار الباسورد">👁</button></span></label>
+  <p class="acerr" role="alert"></p>
+  <button class="btn full" type="submit">ادخل</button>
+  <button class="aclink" type="button" id="acForgotBtn">نسيت الباسورد؟</button>
+ </form>
+ <form class="acform" id="acReg" data-t="reg" hidden novalidate>
+  <label>اسمك<input id="rgN" type="text" autocomplete="name" maxlength="40" placeholder="الاسم اللي تحب نناديك بيه" required></label>
+  <label>رقم الموبايل<span class="acph"><select id="rgPc" aria-label="الدولة"><option value="+20">🇪🇬 مصر +20</option><option value="+966">🇸🇦 السعودية +966</option><option value="+965">🇰🇼 الكويت +965</option><option value="+971">🇦🇪 الإمارات +971</option><option value="+974">🇶🇦 قطر +974</option><option value="+973">🇧🇭 البحرين +973</option><option value="+968">🇴🇲 عمان +968</option><option value="+962">🇯🇴 الأردن +962</option><option value="+964">🇮🇶 العراق +964</option><option value="+212">🇲🇦 المغرب +212</option><option value="+213">🇩🇿 الجزائر +213</option><option value="+216">🇹🇳 تونس +216</option><option value="+218">🇱🇾 ليبيا +218</option><option value="+249">🇸🇩 السودان +249</option><option value="+961">🇱🇧 لبنان +961</option><option value="+963">🇸🇾 سوريا +963</option><option value="+970">🇵🇸 فلسطين +970</option><option value="+967">🇾🇪 اليمن +967</option><option value="+1">🇺🇸 أمريكا/كندا +1</option><option value="+44">🇬🇧 بريطانيا +44</option><option value="+49">🇩🇪 ألمانيا +49</option><option value="+33">🇫🇷 فرنسا +33</option><option value="+90">🇹🇷 تركيا +90</option></select><input id="rgP" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="رقم الموبايل" required dir="ltr"></span></label><label>اختار باسورد (٦ حروف أو أرقام على الأقل)<span class="acpw"><input id="rgW" type="password" autocomplete="new-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="rgW" aria-label="إظهار الباسورد">👁</button></span></label>
+  <label class="accheck"><input id="rgS" type="checkbox"> <span>أوافق إن <b>د. محمد الصحاف</b> يشوف بياناتي (الوزن، InBody، التمارين، الأكل) عشان يتابعني. <small>تقدر تقفلها في أي وقت.</small></span></label>
+  <p class="acerr" role="alert"></p>
+  <button class="btn full" type="submit">اعمل حسابي</button>
+  <p class="acnote">أي بيانات محفوظة على الجهاز ده هتتنقل لحسابك تلقائيًا.</p>
+ </form>
+ <form class="acform" id="acRec" data-t="rec" hidden novalidate>
+  <h3>استرجاع الباسورد</h3>
+  <p class="acnote">اكتب كود الاسترجاع اللي ظهرلك وقت ما عملت الحساب.</p>
+  <label>رقم الموبايل<span class="acph"><select id="rcPc" aria-label="الدولة"><option value="+20">🇪🇬 مصر +20</option><option value="+966">🇸🇦 السعودية +966</option><option value="+965">🇰🇼 الكويت +965</option><option value="+971">🇦🇪 الإمارات +971</option><option value="+974">🇶🇦 قطر +974</option><option value="+973">🇧🇭 البحرين +973</option><option value="+968">🇴🇲 عمان +968</option><option value="+962">🇯🇴 الأردن +962</option><option value="+964">🇮🇶 العراق +964</option><option value="+212">🇲🇦 المغرب +212</option><option value="+213">🇩🇿 الجزائر +213</option><option value="+216">🇹🇳 تونس +216</option><option value="+218">🇱🇾 ليبيا +218</option><option value="+249">🇸🇩 السودان +249</option><option value="+961">🇱🇧 لبنان +961</option><option value="+963">🇸🇾 سوريا +963</option><option value="+970">🇵🇸 فلسطين +970</option><option value="+967">🇾🇪 اليمن +967</option><option value="+1">🇺🇸 أمريكا/كندا +1</option><option value="+44">🇬🇧 بريطانيا +44</option><option value="+49">🇩🇪 ألمانيا +49</option><option value="+33">🇫🇷 فرنسا +33</option><option value="+90">🇹🇷 تركيا +90</option></select><input id="rcP" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="رقم الموبايل" required dir="ltr"></span></label>
+  <label>كود الاسترجاع<input id="rcC" type="text" autocomplete="one-time-code" placeholder="XXXXX-XXXXX" dir="ltr" required></label>
+  <label>الباسورد الجديد<span class="acpw"><input id="rcW" type="password" autocomplete="new-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="rcW" aria-label="إظهار الباسورد">👁</button></span></label>
+  <p class="acerr" role="alert"></p>
+  <button class="btn full" type="submit">غيّر الباسورد وادخل</button>
+  <a class="aclink wa" id="acWa" href="book.html" data-wa="أهلًا د. محمد، نسيت باسورد حسابي على NutFit ومعييش كود الاسترجاع. رقمي المتسجل: ">مش معاك الكود؟ كلّم د. محمد على واتساب وهيعملك باسورد مؤقت</a>
+  <button class="aclink" type="button" data-back>رجوع لتسجيل الدخول</button>
+ </form>
+ <a class="acguest" id="acGuestBtn" href="today.html">كمّل كزائر من غير حساب ←</a>
+ <p class="acpriv">🔒 الباسورد بيتحفظ متشفّر، ومحدش يقدر يشوفه حتى د. محمد. <a href="privacy.html">الخصوصية</a></p>
+</div>
+<div id="acDone" hidden class="acform">
+ <h3>✅ حسابك اتعمل</h3>
+ <p>ده <b>كود الاسترجاع</b> بتاعك. لو نسيت الباسورد هتحتاجه. صوّره أو اكتبه في مكان آمن، ومش هيظهر تاني.</p>
+ <div class="accode" id="acCode" dir="ltr"></div>
+ <div class="acrow"><button class="btn ghost" type="button" id="acCopy">📋 انسخ الكود</button></div>
+ <label class="accheck"><input id="acSaved" type="checkbox"> <span>حفظت الكود</span></label>
+ <a class="btn full" id="acCont" href="today.html" aria-disabled="true">كمّل</a>
+</div>
+<div id="acUser" hidden>
+ <div class="acform">
+  <div class="acwho"><span class="acav" id="acAv">👤</span><div><b id="acName"></b><small dir="ltr" id="acPhone"></small></div></div>
+  <p class="acsync" id="acSync"></p>
+  <div class="actemp" id="acTemp" hidden>⚠️ إنت داخل بباسورد مؤقت. غيّره دلوقتي من تحت.</div>
+  <label class="acswitch"><input id="acShare" type="checkbox"><span>د. محمد يقدر يشوف بياناتي عشان يتابعني</span></label>
+  <div class="acrow"><button class="btn ghost" type="button" id="acSyncNow">🔄 حدّث دلوقتي</button><a class="btn ghost" href="today.html">📊 لوحة يومي</a></div>
+ </div>
+ <details class="acform acmore" id="acPwBox"><summary>🔑 غيّر الباسورد</summary>
+  <form id="acPw" novalidate><label>الباسورد الحالي<span class="acpw"><input id="pwO" type="password" autocomplete="current-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="pwO" aria-label="إظهار الباسورد">👁</button></span></label><label>الباسورد الجديد<span class="acpw"><input id="pwN" type="password" autocomplete="new-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="pwN" aria-label="إظهار الباسورد">👁</button></span></label><p class="acerr" role="alert"></p><button class="btn full" type="submit">غيّر الباسورد</button></form>
+ </details>
+ <details class="acform acmore"><summary>✏️ غيّر الاسم</summary>
+  <form id="acNm" novalidate><label>الاسم<input id="nmN" type="text" maxlength="40" required></label><p class="acerr" role="alert"></p><button class="btn full" type="submit">احفظ</button></form>
+ </details>
+ <div class="acform"><button class="btn ghost full" type="button" id="acOut">تسجيل الخروج</button>
+  <label class="accheck"><input id="acWipe" type="checkbox" checked> <span>امسح بياناتي من الجهاز ده بعد الخروج (هتفضل محفوظة في حسابك). شيل العلامة لو ده جهازك الشخصي.</span></label></div>
+ <details class="acform acmore acdanger"><summary>🗑 امسح حسابي نهائيًا</summary>
+  <form id="acDel" novalidate><p>هيتمسح الحساب وكل البيانات المحفوظة فيه من السيرفر، ومش هينفع ترجّعها.</p><label>اكتب الباسورد للتأكيد<span class="acpw"><input id="dlW" type="password" autocomplete="current-password" minlength="6" required dir="ltr"><button type="button" class="acshow" data-for="dlW" aria-label="إظهار الباسورد">👁</button></span></label><p class="acerr" role="alert"></p><button class="btn full danger" type="submit">امسح حسابي</button></form>
+ </details>
+</div>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about.html">عن د. محمد</a><a href="start.html">ابدأ رحلتك</a><a href="pricing.html">الاشتراكات</a><a href="book.html">احجز استشارة</a><a href="nutrition.html">نظام التغذية</a></div>
+  <div><h4>مجانًا</h4><a href="today.html">يومي (لوحة يومك)</a><a href="labs.html">صوّر تحاليلك</a><a href="gain.html">زيادة الوزن للنحفاء</a><a href="kids.html">تغذية الأطفال</a><a href="news.html">جديد العلم</a><a href="diary.html">يوميات الأكل</a><a href="lift.html">سجل تمارين الحديد</a><a href="reps.html">عدّاد العدات بالكاميرا</a><a href="index.html#calc">حاسبة السعرات</a><a href="inbody.html">نظامك من InBody</a><a href="plate.html">صوّر طبقك واعرف سعراته</a><a href="hiit.html">HIIT ومقاومة الإنسولين</a><a href="steps.html">عدّاد الخطوات</a><a href="supplements.html">دليل المكملات الغذائية</a><a href="exercises.html">التمارين وبرامج الجيم والبيت</a><a href="training.html">صمّم برنامج تمرينك</a><a href="rescue.html">خطة الإنقاذ (يوم مضغوط أو سفر)</a><a href="progress.html">بطاقة تقدّمك</a><a href="me.html">رحلتي (المستويات والبادجات)</a><a href="tools.html">حاسبات التغذية</a><a href="foods.html">جدول الأكلات</a><a href="recipes.html">الوصفات</a><a href="articles.html">المقالات</a><a href="assets/NutFit-7-day-guide.pdf" download>دليل الأسبوع الصحي</a><a href="references.html">المراجع العلمية</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56f1bfde"></script>
+<script src="assets/common.js?v=90b6628a"></script>
+<script src="assets/nfdata.js?v=a65e270e"></script>
+<script src="assets/assistant.js?v=2296bf01" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=7d27b01a" defer></script>
+<script src="assets/account.js?v=89c02f35" defer></script>
+</body>
+</html>
