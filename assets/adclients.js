@@ -28,7 +28,7 @@
       if (s.inbody) chips.push('📊 InBody ×' + AD(s.inbody)); if (s.lift) chips.push('🏋️ ' + AD(s.lift) + ' تمرينة'); if (s.reps) chips.push('📷 ' + AD(s.reps)); if (s.diary) chips.push('🍽 ' + AD(s.diary) + ' يوم');
       return '<div class="adcrow"><div class="adcmain"><b>' + E(c.name || 'بدون اسم') + '</b> ' + (c.share ? '<span class="adcok">✓ موافق</span>' : '<span class="adcno">مش موافق</span>') +
         '<small dir="ltr">' + E(c.phone) + '</small><small>سجّل ' + dt(c.created) + ' · آخر نشاط ' + ago(c.last) + '</small>' + (chips.length ? '<span class="adcchips">' + chips.join(' ') + '</span>' : '') + '</div>' +
-        '<div class="adcact">' + (c.share ? '<button class="btn ghost" data-v="' + c.id + '">البيانات</button>' : '') + '<a class="btn ghost" href="' + wa(c.phone) + '" target="_blank" rel="noopener">واتساب</a><button class="btn ghost" data-temp="' + c.id + '">باسورد مؤقت</button></div></div>';
+        '<div class="adcact">' + (c.share ? '<button class="btn ghost" data-v="' + c.id + '">البيانات</button>' : '') + '<a class="btn ghost" href="' + wa(c.phone) + '" target="_blank" rel="noopener">واتساب</a><button class="btn ghost" data-temp="' + c.id + '">باسورد مؤقت</button><button class="btn ghost adcdel" data-del="' + c.id + '" data-n="' + E(c.name || c.phone) + '">🗑</button></div></div>';
     }).join('');
   }
   function view(id) {
@@ -48,8 +48,12 @@
     }).catch(function () { v.innerHTML = '<p class="note">مشكلة في الاتصال.</p>'; });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-v],[data-temp]'); if (!b || !$('adcList').contains(b)) return;
+    var b = e.target.closest('[data-v],[data-temp],[data-del]'); if (!b || !$('adcList').contains(b)) return;
     if (b.dataset.v) return view(b.dataset.v);
+    if (b.dataset.del) {
+      if (!confirm('هيتمسح حساب «' + b.dataset.n + '» وكل بياناته نهائيًا، ومش هينفع ترجّعه. متأكد؟')) return;
+      return fetch('/api/admin/clients', { method: 'POST', headers: H(), body: JSON.stringify({ id: +b.dataset.del, action: 'delete' }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok) { $('adcView').hidden = true; load(); } else alert('حصلت مشكلة'); });
+    }
     if (!confirm('هيتعمل باسورد مؤقت للعميل ده، والباسورد القديم هيبطل. تكمّل؟')) return;
     fetch('/api/admin/clients', { method: 'POST', headers: H(), body: JSON.stringify({ id: +b.dataset.temp, action: 'temp' }) }).then(function (r) { return r.json(); }).then(function (j) {
       if (j.temp) prompt('الباسورد المؤقت (ابعته للعميل، وهيطلب منه يغيّره أول ما يدخل):', AD(j.temp) + '  /  ' + j.temp); else alert('حصلت مشكلة');

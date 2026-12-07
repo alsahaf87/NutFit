@@ -2,6 +2,7 @@
 // GET  /api/admin/clients            → list (all accounts: name/phone/dates; data summary only for share=1)
 // GET  /api/admin/clients?id=N       → that client's saved data (only if share=1)
 // POST /api/admin/clients {id, action:'temp'} → sets a temporary password and returns it (client must change it)
+// POST /api/admin/clients {id, action:'delete'} → deletes the account and its saved data
 import { J, ensure, hashPw, same, rnd, sameOrigin } from '../_auth.js';
 const fails = new Map();
 function guard(request, env) {
@@ -51,6 +52,12 @@ export async function onRequestPost({ request, env }) {
     if (!r.meta.changes) return J({ error: 'notfound' }, 404);
     await db.prepare('DELETE FROM sessions WHERE uid=?').bind(id).run();
     return J({ ok: true, temp: t });
+  }
+  if (b.action === 'delete') {
+    const r = await db.prepare('SELECT id FROM users WHERE id=?').bind(id).first();
+    if (!r) return J({ error: 'notfound' }, 404);
+    await db.batch([db.prepare('DELETE FROM udata WHERE uid=?').bind(id), db.prepare('DELETE FROM sessions WHERE uid=?').bind(id), db.prepare('DELETE FROM users WHERE id=?').bind(id)]);
+    return J({ ok: true });
   }
   return J({ error: 'action' }, 400);
 }
