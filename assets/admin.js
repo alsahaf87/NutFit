@@ -47,7 +47,7 @@ load();setInterval(()=>{if(!document.hidden&&key())load()},120000);
 const K=()=>{try{return sessionStorage.getItem('nf_adm')||localStorage.getItem('nf_adm')||''}catch(e){return''}};
 const H=()=>({'Authorization':'Bearer '+K(),'Content-Type':'application/json'});
 async function count(){try{const r=await fetch('/api/push/broadcast',{headers:H()});if(r.ok){const j=await r.json();$('adpsubs').textContent='· '+Number(j.subs).toLocaleString('ar-EG')+' مشترك'}}catch(e){}}
-setTimeout(count,800);
+(function waitLogin(n){if(!$('adbody').hidden&&K())count();else if(n<240)setTimeout(()=>waitLogin(n+1),500)})(0);
 f.addEventListener('submit',async e=>{e.preventDefault();const t=$('adpt').value.trim(),b=$('adpb').value.trim();if(!t||!b)return;
  if(!confirm('هيتبعت الإشعار ده لكل المشتركين. متأكد؟'))return;
  $('adpgo').disabled=true;let sent=0,gone=0,after='';$('adpmsg').textContent='بنبعت…';

@@ -167,6 +167,9 @@
       else if (c.preg === 'lact') g = 1.3; else if (c.preg) g = 1.1;
       else if (age >= 65) g = goal === 'lose' ? 1.2 : 1.1;
       else g = goal === 'lose' ? 1.5 : goal === 'gain' ? 1.8 : 1.2;
+      if (o.ckd && !(c.kcalOverride > 0) && !c.preg) { const mx = r5(35 * refW), mn = r5(25 * refW);
+        if (o.kcal > mx) { o.kcal = mx; o.notes.push(`الكلى: السعرات اتحددت على ${mx} (أعلى حد في نطاق ٢٥–٣٥ سعر لكل كيلو، KDOQI 2020).`); }
+        else if (o.kcal < mn && goal !== 'lose') { o.kcal = mn; o.notes.push(`الكلى: السعرات اترفعت لـ ${mn} (أقل حد في نطاق ٢٥–٣٥ سعر لكل كيلو، KDOQI 2020) عشان الجسم مايكسرش عضل.`); } }
       o.pgkg = g; o.p = r0(g * refW); if (c.preg && c.preg !== 'lact' && c.preg !== 't1') o.p += 0;
       o.fatPct = cond.has('ckd') ? 0.35 : cond.has('dyslip') ? 0.28 : 0.3;
       if (bmi >= 30 && !cond.has('ckd')) o.notes.push(`البروتين محسوب على الوزن المعدّل (${r0(refW)} كجم) عشان السمنة.`);
@@ -265,6 +268,42 @@
       const BOOST = [['زيت زيتون', 10, 'F', 'l'], ['زيت زيتون', 10, 'F', 'd'], ['تمر', 24, 'K', 's'], ['لوز', 20, 'F', 's'], ['عين جمل', 20, 'F', 's'], ['زبدة فول سوداني', 20, 'F', 'b'], ['طحينة', 15, 'F', 'd'], ['خبز بلدي / عربي', 45, 'C', 'd'], ['موز', 120, 'K', 's'], ['بطاطا مشوية', 150, 'C', 'l'], ['لبن كامل الدسم', 250, 'P', 's'], ['تمر', 24, 'K', 'b'], ['زيت زيتون', 10, 'F', 'b'], ['خبز بلدي / عربي', 45, 'C', 'b'], ['أرز أبيض مطبوخ', 150, 'C', 'd'], ['موز', 120, 'K', 'b'], ['زبيب', 30, 'K', 's'], ['لوز', 20, 'F', 'd']];
       for (let bi = 0, added = 0; bi < BOOST.length && added < 10; bi++) { const t0 = tot(); if (t0[0] >= tg.kcal * 0.97) break; const [bn, bg, br, bs] = BOOST[bi]; if (!F[bn] || ex(bn) || (tg.ckd && F[bn][3] * 4 / F[bn][2] > 0.1)) continue;
         const m = dayMeals.find(x => x.slot === bs) || dayMeals.find(x => x.slot === 'l'); if (!m || m.items.some(it => it.n === bn)) continue; { const it = mk(bn, bg, br); it.boost = true; m.items.push(it); } m.boost = true; added++; solveDay(dayMeals); }
+      if (tg.ckd) {
+        const dia = (c.cond || []).includes('diabetes') || (c.cond || []).includes('prediabetes');
+        const CKB = [['أرز أبيض مطبوخ', 150, 'C', 'l'], ['زيت زيتون', 10, 'F', 'd'], ['تفاح', 150, 'K', 's'], ['كمثرى', 150, 'K', 's'], ['أناناس', 150, 'K', 'b'], ['عنب', 120, 'K', 's'],
+          ['زيت عباد الشمس', 10, 'F', 'l'], ['أرز أبيض مطبوخ', 150, 'C', 'd'], ['زبدة', 10, 'F', 'b'], ['بسكويت شاي', 30, 'C', 's']].concat(dia ? [] : [['مربى', 30, 'K', 'b'], ['عسل نحل', 30, 'K', 's']]);
+        for (let round = 0; round < 6; round++) {
+          let t0 = tot();
+          trimP(); t0 = tot();
+          if (t0[0] >= tg.kcal * 0.97 && t0[1] <= tg.p * 1.08) break;
+          let added = 0;
+          for (const [bn, bg, br, bs] of CKB) { t0 = tot(); if (t0[0] >= tg.kcal * 0.97) break; if (!F[bn] || ex(bn)) continue;
+            const m = dayMeals.find(x => x.slot === bs) || dayMeals.find(x => x.slot === 'l') || dayMeals[0];
+            const cur = m.items.find(it => it.n === bn);
+            if (cur) { const [, hi] = bnd(cur); if (cur.g < hi) { setG(cur, Math.min(hi, cur.g + bg)); added++; } continue; }
+            const it = mk(bn, bg, br); it.boost = true; m.items.push(it); m.boost = true; added++; }
+          if (!added) break;
+          dayMeals.forEach(m => { m.items = m.items.filter(it => it.g > 0); });
+        }
+      }
+      if (tg.ckd) { // last pass: protein back under the cap, energy topped up only from protein-free foods
+        trimP(); const dia = (c.cond || []).includes('diabetes') || (c.cond || []).includes('prediabetes');
+        for (const [bn, bg, bs] of [['زيت زيتون', 10, 'l'], ['زيت زيتون', 10, 'd'], ['زيت عباد الشمس', 10, 'b']].concat(dia ? [] : [['مربى', 30, 'b'], ['عسل نحل', 30, 's']])) {
+          const t0 = tot(); if (t0[0] >= tg.kcal * 0.97 || !F[bn] || ex(bn)) continue; const m = dayMeals.find(x => x.slot === bs) || dayMeals[0];
+          const cur = m.items.find(it => it.n === bn); const need = (tg.kcal * 0.99 - t0[0]) / (F[bn][2] / 100);
+          if (cur) { const [, hi] = bnd(cur); setG(cur, Math.min(hi, cur.g + Math.min(bg * 2, need))); } else { const it = mk(bn, Math.min(bg * 2, need), bn.startsWith('زيت') ? 'F' : 'K'); it.boost = true; m.items.push(it); } }
+        for (let k = 0; k < 20 && tot()[0] > tg.kcal * 1.03; k++) { // too much energy → shrink the biggest starch/fat/fruit item one step
+          const cand = []; dayMeals.forEach(m => m.items.forEach(it => { if (it.g > 0 && !it.main && (it.role === 'F' || it.role === 'K' || it.role === 'C')) cand.push(it); }));
+          if (!cand.length) break; cand.sort((x, y) => y.k - x.k); const it = cand[0], st = stepOf(it), ng = it.g - st;
+          if (ng < st * 0.5) { it.g = 0; it.k = it.p = it.c = it.f = 0; } else setG(it, ng); }
+        dayMeals.forEach(m => { m.items = m.items.filter(it => it.g > 0); });
+      }
+      function trimP() { // shrink the most protein-heavy items, one unit at a time; the meal's main protein keeps at least one unit
+        for (let k = 0; k < 16 && tot()[1] > tg.p * 1.05; k++) {
+          const side = []; dayMeals.forEach(m => m.items.forEach(it => { if (it.g > 0 && it.p > 0.8 && it.role !== 'V' && !(it.main && it.g <= stepOf(it) * 1.01)) side.push(it); }));
+          if (!side.length) break; side.sort((x, y) => (x.main - y.main) || (y.p - x.p)); const it = side[0], st = stepOf(it), ng = it.g - Math.max(st, Math.round(it.g * 0.4 / st) * st);
+          if (ng < st * 0.75) { if (it.main) setG(it, st); else { it.g = 0; it.k = it.p = it.c = it.f = 0; } } else setG(it, ng); }
+      }
       const s = tot(); const gap2 = tg.kcal - s[0];
       if (gap2 > tg.kcal * 0.04) { const m = dayMeals.find(x => x.slot === 'l') || dayMeals[0]; const oil = m.items.find(it => it.n === 'زيت زيتون') || (!ex('زيت زيتون') ? (m.items.push(mk('زيت زيتون', 0, 'F')), m.items[m.items.length - 1]) : null); if (oil) setG(oil, oil.g + Math.min(15, gap2 / 8.84)); }
       dayMeals.forEach(m => { m.items = m.items.filter(it => it.g > 0); });
