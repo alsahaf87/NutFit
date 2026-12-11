@@ -1,6 +1,7 @@
 // /api/push/tick — called every ~15 min by a scheduler. Sends each subscriber's daily walk reminder once per local day,
 // within 3 hours after their chosen time. Idempotent, so calling it more often can't spam anyone.
 import { J, ensure, vapid, send, localNow, dailyMsg, parsePrefs, waterMsg, medMsg, foodMsg, weighMsg } from './_lib.js';
+import { loadBriefs } from '../zatoona.js';
 const MAX = 40; // stay under the per-request subrequest limit
 
 async function _onRequest({ env }) {
@@ -8,8 +9,13 @@ async function _onRequest({ env }) {
   await ensure(env.DB);
   const v = await vapid(env.DB);
   const { results } = await env.DB.prepare('SELECT ep, sub, hm, tzo, goal, last_day, prefs, wlast FROM push WHERE fails < 5').all();
-  let sent = 0, gone = 0, due = 0, wsent = 0;
+  let sent = 0, gone = 0, due = 0, wsent = 0, zsent = 0;
   const nowMs = Date.now();
+  // the doctor's daily brief: newest entry of data/zatoona.json, announced once to devices that turned it on (prefs.doc)
+  let Z = null;
+  if (results.some(r => (r.prefs || '').includes('"doc":true'))) {
+    try { const L = await loadBriefs(env); const z = L[0]; if (z && z.id && z.date >= new Date(nowMs + 3 * 36e5 - 2 * 864e5).toISOString().slice(0, 10)) Z = z; } catch (e) {}
+  }
   const handle = async (r, payload, onOk) => {
     let st = 0;
     try { st = await send(v, JSON.parse(r.sub), payload); } catch (e) { st = 0; }
@@ -46,9 +52,14 @@ async function _onRequest({ env }) {
     // weekly weigh-in
     if (P.weigh && P.weigh.on && n.dow === P.weigh.dow && P.wd !== n.day && n.min >= P.weigh.hm && n.min - P.weigh.hm <= 240 && sent + gone < MAX) {
       due++; const res = await handle(r, weighMsg(), async () => {}); if (res !== 'gone') { P.wd = n.day; changed = true; if (res === 'ok') sent++; } }
+    // daily brief («الزتونة») for the doctor's devices, once per new brief
+    if (Z && P.doc && P.zl !== Z.id && sent + gone < MAX) {
+      due++; const res = await handle(r, { title: '🫒 زتونة النهارده', body: String(Z.title || '').slice(0, 200), url: '/clinic#updates', tag: 'nf-zat' }, async () => {});
+      if (res === 'gone') continue; if (res === 'ok') { P.zl = Z.id; changed = true; sent++; zsent++; }
+    }
     if (changed) await env.DB.prepare('UPDATE push SET prefs=? WHERE ep=?').bind(JSON.stringify(P), r.ep).run();
   }
-  return J({ subs: results.length, due, sent, wsent, gone });
+  return J({ subs: results.length, due, sent, wsent, zsent, gone });
 }
 
 export async function onRequest(c) { try { return await _onRequest(c); } catch (e) { return J({ error: 'server', m: String(e && e.message || e).slice(0, 200) }, 500); } }

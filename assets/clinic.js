@@ -18,7 +18,7 @@ async function check() {
   catch (e) { $('clerr').textContent = 'مشكلة في الاتصال، جرّب تاني.'; show(false); }
 }
 function forget() { try { sessionStorage.removeItem('nf_adm'); localStorage.removeItem('nf_adm'); } catch (e) { } }
-function show(ok) { $('cllogin').hidden = ok; $('clapp').hidden = !ok; if (ok) init(); }
+function show(ok) { $('cllogin').hidden = ok; $('clapp').hidden = !ok; if (ok) { init(); document.dispatchEvent(new Event('nf-clinic-in')); } }
 $('clf').addEventListener('submit', e => { e.preventDefault(); const v = $('clk').value.trim(); if (!v) return; try { sessionStorage.setItem('nf_adm', v); if ($('clrem').checked) localStorage.setItem('nf_adm', v); } catch (_) { } $('clk').value = ''; $('clerr').textContent = ''; check(); });
 $('clout').addEventListener('click', () => { forget(); location.reload(); });
 

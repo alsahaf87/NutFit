@@ -58,6 +58,9 @@ export async function onRequest(ctx) {
     return new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store' } });
   }
 
+  // private data files (read only through owner APIs, e.g. /api/zatoona)
+  if (url.pathname.startsWith('/data/') || url.pathname === '/data') return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+
   const page = request.method === 'GET' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/assets/');
   if (page && env.DB) ctx.waitUntil(maybeTick(env));
 
