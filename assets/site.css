@@ -2110,3 +2110,14 @@ nav a.l .xs{display:none;font-style:normal}nav a.l .xl{font-style:normal}@media(
 @media(min-width:861px){.hero.hv .wrap{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.hvmedia{width:min(56%,860px)}}
 @media(max-width:1100px) and (min-width:861px){.hvmedia{width:54%}.hero.hv .wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
 @media(max-width:860px){.hvmedia{width:100vw;margin-inline:calc(50% - 50vw)}.hero.hv{overflow:hidden}}
+/* video masked on its own layer; controls sit under the video so they never cover its text */
+.hvmedia{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible}
+.hvvid{position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.hvctl{top:calc(100% + 2px);bottom:auto!important;inset-inline-end:9%}
+@media(max-width:860px){
+  .hvvid{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 82%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hvmedia{margin-bottom:46px!important}.hvctl{top:calc(100% + 4px);inset-inline-end:16px!important}
+  .hero.hv h1{margin-top:0}
+}
