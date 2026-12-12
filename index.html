@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=04a187d8">
+<link rel="stylesheet" href="assets/site.css?v=cdea47c3">
 </head>
 <body>
 
@@ -64,7 +64,37 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <a class="nfacct" href="account.html" aria-label="تسجيل الدخول أو حساب جديد"><i aria-hidden="true">👤</i><span>دخول</span></a>
   <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
 </div></nav>
-<header class="hero band" id="top">
+<header class="hero hv band" id="top">
+<div class="hvmedia" id="welcome">
+  <img class="hvposter" src="assets/video/welcome-poster.webp" srcset="assets/video/welcome-poster-720.webp 720w, assets/video/welcome-poster.webp 1120w" sizes="(max-width:860px) 100vw, 58vw" width="1120" height="640" alt="" fetchpriority="high" decoding="async">
+  <video id="wvv" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback width="1120" height="640" aria-label="فيديو ترحيبي من د. محمد الصحاف: مدربك في جيبك، تغذية وتمارين مصممة لهدفك، والموقع مجاني بالكامل"></video>
+  <div class="hvctl">
+    <button type="button" class="hvsnd" id="wvsnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>اسمع الرسالة</span></button>
+    <button type="button" class="hvpp" id="wvpp" aria-label="إيقاف الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
+  </div>
+</div>
+<script>(function(){
+var v=document.getElementById('wvv'),box=document.getElementById('welcome'),snd=document.getElementById('wvsnd'),pp=document.getElementById('wvpp');
+if(!v)return;var userPaused=false,loaded=false,vis=true;
+function pick(){var w=Math.min(screen.width,innerWidth)*(window.devicePixelRatio||1);return 'assets/video/welcome-'+(innerWidth>860&&w>1000?'1120':'720')+'.mp4'}
+function load(){if(loaded)return;loaded=true;v.preload='auto';v.src=pick()}
+function ui(){var p=v.paused;pp.setAttribute('aria-label',p?'شغّل الفيديو':'إيقاف الفيديو');pp.classList.toggle('isp',p);
+  var m=v.muted;snd.setAttribute('aria-pressed',String(!m));snd.classList.toggle('on',!m);snd.querySelector('span').textContent=m?'اسمع الرسالة':'اكتم الصوت'}
+function play(){load();var r=v.play();if(r&&r.catch)r.catch(function(){box.classList.add('still');ui()})}
+// the poster image paints instantly; the video fades in only once it is really playing (no flash, no stutter)
+v.addEventListener('playing',function(){box.classList.add('live');box.classList.remove('still')});
+var c=navigator.connection||{},calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'');
+if(calm||slow){box.classList.add('still')}
+else{var go=function(){if(vis&&!userPaused)play()},idle=function(){('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)};document.readyState==='complete'?idle():addEventListener('load',idle)}
+pp.onclick=function(){if(v.paused){userPaused=false;play()}else{userPaused=true;v.pause()}};
+snd.onclick=function(){if(v.muted){v.muted=false;v.loop=false;try{v.currentTime=0}catch(e){}userPaused=false;play()}else{v.muted=true;v.loop=true}ui()};
+v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.play().catch(function(){});ui()});
+['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,ui)});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!loaded)return;if(!vis&&!v.paused){v.pause();box.dataset.auto='1'}else if(vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}},{threshold:.2}).observe(box);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!v.paused){v.pause();box.dataset.auto='1'}else if(!document.hidden&&vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}});
+setTimeout(function(){snd.classList.add('mini')},9000);
+ui();})();</script>
+
   <div class="stripes" aria-hidden="true"><i style="inset-inline-start:8%"></i><i style="inset-inline-start:30%"></i><i style="inset-inline-start:52%"></i><i style="inset-inline-start:74%"></i></div>
   <div class="wrap">
     <div>
@@ -77,38 +107,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
       </div>
       <a class="btn" href="start.html">ابدأ التغيير</a><a class="herorx" href="rescue.html">🆘 يومك مضغوط؟</a>
     </div>
-    <div class="stage wv" id="welcome">
-  <video id="wvv" muted playsinline loop preload="none" poster="assets/video/welcome-poster.webp" disablepictureinpicture disableremoteplayback width="1120" height="640" aria-label="فيديو ترحيبي من د. محمد الصحاف: مدربك في جيبك، تغذية وتمارين مصممة لهدفك، والموقع مجاني بالكامل"></video>
-  <button type="button" class="wvbig" id="wvbig" hidden aria-label="شغّل الفيديو الترحيبي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-  <div class="wvui">
-    <button type="button" class="wvsnd" id="wvsnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>شغّل الصوت</span></button>
-    <button type="button" class="wvpp" id="wvpp" aria-label="إيقاف الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
-  </div>
-  <div class="wvbar" aria-hidden="true"><i id="wvbar"></i></div>
-</div>
-<script>(function(){
-var v=document.getElementById('wvv'),box=document.getElementById('welcome'),snd=document.getElementById('wvsnd'),pp=document.getElementById('wvpp'),big=document.getElementById('wvbig'),bar=document.getElementById('wvbar');
-if(!v)return;var userPaused=false,loaded=false,vis=true;
-function pick(){var w=Math.min(screen.width,innerWidth)*(window.devicePixelRatio||1);return 'assets/video/welcome-'+(w>900&&innerWidth>700?'1120':'720')+'.mp4'}
-function load(){if(loaded)return;loaded=true;v.src=pick();}
-function ui(){var p=v.paused;box.classList.toggle('playing',!p);pp.setAttribute('aria-label',p?'شغّل الفيديو':'إيقاف الفيديو');pp.classList.toggle('isp',p);
-  var m=v.muted;snd.setAttribute('aria-pressed',String(!m));snd.classList.toggle('on',!m);snd.querySelector('span').textContent=m?'شغّل الصوت':'اكتم الصوت'}
-function play(){load();var r=v.play();if(r&&r.catch)r.catch(function(){big.hidden=false;box.classList.add('blocked')});}
-var c=navigator.connection||{},calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'');
-if(calm||slow){big.hidden=false;box.classList.add('blocked')}
-else{var go=function(){if(vis&&!userPaused)play()};document.readyState==='complete'?go():addEventListener('load',function(){setTimeout(go,150)})}
-big.onclick=function(){big.hidden=true;box.classList.remove('blocked');userPaused=false;play()};
-pp.onclick=function(){if(v.paused){userPaused=false;big.hidden=true;box.classList.remove('blocked');play()}else{userPaused=true;v.pause()}};
-snd.onclick=function(){if(v.muted){v.muted=false;v.loop=false;try{v.currentTime=0}catch(e){}userPaused=false;big.hidden=true;box.classList.remove('blocked');play()}else{v.muted=true;v.loop=true}ui()};
-// after one full play with sound, go back to a silent loop
-v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.play().catch(function(){});ui()});
-['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,ui)});
-(function tick(){if(v.duration)bar.style.transform='scaleX('+(v.currentTime/v.duration)+')';requestAnimationFrame(tick)})();
-// pause when scrolled away or tab hidden (saves battery and data), resume when back
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!loaded)return;if(!vis&&!v.paused){v.pause();box.dataset.auto='1'}else if(vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}},{threshold:.25}).observe(box);
-document.addEventListener('visibilitychange',function(){if(document.hidden&&!v.paused){v.pause();box.dataset.auto='1'}else if(!document.hidden&&vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}});
-ui();})();</script>
-
+    
   </div>
 </header>
 <section class="promo" id="promo" aria-label="كود خصم 15% لأول 100 مشترك"><div class="wrap">
