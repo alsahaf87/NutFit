@@ -51,10 +51,13 @@ const EXS={
   legpress:D({n:'ليج برس',g:'legs',eq:'جهاز',img:'legpress',m:'knee',hi:145,lo:110,bot:95,dc:'depthSquat',ck:[],acc:'l',tip:'الموبايل بالجنب للجهاز على مستوى الركبة، ورجلك وفخدك باينين.'}),
   legext:D({n:'ليج إكستنشن',g:'legs',eq:'جهاز',img:'legext',m:'knee',end:'lo',hi:150,lo:115,top:160,lc:'lockLeg',acc:'m',tip:'الموبايل بالجنب للجهاز، والفخد والساق باينين.'}),
   legcurl:D({n:'ليج كيرل',g:'legs',eq:'جهاز',img:'legcurl',m:'knee',hi:145,lo:110,bot:90,dc:'depthLegCurl',acc:'m',tip:'الموبايل بالجنب للجهاز، والرجل كلها باينة.'}),
+  frontsq:D({n:'فرونت سكوات',g:'legs',eq:'بار',img:'frontsq',m:'knee',hi:148,lo:115,bot:100,dc:'depthSquat',ck:['chest'],acc:'h',tip:'اقف بالجنب للكاميرا على بُعد ٢–٣ متر، والبار على قدام كتفك.'}),
+  thruster:D({n:'ثراستر (سكوات + ضغط)',g:'legs',eq:'كيتل بل أو دمبلز',img:'thruster',m:'knee',hi:150,lo:118,bot:100,dc:'depthSquat',tempo:false,acc:'m',tip:'اقف بالجنب للكاميرا على بُعد ٣ متر عشان إيدك تبان وهي فوق.'}),
   jumpsq:D({n:'جامب سكوات',g:'cardio',eq:'من غير أدوات',img:'jumpsq',m:'knee',hi:148,lo:118,bot:105,dc:'depthSquat',tempo:false,acc:'h',tip:'اقف بالجنب للكاميرا على بُعد ٣ متر عشان النطة تبان.'}),
   // ----- glutes / hinge -----
   rdl:D({n:'رومانيان ديدلفت',g:'glutes',eq:'بار أو دمبل',img:'rdl',m:'hip',hi:155,lo:125,bot:105,dc:'depthHinge',ck:['kneeBend'],acc:'h',tip:'اقف بالجنب للكاميرا، والموبايل على ارتفاع الوسط.'}),
   deadlift:D({n:'ديدلفت',g:'back',eq:'بار',img:'deadlift',m:'hip',hi:155,lo:120,lock:165,lc:'lockHip',acc:'m',tip:'اقف بالجنب للكاميرا، والبار والرجل كلها باينين.'}),
+  trapbar:D({n:'ديدلفت تراب بار',g:'legs',eq:'تراب بار',img:'trapbar',m:'hip',hi:155,lo:120,lock:165,lc:'lockHip',acc:'m',tip:'اقف بالجنب للكاميرا، والبار والرجل كلها باينين.'}),
   goodm:D({n:'جود مورنينج',g:'glutes',eq:'بار',img:'goodm',m:'hip',hi:155,lo:125,bot:105,dc:'depthHinge',ck:['kneeBend'],acc:'m',tip:'اقف بالجنب للكاميرا.'}),
   hipthrust:D({n:'هيب ثرست',g:'glutes',eq:'بنش + بار',img:'hipthrust',m:'hip',end:'lo',hi:155,lo:125,top:168,lc:'lockHip',acc:'m',tip:'الموبايل بالجنب على مستوى الأرض، وجسمك من الكتف للرجل باين.'}),
   gbridge:D({n:'جلوت بريدج',g:'glutes',eq:'من غير أدوات',img:'gbridge',m:'hip',end:'lo',hi:158,lo:138,top:168,lc:'lockHip',acc:'m',tip:'الموبايل على الأرض بالجنب، وجسمك كله باين.'}),
@@ -70,6 +73,7 @@ const EXS={
   dips:D({n:'متوازي (ديبس)',g:'chest',eq:'متوازي',img:'dips',m:'elbow',hi:145,lo:110,bot:95,lock:155,dc:'depthPush',lc:'lockArm',acc:'m',tip:'الموبايل بالجنب على بُعد ٢–٣ متر، وجسمك كله باين.'}),
   // ----- back -----
   pullup:D({n:'عقلة',g:'back',eq:'بار عقلة',img:'pullup',m:'elbow',both:true,v:'front',hi:140,lo:95,bot:80,lock:150,dc:'depthPullup',lc:'lockArm',ck:['sym'],acc:'m',tip:'الموبايل قصادك على بُعد ٢–٣ متر، وإيدك والبار باينين.'}),
+  chinup:D({n:'عقلة عكسية (تشين أب)',g:'back',eq:'بار عقلة',img:'chinup',m:'elbow',both:true,v:'front',hi:140,lo:95,bot:80,lock:150,dc:'depthPullup',lc:'lockArm',ck:['sym'],acc:'m',tip:'الموبايل قصادك على بُعد ٢–٣ متر، وكفك ناحيتك.'}),
   latpull:D({n:'سحب عالي (لات بول داون)',g:'back',eq:'جهاز',img:'latpull',m:'elbow',both:true,v:'front',hi:140,lo:95,bot:80,dc:'depthPull',ck:['sym','leanBack'],acc:'m',tip:'الموبايل قصادك أو وراك شوية، ودراعينك باينين.'}),
   bbrow:D({n:'سحب بار منحني',g:'back',eq:'بار',img:'bbrow',m:'elbow',hi:140,lo:100,bot:85,dc:'depthPull',ck:['swing'],acc:'m',tip:'اقف بالجنب للكاميرا، وجسمك مايل لقدام.'}),
   dbrow:D({n:'سحب دمبل بإيد واحدة',g:'back',eq:'دمبل + بنش',img:'dbrow',m:'elbow',hi:140,lo:100,bot:85,dc:'depthPull',acc:'m',tip:'الدراع اللي شغّال ناحية الموبايل، والموبايل بالجنب.'}),
@@ -78,11 +82,14 @@ const EXS={
   tbar:D({n:'تي بار رو',g:'back',eq:'تي بار',img:'tbar',m:'elbow',hi:140,lo:100,bot:85,dc:'depthPull',ck:['swing'],acc:'l',tip:'الموبايل بالجنب.'}),
   // ----- shoulders -----
   ohp:D({n:'ضغط كتف بار واقف',g:'shoulders',eq:'بار',img:'ohp',m:'elbow',both:true,v:'front',hi:145,lo:100,bot:90,lock:155,dc:'depthPress',lc:'lockArm',ck:['sym','leanBack'],acc:'m',tip:'اقف قصاد الكاميرا على بُعد ٢–٣ متر، وإيدك باينة لما ترفعها.'}),
+  pushpress:D({n:'بوش برس',g:'shoulders',eq:'بار',img:'pushpress',m:'elbow',both:true,v:'front',hi:145,lo:100,bot:90,lock:155,dc:'depthPress',lc:'lockArm',ck:['sym'],tempo:false,acc:'m',tip:'اقف قصاد الكاميرا على بُعد ٣ متر، وإيدك باينة وهي فوق.'}),
   dbpress:D({n:'ضغط كتف دمبل',g:'shoulders',eq:'دمبل',img:'dbpress',m:'elbow',both:true,v:'front',hi:145,lo:100,bot:90,lock:155,dc:'depthPress',lc:'lockArm',ck:['sym'],acc:'m',tip:'اقعد أو اقف قصاد الكاميرا، والدمبلز باينين فوق.'}),
   arnold:D({n:'أرنولد برس',g:'shoulders',eq:'دمبل',img:'arnold',m:'elbow',both:true,v:'front',hi:145,lo:95,bot:80,lock:155,dc:'depthPress',lc:'lockArm',ck:['sym'],acc:'m',tip:'قصاد الكاميرا، والدمبلز باينين.'}),
   lateral:D({n:'رفرفة جانبي',g:'shoulders',eq:'دمبل',img:'lateral',m:'sh',both:true,v:'front',end:'lo',hi:65,lo:35,top:75,max:110,lc:'reachLat',ck:['sym','swing'],acc:'h',tip:'اقف قصاد الكاميرا على بُعد ٢–٣ متر، ودراعينك باينين.'}),
   // ----- arms -----
   curl:D({n:'بايسبس دمبل',g:'arms',eq:'دمبل',img:'curl',m:'elbow',hi:135,lo:75,bot:60,lock:150,dc:'depthCurl',lc:'lockCurl',ck:['elbow','swing'],face:{lo:100},acc:'h',tip:'اقف بالجنب للكاميرا، والدراع اللي شغّال ناحية الموبايل.'}),
+  revcurl:D({n:'ريفيرس كيرل (سواعد)',g:'arms',eq:'دمبل أو بار',img:'revcurl',m:'elbow',hi:135,lo:75,bot:60,lock:150,dc:'depthCurl',lc:'lockCurl',ck:['elbow','swing'],face:{lo:100},acc:'h',tip:'اقف بالجنب للكاميرا، وكفك لتحت.'}),
+  zottman:D({n:'زوتمان كيرل',g:'arms',eq:'دمبل',img:'zottman',m:'elbow',hi:135,lo:75,bot:60,lock:150,dc:'depthCurl',lc:'lockCurl',ck:['elbow','swing'],face:{lo:100},acc:'h',tip:'اقف بالجنب للكاميرا، والدراع اللي شغّال ناحية الموبايل.'}),
   bbcurl:D({n:'بايسبس بار',g:'arms',eq:'بار',img:'bbcurl',m:'elbow',hi:135,lo:75,bot:60,lock:150,dc:'depthCurl',lc:'lockCurl',ck:['elbow','swing'],face:{lo:100},acc:'h',tip:'اقف بالجنب للكاميرا.'}),
   hammer:D({n:'هامر كيرل',g:'arms',eq:'دمبل',img:'hammer',m:'elbow',hi:135,lo:75,bot:60,lock:150,dc:'depthCurl',lc:'lockCurl',ck:['elbow','swing'],face:{lo:100},acc:'h',tip:'اقف بالجنب للكاميرا.'}),
   preacher:D({n:'بريتشر كيرل',g:'arms',eq:'بنش بريتشر',img:'preacher',m:'elbow',hi:135,lo:80,bot:65,lock:145,dc:'depthCurl',lc:'lockCurl',acc:'m',tip:'الموبايل بالجنب للبنش.'}),
@@ -108,17 +115,26 @@ function frameAux(l,s){const sh=l[s==='l'?11:12],hip=l[s==='l'?23:24],el=l[s==='
   return {lean:lean3(hip,sh),arm:lean3(sh,el),line:ang(sh,hip,an),knee:one(l,'knee',s)}}
 function Counter(type){
   const E=EXS[type]||EXS.squat;let st=null,sm=NaN,count=0,lastRep=0,tStart=0,tEnd=0,work=NaN,rest=NaN,A=null;const good={n:0};
+  // robustness: median-of-3 on the raw angle (kills single-frame landmark glitches), a settle period in the start
+  // position before the first rep can count, and a reset if tracking is lost for a while (no phantom reps on re-entry)
+  let raw=[],lastOk=-1,settleZ=null,settleT=0;const SETTLE=300,GAP=1200;
+  const reset=()=>{st=null;sm=NaN;raw=[];settleZ=null;A=null};
   const fresh=()=>({leanMax:0,leanMin:90,armMax:0,lineMin:999,kneeMin:999,lrMax:0});
-  return {E,type,get count(){return count},get state(){return st},
+  return {E,type,get count(){return count},get state(){return st},reset,
     step(l,t){
+      if(lastOk>=0&&t-lastOk>GAP)reset();
       const ids=E.both?{l:J[E.m==='kneeMin'?'knee':E.m].l,r:J[E.m==='kneeMin'?'knee':E.m].r}:J[E.m==='kneeMin'?'knee':E.m];const s=side(l,ids);
       if(!E.both&&E.m!=='kneeMin'&&!ids[s].every(i=>vis(l,i)))return {ok:false,msg:'جسمك مش باين كويس للكاميرا'};
-      const a=metric(E,l,s);if(isNaN(a)||a>500)return {ok:false,msg:'جسمك مش باين كويس للكاميرا'};
-      sm=isNaN(sm)?a:sm*0.6+a*0.4;
+      const a0=metric(E,l,s);if(isNaN(a0)||a0>500)return {ok:false,msg:'جسمك مش باين كويس للكاميرا'};
+      lastOk=t;raw.push(a0);if(raw.length>3)raw.shift();const a=raw.length<3?a0:raw.slice().sort((x,y)=>x-y)[1];
+      sm=isNaN(sm)?a:sm*0.55+a*0.45;
       const T={hi:E.hi,lo:E.lo};if(E.face){const L=l[11],R=l[12];if(L&&R&&typeof L.z==='number'&&Math.abs(L.x-R.x)>Math.abs(L.z-R.z)*1.2)Object.assign(T,E.face)}
       const zone=sm>T.hi?'hi':sm<T.lo?'lo':null,endZ=E.end,farZ=endZ==='hi'?'lo':'hi';
       const ax=frameAux(l,s);
-      if(st===null){if(zone){st=zone;rest=sm;tEnd=t;A=fresh()}return {ok:true,ang:Math.round(sm),state:st}}
+      if(st===null){ // wait until the person holds the start (end) position briefly — walking around or setting up doesn't count
+        if(zone===endZ){if(settleZ!==zone){settleZ=zone;settleT=t}if(t-settleT>=SETTLE){st=zone;rest=sm;tEnd=t;A=fresh();return {ok:true,ang:Math.round(sm),state:st,ready:true}}}
+        else settleZ=null;
+        return {ok:true,ang:Math.round(sm),state:st,settling:true}}
       if(st===endZ){rest=endZ==='hi'?Math.max(rest,sm):Math.min(rest,sm);if(zone===endZ)tEnd=t;if(zone===farZ){st=farZ;tStart=t;work=sm;A=fresh()}}
       else if(st===farZ){work=farZ==='lo'?Math.min(work,sm):Math.max(work,sm);
         if(zone===endZ){st=endZ;const dur=t-(tEnd||tStart||t);

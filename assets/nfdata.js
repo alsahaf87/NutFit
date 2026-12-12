@@ -79,5 +79,18 @@ function summary(){
   return lines.join('\n').slice(0,1800);
 }
 
-window.NFD={get,set,dk,addDays,A,num,MEALS,profile,hasProfile,targets,diary,dayLog,saveDay,addFood,removeFood,sumItems,totals,water,addWater,steps,lifts,saveLifts,e1rm,weightLog,addWeight,summary};
+/* ---------- «جدولي»: saved plans + InBody sheet photos (nf_ keys → saved to the account like the rest) ---------- */
+const MY={
+  diet:()=>get('nf_my_diet',null),
+  saveDiet:o=>set('nf_my_diet',Object.assign({t:Date.now()},o)),
+  train:()=>get('nf_my_train',null),
+  saveTrain:o=>set('nf_my_train',Object.assign({t:Date.now()},o)),
+  sheets:()=>{const L=get('nf_my_ibimg',[]);return Array.isArray(L)?L.filter(x=>x&&x.img):[]},
+  addSheet(img,d){if(!img||img.length>300000)return;let L=MY.sheets().filter(x=>x.img!==img);L.push({t:Date.now(),d:d||dk(),img});
+    while(L.length>3||JSON.stringify(L).length>380000)L.shift();set('nf_my_ibimg',L)},
+  // shrink a photo to a light JPEG data URL (~60–150 KB) so it fits the account copy
+  shrink(src,max=900){return new Promise(res=>{const im=new Image();im.onload=()=>{try{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);let q=.62,u=c.toDataURL('image/jpeg',q);while(u.length>200000&&q>.3){q-=.08;u=c.toDataURL('image/jpeg',q)}res(u)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src})}
+};
+window.NFD={MY,get,set,dk,addDays,A,num,MEALS,profile,hasProfile,targets,diary,dayLog,saveDay,addFood,removeFood,sumItems,totals,water,addWater,steps,lifts,saveLifts,e1rm,weightLog,addWeight,summary};
 })();

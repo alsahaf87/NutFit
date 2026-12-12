@@ -138,7 +138,7 @@
   }
 
   // ---------- gentle "save your data" card for guests ----------
-  var DATA_PAGES = /^(today|lift|diary|inbody|reps|steps|labs|progress|plate|hiit|kids|gain)(\.html)?$/;
+  var DATA_PAGES = /^(today|lift|diary|inbody|reps|steps|labs|progress|plate|hiit|kids|gain|training)(\.html)?$/;
   function hasData() { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (syncable(k) && !/^nf_(rem_|recent|ai_ctx|walk_t)/.test(k) && k !== 'nut-calc') return true; } return false; }
   function offer() {
     if (acct() || !DATA_PAGES.test(P) || !hasData()) return;

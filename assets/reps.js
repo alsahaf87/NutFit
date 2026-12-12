@@ -1,10 +1,10 @@
 /* NutFit — camera rep counter (MediaPipe Pose, runs fully on the device; video never leaves the phone) */
 {
 const $=id=>document.getElementById(id),R=window.NFREP,A=n=>Number(n).toLocaleString('ar-EG');
-let type='squat',target=10,cam='user',voice=true;
-let stream=null,lm=null,raf=0,counter=null,running=false,lastTs=-1,lastCue='',cueAt=0,goodReps=0,t0=0,repEv=[];
+let type='squat',target=10,cam='user',voice=true,cd=5;
+let stream=null,lm=null,lmP=null,raf=0,counter=null,running=false,counting=false,cdTimer=0,lastTs=-1,lastVT=-1,lastCue='',cueAt=0,goodReps=0,t0=0,repEv=[],wasReady=false;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('nf_reps')||'{}')}catch(e){return{}}})();
-if(st.type&&R.EXS[st.type])type=st.type;if(st.target)target=st.target;if(st.voice===false)voice=false;
+if(st.type&&R.EXS[st.type])type=st.type;if(st.target)target=st.target;if(st.voice===false)voice=false;if([3,5,10].includes(st.cd))cd=st.cd;
 
 const ACC={h:['عالية','h'],m:['متوسطة','m'],l:['تقريبية','l']};
 let grp='all',q='';
@@ -29,26 +29,49 @@ function speak(t){if(!voice)return;try{const u=new SpeechSynthesisUtterance(t);u
 let ac=null;function beep(f=880,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const NUM=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر','تلاتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر','عشرين'];
 
-async function loadModel(){
-  if(lm)return lm;
-  $('rpLoad').hidden=false;
-  const vision=await import('/assets/vendor/mp/vision_bundle.mjs');
-  const files=await vision.FilesetResolver.forVisionTasks('/assets/vendor/mp/wasm');
-  const mk=d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'/assets/vendor/mp/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
-  try{lm=await mk('GPU')}catch(e){lm=await mk('CPU')}
-  $('rpLoad').hidden=true;return lm;
+function loadModel(quiet){
+  if(lm)return Promise.resolve(lm);
+  if(!quiet)$('rpLoad').hidden=false;
+  if(!lmP)lmP=(async()=>{
+    const vision=await import('/assets/vendor/mp/vision_bundle.mjs');
+    const files=await vision.FilesetResolver.forVisionTasks('/assets/vendor/mp/wasm');
+    const mk=d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'/assets/vendor/mp/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6});
+    try{lm=await mk('GPU')}catch(e){lm=await mk('CPU')}
+    return lm})().catch(e=>{lmP=null;throw e});
+  return lmP.finally(()=>{$('rpLoad').hidden=true});
 }
+// warm the model up in the background so the camera opens fast (skipped on data-saver)
+try{if(!(navigator.connection&&navigator.connection.saveData)){const w=()=>loadModel(true).catch(()=>{});('requestIdleCallback' in window)?requestIdleCallback(w,{timeout:4000}):setTimeout(w,2500)}}catch(e){}
 async function start(){
   $('rpMsg').textContent='';
   try{await loadModel()}catch(e){$('rpLoad').hidden=true;$('rpMsg').textContent='المتصفح ده مش قادر يشغّل العدّاد. جرّب كروم أو سفاري بآخر تحديث.';return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cam,width:{ideal:640},height:{ideal:480}},audio:false})}
   catch(e){$('rpMsg').textContent='محتاجين إذن الكاميرا. اسمح للموقع يستخدم الكاميرا وجرّب تاني.';return}
   const v=$('rpVid');v.srcObject=stream;await v.play().catch(()=>{});
-  counter=R.Counter(type);goodReps=0;repEv=[];lastCue='';t0=performance.now();running=true;
-  $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpN').textContent='يلا';$('rpN').classList.add('idle');$('rpTgt').textContent='من '+A(target);$('rpCue').textContent='اتحرك مكانك لحد ما جسمك كله يبان';$('rpCue').className='rpcue';
+  counter=null;counting=false;goodReps=0;repEv=[];lastCue='';running=true;wasReady=false;
+  $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpLive').classList.toggle('mirror',cam==='user');$('rpN').textContent='جاهز؟';$('rpN').classList.add('idle');$('rpTgt').textContent='الهدف '+A(target)+' عدات';
+  setCue('ظبّط الموبايل وخد مكانك، وبعدين دوس ▶ ستارت');cueAt=performance.now()+4000;
+  readyUI(true);
   document.body.style.overflow='hidden';try{await navigator.wakeLock.request('screen')}catch(e){}
-  speak('جاهز؟ يلا نبدأ');loop();
+  loop();
 }
+function setCue(t,c){$('rpCue').textContent=t;$('rpCue').className='rpcue'+(c?' '+c:'')}
+function readyUI(on){$('rpReady').hidden=!on;$('rpPause').hidden=on;$('rpStart').textContent=counter?'▶ كمّل':'▶ ستارت';
+  document.querySelectorAll('#rpReady [data-cd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cd===cd))}
+// Start: countdown, then counting begins — and only after the person holds the start position (see repcore settle)
+function go(){if(!running||counting||cdTimer)return;readyUI(false);$('rpPause').hidden=true;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+  let n=cd;const el=$('rpCdn');el.hidden=false;
+  const tick=()=>{if(!running){el.hidden=true;cdTimer=0;return}
+    if(n>0){el.textContent=A(n);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');beep(660,.08);if(n<=3)speak(NUM[n]);n--;cdTimer=setTimeout(tick,1000)}
+    else{el.hidden=true;cdTimer=0;if(!counter){counter=R.Counter(type);t0=performance.now()}else counter.reset();
+      counting=true;wasReady=false;$('rpPause').hidden=false;$('rpN').textContent=A(counter.count);
+      setCue('اثبت في وضع البداية… وابدأ');cueAt=performance.now()}};
+  tick()}
+function pause(){if(!counting)return;counting=false;readyUI(true);setCue('⏸ واقف مؤقتًا. دوس «كمّل» لما تجهز');cueAt=performance.now()+60000}
+$('rpStart').addEventListener('click',go);
+$('rpPause').addEventListener('click',pause);
+$('rpReady').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b)return;cd=+b.dataset.cd;readyUI(true);try{localStorage.setItem('nf_reps',JSON.stringify({type,target,voice,cd}))}catch(e){}});
 const EDGES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function draw(l){const c=$('rpCv'),v=$('rpVid'),x=c.getContext('2d');if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight}
   // paint the camera frame ourselves: on iPhone the <video> can turn black while MediaPipe reads it on the GPU
@@ -58,10 +81,14 @@ function draw(l){const c=$('rpCv'),v=$('rpVid'),x=c.getContext('2d');if(c.width!
   [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i=>{if(l[i].visibility>.5){x.beginPath();x.arc(l[i].x*c.width,l[i].y*c.height,x.lineWidth*1.3,0,7);x.fill()}})}
 function loop(){
   if(!running)return;const v=$('rpVid');
-  if(v.readyState>=2){const ts=performance.now();if(ts>lastTs){lastTs=ts;
+  // only process genuinely new camera frames (faster, cooler phone, steadier timing)
+  if(v.readyState>=2&&v.currentTime!==lastVT){const ts=performance.now();if(ts>lastTs){lastTs=ts;lastVT=v.currentTime;
     let res=null;try{res=lm.detectForVideo(v,ts)}catch(e){}
     const l=res&&res.landmarks&&res.landmarks[0];draw(l);
-    if(l){const ev=counter.step(R.merge(l,res.worldLandmarks&&res.worldLandmarks[0]),ts);
+    if(!counting){if(!l&&performance.now()-cueAt>2500){setCue('مش شايفينك. ظبّط الموبايل لحد ما جسمك يبان');cueAt=performance.now()}}
+    else if(l){const ev=counter.step(R.merge(l,res.worldLandmarks&&res.worldLandmarks[0]),ts);
+      if(ev.ready&&!wasReady){wasReady=true;beep(880,.1);if(!counter.count)speak('يلا');setCue('✅ جاهز، ابدأ العدات','good');cueAt=performance.now()}
+      else if(ev.settling&&!wasReady&&performance.now()-cueAt>2500){setCue('اثبت في وضع البداية ثانية… '+(R.EXS[type].end==='hi'?'(الدراع أو الرجل مفرودة)':''));cueAt=performance.now()}
       if(ev.rep){repEv.push({cues:ev.cues,dur:ev.dur,ang:ev.ang});$('rpN').classList.remove('idle');$('rpN').textContent=A(ev.count);$('rpN').classList.remove('pop');void $('rpN').offsetWidth;$('rpN').classList.add('pop');
         if(ev.cues.length){$('rpCue').textContent='⚠️ '+ev.cues[0];$('rpCue').className='rpcue warn';beep(440,.18);speak(ev.cues[0])}
         else{goodReps++;$('rpCue').textContent='✅ عدة ممتازة';$('rpCue').className='rpcue good';beep(990,.1);speak(NUM[ev.count]||String(ev.count))}
@@ -71,7 +98,7 @@ function loop(){
   }}
   raf=requestAnimationFrame(loop);
 }
-function stop(){running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.body.style.overflow='';$('rpLive').hidden=true;$('rpSetup').hidden=false}
+function stop(){running=false;counting=false;clearTimeout(cdTimer);cdTimer=0;$('rpCdn').hidden=true;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.body.style.overflow='';$('rpLive').hidden=true;$('rpSetup').hidden=false}
 // per-set report: score, range of motion, tempo, most common mistakes, what to fix
 function report(n,sec,auto){const E=R.EXS[type],ev=repEv.slice(0,n),score=ev.length?Math.round(ev.reduce((a,e)=>a+Math.max(0,100-25*e.cues.length),0)/ev.length):0;
   const tally={};ev.forEach(e=>e.cues.forEach(c=>tally[c]=(tally[c]||0)+1));const issues=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
@@ -87,10 +114,10 @@ function report(n,sec,auto){const E=R.EXS[type],ev=repEv.slice(0,n),score=ev.len
    ${issues.length?`<h4>تركّز على إيه المرة الجاية؟</h4><ul class="rpiss">${issues.slice(0,4).map(([c,k])=>`<li><b>${c}</b><small>ظهرت في ${A(k)} من ${A(n)} عدات</small></li>`).join('')}</ul>`:'<p class="rpgood">✅ أداء نضيف في كل العدات. لو حاسس إنه سهل، زوّد الوزن أو العدات شوية.</p>'}
    ${E.acc==='l'?'<p class="note">ملاحظة: التمرين ده الكاميرا بتشوفه بشكل تقريبي، فخد التقرير كإرشاد.</p>':''}
    <a class="btn ghost" href="lift.html">📒 سجّل الوزن في سجل الحديد</a>`}}
-function finish(auto){if(!running)return;const n=counter?counter.count:0,sec=Math.round((performance.now()-t0)/1000);stop();
+function finish(auto){if(!running)return;const n=counter?counter.count:0,sec=counter?Math.round((performance.now()-t0)/1000):0;stop();
   let rp=null;if(n>0){try{window.NFJ&&NFJ.award('reps')}catch(e){}if(auto)speak('برافو! خلّصت');rp=report(n,sec,auto);
     const H=(()=>{try{return JSON.parse(localStorage.getItem('nf_reps_log')||'[]')}catch(e){return[]}})();H.push({t:Date.now(),type,n,good:goodReps,sec,score:rp.score,iss:rp.issues.slice(0,3).map(x=>x[0])});try{localStorage.setItem('nf_reps_log',JSON.stringify(H.slice(-200)))}catch(e){}}
-  try{localStorage.setItem('nf_reps',JSON.stringify({type,target,voice}))}catch(e){}
+  try{localStorage.setItem('nf_reps',JSON.stringify({type,target,voice,cd}))}catch(e){}
   $('rpRes').hidden=n===0;
   if(n===0)$('rpMsg').textContent='مفيش عدات اتعدّت. اتأكد إن الجزء اللي بيتحرك من جسمك باين كويس في الكاميرا، والموبايل ثابت في المكان المكتوب للتمرين، والنور كويس.';
   if(rp){$('rpRes').innerHTML=rp.html;$('rpRes').scrollIntoView({behavior:'smooth',block:'start'})}

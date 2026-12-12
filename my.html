@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدولي: نظامك وتمارينك ونتايجك محفوظين | NutFit</title>
+<meta name="description" content="كل بياناتك على NutFit محفوظة في مكان واحد: نظامك الغذائي، وبرنامج تمرينك، وقياسات InBody، ولوحة تطورك، وبتتحدّث تلقائي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfit.pages.dev/my">
+<meta property="og:url" content="https://nutfit.pages.dev/my">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="جدولي: نظامك وتمارينك ونتايجك محفوظين | NutFit">
+<meta property="og:description" content="كل بياناتك على NutFit محفوظة في مكان واحد: نظامك الغذائي، وبرنامج تمرينك، وقياسات InBody، ولوحة تطورك، وبتتحدّث تلقائي.">
+<meta property="og:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
+<meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=0a6a5b70">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">مدربك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="القائمة الرئيسية"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="NutFit — الرئيسية"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="index.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">الرئيسية</i><i class="xs">الرئيسية</i></span></a><a class="l" href="today.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>يومي</span></a><a class="l" href="my.html" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>جدولي</span></a><a class="l" href="pricing.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">الاشتراكات</i><i class="sw">الباقات</i></span></a><a class="l" href="recipes.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">الوصفات</i><i class="xs">وصفات</i></span></a><a class="l" href="exercises.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">التمارين</i><i class="xs">تمارين</i></span></a><a class="l" href="injuries.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">الإصابات</i><i class="xs">إصابات</i></span></a><a class="l" href="supplements.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">المكملات الغذائية والأدوات</i><i class="sw"><i class="xl">المكملات</i><i class="xs">مكملات</i></i></span></a><a class="l" href="about.html"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">عن </i>الدكتور</span></a></div>
+  <a class="nfacct" href="account.html" aria-label="تسجيل الدخول أو حساب جديد"><i aria-hidden="true">👤</i><span>دخول</span></a>
+  <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
+</div></nav>
+<header class="band peach myhero"><div class="wrap">
+<div><span class="eyebrow">📋 مساحتك الخاصة</span><h1>جدولي</h1>
+<p class="lead">كل اللي عملته على NutFit في مكان واحد ومحفوظ: نظامك الغذائي، وبرنامج تمرينك، وصور InBody، ونتايجك، ورسوم تطورك. وكل ما تستخدم أي أداة بتتحدّث هنا لوحدها.</p></div>
+<div id="mystat" aria-live="polite"></div>
+</div></header>
+<section class="band"><div class="wrap" id="myapp"><p class="note center">بنجهّز جدولك…</p></div></section>
+<dialog class="lb" id="mydlg"><button class="lbx" id="mydx" type="button" aria-label="إغلاق">×</button><img id="mydi" alt="صورة ورقة InBody"><p id="mydt"></p></dialog>
+<footer><div class="wrap">
+  <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about.html">عن د. محمد</a><a href="start.html">ابدأ رحلتك</a><a href="pricing.html">الاشتراكات</a><a href="book.html">احجز استشارة</a><a href="nutrition.html">نظام التغذية</a></div>
+  <div><h4>مجانًا</h4><a href="my.html">جدولي (كل بياناتك محفوظة)</a><a href="today.html">يومي (لوحة يومك)</a><a href="labs.html">صوّر تحاليلك</a><a href="gain.html">زيادة الوزن للنحفاء</a><a href="kids.html">تغذية الأطفال</a><a href="news.html">جديد العلم</a><a href="diary.html">يوميات الأكل</a><a href="lift.html">سجل تمارين الحديد</a><a href="reps.html">عدّاد العدات بالكاميرا</a><a href="index.html#calc">حاسبة السعرات</a><a href="inbody.html">نظامك من InBody</a><a href="plate.html">صوّر طبقك واعرف سعراته</a><a href="hiit.html">HIIT ومقاومة الإنسولين</a><a href="steps.html">عدّاد الخطوات</a><a href="supplements.html">دليل المكملات الغذائية</a><a href="exercises.html">التمارين وبرامج الجيم والبيت</a><a href="training.html">صمّم برنامج تمرينك</a><a href="rescue.html">خطة الإنقاذ (يوم مضغوط أو سفر)</a><a href="progress.html">بطاقة تقدّمك</a><a href="me.html">رحلتي (المستويات والبادجات)</a><a href="tools.html">حاسبات التغذية</a><a href="foods.html">جدول الأكلات</a><a href="recipes.html">الوصفات</a><a href="articles.html">المقالات</a><a href="assets/NutFit-7-day-guide.pdf" download>دليل الأسبوع الصحي</a><a href="references.html">المراجع العلمية</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=90b6628a"></script>
+<script src="assets/nfdata.js?v=4937c66b"></script>
+<script src="assets/assistant.js?v=2296bf01" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=7d27b01a" defer></script>
+<script>window.EXN={"bench": "بنش بريس بالبار", "incbench": "إنكلاين بنش بالبار", "dbbench": "بنش بريس بالدمبل", "incline": "إنكلاين بالدمبل", "fly": "فلاي بالدمبل", "crossover": "كروس أوفر بالكابل", "dipsc": "ديبس للصدر", "pushup": "ضغط", "incpush": "ضغط مائل (للمبتدئين)", "declpush": "ضغط ورجلك على كرسي", "deadlift": "ديدليفت", "latpull": "لات بول داون", "pullup": "عقلة", "cablerow": "سحب أرضي بالكابل", "bbrow": "سحب بالبار منحني", "tbar": "تي بار رو", "dbrow": "سحب دمبل بإيد واحدة", "dbrow2": "سحب دمبلز منحني", "invrow": "سحب مقلوب (تحت ترابيزة)", "superman": "سوبرمان", "hyper": "هايبر إكستنشن", "ohp": "ضغط أكتاف بالبار واقف", "dbpress": "ضغط أكتاف بالدمبل", "arnold": "أرنولد بريس", "lateral": "رفرفة جانبي", "rearfly": "رفرفة خلفي", "facepull": "فيس بول", "pikepush": "ضغط مع لفة جانبية", "shrug": "شراج بالدمبل", "squat": "سكوات بالبار", "hack": "هاك سكوات", "legpress": "ليج بريس", "goblet": "جوبلت سكوات", "dbsquat": "سكوات بالدمبلز", "bwsquat": "سكوات بوزن الجسم", "chairsq": "سكوات على كرسي (للمبتدئين)", "jumpsq": "سكوات بنط", "dblunge": "لانجز بالدمبل", "bwlunge": "لانجز مشي", "revlunge": "لانجز لورا", "split": "سبليت سكوات", "stepup": "ستيب أب", "legext": "ليج إكستنشن", "legcurl": "ليج كيرل", "calf": "سمانة واقف", "calfb": "سمانة على سلمة", "rdl": "رومانيان ديدليفت", "hipthrust": "هيب ثرست", "gbridge": "جلوت بريدج", "sbridge": "بريدج برجل واحدة", "kickback": "كيك باك", "sumo": "سومو ديدليفت", "goodm": "جود مورنينج", "bbcurl": "بايسبس بالبار", "curl": "بايسبس بالدمبل", "hammer": "هامر كيرل", "preacher": "بريتشر كيرل", "pushdown": "ترايسبس بالكابل", "ohtri": "ترايسبس فوق الراس", "skull": "سكل كراشر", "dips": "ديبس على الكرسي", "cgpush": "ضغط ضيق", "plank": "بلانك", "sideb": "بلانك جانبي", "crunch": "كرانش", "revcrunch": "كرانش عكسي", "bike": "بايسكل كرانش", "legraise": "رفع رجل نايم", "hangleg": "رفع رجل متعلق", "cablecrunch": "كرانش بالكابل", "deadbug": "ديد باج", "mclimb": "ماونتن كلايمبر", "flutter": "فلاتر كيكس", "rope": "نط الحبل", "jumpjack": "نط مقص", "tuck": "نط ركب للصدر", "swing": "كيتل بيل سوينج", "incurl": "إنكلاين دمبل كيرل", "spider": "سبايدر كيرل", "zottman": "زوتمان كيرل", "jmpress": "جي إم بريس", "sissy": "سيسي سكوات", "nordic": "نورديك كيرل (جلوت هام)", "seatcurl": "ليج كيرل قاعد", "defrdl": "رومانيان ديدليفت من فوق سلمة", "pullover": "بول أوفر بالدمبل", "cuban": "كوبان بريس", "farmer": "مشي الفلاح", "sled": "دفع الزلاجة (Sled)", "pallof": "بالوف بريس", "abroll": "رول البطن (Ab Wheel)", "ropes": "حبال المعركة", "tgu": "تركش جت أب", "hspu": "ضغط وقوف على الإيدين", "muscleup": "ماسل أب", "kpistol": "بيستول سكوات", "zercher": "زيرشر سكوات", "rower": "جهاز التجديف", "slam": "ميديسن بول سلام", "tread": "مشي ١٢-٣-٣٠", "zone2": "كارديو زون ٢", "land180": "لاندماين ١٨٠", "revhyper": "ريفرس هايبر", "boxjump": "بوكس جامب", "thruster": "ثراستر (سكوات + ضغط كتف)", "sleddrag": "سحب الزلاجة", "spcrawl": "زحف العنكبوت", "ohcurl": "بايسبس كابل فوق", "adduct": "الضامة بالكابل", "inchworm": "الدودة (Inchworm)", "wgs": "أعظم إطالة في العالم", "sapull": "بول داون بدراع مفرود", "lowcross": "كروس أوفر من تحت", "cablelat": "رفرفة جانبي بالكابل", "incfly": "فلاي مائل", "pullthru": "بول ثرو (كابل للمؤخرة)", "pullapart": "باند بول أبارت", "monster": "مونستر ووك بالباند", "elevlunge": "لانج لورا من فوق سلمة", "wristcurl": "رست كيرل بالدمبل (كف لفوق)", "revwrist": "رست كيرل عكسي (كف لتحت)", "bbwrist": "رست كيرل بالبار على البنش", "revcurl": "ريفيرس كيرل (كف لتحت)", "wroller": "رولر الرسغ (لف الحبل)", "pinch": "قبضة الطارات (بينش)", "btbwrist": "رست كيرل بالبار ورا ضهرك", "cablewrist": "رست كيرل بالكابل", "trapbar": "ديدلفت تراب بار (الهيكس بار)", "frontsq": "فرونت سكوات", "pushpress": "بوش برس", "chinup": "عقلة بمسكة عكسية (تشين أب)", "dbclean": "دمبل كلين", "bayes": "بايزيان كيرل", "egypt": "رفرفة جانبي مايلة (Egyptian)", "tib": "تيبياليس ريز", "copen": "كوبنهاجن بلانك", "japanwalk": "المشي الياباني المتقطع", "deficitpush": "ضغط عميق (Deficit Push-Up)", "reversenordic": "ريفرس نورديك", "atgsplit": "ATG سبليت سكوات", "lu": "لو ريز (Lu Raise)", "kelso": "كيلسو شراج", "hipair": "هيب إيربلين", "rucking": "الراكينج (المشي بوزن)", "bridge": "جلوت بريدج برجل واحدة"};</script>
+<script src="assets/repcore.js?v=12d26479"></script>
+<script src="assets/my.js?v=f6969820"></script>
+</body>
+</html>

@@ -63,6 +63,8 @@ async function ocr(file){
   $('ibprog').classList.toggle('warn',notIB||found<3);
   $('ibrev').hidden=found<1;$('ibrevn').textContent=A(found);
   $('ibthumb').src=$('ibprev').src;$('ibthumbw').hidden=false;$('ibprev').hidden=true;
+  // keep a light copy of the sheet in «جدولي» (and in the account when signed in)
+  if(!notIB&&found>=1&&window.NFD&&NFD.MY){NFD.MY.shrink($('ibprev').src).then(u=>{if(u)NFD.MY.addSheet(u)})}
   show('ibform');check();
 }
 function prep(file,gray){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{
@@ -306,7 +308,25 @@ function build(){
   $('ibplan').hidden=false;show('ibplan');
   $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
   $('ibredo').addEventListener('click',()=>show('ibform'));
+  // save the whole plan to «جدولي» so it's there tomorrow (and on other devices when signed in)
+  try{if(window.NFD&&NFD.MY){NFD.MY.saveDiet({html:$('ibdoc').outerHTML,F:Object.assign({},F),goal,style,act:$('i_act').value,k:t.k,p:t.p,c:t.c,f:t.f,w:t.w,pbf:t.pbf||0,smm:+F.smm||0,name:F.name||''});savedCard()}}catch(_){}
 }
+/* ---------- saved plan («جدولي») ---------- */
+function savedCard(){const D=window.NFD&&NFD.MY&&NFD.MY.diet();let el=$('ibsaved');
+  if(!D||!D.html){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='ibsaved';el.className='mysaved';$('ibstart').parentNode.insertBefore(el,$('ibstart'))}
+  const dt=new Date(D.t).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  el.innerHTML=`<span class="myi">📌</span><div><b>نظامك الغذائي محفوظ</b><small>اتعمل ${dt} · ${A(D.k)} سعر · بروتين ${A(D.p)} جم</small></div><button type="button" class="btn" id="ibopen">افتح نظامي</button><a class="linkb" href="my.html">كل حاجة في «جدولي» ←</a>`;
+  $('ibopen').onclick=()=>openSaved()}
+function openSaved(){const D=NFD.MY.diet();if(!D||!D.html)return;
+  try{Object.assign(F,D.F||{});goal=D.goal||goal;style=D.style||style;if(D.act)$('i_act').value=D.act;fill();$('i_name').value=D.name||'';setSeg('ibgoal',goal);setSeg('ibstyle',style);pv()}catch(_){}
+  $('ibplanbody').innerHTML=D.html+`<div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات واعمل نظام جديد</button><a class="btn ghost" href="my.html">📋 جدولي</a></div>`;
+  $('ibplan').hidden=false;show('ibplan');
+  $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
+  $('ibredo').addEventListener('click',()=>show('ibform'))}
+savedCard();
+if(location.hash==='#saved')setTimeout(openSaved,80);
+document.addEventListener('nf:acct',()=>setTimeout(savedCard,50));
 function src2(t){return `${A(t.bmr)} سعر، ${t.src}`}
 window.NFIB={targets:()=>targets(),plan:t=>plan(t),solve,FD,T,setStyle:v=>{style=v},setGoal:v=>{goal=v}};
 pv();
