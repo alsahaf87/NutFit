@@ -2121,3 +2121,30 @@ nav a.l .xs{display:none;font-style:normal}nav a.l .xl{font-style:normal}@media(
   .hvmedia{margin-bottom:46px!important}.hvctl{top:calc(100% + 4px);inset-inline-end:16px!important}
   .hero.hv h1{margin-top:0}
 }
+/* ---------- languages ---------- */
+html.i18n-wait body{visibility:hidden}
+.nflang{position:relative;display:inline-flex}
+.nflb{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #d6e6dc;background:#fff;color:#1d7a3e;font:800 14px Cairo,sans-serif;cursor:pointer}
+.nflb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.nflb:hover{border-color:#259D4E}
+.nflm{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;background:#fff;border:1px solid #e3ebe6;border-radius:16px;box-shadow:0 14px 34px rgba(15,42,26,.16);padding:6px;min-width:150px;display:flex;flex-direction:column}
+.nflm[hidden]{display:none}
+.nflm button{border:0;background:none;text-align:start;padding:10px 12px;border-radius:10px;font:700 15px Cairo,"Noto Naskh Arabic",sans-serif;color:var(--ink);cursor:pointer}
+.nflm button:hover{background:#eefaf2}.nflm button[aria-checked="true"]{background:#259D4E;color:#fff}
+.nflsug{position:fixed;z-index:90;inset-inline:12px;bottom:84px;margin:auto;max-width:440px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#0b1624;color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.3);font:700 15px Cairo,"Noto Naskh Arabic",sans-serif}
+.nflsug span{flex:1 1 100%;text-align:center}
+.nflsug button{border:0;border-radius:999px;padding:8px 16px;font:800 14px Cairo,"Noto Naskh Arabic",sans-serif;background:#259D4E;color:#fff;cursor:pointer}
+.nflsug button.x{background:rgba(255,255,255,.12)}
+html[lang=ur] body,html[lang=ur] button,html[lang=ur] input,html[lang=ur] select,html[lang=ur] textarea{font-family:"Noto Naskh Arabic",Cairo,sans-serif}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
+html[lang=en] body{letter-spacing:0}
+/* LTR (English) adjustments */
+@media(min-width:861px){
+  [dir=ltr] .hvmedia{left:auto;right:0}
+  [dir=ltr] .hvvid{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
+  [dir=ltr] .hero.hv{background:radial-gradient(900px 520px at 74% 50%,#0d2135 0%,#071120 52%,#040810 100%)}
+}
+[dir=ltr] .wvbar i,[dir=ltr] .mybars i{transform-origin:left}
+/* i18n: keep logo, sign-in and language on one row on phones */
+@media(max-width:520px){nav .wrap{column-gap:8px}.nfacct{margin-inline-end:0}.nflb{height:34px;padding:0 9px;gap:4px;font-size:13px}.nflb svg{width:16px;height:16px}}
+@media(max-width:600px){html:not([lang=ar]) nav .l span{letter-spacing:-.2px}}

@@ -2,6 +2,7 @@
 {
 const D=window.NFD,$=id=>document.getElementById(id),A=D.A;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TRSd=s=>{try{return window.NFI18N&&document.documentElement.lang!=='ar'?String(NFI18N.tr(String(s||''))).toLowerCase():''}catch(e){return ''}};
 const norm=s=>String(s||'').toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').trim();
 let day=D.dk();
 try{const q=new URLSearchParams(location.search).get('d');if(q&&/^\d{4}-\d\d-\d\d$/.test(q))day=q}catch(e){}
@@ -53,7 +54,7 @@ const FOODS=(window.NFFOODS||[]).map(f=>({n:f[0],cat:f[1],k:f[2],p:f[3],c:f[4],f
 const custom=()=>D.get('nf_myfoods',[]);
 function search(){
   const q=norm($('dsQ').value);const all=custom().concat(FOODS);
-  const rows=(q?all.filter(x=>norm(x.n).includes(q)):all.slice(0,40)).slice(0,60);
+  const rows=(q?all.filter(x=>norm(x.n).includes(q)||TRSd(x.n).includes(q)):all.slice(0,40)).slice(0,60);
   $('dsList').innerHTML=rows.length?rows.map((x,i)=>`<button type="button" class="dsit" data-i="${all.indexOf(x)}"><b>${esc(x.n)}</b><small>${A(x.k)} سعر لكل ١٠٠ ${x.unit==='ml'?'مل':'جم'} · ب ${A(x.p,1)} · ك ${A(x.c,1)} · د ${A(x.f,1)}</small></button>`).join('')
    :`<p class="dempty">مالقيناش «${esc($('dsQ').value)}». جرّب اسم تاني، أو امسح الباركود، أو ضيفه يدوي.</p>`;
   $('dsList').dataset.all='1';$('dsList')._all=all;

@@ -11,7 +11,7 @@ let tm;function prog(p,t){$('plbar').style.width=p+'%';if(t)$('plmsg').textConte
 async function go(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   $('plout').hidden=true;$('plwork').hidden=false;const img=await resize(f);$('plprev').src=img;$('plwork').scrollIntoView({behavior:'smooth',block:'start'});
   let p=5;prog(p,'بنتعرف على الأكل اللي في طبقك…');clearInterval(tm);tm=setInterval(()=>{p=Math.min(92,p+(92-p)*.08);prog(p,p>70?'لسه شوية… التحليل بياخد لحد ٣٠ ثانية':p>40?'بنحسب السعرات والبروتين والألياف…':null)},400);
-  try{const r=await fetch('/api/plate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:img})});
+  try{const r=await fetch('/api/plate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:img,lang:(document.documentElement.lang||'ar').slice(0,2)})});
     const j=await r.json();clearInterval(tm);
     if(r.status===429){prog(100,'جربت كتير في وقت قصير. استنى كام دقيقة وجرب تاني.');return}
     if(!r.ok||!j.items){prog(100,'ماقدرناش نحلل الصورة دلوقتي. جرّب صورة أوضح أو بعد شوية.');return}
@@ -35,7 +35,7 @@ function advice(t){const a=[],pc=t.kcal?t.protein*4/t.kcal*100:0,cc=t.kcal?t.car
   return a}
 function render(){const t=totals();const pc=t.kcal?Math.round(t.protein*4/t.kcal*100):0,cc=t.kcal?Math.round(t.carbs*4/t.kcal*100):0,fc=Math.max(0,100-pc-cc);
   let goal='';try{const c=JSON.parse(localStorage.getItem('nut-calc')||'{}');if(c.kcal)goal=`<small class="plgoal">ده حوالي <b>${A(t.kcal/c.kcal*100)}٪</b> من سعراتك اليومية (${A(c.kcal)} سعر).</small>`}catch(_){}
-  const rows=items.map((it,i)=>`<tr><td><b>${esc(it.name)}</b>${it.fried?' <em class="tg fr">مقلي</em>':''}${it.fat_quality==='healthy'&&it.fat>3?' <em class="tg hf">دهون صحية</em>':''}</td>
+  const rows=items.map((it,i)=>`<tr><td><b data-noi18n>${esc(it.name)}</b>${it.fried?' <em class="tg fr">مقلي</em>':''}${it.fat_quality==='healthy'&&it.fat>3?' <em class="tg hf">دهون صحية</em>':''}</td>
    <td><div class="gq"><button type="button" data-i="${i}" data-d="-">−</button><input type="number" inputmode="numeric" min="0" step="10" value="${Math.round(it.grams)}" data-i="${i}" aria-label="جرامات ${esc(it.name)}"><button type="button" data-i="${i}" data-d="+">+</button></div></td>
    <td>${A(val(it,'kcal'))}</td><td>${A(val(it,'protein'))}</td><td>${A(val(it,'carbs'))}</td><td>${A(val(it,'fat'))}</td><td>${A(val(it,'fiber'))}</td><td><button type="button" class="rm" data-rm="${i}" aria-label="شيل">×</button></td></tr>`).join('');
   const adv=advice(t).map(([i,h,p])=>`<li><span>${i}</span><div><b>${h}</b><p>${p}</p></div></li>`).join('');

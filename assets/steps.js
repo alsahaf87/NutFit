@@ -132,7 +132,7 @@ remLinks();
 const PS={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ios:/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pwa:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
 const pmsg=t=>{$('rPushMsg').textContent=t};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))};
-function fmtT(t){let[h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return A(h)+':'+A(m).padStart(2,'٠')+(pm?' م':' ص')}
+function fmtT(t){let[h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return A(h)+':'+A(String(m).padStart(2,'0'))+(pm?' م':' ص')}
 async function getSub(){if(!PS.ok)return null;const r=await navigator.serviceWorker.getRegistration('/');return r?r.pushManager.getSubscription():null}
 async function saveSub(sub){const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),t:$('rT').value||'18:00',tzo:new Date().getTimezoneOffset(),goal:S.p.g||7000})});if(!r.ok)throw new Error('save '+r.status)}
 async function pushUI(){const sub=await getSub().catch(()=>null);let on=!!sub&&Notification.permission==='granted';if(on&&sub){try{const r=await fetch('/api/push',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});if(r.ok){const j=await r.json();if(j.prefs&&j.prefs.walk===false)on=false}}catch(e){}}

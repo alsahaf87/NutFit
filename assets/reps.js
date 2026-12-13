@@ -23,11 +23,17 @@ $('rpT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('rpVoice').addEventListener('change',e=>voice=e.target.checked);
 sync();
 
-let arVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();arVoice=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
+const LG=(document.documentElement.lang||'ar').slice(0,2);let arVoice=null,vLang='ar-SA',vMode='ar';
+function pickVoice(){try{const v=speechSynthesis.getVoices();arVoice=null;
+ if(LG==='en'){arVoice=v.find(x=>/^en/i.test(x.lang))||null;vLang='en-US';vMode='en'}
+ else if(LG==='ur'){arVoice=v.find(x=>/^ur/i.test(x.lang))||null;if(arVoice){vLang=arVoice.lang;vMode='ur'}else{arVoice=v.find(x=>/^hi/i.test(x.lang))||null;if(arVoice){vLang=arVoice.lang;vMode='hi'}else{arVoice=v.find(x=>/^en/i.test(x.lang))||null;vLang='en-US';vMode='en'}}}
+ else arVoice=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t){if(!voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(arVoice)u.voice=arVoice;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=vLang;if(arVoice)u.voice=arVoice;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 let ac=null;function beep(f=880,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const NUM=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر','تلاتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر','عشرين'];
+const NUMS={ur:['','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس'],hi:['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस']};
+function NW(n){if(vMode==='en')return String(n);const a=vMode==='ar'?NUM:NUMS[vMode];return (a&&a[n])||String(n)}
 
 function loadModel(quiet){
   if(lm)return Promise.resolve(lm);
@@ -63,7 +69,7 @@ function go(){if(!running||counting||cdTimer)return;readyUI(false);$('rpPause').
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
   let n=cd;const el=$('rpCdn');el.hidden=false;
   const tick=()=>{if(!running){el.hidden=true;cdTimer=0;return}
-    if(n>0){el.textContent=A(n);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');beep(660,.08);if(n<=3)speak(NUM[n]);n--;cdTimer=setTimeout(tick,1000)}
+    if(n>0){el.textContent=A(n);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');beep(660,.08);if(n<=3)speak(NW(n));n--;cdTimer=setTimeout(tick,1000)}
     else{el.hidden=true;cdTimer=0;if(!counter){counter=R.Counter(type);t0=performance.now()}else counter.reset();
       counting=true;wasReady=false;$('rpPause').hidden=false;$('rpN').textContent=A(counter.count);
       setCue('اثبت في وضع البداية… وابدأ');cueAt=performance.now()}};
@@ -91,7 +97,7 @@ function loop(){
       else if(ev.settling&&!wasReady&&performance.now()-cueAt>2500){setCue('اثبت في وضع البداية ثانية… '+(R.EXS[type].end==='hi'?'(الدراع أو الرجل مفرودة)':''));cueAt=performance.now()}
       if(ev.rep){repEv.push({cues:ev.cues,dur:ev.dur,ang:ev.ang});$('rpN').classList.remove('idle');$('rpN').textContent=A(ev.count);$('rpN').classList.remove('pop');void $('rpN').offsetWidth;$('rpN').classList.add('pop');
         if(ev.cues.length){$('rpCue').textContent='⚠️ '+ev.cues[0];$('rpCue').className='rpcue warn';beep(440,.18);speak(ev.cues[0])}
-        else{goodReps++;$('rpCue').textContent='✅ عدة ممتازة';$('rpCue').className='rpcue good';beep(990,.1);speak(NUM[ev.count]||String(ev.count))}
+        else{goodReps++;$('rpCue').textContent='✅ عدة ممتازة';$('rpCue').className='rpcue good';beep(990,.1);speak(NW(ev.count))}
         if(ev.count>=target){setTimeout(()=>finish(true),700)}}
       else if(!ev.ok&&ev.msg&&performance.now()-cueAt>2500){$('rpCue').textContent=ev.msg;$('rpCue').className='rpcue';cueAt=performance.now()}}
     else if(performance.now()-cueAt>2500){$('rpCue').textContent='مش شايفينك. ارجع لورا شوية لحد ما جسمك كله يبان';$('rpCue').className='rpcue';cueAt=performance.now()}

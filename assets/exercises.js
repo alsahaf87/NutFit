@@ -21,7 +21,7 @@ document.querySelectorAll('.pfil button').forEach(b=>b.addEventListener('click',
 /* ---- library filter ---- */
 const st={m:'',p:'',q:''};
 function filt(){let n=0;const q=st.q.trim().toLowerCase();
-  document.querySelectorAll('.xcard').forEach(c=>{const ok=(!st.m||c.dataset.m===st.m||(st.m==='cp'&&c.dataset.cp))&&(!st.p||c.dataset.p.includes(st.p))&&(!q||c.dataset.s.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
+  document.querySelectorAll('.xcard').forEach(c=>{const ok=(!st.m||c.dataset.m===st.m||(st.m==='cp'&&c.dataset.cp))&&(!st.p||c.dataset.p.includes(st.p))&&(!q||c.dataset.s.toLowerCase().includes(q)||c.textContent.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
   $('xe').hidden=n>0}
 [['xm','m'],['xpl','p']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset[k];$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()}));
 $('xq').addEventListener('input',e=>{st.q=e.target.value;filt()});

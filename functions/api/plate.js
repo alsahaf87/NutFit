@@ -54,6 +54,20 @@ export async function onRequestPost({ request, env }) {
     }
   }
   if (!out) return J({ error: 'analysis_failed' }, 502);
+  const LANG = b.lang === 'en' || b.lang === 'ur' ? b.lang : 'ar';
+  if (LANG === 'en') return J({ ...out, mode });   // the model already names items in English
+  if (LANG === 'ur' && env.AI && out.items.some(i => /[A-Za-z]/.test(i.name))) {
+    try {
+      const names = out.items.map(i => i.name);
+      const r = await env.AI.run(env.NF_FREE_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [
+        { role: 'system', content: 'Translate food names to simple, common Urdu (اردو) in Urdu script (e.g. white rice → سفید چاول، grilled chicken breast → گرلڈ چکن بریسٹ، fava beans → فول، lentils → دال، olive oil → زیتون کا تیل، green salad → ہری سلاد، bread → روٹی). Return ONLY a JSON array of Urdu strings in the same order.' },
+        { role: 'user', content: JSON.stringify(names) }], max_tokens: 300, temperature: 0 });
+      const txt = r && (r.response ?? '');
+      const a = Array.isArray(txt) ? txt : JSON.parse(String(txt).slice(String(txt).indexOf('['), String(txt).lastIndexOf(']') + 1));
+      if (Array.isArray(a) && a.length === names.length) out.items.forEach((it, k) => { if (typeof a[k] === 'string' && a[k].trim() && !/[A-Za-z]/.test(a[k])) it.name = a[k].trim().slice(0, 40); });
+    } catch (e) { }
+    return J({ ...out, mode });
+  }
   // translate item names to Egyptian Arabic
   if (env.AI && out.items.some(i => /[A-Za-z]/.test(i.name))) {
     try {

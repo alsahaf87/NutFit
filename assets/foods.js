@@ -31,7 +31,8 @@ const FOODS=[
 window.NFFOODS=FOODS;
 const CATS=['الكل',...new Set(FOODS.map(f=>f[1]))];
 let cat='الكل';
-const match=f=>{const q=($('q')?.value||'').trim();return (cat==='الكل'||f[1]===cat)&&(!q||f[0].includes(q))};
+const TRSf=s=>{try{return window.NFI18N&&document.documentElement.lang!=='ar'?String(NFI18N.tr(String(s||''))).toLowerCase():''}catch(e){return ''}};
+const match=f=>{const q=($('q')?.value||'').trim();return (cat==='الكل'||f[1]===cat)&&(!q||f[0].includes(q)||TRSf(f[0]).includes(q.toLowerCase()))};
 
 /* ----- category chips ----- */
 const chips=$('chips');

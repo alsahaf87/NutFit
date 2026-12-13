@@ -92,13 +92,13 @@ async function aiAnswer(txt){
   Q.innerHTML='';const t=say('<span class="typing"><i></i><i></i><i></i></span>');
   try{
     try{window.NFT&&NFT('chat')}catch(e){}
-    const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-12),ctx:useCtx()})});
+    const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-12),ctx:useCtx(),lang:(document.documentElement.lang||'ar').slice(0,2)})});
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!j.text)throw new Error('empty');
     hist.push({role:'assistant',content:j.text});
     const {h,acts}=md(j.text);t.lastChild.remove();
     let src='';if(j.sources&&j.sources.length)src='<div class="asrc"><small>المصادر:</small>'+j.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title).slice(0,60)}</a>`).join('')+'</div>';
-    t.insertAdjacentHTML('beforeend',`<div class="aimd">${h}${src}</div>`);B.scrollTop=B.scrollHeight;
+    t.insertAdjacentHTML('beforeend',`<div class="aimd"${document.documentElement.lang&&document.documentElement.lang!=='ar'?' data-noi18n':''}>${h}${src}</div>`);B.scrollTop=B.scrollHeight;
     const opts=acts.slice(0,3).map(([k,u,l])=>[l,k==='go'?u:()=>{location.href=wa('أهلًا د. محمد، جاي من المساعد على NutFit.\nسؤالي: '+hist.filter(m=>m.role==='user').slice(-2).map(m=>m.content).join(' / '))}]);
     chips(opts.concat([['القائمة',()=>home()]]));
   }catch(e){hist.pop();t.remove();localAnswer(txt)}
