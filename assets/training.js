@@ -66,7 +66,7 @@ function render(o,SP,restored){
   const WL=window.NF&&NF.waLink?NF.waLink(msg):'book.html';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   if(!document.getElementById('sigfont')){const l=document.createElement('link');l.id='sigfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
-  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfit.pages.dev · WhatsApp +966 56 861 7682</span></div>`;
+  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>`;
   $('trout').innerHTML=`<article id="trdoc"><table class="ptbl"><tfoot class="pronly"><tr><td>${FOOT}</td></tr></tfoot><tbody><tr><td>
   <header class="pdh pronly"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>برنامج تمرين أسبوعي</b><small>مدربك في جيبك · ${today}</small></div></header>
   <div class="trhead"><span class="eyebrow">برنامجك جاهز</span><h2>${A(n)} أيام، ${GOAL[o.goal]}، ${PLACE[o.place]}</h2>

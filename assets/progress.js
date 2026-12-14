@@ -84,7 +84,7 @@ async function draw(e){
   // footer
   const fh=story?150:96;c.fillStyle=G;c.fillRect(0,Hh-fh,W,fh);
   c.fillStyle='#fff';c.textAlign='right';c.font=`800 ${story?40:34}px Cairo`;c.fillText('مدربك في جيبك',W-P,Hh-fh/2+12);
-  c.textAlign='left';c.font=`700 ${story?36:30}px Cairo`;c.direction='ltr';c.fillText('nutfit.pages.dev',P,Hh-fh/2+11);c.direction='rtl';
+  c.textAlign='left';c.font=`700 ${story?36:30}px Cairo`;c.direction='ltr';c.fillText('nutfitworld.com',P,Hh-fh/2+11);c.direction='rtl';
 }
 
 /* ---------- history panel ---------- */
@@ -120,7 +120,7 @@ $('pgshare').addEventListener('click',async()=>{const b=await blob();const f=new
 $('pgics').addEventListener('click',()=>{
   const n=new Date();const add=(5-n.getDay()+7)%7||7;const f=new Date(n.getFullYear(),n.getMonth(),n.getDate()+add,10,0);
   const p=x=>String(x).padStart(2,'0');const ds=`${f.getFullYear()}${p(f.getMonth()+1)}${p(f.getDate())}T100000`;
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NutFit//Progress//AR','BEGIN:VEVENT','UID:nutfit-weekly-'+Date.now()+'@nutfit.pages.dev','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+ds,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=FR','SUMMARY:NutFit: سجّل تقدّمك الأسبوعي 💪','DESCRIPTION:اوزن نفسك الصبح قبل الفطار واعمل بطاقة تقدّمك: https://nutfit.pages.dev/progress','URL:https://nutfit.pages.dev/progress','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:سجّل تقدّمك على NutFit','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NutFit//Progress//AR','BEGIN:VEVENT','UID:nutfit-weekly-'+Date.now()+'@nutfitworld.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+ds,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=FR','SUMMARY:NutFit: سجّل تقدّمك الأسبوعي 💪','DESCRIPTION:اوزن نفسك الصبح قبل الفطار واعمل بطاقة تقدّمك: https://nutfitworld.com/progress','URL:https://nutfitworld.com/progress','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:سجّل تقدّمك على NutFit','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='NutFit-weekly.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500)});
 if(last){$('pgw').placeholder='آخر مرة: '+A(last.w)}
 }

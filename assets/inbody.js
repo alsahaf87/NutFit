@@ -282,7 +282,7 @@ function build(){
   const waMsg=`أهلًا د. محمد، عملت نظام أسبوع من تحليل InBody على NutFit وعايز أكمل معاك.\n${summary()}\nالسعرات: ${t.k} سعر، بروتين ${t.p} جم`;
   const WL=window.NF&&NF.waLink?NF.waLink(waMsg):'book.html';
   const fast=style!=='std'?`<div class="pnoteb">⏱️ <b>${STY[style]}</b>: ${style==='if16'?'صيام ١٦ ساعة':'صيام ١٤ ساعة'} وماتزودش عن كده. وقت الصيام مسموح بالمية والقهوة والشاي من غير سكر. لو حسيت بدوخة أو هبوط، افطر واسأل د. محمد.</div>`:'';
-  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfit.pages.dev · WhatsApp +966 56 861 7682</span></div>`;
+  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>`;
   $('ibplanbody').innerHTML=`<article class="ibdoc" id="ibdoc"><table class="ptbl"><tfoot><tr><td>${FOOT}</td></tr></tfoot><tbody><tr><td>
   <header class="pdh"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>نظام غذائي أسبوعي</b><small>${today}</small></div></header>
   <h2 class="pdn">${F.name?esc(F.name):'نظامك الغذائي'}</h2>

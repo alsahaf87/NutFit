@@ -8,23 +8,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
 <script src="assets/i18n.js?v=11b6e45c"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#259D4E">
-<link rel="canonical" href="https://nutfit.pages.dev/plate">
-<meta property="og:url" content="https://nutfit.pages.dev/plate">
+<link rel="canonical" href="https://nutfitworld.com/plate">
+<meta property="og:url" content="https://nutfitworld.com/plate">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
 <meta property="og:title" content="صوّر طبقك واعرف سعراته | NutFit — Dr. Mohamed Alsahaf">
 <meta property="og:description" content="صوّر طبق أكلك واعرف السعرات والبروتين والكارب والدهون والألياف بالذكاء الاصطناعي، مع نصيحة لتنظيم طبقك.">
-<meta property="og:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NutFit — مدربك في جيبك، د. محمد الصحاف">
-<meta name="twitter:image" content="https://nutfit.pages.dev/assets/brand/og-nutfit4.jpg">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit4.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css?v=fd29a879">
 </head>

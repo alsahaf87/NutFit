@@ -67,7 +67,7 @@ ur: `\n\n## LANGUAGE (most important rule)\nThe visitor is using the site in Urd
 const WA_LABEL = { en: 'Talk to Dr. Mohamed', ur: 'ڈاکٹر محمد سے بات کریں' };
 const SCIENCE = ['pubmed.ncbi.nlm.nih.gov','pmc.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov','nih.gov','ods.od.nih.gov','who.int','cdc.gov','fda.gov','nhs.uk','mayoclinic.org','clevelandclinic.org','medlineplus.gov','eatright.org','acsm.org','jissn.biomedcentral.com','nejm.org','thelancet.com','bmj.com','jamanetwork.com','diabetesjournals.org','heart.org','fdc.nal.usda.gov','examine.com','sfda.gov.sa','moh.gov.sa'];
 
-const SYSTEM = `إنت «المساعد الذكي لـ د. محمد الصحاف» على موقع NutFit (nutfit.pages.dev).
+const SYSTEM = `إنت «المساعد الذكي لـ د. محمد الصحاف» على موقع NutFit (nutfitworld.com).
 د. محمد الصحاف: صيدلي بخبرة ١٤ سنة (حاصل على البورد الأمريكي في العلاج الدوائي / الفارماكوثيرابي BCPS)، وأخصائي تغذية علاجية بماجستير، ومدرب معتمد. إنت مساعد آلي (AI) مش د. محمد نفسه، ولو حد سأل قول كده بوضوح.
 
 أسلوبك:
@@ -152,8 +152,8 @@ export async function onRequestGet({ env }) {
 export async function onRequestPost({ request, env }) {
   if (!env.ANTHROPIC_API_KEY && !env.AI) return J({ error: 'not_configured' }, 503);
   const origin = request.headers.get('origin') || '';
-  const allowed = (env.NF_ALLOWED_ORIGINS || 'https://nutfit.pages.dev').split(',').map(s => s.trim());
-  if (origin && !allowed.some(a => origin === a || origin.endsWith('.nutfit.pages.dev')) && origin !== new URL(request.url).origin && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
+  const allowed = (env.NF_ALLOWED_ORIGINS || 'https://nutfitworld.com,https://www.nutfitworld.com,https://nutfit.pages.dev').split(',').map(s => s.trim());
+  if (origin && !allowed.some(a => origin === a || origin === 'https://nutfitworld.com' || origin === 'https://www.nutfitworld.com' || origin.endsWith('.nutfit.pages.dev')) && origin !== new URL(request.url).origin && !origin.startsWith('http://localhost')) return J({ error: 'origin' }, 403);
   const ip = request.headers.get('cf-connecting-ip') || 'x';
   if (limited(ip)) return J({ error: 'rate' }, 429);
 

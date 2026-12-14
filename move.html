@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NutFit</title></head>
+<body style="font-family:Cairo,system-ui,sans-serif;text-align:center;padding:60px 20px;color:#14532d"><p style="font-size:20px">⏳ جاري نقل بياناتك…<br><small>Moving your data… / آپ کا ڈیٹا منتقل ہو رہا ہے…</small></p>
+<script>(function(){var O='https://nutfit.pages.dev',op=window.opener;
+if(!op){location.replace('/');return}
+addEventListener('message',function(e){if(e.origin!==O||e.source!==op)return;var d=e.data&&e.data.nfmove;if(!d||typeof d!=='object')return;
+for(var k in d){if(Object.prototype.hasOwnProperty.call(d,k)&&typeof d[k]==='string'&&k!=='nf_adm'){try{if(localStorage.getItem(k)===null)localStorage.setItem(k,d[k])}catch(x){}}}
+try{localStorage.setItem('nf_moved','1')}catch(x){}
+op.postMessage('nfmove-done',O);setTimeout(function(){window.close();location.replace('/')},400)});
+op.postMessage('nfmove-ready',O)})();</script></body></html>

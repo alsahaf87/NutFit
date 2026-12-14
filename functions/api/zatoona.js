@@ -6,7 +6,7 @@ function same(a, b) { if (a.length !== b.length) return false; let r = 0; for (l
 
 export async function loadBriefs(env, origin) {
   if (!env.ASSETS) return [];
-  const r = await env.ASSETS.fetch(new Request((origin || 'https://nutfit.pages.dev') + '/data/zatoona.json'));
+  const r = await env.ASSETS.fetch(new Request((origin || 'https://nutfitworld.com') + '/data/zatoona.json'));
   if (!r.ok) return [];
   const d = await r.json();
   return Array.isArray(d) ? d : [];

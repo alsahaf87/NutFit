@@ -52,6 +52,15 @@ export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
 
+  // ---------- one address: https://nutfitworld.com ----------
+  // www -> apex (permanent). The old address nutfit.pages.dev forwards in the page itself (it first offers to carry
+  // the visitor's saved data across); search engines and sitemap/robots requests get a permanent redirect here.
+  if (url.hostname === 'www.nutfitworld.com' || (url.hostname === 'nutfit.pages.dev' && !url.pathname.startsWith('/api/') &&
+      (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt' ||
+       /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|twitter|linkedin|embedly|preview/i.test(request.headers.get('user-agent') || '')))) {
+    return Response.redirect('https://nutfitworld.com' + url.pathname + url.search, 301);
+  }
+
   if (url.pathname.startsWith('/assets/video/') && (request.method === 'GET' || request.method === 'HEAD') && env.ASSETS) {
     try { return await serveVideo(request, env, url); } catch (e) { return next(); }
   }

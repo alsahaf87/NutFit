@@ -35,7 +35,7 @@ export async function vapid(db) {
 }
 async function jwt(v, aud) {
   const h = b64u(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const p = b64u(te.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://nutfit.pages.dev/' })));
+  const p = b64u(te.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://nutfitworld.com/' })));
   const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, te.encode(h + '.' + p));
   return h + '.' + p + '.' + b64u(sig);

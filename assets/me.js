@@ -68,7 +68,7 @@ async function card(){
   c.fillStyle='#fff';c.font='900 84px Cairo';c.fillText(`${L.ar}`,540,810);
   c.direction='ltr';c.fillStyle='#bfe8cd';c.font='700 38px Cairo';c.fillText(`Level ${lv} · ${L.en}`,540,866);
   c.direction='rtl';c.fillStyle='#fff';c.font='700 34px Cairo';c.fillText(`${S.name} · ${A(S.xp)} XP · ${A(Object.keys(S.badges).length)} بادج`,540,930);
-  c.fillStyle='#259D4E';c.fillRect(0,990,1080,90);c.fillStyle='#fff';c.font='800 34px Cairo';c.textAlign='right';c.fillText('رحلتي مع NutFit',1010,1046);c.textAlign='left';c.direction='ltr';c.fillText('nutfit.pages.dev/me',70,1046);
+  c.fillStyle='#259D4E';c.fillRect(0,990,1080,90);c.fillStyle='#fff';c.font='800 34px Cairo';c.textAlign='right';c.fillText('رحلتي مع NutFit',1010,1046);c.textAlign='left';c.direction='ltr';c.fillText('nutfitworld.com/me',70,1046);
   return cv}
 function RR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 $('njshare').onclick=async()=>{const cv=await card();const b=await new Promise(r=>cv.toBlob(r,'image/png'));const f=new File([b],'NutFit-level.png',{type:'image/png'});

@@ -18,7 +18,7 @@ export async function onRequestGet({ request }) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NutFit//Walk Reminder//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:nutfit-walk-${hh}${mm}-${stamp}@nutfit.pages.dev`,
+    `UID:nutfit-walk-${hh}${mm}-${stamp}@nutfitworld.com`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${ymd}T${hh}${mm}00`,
     'DURATION:PT30M',
