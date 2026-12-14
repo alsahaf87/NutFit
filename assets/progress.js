@@ -83,7 +83,7 @@ async function draw(e){
   if(story){c.textAlign='center';c.fillStyle=G;c.font='800 44px Cairo';c.fillText('خطوة صغيرة كل يوم = نتيجة كبيرة 💪',W/2,Math.max(y+80,(y+Hh-150)/2+20))}
   // footer
   const fh=story?150:96;c.fillStyle=G;c.fillRect(0,Hh-fh,W,fh);
-  c.fillStyle='#fff';c.textAlign='right';c.font=`800 ${story?40:34}px Cairo`;c.fillText('مدربك في جيبك',W-P,Hh-fh/2+12);
+  c.fillStyle='#fff';c.textAlign='right';c.font=`800 ${story?40:34}px Cairo`;c.fillText('دكتورك في جيبك',W-P,Hh-fh/2+12);
   c.textAlign='left';c.font=`700 ${story?36:30}px Cairo`;c.direction='ltr';c.fillText('nutfitworld.com',P,Hh-fh/2+11);c.direction='rtl';
 }
 

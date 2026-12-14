@@ -57,6 +57,11 @@
   if (L === 'ar') return;
 
   root.lang = L; root.dir = L === 'en' ? 'ltr' : 'rtl';
+  var setCanon = function () { try { // the page's own address in this language (matches the hreflang alternates in the head)
+    var cl = document.querySelector('link[rel=canonical]'), ou = document.querySelector('meta[property="og:url"]');
+    if (cl) { var cu = cl.getAttribute('href').split('?')[0] + '?lang=' + L; cl.setAttribute('href', cu); if (ou) ou.content = cu; }
+  } catch (e) {} };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setCanon); else setCanon();
   root.classList.add('i18n-wait');
   if (L === 'ur') { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap'; document.head.appendChild(fl); }
   var unhide = function () { root.classList.remove('i18n-wait'); };
