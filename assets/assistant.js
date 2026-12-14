@@ -1,7 +1,7 @@
 /* NutFit — «د. محمد الصحاف» assistant: guided menus in the browser + AI answers via /api/chat */
 (function(){
 if(window.__nfA)return;window.__nfA=1;
-const AV='assets/brand/dr-avatar.webp';
+const AV='/assets/brand/dr-avatar.webp';
 const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const N=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};

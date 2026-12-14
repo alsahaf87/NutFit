@@ -5,3 +5,4 @@ Disallow: /admin
 Disallow: /clinic
 
 Sitemap: https://nutfitworld.com/sitemap.xml
+Sitemap: https://nutfitworld.com/sitemap-supplements.xml

@@ -7,6 +7,9 @@
 /assets/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/_supp*
+  X-Robots-Tag: noindex
+
 /admin*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

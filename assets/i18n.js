@@ -197,7 +197,7 @@
     P[fn] = function (t) { var a = [].slice.call(arguments); if (typeof t === 'string' && D && AR.test(t)) { var r = tr(t); if (r != null) a[0] = r; } return o.apply(this, a); };
   });
 
-  var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  var page = /^\/supplement\/[^/]+/.test(location.pathname) ? 'supplement' : ((location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index');
   var ready = false;
   function start() {
     if (ready || !D || document.readyState === 'loading') return; ready = true;

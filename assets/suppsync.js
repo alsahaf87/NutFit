@@ -15,7 +15,7 @@ function card(s,cat,notes){const ev=Math.max(1,Math.min(4,+s.ev||1));
  '<div class="sblk side"><h4>⚠️ الآثار الجانبية</h4><ul>'+li(s.side)+'</ul></div><div class="sblk warn"><h4>🛑 احتياطات وتداخلات</h4><ul>'+li(s.caution)+'</ul></div>'+
  (notes&&notes.length?'<div class="sblk snews"><h4>📰 أحدث الدراسات</h4><ul>'+notes.map(note).join('')+'</ul></div>':'')+
  '<div class="sref"><h4>📚 المصادر</h4><ul>'+(s.refs||[]).map(r=>'<li><a href="'+U(r[1])+'" target="_blank" rel="noopener">'+E(r[0])+'</a></li>').join('')+'</ul></div>'+
- '<a class="btn ghost sask" href="book.html" data-wa="أهلًا د. محمد، عايز أسأل عن مكمل '+E(s.n)+' وهل يناسبني.">اسأل د. محمد إذا كان مناسب ليك</a></div></details>'}
+ '<a class="btn sfull" href="supplement/'+E(s.id)+'">📄 صفحة '+E(s.n)+' الكاملة</a>'+'<a class="btn ghost sask" href="book.html" data-wa="أهلًا د. محمد، عايز أسأل عن مكمل '+E(s.n)+' وهل يناسبني.">اسأل د. محمد إذا كان مناسب ليك</a></div></details>'}
 function badges(){const now=Date.now();document.querySelectorAll('.sup[data-added]').forEach(d=>{const a=Date.parse(d.dataset.added);if(a&&now-a<60*864e5&&!d.querySelector('.snew')){const t=d.querySelector('.stt b');if(t)t.insertAdjacentHTML('afterend','<em class="snew">🆕 جديد</em>')}})}
 function apply(D){
  const g1=document.querySelector('.sgrp.g1 .supg'),g2=document.querySelector('.sgrp.g2 .supg');if(!g1||!g2)return;
