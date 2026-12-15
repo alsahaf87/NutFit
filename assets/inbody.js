@@ -306,7 +306,7 @@ function build(){
   <div class="ibcta noprint"><div><h3>عايز تكمل رحلة التغيير؟</h3><p>د. محمد هيراجع تحليلك ويظبط النظام على ذوقك وحالتك، ويتابعك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
   <div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات</button><a class="btn ghost" href="progress.html">📈 سجّل تقدّمك كل أسبوع</a></div>`;window.NFJ&&NFJ.award('inbody');
   $('ibplan').hidden=false;show('ibplan');
-  $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
+  pdfBtn();
   $('ibredo').addEventListener('click',()=>show('ibform'));
   // save the whole plan to «جدولي» so it's there tomorrow (and on other devices when signed in)
   try{if(window.NFD&&NFD.MY){NFD.MY.saveDiet({html:$('ibdoc').outerHTML,F:Object.assign({},F),goal,style,act:$('i_act').value,k:t.k,p:t.p,c:t.c,f:t.f,w:t.w,pbf:t.pbf||0,smm:+F.smm||0,name:F.name||''});savedCard()}}catch(_){}
@@ -322,11 +322,14 @@ function openSaved(){const D=NFD.MY.diet();if(!D||!D.html)return;
   try{Object.assign(F,D.F||{});goal=D.goal||goal;style=D.style||style;if(D.act)$('i_act').value=D.act;fill();$('i_name').value=D.name||'';setSeg('ibgoal',goal);setSeg('ibstyle',style);pv()}catch(_){}
   $('ibplanbody').innerHTML=D.html+`<div class="ibact noprint"><button class="btn" type="button" id="ibprint">⬇ حمّل النظام PDF</button><button class="btn ghost" type="button" id="ibredo">عدّل البيانات واعمل نظام جديد</button><a class="btn ghost" href="my.html">📋 جدولي</a></div>`;
   $('ibplan').hidden=false;show('ibplan');
-  $('ibprint').addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)});
+  pdfBtn();
   $('ibredo').addEventListener('click',()=>show('ibform'))}
 savedCard();
 if(location.hash==='#saved')setTimeout(openSaved,80);
 document.addEventListener('nf:acct',()=>setTimeout(savedCard,50));
+function pdfBtn(){const b=$('ibprint');if(!b)return;
+  if(window.NFPDF)NFPDF.attach(b,{doc:()=>$('ibdoc'),name:()=>F.name||'',fallbackName:'نظام-غذائي'});
+  else b.addEventListener('click',()=>{const o=document.title;document.title='NutFit - '+(F.name||'نظام غذائي');window.print();setTimeout(()=>document.title=o,500)})}
 function src2(t){return `${A(t.bmr)} سعر، ${t.src}`}
 window.NFIB={targets:()=>targets(),plan:t=>plan(t),solve,FD,T,setStyle:v=>{style=v},setGoal:v=>{goal=v}};
 pv();

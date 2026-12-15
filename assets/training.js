@@ -89,7 +89,9 @@ function render(o,SP,restored){
   if(SV){const b=document.createElement('div');b.className='mysaved noprint';b.innerHTML=`<span class="myi">📌</span><div><b>${restored?'ده برنامجك المحفوظ':'اتحفظ برنامجك ✅'}</b><small>${restored?'اتعمل '+new Date(SV.t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+' · ':''}هتلاقيه هنا وفي «جدولي» كل ما تفتح الموقع${window.NFACCT&&NFACCT.user()?' وعلى أي جهاز':''}.</small></div><a class="linkb" href="my.html">📋 جدولي</a>${restored?'<button type="button" class="btn ghost" id="trnew">اعمل برنامج جديد</button>':''}`;$('trdoc').prepend(b);
     const nb=document.getElementById('trnew');if(nb)nb.onclick=()=>$('trf').scrollIntoView({behavior:'smooth',block:'start'})}
   $('trout').hidden=false;if(!restored)$('trout').scrollIntoView({behavior:'smooth',block:'start'});
-  $('trprint').addEventListener('click',async()=>{document.querySelectorAll('.trday').forEach(x=>x.open=true);
+  const tb=$('trprint');
+  if(window.NFPDF)NFPDF.attach(tb,{doc:()=>document.getElementById('trdoc'),name:'برنامج-تمرين',flatten:['.trdays'],split:{sel:'.trday',items:'ol.exl'}});
+  else tb.addEventListener('click',async()=>{document.querySelectorAll('.trday').forEach(x=>x.open=true);
     const ims=[...document.querySelectorAll('#trdoc img')];ims.forEach(i=>i.loading='eager');
     await Promise.race([Promise.all(ims.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,4000))]);
     try{await document.fonts.ready}catch(e){}
