@@ -95,8 +95,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div></nav>
 <header class="hero hv band" id="top">
 <div class="hvmedia" id="welcome">
-  <div class="hvvid"><img class="hvposter" src="assets/video/welcome-poster.webp" srcset="assets/video/welcome-poster-720.webp 720w, assets/video/welcome-poster.webp 1120w" sizes="(max-width:860px) 100vw, 58vw" width="1120" height="640" alt="" fetchpriority="high" decoding="async">
-  <video id="wvv" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback width="1120" height="640" aria-label="فيديو ترحيبي من د. محمد الصحاف: دكتورك في جيبك، تغذية وتمارين مصممة لهدفك، والموقع مجاني بالكامل"></video></div>
+  <div class="hvvid"><img class="hvposter" src="assets/video/welcome2-poster.webp" srcset="assets/video/welcome2-poster-720.webp 720w, assets/video/welcome2-poster.webp 1280w" sizes="(max-width:860px) 100vw, 58vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <video id="wvv" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback width="1280" height="720" aria-label="فيديو ترحيبي: أهلًا بيك في NutFit، دكتورك في جيبك. نظام تغذية وبرنامج تمرين حسب هدفك، في البيت أو الجيم، صوّر طبقك واعرف سعراته، وتابع تقدمك خطوة بخطوة. الموقع مجاني بالكامل حاليًا"></video></div>
   <div class="hvctl">
     <button type="button" class="hvsnd" id="wvsnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>اسمع الرسالة</span></button>
     <button type="button" class="hvpp" id="wvpp" aria-label="إيقاف الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
@@ -105,7 +105,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script>(function(){
 var v=document.getElementById('wvv'),box=document.getElementById('welcome'),snd=document.getElementById('wvsnd'),pp=document.getElementById('wvpp');
 if(!v)return;var userPaused=false,userMuted=false,loaded=false,vis=true,armed=false;
-function pick(){var w=Math.min(screen.width,innerWidth)*(window.devicePixelRatio||1);return 'assets/video/welcome-'+(innerWidth>860&&w>1000?'1120':'720')+'.mp4?v=dr2'}
+function pick(){var w=Math.min(screen.width,innerWidth)*(window.devicePixelRatio||1);return 'assets/video/welcome2-'+(innerWidth>860&&w>1000?'1280':'720')+'.mp4?v=w2a'}
 function load(){if(loaded)return;loaded=true;v.preload='auto';v.src=pick()}
 function ui(){var p=v.paused;pp.setAttribute('aria-label',p?'شغّل الفيديو':'إيقاف الفيديو');pp.classList.toggle('isp',p);
   var m=v.muted;snd.setAttribute('aria-pressed',String(!m));snd.classList.toggle('on',!m);snd.querySelector('span').textContent=m?'شغّل الصوت':'اكتم الصوت'}
