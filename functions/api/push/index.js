@@ -1,5 +1,5 @@
 // /api/push  GET -> VAPID public key ; POST -> save/update subscription ; DELETE -> remove
-import { J, ensure, vapid, parsePrefs, cleanWater, cleanMeds, cleanDaily, cleanWeigh, localNow } from './_lib.js';
+import { J, ensure, vapid, parsePrefs, cleanWater, cleanMeds, cleanDaily, cleanWeigh, cleanShot, localNow } from './_lib.js';
 
 async function _onRequestGet({ env }) {
   if (!env.DB) return J({ error: 'setup' }, 503);
@@ -29,6 +29,7 @@ async function _onRequestPost({ request, env }) {
   const md = cleanMeds(b.meds); if (md) { prefs.meds = md; prefs.ms = { d: ln.day, s: md.times.filter(t => t <= ln.min) }; }
   const fd = cleanDaily(b.food, 1260); if (fd) { prefs.food = fd; prefs.fd = fd.hm <= ln.min ? ln.day : (prefs.fd === ln.day ? null : prefs.fd); }
   const wg = cleanWeigh(b.weigh); if (wg) { prefs.weigh = wg; prefs.wd = wg.dow === ln.dow && wg.hm <= ln.min ? ln.day : null; }
+  const sh = cleanShot(b.shot); if (sh) { prefs.shot = sh; prefs.sd = (sh.dow === 7 || sh.dow === ln.dow) && sh.hm <= ln.min ? ln.day : null; }
   const hm = m ? (+m[1]) * 60 + (+m[2]) : (cur ? cur.hm : 1080);
   const tzo = b.tzo != null ? Math.max(-840, Math.min(840, parseInt(b.tzo, 10) || 0)) : (cur ? cur.tzo : 0);
   const goal = b.goal != null ? Math.max(1000, Math.min(30000, parseInt(b.goal, 10) || 7000)) : (cur ? cur.goal : 7000);

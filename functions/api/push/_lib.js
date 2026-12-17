@@ -98,5 +98,8 @@ const hhmm = m => { const h = Math.floor(m / 60), mm = m % 60, p = h < 12 ? 'ص'
 export function medMsg(t) { return { title: '💊 ميعاد الدوا', body: `ميعاد دواك (${hhmm(t)}). افتح عشان تشوف اسمه وتسجّل إنك خدته.`, url: '/today?med=' + t + '#rem', tag: 'nf-med-' + t }; }
 const FMSG = [['🍽️ سجّلت أكلك النهارده؟', 'دقيقة واحدة تسجّل فيها وجباتك، وتعرف فاضل لك كام سعر وبروتين.'], ['📒 يومياتك مستنياك', 'سجّل أكلك ومياهك النهارده، الالتزام بيبان في الأرقام 💚'], ['✍️ قبل ما اليوم يخلص', 'سجّل آخر وجبة وشوف ملخص يومك في NutFit.']];
 export function foodMsg(day) { const [t, b] = FMSG[Math.floor(Date.parse(day) / 864e5) % FMSG.length]; return { title: t, body: b, url: '/diary', tag: 'nf-food' }; }
+// dose reminder from glp1.html: dow 0–6 = weekly, 7 = daily. Generic text (no drug name).
+export function cleanShot(x) { if (!x || typeof x !== 'object') return null; const hm = HM(x.hm != null ? x.hm : x.t), dow = Math.max(0, Math.min(7, parseInt(x.dow, 10))); return { on: !!x.on, dow: Number.isFinite(dow) ? dow : 7, hm: hm != null ? hm : 1200 }; }
+export function shotMsg(daily) { return { title: '💉 ميعاد جرعتك', body: daily ? 'افتح NutFit وسجّل إنك خدت جرعة النهارده.' : 'ميعاد جرعتك الأسبوعية. افتح NutFit وسجّل إنك خدتها، وماتنساش البروتين والمية.', url: '/glp1#dose', tag: 'nf-shot' }; }
 export function weighMsg() { return { title: '⚖️ ميعاد الوزن الأسبوعي', body: 'اتوزن الصبح على الريق بعد الحمام، وسجّل الرقم في يومك عشان نتابع تطورك.', url: '/today#weight', tag: 'nf-weigh' }; }
 export { HM };

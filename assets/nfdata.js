@@ -76,6 +76,8 @@ function summary(){
   const W=weightLog();if(W.length>=2){const a=W[Math.max(0,W.length-8)],b=W[W.length-1];lines.push(`الوزن: ${b.w} كجم (${b.d})، وكان ${a.w} كجم (${a.d}).`)}
   const L=lifts().sessions.slice(-3);if(L.length)lines.push('آخر تمارين حديد: '+L.map(s=>new Date(s.t).toISOString().slice(0,10)+': '+s.ex.map(e=>e.n+' '+e.sets.map(x=>x.w+'×'+x.r).join('/')).join('، ')).join(' | ')+'.');
   try{const LB=get('nf_labs',[]);if(LB.length){const x=LB.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),r=x.r||{};const ks=Object.keys(r).sort((a,b)=>r[b][3]-r[a][3]);if(ks.length)lines.splice(Math.min(2,lines.length),0,`آخر تحاليل دم (${x.d}): `+ks.slice(0,10).map(k=>`${r[k][4]} ${r[k][0]} ${r[k][1]} (${r[k][2]})`).join('، ')+'. (تفاصيل وخطة في [[go:labs.html|صوّر تحاليلك]])')}}catch(e){}
+  try{const g=get('nf_glp1',null),N={mj:'مونجارو',oz:'أوزمبك',wg:'ويجوفي',sx:'ساكسندا',ot:'حقنة تخسيس'};if(g&&N[g.drug]){const S={nau:'غثيان',vom:'ترجيع',dia:'إسهال',con:'إمساك',hb:'حرقان',tir:'تعب',app:'فقدان شهية',diz:'دوخة',hair:'تساقط شعر'},c={};for(let i=0;i<7;i++){const x=(g.sym||{})[addDays(today,-i)]||{};Object.keys(S).forEach(k=>{if(x[k])c[k]=Math.max(c[k]||0,x[k])})}
+    const sy=Object.keys(c).map(k=>S[k]+(c[k]>=3?' (شديد)':'')).join('، ');lines.splice(1,0,`بياخد ${N[g.drug]}${g.dose>0?' '+g.dose+' مجم':''} (${g.drug==='sx'?'يومي':'أسبوعي'}). أعراض آخر ٧ أيام: ${sy||'مفيش متسجّل'}. (صفحة [[go:glp1.html|رفيق حقن التخسيس]])`)}}catch(e){}
   return lines.join('\n').slice(0,1800);
 }
 

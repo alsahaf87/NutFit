@@ -33,7 +33,7 @@ if (box) {
     try {
       const mt = medTimes(); if ($('rM').checked && !mt.length) { $('rM').checked = false; showOpts(); }
       const anyOn = ids.some(id => $(id).checked);
-      if (!anyOn) { const sub = await P.getSub(); if (sub) await P.save(sub, { walk: false, t: $('rKt').value || '18:00', water: { on: false, from: +$('rWf').value, to: +$('rWt').value, every: +$('rWe').value }, meds: { on: false, times: mt }, food: { on: false, hm: $('rFt').value }, weigh: { on: false, dow: +$('rGd').value, hm: $('rGt').value } }); st('⏸️ كل التذكيرات متوقفة.'); return; }
+      if (!anyOn) { const sub = await P.getSub(); if (sub) await P.save(sub, { walk: false, t: $('rKt').value || '18:00', water: { on: false, from: +$('rWf').value, to: +$('rWt').value, every: +$('rWe').value }, meds: { on: false, times: mt }, food: { on: false, hm: $('rFt').value }, weigh: { on: false, dow: +$('rGd').value, hm: $('rGt').value }, shot: { on: false } }); try { const g = JSON.parse(localStorage.getItem('nf_glp1')); if (g && g.rem) { g.rem = false; localStorage.setItem('nf_glp1', JSON.stringify(g)); } } catch (e) { } st('⏸️ كل التذكيرات متوقفة.'); return; }
       if (+$('rWt').value <= +$('rWf').value) $('rWt').value = Math.min(24, +$('rWf').value + 1);
       await saveAll({ t: $('rKt').value || '18:00', walk: $('rK').checked, water: { on: $('rW').checked, from: +$('rWf').value, to: +$('rWt').value, every: +$('rWe').value }, meds: { on: $('rM').checked, times: mt }, food: { on: $('rF').checked, hm: $('rFt').value || '21:00' }, weigh: { on: $('rG').checked, dow: +$('rGd').value, hm: $('rGt').value || '09:00' } });
       st(msg || '✅ اتحفظ. التذكيرات هتوصلك في مواعيدها.');

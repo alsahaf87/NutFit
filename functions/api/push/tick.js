@@ -1,6 +1,6 @@
 // /api/push/tick — called every ~15 min by a scheduler. Sends each subscriber's daily walk reminder once per local day,
 // within 3 hours after their chosen time. Idempotent, so calling it more often can't spam anyone.
-import { J, ensure, vapid, send, localNow, dailyMsg, parsePrefs, waterMsg, medMsg, foodMsg, weighMsg } from './_lib.js';
+import { J, ensure, vapid, send, localNow, dailyMsg, parsePrefs, waterMsg, medMsg, foodMsg, weighMsg, shotMsg } from './_lib.js';
 import { loadBriefs } from '../zatoona.js';
 const MAX = 40; // stay under the per-request subrequest limit
 
@@ -52,6 +52,9 @@ async function _onRequest({ env }) {
     // weekly weigh-in
     if (P.weigh && P.weigh.on && n.dow === P.weigh.dow && P.wd !== n.day && n.min >= P.weigh.hm && n.min - P.weigh.hm <= 240 && sent + gone < MAX) {
       due++; const res = await handle(r, weighMsg(), async () => {}); if (res !== 'gone') { P.wd = n.day; changed = true; if (res === 'ok') sent++; } }
+    // GLP-1 dose (weekly or daily)
+    if (P.shot && P.shot.on && (P.shot.dow === 7 || n.dow === P.shot.dow) && P.sd !== n.day && n.min >= P.shot.hm && n.min - P.shot.hm <= 240 && sent + gone < MAX) {
+      due++; const res = await handle(r, shotMsg(P.shot.dow === 7), async () => {}); if (res !== 'gone') { P.sd = n.day; changed = true; if (res === 'ok') sent++; } }
     // daily brief («الزتونة») for the doctor's devices, once per new brief
     if (Z && P.doc && P.zl !== Z.id && sent + gone < MAX) {
       due++; const res = await handle(r, { title: '🫒 زتونة النهارده', body: String(Z.title || '').slice(0, 200), url: '/clinic#updates', tag: 'nf-zat' }, async () => {});
