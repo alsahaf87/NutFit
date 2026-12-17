@@ -7,6 +7,10 @@
 /assets/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/assets/vendor/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, immutable
+
 /_supp*
   X-Robots-Tag: noindex
 

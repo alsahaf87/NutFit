@@ -35,37 +35,71 @@ const NUM=['','واحد','اتنين','تلاتة','أربعة','خمسة','ست
 const NUMS={ur:['','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس'],hi:['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस']};
 function NW(n){if(vMode==='en')return String(n);const a=vMode==='ar'?NUM:NUMS[vMode];return (a&&a[n])||String(n)}
 
+const UA=navigator.userAgent||'',INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter|LinkedInApp/i.test(UA);
+const TO=(p,ms,tag)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error(tag||'timeout'),{name:tag||'TimeoutError'})),ms))]);
+let starting=false,flipping=false,reopening=false,reopenN=0,lastLoop=0,lastFrameAt=0,detErr=0,usingGPU=false,vision=null,files=null;
+const mkLM=d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'/assets/vendor/mp/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6});
 function loadModel(quiet){
   if(lm)return Promise.resolve(lm);
   if(!quiet)$('rpLoad').hidden=false;
   if(!lmP)lmP=(async()=>{
-    const vision=await import('/assets/vendor/mp/vision_bundle.mjs');
-    const files=await vision.FilesetResolver.forVisionTasks('/assets/vendor/mp/wasm');
-    const mk=d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'/assets/vendor/mp/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6});
-    try{lm=await mk('GPU')}catch(e){lm=await mk('CPU')}
+    vision=vision||await import('/assets/vendor/mp/vision_bundle.mjs');
+    files=files||await vision.FilesetResolver.forVisionTasks('/assets/vendor/mp/wasm');
+    // the phone's graphics chip is faster, but on some phones it never answers: give it 12 s, then use the processor
+    try{lm=await TO(mkLM('GPU'),12000);usingGPU=true}catch(e){lm=await mkLM('CPU');usingGPU=false}
     return lm})().catch(e=>{lmP=null;throw e});
   return lmP.finally(()=>{$('rpLoad').hidden=true});
 }
 // warm the model up in the background so the camera opens fast (skipped on data-saver)
 try{if(!(navigator.connection&&navigator.connection.saveData)){const w=()=>loadModel(true).catch(()=>{});('requestIdleCallback' in window)?requestIdleCallback(w,{timeout:4000}):setTimeout(w,2500)}}catch(e){}
+// open the camera; if the phone refuses the exact size or side, ask more simply (never hang: 15 s limit per try)
+async function openCam(face){
+  const tries=[{video:{facingMode:face,width:{ideal:640},height:{ideal:480}},audio:false},{video:{facingMode:face},audio:false},{video:true,audio:false}];
+  let last=null;
+  for(const c of tries){try{return await TO(navigator.mediaDevices.getUserMedia(c),15000,'CamTimeout')}
+    catch(e){last=e;if(e&&/NotAllowed|Security|CamTimeout/.test(e.name||''))break}}
+  throw last||new Error('cam');
+}
+function camMsg(e){const n=(e&&e.name)||'';
+  if(INAPP&&(!navigator.mediaDevices||/NotAllowed|Security|NotSupported|TypeError/.test(n)))return 'متصفح فيسبوك وإنستجرام مش بيسمح بفتح الكاميرا. دوس على النقط التلاتة (⋯) فوق واختار «افتح في المتصفح» (سفاري أو كروم)، وبعدين افتح العدّاد تاني.';
+  if(/NotAllowed|Security/.test(n))return 'الكاميرا مقفولة للموقع. اسمح بالكاميرا: في الآيفون من «الإعدادات ← سفاري ← الكاميرا ← اسمح»، وفي أندرويد من علامة القفل جنب عنوان الموقع ← الأذونات ← الكاميرا. وبعدين دوس «افتح الكاميرا» تاني.';
+  if(/NotReadable|TrackStart|Abort/.test(n))return 'الكاميرا مشغولة بتطبيق تاني (زي مكالمة أو واتساب أو تطبيق الكاميرا). اقفله ودوس «افتح الكاميرا» تاني.';
+  if(/NotFound|Overconstrained|DevicesNotFound/.test(n))return 'مش لاقيين كاميرا على الجهاز ده.';
+  if(/CamTimeout/.test(n))return 'الكاميرا مابتردش. اقفل الصفحة وافتحها تاني، أو اعمل ريستارت للمتصفح.';
+  return 'ماقدرناش نفتح الكاميرا. اقفل الصفحة وافتحها تاني، ولو المشكلة فضلت جرّب سفاري أو كروم بآخر تحديث.'}
+async function attachStream(st){
+  stream=st;const v=$('rpVid');v.srcObject=st;v.muted=true;v.setAttribute('playsinline','');
+  await TO(v.play(),6000).catch(()=>{});lastFrameAt=lastLoop=performance.now();
+  // the camera can be taken away (a call comes in, another app opens it): reopen it once by ourselves
+  st.getVideoTracks().forEach(t=>{t.onended=()=>{if(running&&stream===st)reopen()}});
+}
+async function reopen(){if(reopening||!running)return;if(++reopenN>2){lastFrameAt=performance.now()+1e9;setCue('الكاميرا وقفت. دوس «إيقاف» وبعدين «افتح الكاميرا» تاني.','warn');cueAt=performance.now()+60000;return}reopening=true;setCue('⏳ بنرجّع الكاميرا…');cueAt=performance.now();
+  try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;await attachStream(await openCam(cam));setCue(counting?'كمّل…':'ظبّط الموبايل وخد مكانك، وبعدين دوس ▶ ستارت');cueAt=performance.now()}
+  catch(e){setCue('الكاميرا وقفت. دوس «إيقاف» وبعدين «افتح الكاميرا» تاني.','warn');cueAt=performance.now()+60000}
+  finally{reopening=false}}
 async function start(){
-  $('rpMsg').textContent='';
-  try{await loadModel()}catch(e){$('rpLoad').hidden=true;$('rpMsg').textContent='المتصفح ده مش قادر يشغّل العدّاد. جرّب كروم أو سفاري بآخر تحديث.';return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cam,width:{ideal:640},height:{ideal:480}},audio:false})}
-  catch(e){$('rpMsg').textContent='محتاجين إذن الكاميرا. اسمح للموقع يستخدم الكاميرا وجرّب تاني.';return}
-  const v=$('rpVid');v.srcObject=stream;await v.play().catch(()=>{});
-  counter=null;counting=false;goodReps=0;repEv=[];lastCue='';running=true;wasReady=false;
-  $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpLive').classList.toggle('mirror',cam==='user');$('rpN').textContent='جاهز؟';$('rpN').classList.add('idle');$('rpTgt').textContent='الهدف '+A(target)+' عدات';
-  setCue('ظبّط الموبايل وخد مكانك، وبعدين دوس ▶ ستارت');cueAt=performance.now()+4000;
-  readyUI(true);
-  document.body.style.overflow='hidden';try{await navigator.wakeLock.request('screen')}catch(e){}
-  loop();
+  if(starting||running)return;starting=true;const btn=$('rpGo');btn.disabled=true;$('rpMsg').textContent='';
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('rpMsg').textContent=camMsg({name:INAPP?'NotSupported':'none'});if(!INAPP)$('rpMsg').textContent='المتصفح ده مش بيدعم الكاميرا. افتح الموقع في سفاري أو كروم بآخر تحديث.';return}
+    // ask for the camera right away, and finish preparing the AI at the same time
+    const mP=loadModel();mP.catch(()=>{});
+    let st;try{st=await openCam(cam)}catch(e){$('rpLoad').hidden=true;$('rpMsg').textContent=camMsg(e);return}
+    await attachStream(st);
+    counter=null;counting=false;goodReps=0;repEv=[];lastCue='';running=true;wasReady=false;detErr=0;lastVT=-1;reopenN=0;
+    $('rpSetup').hidden=true;$('rpLive').hidden=false;$('rpLive').classList.toggle('mirror',cam==='user');$('rpN').textContent='جاهز؟';$('rpN').classList.add('idle');$('rpTgt').textContent='الهدف '+A(target)+' عدات';
+    readyUI(true);document.body.style.overflow='hidden';try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+    if(lm){setCue('ظبّط الموبايل وخد مكانك، وبعدين دوس ▶ ستارت');cueAt=performance.now()+4000}
+    else{setCue('⏳ بنجهّز العدّاد على موبايلك… (أول مرة بس)');cueAt=performance.now()+60000;
+      TO(mP,90000,'ModelTimeout').then(()=>{if(running){setCue('ظبّط الموبايل وخد مكانك، وبعدين دوس ▶ ستارت');cueAt=performance.now()+4000}})
+        .catch(()=>{if(!running)return;stop();$('rpMsg').textContent='العدّاد ماقدرش يتجهز على الموبايل ده. اتأكد إن النت شغال وجرّب تاني، أو افتح الموقع في كروم أو سفاري بآخر تحديث.'})}
+    loop();
+  }finally{starting=false;btn.disabled=false}
 }
 function setCue(t,c){$('rpCue').textContent=t;$('rpCue').className='rpcue'+(c?' '+c:'')}
 function readyUI(on){$('rpReady').hidden=!on;$('rpPause').hidden=on;$('rpStart').textContent=counter?'▶ كمّل':'▶ ستارت';
   document.querySelectorAll('#rpReady [data-cd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cd===cd))}
 // Start: countdown, then counting begins — and only after the person holds the start position (see repcore settle)
-function go(){if(!running||counting||cdTimer)return;readyUI(false);$('rpPause').hidden=true;
+function go(){if(!running||counting||cdTimer)return;if(!lm){setCue('⏳ لحظة، العدّاد لسه بيتجهز…');cueAt=performance.now()+3000;return}readyUI(false);$('rpPause').hidden=true;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
   let n=cd;const el=$('rpCdn');el.hidden=false;
   const tick=()=>{if(!running){el.hidden=true;cdTimer=0;return}
@@ -88,8 +122,16 @@ function draw(l){const c=$('rpCv'),v=$('rpVid'),x=c.getContext('2d');if(c.width!
 function loop(){
   if(!running)return;const v=$('rpVid');
   // only process genuinely new camera frames (faster, cooler phone, steadier timing)
-  if(v.readyState>=2&&v.currentTime!==lastVT){const ts=performance.now();if(ts>lastTs){lastTs=ts;lastVT=v.currentTime;
-    let res=null;try{res=lm.detectForVideo(v,ts)}catch(e){}
+  const now=performance.now();
+  // frozen camera (no new picture for 4 s): reopen it once by ourselves
+  // (if this loop itself was held up — e.g. while the AI is being set up — that is not a frozen camera)
+  if(now-lastLoop>700)lastFrameAt=now;lastLoop=now;
+  if(!reopening&&now-lastFrameAt>4000){reopen()}
+  if(v.readyState>=2&&v.currentTime!==lastVT){const ts=performance.now();lastFrameAt=ts;if(ts>lastTs){lastTs=ts;lastVT=v.currentTime;
+    if(!lm){draw(null);raf=requestAnimationFrame(loop);return}
+    let res=null;try{res=lm.detectForVideo(v,ts);detErr=0}catch(e){detErr++;
+      // the graphics chip stopped answering (it happens on some phones): switch to the processor once
+      if(detErr===20&&usingGPU&&vision){const old=lm;lm=null;usingGPU=false;mkLM('CPU').then(x=>{lm=x;try{old.close()}catch(e){}}).catch(()=>{lm=old})}}
     const l=res&&res.landmarks&&res.landmarks[0];draw(l);
     if(!counting){if(!l&&performance.now()-cueAt>2500){setCue('مش شايفينك. ظبّط الموبايل لحد ما جسمك يبان');cueAt=performance.now()}}
     else if(l){const ev=counter.step(R.merge(l,res.worldLandmarks&&res.worldLandmarks[0]),ts);
@@ -104,7 +146,7 @@ function loop(){
   }}
   raf=requestAnimationFrame(loop);
 }
-function stop(){running=false;counting=false;clearTimeout(cdTimer);cdTimer=0;$('rpCdn').hidden=true;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.body.style.overflow='';$('rpLive').hidden=true;$('rpSetup').hidden=false}
+function stop(){running=false;counting=false;clearTimeout(cdTimer);cdTimer=0;$('rpCdn').hidden=true;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}try{$('rpVid').srcObject=null}catch(e){}document.body.style.overflow='';$('rpLive').hidden=true;$('rpSetup').hidden=false}
 // per-set report: score, range of motion, tempo, most common mistakes, what to fix
 function report(n,sec,auto){const E=R.EXS[type],ev=repEv.slice(0,n),score=ev.length?Math.round(ev.reduce((a,e)=>a+Math.max(0,100-25*e.cues.length),0)/ev.length):0;
   const tally={};ev.forEach(e=>e.cues.forEach(c=>tally[c]=(tally[c]||0)+1));const issues=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
@@ -129,10 +171,16 @@ function finish(auto){if(!running)return;const n=counter?counter.count:0,sec=cou
   if(rp){$('rpRes').innerHTML=rp.html;$('rpRes').scrollIntoView({behavior:'smooth',block:'start'})}
   renderLog()}
 $('rpGo').addEventListener('click',start);
+if(INAPP)$('rpMsg').textContent='💡 لو فاتح من فيسبوك أو إنستجرام والكاميرا مافتحتش: دوس على النقط التلاتة (⋯) فوق واختار «افتح في المتصفح».';
 $('rpStop').addEventListener('click',()=>finish(false));
-$('rpFlip').addEventListener('click',async()=>{cam=cam==='user'?'environment':'user';if(!running)return;$('rpCue').textContent='⏳ بنبدّل الكاميرا…';$('rpCue').className='rpcue';cueAt=performance.now();stream&&stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cam,width:{ideal:640},height:{ideal:480}},audio:false});const v=$('rpVid');v.srcObject=stream;await v.play().catch(()=>{});$('rpLive').classList.toggle('mirror',cam==='user')}catch(e){$('rpCue').textContent='ماقدرناش نبدّل الكاميرا.';}});
+$('rpFlip').addEventListener('click',async()=>{if(flipping)return;const prev=cam;cam=cam==='user'?'environment':'user';if(!running)return;flipping=true;$('rpFlip').disabled=true;setCue('⏳ بنبدّل الكاميرا…');cueAt=performance.now();
+  if(stream)stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;
+  try{await attachStream(await openCam(cam));$('rpLive').classList.toggle('mirror',cam==='user');setCue('✅ اتبدّلت الكاميرا','good');cueAt=performance.now()}
+  catch(e){cam=prev;try{await attachStream(await openCam(cam))}catch(e2){}setCue('ماقدرناش نبدّل الكاميرا على الموبايل ده.','warn');cueAt=performance.now()}
+  finally{flipping=false;$('rpFlip').disabled=false}});
 function renderLog(){const H=(()=>{try{return JSON.parse(localStorage.getItem('nf_reps_log')||'[]')}catch(e){return[]}})().slice(-6).reverse();
   $('rpLog').innerHTML=H.length?H.map(x=>`<li><b>${R.EXS[x.type]?R.EXS[x.type].n:x.type}</b> ${A(x.n)} عدة · ${x.score!=null?'تقييم '+A(x.score)+'/١٠٠':'أداء صح '+A(Math.round(x.good/x.n*100))+'٪'} <small>${new Date(x.t).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}</small></li>`).join(''):'<li class="dempty">لسه مفيش جلسات.</li>'}
 renderLog();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)finish(false)});
+addEventListener('pagehide',()=>{if(running)finish(false)});
 }
