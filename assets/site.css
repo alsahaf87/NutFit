@@ -2458,3 +2458,23 @@ html[lang=en] body{letter-spacing:0}
 .gcard .gen{align-self:flex-start;justify-self:start;width:fit-content}
 @media(min-width:701px){.ggrid.list .gtx{grid-template-columns:minmax(200px,280px) minmax(0,1fr)}}
 :lang(en) .sxg b,:lang(ur) .sxg b{font-size:16px}
+/* guide v2.1: photos */
+.ghero{position:relative;overflow:hidden}
+.ghero .wrap{position:relative;z-index:1}
+.ghpics{position:absolute;inset:0;pointer-events:none}
+.ghp{position:absolute;width:210px;aspect-ratio:16/10;object-fit:cover;border-radius:18px;border:4px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -12px rgba(0,0,0,.55)}
+.ghp0{top:40px;inset-inline-start:3%;transform:rotate(-7deg)}
+.ghp1{top:250px;inset-inline-start:6%;transform:rotate(5deg);width:180px}
+.ghp2{bottom:34px;inset-inline-start:1%;transform:rotate(-3deg);width:160px}
+.ghp3{top:46px;inset-inline-end:3%;transform:rotate(6deg)}
+.ghp4{top:256px;inset-inline-end:6%;transform:rotate(-5deg);width:180px}
+.ghp5{bottom:30px;inset-inline-end:1%;transform:rotate(4deg);width:160px}
+@media(max-width:1250px){.ghp{width:150px}.ghp1,.ghp4{width:130px}.ghp2,.ghp5{display:none}}
+@media(max-width:1020px){.ghpics{display:none}}
+.ggoal{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.ggi{display:block;aspect-ratio:16/9;background:var(--peach);overflow:hidden}
+.ggi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.ggoal:hover .ggi img{transform:scale(1.06)}
+.ggt{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:10px 12px;text-align:start}
+.ggt>span{grid-row:1/3;font-size:22px}.ggt b{font-size:14.5px;line-height:1.35}.ggt small{font-size:12px;color:var(--mute)}
+@media(max-width:620px){.ggoal{display:flex;padding:0;min-height:0}.ggi{aspect-ratio:16/8}.ggt{padding:8px 10px}.ggt>span{font-size:20px}.ggt b{font-size:13px}}
+.ggoal .ggi{grid-row:auto!important;font-size:0!important}.ggoal .ggt{font-size:inherit}

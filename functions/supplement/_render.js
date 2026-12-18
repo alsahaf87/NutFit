@@ -10,7 +10,7 @@ const arDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return
 
 export async function loadData(env, origin) {
   const get = async p => { try { const r = await env.ASSETS.fetch(new Request(origin + p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const [base, live] = await Promise.all([get('/assets/supps-base.json'), get('/assets/supps.json')]);
+  const [base, live, photos] = await Promise.all([get('/assets/supps-base.json'), get('/assets/supps.json'), get('/assets/supp/photos.json')]);
   if (!base) return null;
   const items = base.items.slice(), ids = new Set(items.map(s => s.id));
   const cats = Object.assign({}, base.cats, (live && live.cats) || {});
@@ -19,6 +19,8 @@ export async function loadData(env, origin) {
   for (const n of ((live && live.notes) || [])) if (n && n.id) (notes[n.id] = notes[n.id] || []).push(n);
   for (const k in notes) notes[k].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const updated = [base.built, live && live.updated].filter(Boolean).sort().pop();
+  const ph = new Set(((photos && photos.ids) || []).filter(x => /^[a-z0-9-]+$/.test(x)));
+  for (const it of items) { if (ph.has(it.id)) { it.img = true; it.im = 'supp/p/' + it.id + '.webp'; it.ims = 'supp/p/' + it.id + '-s.webp'; } else if (it.img && !it.im) { it.im = it.ims = 'supp/' + it.id + '.webp'; } }
   return { items, cats, ev: base.ev, notes, updated, built: base.built };
 }
 
@@ -31,7 +33,7 @@ export function renderSupp(shell, D, id) {
   const li = a => (a || []).map(x => '<li>' + E(x) + '</li>').join('');
   const dots = [0, 1, 2, 3].map(k => k < ev ? '●' : '○').join('');
   const vdl = (ev >= 3 ? '✅ مثبت لـ: ' : '⚠️ الخلاصة: ') + s.vd;
-  const img = s.img ? `<img class="spimg" src="/assets/supp/${E(s.id)}.webp" alt="${E(s.n)} (${E(s.en)})" width="640" height="400">`
+  const img = s.img ? `<img class="spimg" src="/assets/${E(s.im)}" srcset="/assets/${E(s.ims)} 640w, /assets/${E(s.im)} ${/\/p\//.test(s.im) ? 1280 : 640}w" sizes="(max-width: 820px) 100vw, 560px" alt="${E(s.n)} (${E(s.en)})" width="1280" height="800" fetchpriority="high">`
                     : `<span class="spimg tile c-${E(s.c)}"><b>${E(s.ic || '💊')}</b><i dir="ltr">${E(s.en)}</i></span>`;
   const rel = D.items.filter(x => x.c === s.c && x.id !== s.id).sort((a, b) => (b.ev - a.ev) || String(a.n).localeCompare(String(b.n), 'ar')).slice(0, 6);
   const faq = [
@@ -93,7 +95,7 @@ export function renderSupp(shell, D, id) {
 </article>
 </div>
 <section class="band sxcta"><div class="wrap"><div><h2>عايز تعرف إذا كان ${E(s.n)} مناسب ليك؟</h2><p>د. محمد صيدلي وأخصائي تغذية علاجية، بيراجع تحاليلك وأدويتك ويقولك تاخده ولا لأ، وبأي جرعة، ومن أنهي شركة موثوقة.</p></div><a class="btn" href="/book.html" data-wa="${E('أهلًا د. محمد، عايز أسأل عن مكمل ' + s.n + ' وهل يناسبني.')}">💬 اسأل د. محمد على الواتساب</a></div></section>
-${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh"><h2>مكملات تانية في نفس الفئة</h2><a href="/supplements?c=${E(s.c)}#guide">شوف الكل ←</a></div><div class="sxrg">${rel.map(x => `<a class="sxc" href="/supplement/${E(x.id)}">${x.img ? `<img src="/assets/supp/${E(x.id)}.webp" alt="" loading="lazy" width="640" height="400">` : `<span class="sxti c-${E(x.c)}"><b>${E(x.ic || '💊')}</b></span>`}<span class="sev e${x.ev}">${E(D.ev[x.ev] || '')}</span><b>${E(x.n)}</b><small dir="ltr">${E(x.en)}</small></a>`).join('')}</div></div></section>` : ''}
+${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh"><h2>مكملات تانية في نفس الفئة</h2><a href="/supplements?c=${E(s.c)}#guide">شوف الكل ←</a></div><div class="sxrg">${rel.map(x => `<a class="sxc" href="/supplement/${E(x.id)}">${x.img ? `<img src="/assets/${E(x.ims)}" alt="" loading="lazy" width="640" height="400">` : `<span class="sxti c-${E(x.c)}"><b>${E(x.ic || '💊')}</b></span>`}<span class="sev e${x.ev}">${E(D.ev[x.ev] || '')}</span><b>${E(x.n)}</b><small dir="ltr">${E(x.en)}</small></a>`).join('')}</div></div></section>` : ''}
 <div class="wrap"><p class="note sxnote">المعلومات للتوعية العامة ومش بديل عن الاستشارة الطبية.</p></div>`;
   const title = `${s.n} (${s.en}): الفوائد والجرعة والأضرار والتداخلات | NutFit`;
   const desc = `${s.n} (${s.en}): ${s.vd}. الجرعة والآثار الجانبية والتداخلات مع الأدوية، بمراجعة د. محمد الصحاف، صيدلي BCPS.`.slice(0, 300);
@@ -104,7 +106,7 @@ ${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh">
     { '@type': 'Person', '@id': SITE + '/about#person', name: 'د. محمد الصحاف', alternateName: 'Dr. Mohamed Alsahaf', jobTitle: 'صيدلي وأخصائي تغذية علاجية', url: SITE + '/about', image: SITE + '/assets/brand/dr-full.webp', worksFor: { '@id': SITE + '/#org' }, knowsAbout: ['Clinical nutrition', 'Pharmacotherapy', 'Dietary supplements', 'Sports nutrition'], hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'Board certification', name: 'Board Certified Pharmacotherapy Specialist (BCPS)' }, { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Professional Master in Clinical Nutrition' }] },
     { '@type': 'MedicalWebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'ar', isPartOf: { '@id': SITE + '/#website' },
       publisher: { '@id': SITE + '/#org' }, author: person, reviewedBy: person, lastReviewed: reviewed, dateModified: reviewed, datePublished: s.added || D.built, citation: refs.map(r => r[1]).filter(u => /^https:/.test(u)), mainContentOfPage: { '@type': 'WebPageElement', cssSelector: '.sxmain' },
-      ...(s.img ? { primaryImageOfPage: SITE + '/assets/supp/' + s.id + '.webp' } : {}),
+      ...(s.img ? { primaryImageOfPage: SITE + '/assets/' + s.im } : {}),
       about: { '@type': 'DietarySupplement', name: s.n, alternateName: s.en, description: s.what,
                ...((s.caution || []).length ? { safetyConsideration: s.caution.join(' ') } : {}) },
       breadcrumb: { '@id': url + '#crumbs' } },
@@ -120,7 +122,7 @@ ${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh">
   h = h.split('%%TITLE%%').join(E(title)).split('%%DESC%%').join(E(desc));
   h = h.split(SITE + '/_supp?').join(url + '?').split(SITE + '/_supp"').join(url + '"');
   h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + ldTxt + '</script>');
-  if (s.img) h = h.replace(/(<meta property="og:image" content=")[^"]*"/, '$1' + SITE + '/assets/supp/' + s.id + '.webp"').replace(/(<meta name="twitter:image" content=")[^"]*"/, '$1' + SITE + '/assets/supp/' + s.id + '.webp"').replace(/<meta property="og:image:width"[^>]*>\s*<meta property="og:image:height"[^>]*>/, '<meta property="og:image:width" content="640">\n<meta property="og:image:height" content="400">');
+  if (s.img) h = h.replace(/(<meta property="og:image" content=")[^"]*"/, '$1' + SITE + '/assets/' + s.im + '"').replace(/(<meta name="twitter:image" content=")[^"]*"/, '$1' + SITE + '/assets/' + s.im.replace(/\.webp$/, '') + '.webp"').replace(/<meta property="og:image:width"[^>]*>\s*<meta property="og:image:height"[^>]*>/, (/\/p\//.test(s.im) ? '<meta property="og:image:width" content="1280">\n<meta property="og:image:height" content="800">' : '<meta property="og:image:width" content="640">\n<meta property="og:image:height" content="400">'));
   h = h.replace('<!--SUPP-->', body);
   return h;
 }

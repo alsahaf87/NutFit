@@ -22,7 +22,14 @@ function apply(D){
  Object.entries(D.alias||{}).forEach(([id,w])=>{const d=document.getElementById('s-'+id);if(d&&!d.dataset.s.includes(w))d.dataset.s+=' '+w});
  const n=document.querySelectorAll('.gcard').length;document.querySelectorAll('.scount').forEach(x=>x.textContent=AD(n));
  if(D.updated){const u=document.getElementById('supd');if(u){u.hidden=false;u.querySelector('b').textContent=AD(D.updated.split('-').reverse().join('/'))}}
- badges();if(window._sreidx)window._sreidx()}
+ badges();if(window._suppPhotos)photos(window._suppPhotos);if(window._sreidx)window._sreidx()}
+function photos(P){const ids=new Set(((P&&P.ids)||[]).filter(x=>/^[a-z0-9-]+$/.test(x)));
+ const put=(box,id,alt)=>{if(!box)return;const cur=box.querySelector('img');const src='assets/supp/p/'+id+'-s.webp';if(cur&&cur.getAttribute('src')===src)return;
+  const g=box.querySelector('.gti');const im=document.createElement('img');im.src=src;im.alt=alt||'';im.loading='lazy';im.width=640;im.height=400;
+  if(cur)cur.replaceWith(im);else if(g)g.replaceWith(im);else box.prepend(im)};
+ ids.forEach(id=>{const c=document.getElementById('s-'+id);if(c)put(c.querySelector('.gimg'),id,c.dataset.n);
+  document.querySelectorAll('.grec[href="supplement/'+id+'"]').forEach(r=>put(r,id,''))})}
 badges();
+fetch('assets/supp/photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(P=>{if(P){photos(P);window._suppPhotos=P}}).catch(()=>{});
 fetch('assets/supps.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(D=>{if(D)apply(D)}).catch(()=>{});
 })();
