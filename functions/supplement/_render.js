@@ -41,41 +41,69 @@ export function renderSupp(shell, D, id) {
     ['مين لازم ياخد باله قبل ما ياخد ' + s.n + '؟', `<ul>${li(s.caution)}</ul>`, (s.caution || []).join(' ')],
     ['هل ' + s.n + ' مثبت علميًا؟', `<p><span class="sev e${ev}">${E(EVL)}<i>${dots}</i></span></p><p>${E(vdl)}</p>`, EVL + ': ' + s.vd],
   ];
+  const refs = s.refs || [];
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const SRCN = { 'ods.od.nih.gov': 'المعاهد الوطنية للصحة الأمريكية (NIH)', 'pubmed.ncbi.nlm.nih.gov': 'PubMed', 'pmc.ncbi.nlm.nih.gov': 'PubMed Central', 'ncbi.nlm.nih.gov': 'PubMed', 'doi.org': 'مجلة علمية محكّمة', 'nccih.nih.gov': 'NCCIH', 'fda.gov': 'هيئة الغذاء والدواء الأمريكية (FDA)', 'who.int': 'منظمة الصحة العالمية', 'efsa.europa.eu': 'الهيئة الأوروبية لسلامة الغذاء (EFSA)', 'cochranelibrary.com': 'كوكرين', 'jissn.biomedcentral.com': 'الجمعية الدولية للتغذية الرياضية (ISSN)', 'tandfonline.com': 'مجلة علمية محكّمة', 'nature.com': 'مجلة علمية محكّمة', 'mdpi.com': 'مجلة علمية محكّمة' };
+  const srcName = u => SRCN[host(u)] || host(u);
+  const GL = { 4: 'قوي', 3: 'متوسط', 2: 'محدود', 1: 'ضعيف' }[ev];
+  const GD = { 4: 'دراسات كتير ومراجعات منهجية متفقة على الفايدة.', 3: 'فيه دراسات كويسة بتأكد فايدة في حالات معينة.', 2: 'الدراسات قليلة أو صغيرة، والنتيجة مش أكيدة.', 1: 'الدراسات مالقتش فايدة واضحة لحد دلوقتي.' }[ev];
+  const ring = `<div class="sxg g${ev}" role="img" aria-label="${E('مستوى الدليل العلمي: ' + EVL)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="v" style="stroke-dasharray:${(ev / 4 * 314.16).toFixed(1)} 314.16"/></svg><span><b>${E(GL)}</b><small>الدليل العلمي</small></span></div>`;
+  const hist = [[s.added, 'اتضاف للدليل'], ...notes.map(n => [n.date, 'دراسة جديدة: ' + n.src]), [reviewed, 'آخر مراجعة علمية']].filter(x => x[0]).sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+  const histU = []; const seen = new Set(); for (const h of hist) { const k = h[0] + h[1]; if (!seen.has(k)) { seen.add(k); histU.push(h); } }
+  const toc = [['sx-sum', 'الخلاصة'], ['sx-use', 'بيفيد في إيه؟'], ['sx-dose', 'الجرعة'], ['sx-safe', 'الأمان والتداخلات'], ...(notes.length ? [['sx-new', 'أحدث الدراسات']] : []), ['sx-faq', 'أسئلة شائعة'], ['sx-ref', 'المصادر']];
+  const shareTxt = `${s.n}: الفوائد والجرعة والأضرار حسب الدراسات`;
   const body = `
-<div class="crumbs" role="navigation" aria-label="مسار الصفحة"><div class="wrap"><a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="/supplements.html">دليل المكملات</a><span aria-hidden="true">‹</span><b>${E(s.n)}</b></div></div>
-<header class="band sphero"><div class="wrap sphg">
-  <div class="sptx">
-    <span class="eyebrow">${E(cat)}</span>
-    <h1>${E(s.n)}: الفوائد والجرعة والأضرار</h1>
-    <p class="spen" dir="ltr">${E(s.en)}</p>
-    <p class="lead">${E(s.what)}</p>
-    <div class="spvd ${ev >= 3 ? 'ok' : 'no'}"><span class="sev e${ev}">${E(EVL)}<i>${dots}</i></span><span>${E(vdl)}</span></div>
-    <div class="spby"><img src="/assets/brand/dr-full.webp" alt="" width="48" height="48" loading="lazy"><span><b>راجعه علميًا: د. محمد الصحاف</b><small>صيدلي (البورد الأمريكي في العلاج الدوائي BCPS) وأخصائي تغذية علاجية</small><small>${E('آخر تحديث: ' + arDate(reviewed))}</small></span></div>
+<div class="crumbs" role="navigation" aria-label="مسار الصفحة"><div class="wrap"><a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="/supplements">دليل المكملات</a><span aria-hidden="true">‹</span><a href="/supplements?c=${E(s.c)}#guide">${E(cat.replace(/^\S+\s/, ''))}</a><span aria-hidden="true">‹</span><b>${E(s.n)}</b></div></div>
+<header class="sxh"><div class="wrap sxhg">
+  <div class="sxht">
+    <a class="sxcat" href="/supplements?c=${E(s.c)}#guide">${E(cat)}</a>
+    <h1>${E(s.n)}<span class="sxvh">: </span><span class="sxsub">الفوائد والجرعة والأضرار</span></h1>
+    <p class="sxen" dir="ltr">${E(s.en)}</p>
+    <p class="sxlead">${E(s.what)}</p>
+    <div class="sxby"><img src="/assets/brand/dr-full.webp" alt="د. محمد الصحاف" width="52" height="52" loading="lazy"><span><small>راجعه علميًا</small><b>د. محمد الصحاف</b><small>صيدلي (البورد الأمريكي في العلاج الدوائي BCPS) وأخصائي تغذية علاجية</small></span></div>
+    <ul class="sxmeta"><li>🗓️ <span>آخر تحديث: ${E(arDate(reviewed))}</span></li><li>📚 <span>${AR(refs.length + notes.length)} مصادر علمية</span></li><li>🔄 <span>بيتراجع مرتين في الأسبوع</span></li></ul>
+    <div class="sxjump" role="navigation" aria-label="روابط سريعة"><a href="#sx-dose">💊 الجرعة</a><a href="#sx-safe">🛡️ الأمان</a>${notes.length ? '<a href="#sx-new">📰 أحدث الدراسات</a>' : ''}<button type="button" class="sxshare" data-t="${E(shareTxt)}">↗ شارك</button></div>
   </div>
-  <div class="spfig">${img}</div>
+  <figure class="sxfig">${img}<figcaption class="sev e${ev}">${E(EVL)}<i>${dots}</i></figcaption></figure>
 </div></header>
-<section class="band spbody"><div class="wrap narrow">
-  <div class="sblk ok"><h2>✅ الاستخدام العلمي</h2><ul>${li(s.use)}</ul></div>
-  <div class="sblk dose"><h2>💊 الجرعة المعتادة للكبار</h2><p>${E(s.dose)}</p></div>
-  <div class="sblk side"><h2>⚠️ الآثار الجانبية</h2><ul>${li(s.side)}</ul></div>
-  <div class="sblk warn"><h2>🛑 احتياطات وتداخلات</h2><ul>${li(s.caution)}</ul></div>
-  ${notes.length ? `<div class="sblk snews"><h2>📰 أحدث الدراسات</h2><ul>${notes.map(n => `<li><b>${E(n.src)}:</b> ${E(n.text)} <a href="${U(n.url)}" target="_blank" rel="noopener">المصدر</a></li>`).join('')}</ul></div>` : ''}
-  <div class="spfaq"><h2>❓ أسئلة شائعة</h2>${faq.map(([q, a]) => `<details><summary>${E(q)}</summary><div>${a}</div></details>`).join('')}</div>
-  <div class="sref"><h2>📚 المصادر</h2><ul>${(s.refs || []).map(r => `<li><a href="${U(r[1])}" target="_blank" rel="noopener">${E(r[0])}</a></li>`).join('')}</ul></div>
-  <div class="ibcta spcta"><div><h3>عايز تعرف إذا كان ${E(s.n)} مناسب ليك؟</h3><p>د. محمد بيراجع تحاليلك وأدويتك ويقولك تاخده ولا لأ، وبأي جرعة.</p></div><a class="btn" href="/book.html" data-wa="${E('أهلًا د. محمد، عايز أسأل عن مكمل ' + s.n + ' وهل يناسبني.')}">اسأل د. محمد إذا كان مناسب ليك</a></div>
-  ${rel.length ? `<div class="sprel"><h2>🔗 مكملات تانية في نفس الفئة</h2><div class="sprl">${rel.map(x => `<a href="/supplement/${E(x.id)}"><span class="sev e${x.ev}">${E(D.ev[x.ev] || '')}</span><b>${E(x.n)}</b><small dir="ltr">${E(x.en)}</small></a>`).join('')}</div></div>` : ''}
-  <p class="spback"><a class="btn ghost" href="/supplements.html#s-${E(s.id)}">← ارجع لدليل المكملات كله</a></p>
-  <p class="note">المعلومات للتوعية العامة ومش بديل عن الاستشارة الطبية. الجرعات المكتوبة للكبار الأصحاء، والجرعات العلاجية بيحددها الطبيب.</p>
-</div></section>`;
+<div class="sxwrap wrap">
+<aside class="sxside"><div class="sxsticky">
+  <div class="sxtoc" role="navigation" aria-label="محتوى الصفحة"><b>في الصفحة دي</b>${toc.map(([i, t]) => `<a href="#${i}">${E(t)}</a>`).join('')}</div>
+  <div class="sxask"><b>محتار تاخده ولا لأ؟</b><p>د. محمد بيراجع تحاليلك وأدويتك ويقولك.</p><a class="btn full" href="/book.html" data-wa="${E('أهلًا د. محمد، عايز أسأل عن مكمل ' + s.n + ' وهل يناسبني.')}">💬 اسأل د. محمد</a></div>
+</div></aside>
+<article class="sxmain">
+  <section id="sx-sum" class="sxsum">
+    <h2>الخلاصة</h2>
+    <div class="sxsumg">${ring}<div><p class="sxvd ${ev >= 3 ? 'ok' : 'no'}">${E((ev >= 3 ? '✅ مثبت لـ: ' : '⚠️ ') + s.vd)}</p><p class="sxgd">${E(GD)}</p></div></div>
+    <dl class="sxfacts"><div><dt>الفئة</dt><dd>${E(cat)}</dd></div><div><dt>مستوى الدليل</dt><dd><span class="sev e${ev}">${E(EVL)}<i>${dots}</i></span></dd></div><div class="w"><dt>الجرعة في الدراسات</dt><dd>${E(s.dose)}</dd></div>${(s.caution || [])[0] ? `<div class="w"><dt>أهم تحذير</dt><dd>${E(s.caution[0])}</dd></div>` : ''}</dl>
+  </section>
+  <section id="sx-use"><h2>${E(s.n)} بيفيد في إيه؟</h2><ol class="sxuse">${(s.use || []).map(x => `<li><span aria-hidden="true">${ev >= 3 ? '✓' : '•'}</span><p>${E(x)}</p></li>`).join('')}</ol></section>
+  <section id="sx-dose"><h2>الجرعة</h2><div class="sxdose"><span aria-hidden="true">💊</span><div><p>${E(s.dose)}</p><small>الجرعات دي للكبار الأصحاء زي ما اتاستخدمت في الدراسات. الجرعة العلاجية بيحددها الطبيب.</small></div></div></section>
+  <section id="sx-safe"><h2>الأمان والتداخلات</h2><div class="sxsafe">
+    <div class="sxs1"><h3>⚠️ الآثار الجانبية</h3><ul>${li(s.side)}</ul></div>
+    <div class="sxs2"><h3>🛑 احتياطات وتداخلات مع الأدوية</h3><ul>${li(s.caution)}</ul></div></div>
+    <div class="sxph"><img src="/assets/brand/dr-full.webp" alt="" width="44" height="44" loading="lazy"><p><b>ملاحظة الصيدلي:</b> لو بتاخد أدوية مزمنة (سكر، ضغط، سيولة، غدة)، أو حامل أو مرضعة، أو عندك مرض في الكبد أو الكلى، اسأل طبيبك أو الصيدلي قبل ما تبدأ أي مكمل. واشتري من صيدلية مرخصة.</p></div>
+  </section>
+  ${notes.length ? `<section id="sx-new"><h2>أحدث الدراسات</h2><ol class="sxtl">${notes.map(n => `<li><time datetime="${E(n.date)}">${E(arDate(n.date))}</time><p>${E(n.text)}</p><a href="${U(n.url)}" target="_blank" rel="noopener">${E(n.src)} ↗</a></li>`).join('')}</ol></section>` : ''}
+  <section id="sx-faq" class="spfaq"><h2>أسئلة شائعة</h2>${faq.map(([q, a]) => `<details><summary>${E(q)}</summary><div>${a}</div></details>`).join('')}</section>
+  <section id="sx-ref"><h2>المصادر</h2><ol class="sxref">${refs.map(r => `<li><a href="${U(r[1])}" target="_blank" rel="noopener">${E(r[0])}</a><small>${E(srcName(r[1]))}</small></li>`).join('')}${notes.map(n => `<li><a href="${U(n.url)}" target="_blank" rel="noopener">${E(n.src)}</a><small>${E(srcName(n.url))}</small></li>`).join('')}</ol>
+    <details class="sxhist"><summary>🕓 سجل التحديثات</summary><ul>${histU.map(h => `<li><time datetime="${E(h[0])}">${E(arDate(h[0]))}</time><span>${E(h[1])}</span></li>`).join('')}</ul></details>
+    <p class="sxhow">إزاي بنكتب الصفحة دي؟ بنعتمد بس على الإرشادات الرسمية والمراجعات المنهجية والدراسات الكبيرة على البشر، وبيراجعها صيدلي قبل النشر. <a href="/supplements#method">اعرف طريقتنا في التقييم</a></p>
+  </section>
+</article>
+</div>
+<section class="band sxcta"><div class="wrap"><div><h2>عايز تعرف إذا كان ${E(s.n)} مناسب ليك؟</h2><p>د. محمد صيدلي وأخصائي تغذية علاجية، بيراجع تحاليلك وأدويتك ويقولك تاخده ولا لأ، وبأي جرعة، ومن أنهي شركة موثوقة.</p></div><a class="btn" href="/book.html" data-wa="${E('أهلًا د. محمد، عايز أسأل عن مكمل ' + s.n + ' وهل يناسبني.')}">💬 اسأل د. محمد على الواتساب</a></div></section>
+${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh"><h2>مكملات تانية في نفس الفئة</h2><a href="/supplements?c=${E(s.c)}#guide">شوف الكل ←</a></div><div class="sxrg">${rel.map(x => `<a class="sxc" href="/supplement/${E(x.id)}">${x.img ? `<img src="/assets/supp/${E(x.id)}.webp" alt="" loading="lazy" width="640" height="400">` : `<span class="sxti c-${E(x.c)}"><b>${E(x.ic || '💊')}</b></span>`}<span class="sev e${x.ev}">${E(D.ev[x.ev] || '')}</span><b>${E(x.n)}</b><small dir="ltr">${E(x.en)}</small></a>`).join('')}</div></div></section>` : ''}
+<div class="wrap"><p class="note sxnote">المعلومات للتوعية العامة ومش بديل عن الاستشارة الطبية.</p></div>`;
   const title = `${s.n} (${s.en}): الفوائد والجرعة والأضرار والتداخلات | NutFit`;
   const desc = `${s.n} (${s.en}): ${s.vd}. الجرعة والآثار الجانبية والتداخلات مع الأدوية، بمراجعة د. محمد الصحاف، صيدلي BCPS.`.slice(0, 300);
   const person = { '@id': SITE + '/about#person' };
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': SITE + '/#org', name: 'NutFit', url: SITE + '/', logo: SITE + '/assets/brand/icon-512.png', slogan: 'دكتورك في جيبك' },
     { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'NutFit', inLanguage: ['ar', 'en', 'ur'], publisher: { '@id': SITE + '/#org' } },
-    { '@type': 'Person', '@id': SITE + '/about#person', name: 'د. محمد الصحاف', alternateName: 'Dr. Mohamed Alsahaf', jobTitle: 'صيدلي وأخصائي تغذية علاجية', url: SITE + '/about' },
+    { '@type': 'Person', '@id': SITE + '/about#person', name: 'د. محمد الصحاف', alternateName: 'Dr. Mohamed Alsahaf', jobTitle: 'صيدلي وأخصائي تغذية علاجية', url: SITE + '/about', image: SITE + '/assets/brand/dr-full.webp', worksFor: { '@id': SITE + '/#org' }, knowsAbout: ['Clinical nutrition', 'Pharmacotherapy', 'Dietary supplements', 'Sports nutrition'], hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'Board certification', name: 'Board Certified Pharmacotherapy Specialist (BCPS)' }, { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Professional Master in Clinical Nutrition' }] },
     { '@type': 'MedicalWebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'ar', isPartOf: { '@id': SITE + '/#website' },
-      publisher: { '@id': SITE + '/#org' }, author: person, reviewedBy: person, lastReviewed: reviewed, dateModified: reviewed,
+      publisher: { '@id': SITE + '/#org' }, author: person, reviewedBy: person, lastReviewed: reviewed, dateModified: reviewed, datePublished: s.added || D.built, citation: refs.map(r => r[1]).filter(u => /^https:/.test(u)), mainContentOfPage: { '@type': 'WebPageElement', cssSelector: '.sxmain' },
       ...(s.img ? { primaryImageOfPage: SITE + '/assets/supp/' + s.id + '.webp' } : {}),
       about: { '@type': 'DietarySupplement', name: s.n, alternateName: s.en, description: s.what,
                ...((s.caution || []).length ? { safetyConsideration: s.caution.join(' ') } : {}) },
@@ -83,7 +111,8 @@ export function renderSupp(shell, D, id) {
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: 'دليل المكملات', item: SITE + '/supplements' },
-      { '@type': 'ListItem', position: 3, name: s.n, item: url }] },
+      { '@type': 'ListItem', position: 3, name: cat.replace(/^\S+\s/, ''), item: SITE + '/supplements?c=' + s.c },
+      { '@type': 'ListItem', position: 4, name: s.n, item: url }] },
     { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, , t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) },
   ] };
   const ldTxt = JSON.stringify(ld).replace(/</g, '\\u003c');
