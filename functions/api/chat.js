@@ -172,7 +172,8 @@ export async function onRequestPost({ request, env }) {
   const ictx = injCtx(_ut) + supCtx(msgs[msgs.length-1].content) + uctx;
   const LANG = (body.lang === 'en' || body.lang === 'ur') ? body.lang : 'ar';
   const lnote = LANG_NOTE[LANG] || '';
-  const fin = t => LANG === 'ar' ? t : t.replace(/\[\[wa\|كلّم د\. محمد\]\]/g, '[[wa|' + WA_LABEL[LANG] + ']]');
+  const fin0 = t => LANG === 'ar' ? t : t.replace(/\[\[wa\|كلّم د\. محمد\]\]/g, '[[wa|' + WA_LABEL[LANG] + ']]');
+  const fin = t => LANG === 'bn' ? fin0(t).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)) : fin0(t);
   if (SELF.test(last)) return J({ text: LANG === 'ar' ? SELF_TEXT : SELF_TEXT_I[LANG], sources: [], mode: 'guard' });
   if (EMERG.test(last)) return J({ text: LANG === 'ar' ? EMERG_TEXT : EMERG_TEXT_I[LANG], sources: [], mode: 'guard' });
   if (!env.ANTHROPIC_API_KEY) {
