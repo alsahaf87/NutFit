@@ -54,7 +54,7 @@ export async function onRequestPost({ request, env }) {
     }
   }
   if (!out) return J({ error: 'analysis_failed' }, 502);
-  const LANG = b.lang === 'en' || b.lang === 'ur' ? b.lang : 'ar';
+  const LANG = b.lang === 'en' || b.lang === 'ur' || b.lang === 'bn' ? b.lang : 'ar';
   if (LANG === 'en') return J({ ...out, mode });   // the model already names items in English
   if (LANG === 'ur' && env.AI && out.items.some(i => /[A-Za-z]/.test(i.name))) {
     try {
@@ -66,6 +66,20 @@ export async function onRequestPost({ request, env }) {
       const a = Array.isArray(txt) ? txt : JSON.parse(String(txt).slice(String(txt).indexOf('['), String(txt).lastIndexOf(']') + 1));
       if (Array.isArray(a) && a.length === names.length) out.items.forEach((it, k) => { if (typeof a[k] === 'string' && a[k].trim() && !/[A-Za-z]/.test(a[k])) it.name = a[k].trim().slice(0, 40); });
     } catch (e) { }
+    return J({ ...out, mode });
+  }
+  if (LANG === 'bn') {
+    if (env.AI && out.items.some(i => /[A-Za-z]/.test(i.name))) {
+      try {
+        const names = out.items.map(i => i.name);
+        const r = await env.AI.run(env.NF_FREE_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [
+          { role: 'system', content: 'Translate food names to simple, common Bengali (বাংলা) in Bengali script (e.g. white rice → সাদা ভাত, grilled chicken breast → গ্রিলড চিকেন ব্রেস্ট, fava beans → ফুল, lentils → ডাল, olive oil → অলিভ অয়েল, green salad → সবুজ সালাদ, bread → রুটি). Return ONLY a JSON array of Bengali strings in the same order.' },
+          { role: 'user', content: JSON.stringify(names) }], max_tokens: 300, temperature: 0 });
+        const txt = r && (r.response ?? '');
+        const a = Array.isArray(txt) ? txt : JSON.parse(String(txt).slice(String(txt).indexOf('['), String(txt).lastIndexOf(']') + 1));
+        if (Array.isArray(a) && a.length === names.length) out.items.forEach((it, k) => { if (typeof a[k] === 'string' && /[\u0980-\u09FF]/.test(a[k])) it.name = a[k].trim().slice(0, 40); });
+      } catch (e) { }
+    }
     return J({ ...out, mode });
   }
   // translate item names to Egyptian Arabic

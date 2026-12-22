@@ -2138,6 +2138,10 @@ html.i18n-wait body{visibility:hidden}
 html[lang=ur] body,html[lang=ur] button,html[lang=ur] input,html[lang=ur] select,html[lang=ur] textarea{font-family:"Noto Naskh Arabic",Cairo,sans-serif}
 html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.6}
 html[lang=en] body{letter-spacing:0}
+html[lang=bn] body{letter-spacing:0}
+html[lang=bn] body,html[lang=bn] button,html[lang=bn] input,html[lang=bn] select,html[lang=bn] textarea{font-family:"Noto Sans Bengali",Cairo,sans-serif}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{line-height:1.45}
+@media(max-width:1100px){html[lang=bn] nav a.l .ni+span{white-space:normal!important;line-height:1.12;word-break:keep-all;min-height:2.25em;display:flex;align-items:flex-start;justify-content:center;text-align:center}}
 /* LTR (English) adjustments */
 @media(min-width:861px){
   [dir=ltr] .hvmedia{left:auto;right:0}
@@ -2457,7 +2461,7 @@ html[lang=en] body{letter-spacing:0}
 @media(max-width:960px){.sxtoc a{flex:0 0 auto}}
 .gcard .gen{align-self:flex-start;justify-self:start;width:fit-content}
 @media(min-width:701px){.ggrid.list .gtx{grid-template-columns:minmax(200px,280px) minmax(0,1fr)}}
-:lang(en) .sxg b,:lang(ur) .sxg b{font-size:16px}
+:lang(en) .sxg b,:lang(ur) .sxg b,:lang(bn) .sxg b{font-size:16px}
 /* guide v2.1: photos */
 .ghero{position:relative;overflow:hidden}
 .ghero .wrap{position:relative;z-index:1}

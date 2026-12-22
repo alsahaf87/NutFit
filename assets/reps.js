@@ -26,13 +26,14 @@ sync();
 const LG=(document.documentElement.lang||'ar').slice(0,2);let arVoice=null,vLang='ar-SA',vMode='ar';
 function pickVoice(){try{const v=speechSynthesis.getVoices();arVoice=null;
  if(LG==='en'){arVoice=v.find(x=>/^en/i.test(x.lang))||null;vLang='en-US';vMode='en'}
+ else if(LG==='bn'){arVoice=v.find(x=>/^bn/i.test(x.lang))||null;if(arVoice){vLang=arVoice.lang;vMode='bn'}else{arVoice=v.find(x=>/^en/i.test(x.lang))||null;vLang='en-US';vMode='en'}}
  else if(LG==='ur'){arVoice=v.find(x=>/^ur/i.test(x.lang))||null;if(arVoice){vLang=arVoice.lang;vMode='ur'}else{arVoice=v.find(x=>/^hi/i.test(x.lang))||null;if(arVoice){vLang=arVoice.lang;vMode='hi'}else{arVoice=v.find(x=>/^en/i.test(x.lang))||null;vLang='en-US';vMode='en'}}}
  else arVoice=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t){if(!voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=vLang;if(arVoice)u.voice=arVoice;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!voice)return;try{if(vMode!=='ar'&&window.NFI18N&&NFI18N.tr)t=NFI18N.tr(t);const u=new SpeechSynthesisUtterance(t);u.lang=vLang;if(arVoice)u.voice=arVoice;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 let ac=null;function beep(f=880,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const NUM=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر','تلاتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر','عشرين'];
-const NUMS={ur:['','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس'],hi:['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस']};
+const NUMS={bn:['','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চোদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ'],ur:['','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس'],hi:['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस']};
 function NW(n){if(vMode==='en')return String(n);const a=vMode==='ar'?NUM:NUMS[vMode];return (a&&a[n])||String(n)}
 
 const UA=navigator.userAgent||'',INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter|LinkedInApp/i.test(UA);

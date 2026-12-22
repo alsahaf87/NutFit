@@ -3,13 +3,13 @@
    the tools draw later) using hand-made dictionaries in /assets/i18n/<lang>/<page>.json. Visitors' own data stays as typed.
    Loaded first in <head> so the page appears directly in the chosen language and direction. */
 (function () {
-  var LANGS = { ar: 1, en: 1, ur: 1 };
+  var LANGS = { ar: 1, en: 1, ur: 1, bn: 1 };
   var chosen = true;
   function readLang() {
     var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     if (q && LANGS[q]) return q;
     try { var s = localStorage.getItem('nf_lang'); if (s && LANGS[s]) return s; } catch (e) {}
-    var m = document.cookie.match(/(?:^|; )nf_lang=(ar|en|ur)/); if (m) return m[1];
+    var m = document.cookie.match(/(?:^|; )nf_lang=(ar|en|ur|bn)/); if (m) return m[1];
     chosen = false; return 'ar';
   }
   var L = readLang();
@@ -18,7 +18,7 @@
     document.cookie = 'nf_lang=' + l + ';path=/;max-age=31536000;samesite=lax';
   }
   if (chosen) remember(L);
-  var NAMES = { ar: 'ع', en: 'EN', ur: 'اردو' };
+  var NAMES = { ar: 'ع', en: 'EN', ur: 'اردو', bn: 'বাংলা' };
   /* language menu in the header + a one-time suggestion for visitors whose phone isn't in Arabic */
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('nflb'), m = document.getElementById('nflm'), c = document.getElementById('nflc');
@@ -35,9 +35,11 @@
     }
     var nl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
     if (!chosen && L === 'ar' && nl && !/^ar/.test(nl)) {
-      var sug = /^ur/.test(nl) ? 'ur' : 'en';
+      var sug = /^ur/.test(nl) ? 'ur' : /^bn/.test(nl) ? 'bn' : 'en';
       var t = document.createElement('div'); t.className = 'nflsug'; t.setAttribute('data-noi18n', ''); t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'Language');
-      t.innerHTML = sug === 'ur'
+      t.innerHTML = sug === 'bn'
+        ? '<span lang="bn" dir="ltr">এই ওয়েবসাইটটি বাংলায় দেখবেন?</span><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="en">English</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>'
+        : sug === 'ur'
         ? '<span lang="ur">یہ ویب سائٹ اردو میں دیکھیں؟</span><button type="button" data-l="ur" lang="ur">اردو</button><button type="button" data-l="en">English</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>'
         : '<span lang="en" dir="ltr">View this site in English?</span><button type="button" data-l="en">English</button><button type="button" data-l="ur" lang="ur">اردو</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>';
       document.body.appendChild(t);
@@ -56,32 +58,33 @@
   root.setAttribute('data-lang', L);
   if (L === 'ar') return;
 
-  root.lang = L; root.dir = L === 'en' ? 'ltr' : 'rtl';
+  root.lang = L; root.dir = L === 'ur' ? 'rtl' : 'ltr';
   var setCanon = function () { try { // the page's own address in this language (matches the hreflang alternates in the head)
     var cl = document.querySelector('link[rel=canonical]'), ou = document.querySelector('meta[property="og:url"]');
     if (cl) { var cu = cl.getAttribute('href').split('?')[0] + '?lang=' + L; cl.setAttribute('href', cu); if (ou) ou.content = cu; }
   } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setCanon); else setCanon();
   root.classList.add('i18n-wait');
+  if (L === 'bn') { var fb = document.createElement('link'); fb.rel = 'stylesheet'; fb.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap'; document.head.appendChild(fb); }
   if (L === 'ur') { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap'; document.head.appendChild(fl); }
   var unhide = function () { root.classList.remove('i18n-wait'); };
   var safety = setTimeout(unhide, 2500);
 
   /* numbers & dates: tools format with 'ar-EG'; show Latin digits / local month names instead */
-  var LOC = L === 'en' ? 'en-US' : 'ur-PK';
+  var LOC = L === 'en' ? 'en-US' : L === 'bn' ? 'bn-BD-u-nu-latn' : 'ur-PK';
   function swapLoc(a) { return (typeof a === 'string' && /^ar/i.test(a)) || (Array.isArray(a) && /^ar/i.test(a[0])) ? LOC : a; }
   ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString'].forEach(function (fn) {
     [Number.prototype, Date.prototype].forEach(function (P) {
       var o = P[fn]; if (!o) return;
       P[fn] = function (loc, opt) {
-        if (P === Number.prototype && fn === 'toLocaleString' && L === 'ur') { return o.call(this, 'en-US', opt); }
+        if (P === Number.prototype && fn === 'toLocaleString' && L !== 'en') { return o.call(this, 'en-US', opt); }
         return o.call(this, swapLoc(loc), opt);
       };
     });
   });
   if (window.Intl && Intl.NumberFormat) {
     var NF = Intl.NumberFormat;
-    var NF2 = function (loc, opt) { return new NF(L === 'ur' ? 'en-US' : swapLoc(loc), opt); };
+    var NF2 = function (loc, opt) { return new NF(L !== 'en' ? 'en-US' : swapLoc(loc), opt); };
     NF2.prototype = NF.prototype; NF2.supportedLocalesOf = NF.supportedLocalesOf; Intl.NumberFormat = NF2;
   }
   if (window.Intl && Intl.DateTimeFormat) {
@@ -126,7 +129,7 @@
       if (!c || !AR.test(c)) continue;
       var t = look(c) || viaPattern(c); if (t != null) { parts[i] = a + t + z; changed = true; }
     }
-    if (L === 'en') for (var k = 1; k < parts.length; k += 2) { if (parts[k] === '«' ) parts[k] = '“'; else if (parts[k] === '»') parts[k] = '”'; else if (parts[k].trim() === '←') parts[k] = parts[k].replace('←', '→'); }
+    if (L === 'en' || L === 'bn') for (var k = 1; k < parts.length; k += 2) { if (parts[k] === '«' ) parts[k] = '“'; else if (parts[k] === '»') parts[k] = '”'; else if (parts[k].trim() === '←') parts[k] = parts[k].replace('←', '→'); }
     return changed ? parts.join('') : null;
   }
   function trCore(core) {

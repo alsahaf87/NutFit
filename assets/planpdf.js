@@ -10,9 +10,9 @@
   'use strict';
   var W = 794, H = 1123, PADX = 38, PADT = 30, PADB = 20;
   var LANG = function () { return document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'ar'; };
-  var RTL = function () { return LANG() !== 'en'; };
-  var AR = function (n) { return LANG() === 'en' ? String(n) : String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
-  var PAGE = function (i, n) { var L = LANG(); return L === 'en' ? 'Page ' + i + ' of ' + n : L === 'ur' ? 'صفحہ ' + AR(i) + ' از ' + AR(n) : 'صفحة ' + AR(i) + ' من ' + AR(n); };
+  var RTL = function () { var L = LANG(); return L !== 'en' && L !== 'bn'; };
+  var AR = function (n) { return (LANG() === 'en' || LANG() === 'bn') ? String(n) : String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var PAGE = function (i, n) { var L = LANG(); return L === 'en' ? 'Page ' + i + ' of ' + n : L === 'bn' ? 'পৃষ্ঠা ' + i + ' / ' + n : L === 'ur' ? 'صفحہ ' + AR(i) + ' از ' + AR(n) : 'صفحة ' + AR(i) + ' من ' + AR(n); };
   var loaded = {};
   function load(src) {
     if (!loaded[src]) loaded[src] = new Promise(function (res, rej) {
@@ -31,7 +31,7 @@
     if (doc.getElementById('nfpdfcss')) return;
     var st = doc.createElement('style'), SIDE = RTL() ? 'right' : 'left'; st.id = 'nfpdfcss';
     st.textContent =
-      '.nfpdf{position:absolute;left:0;top:0;width:' + W + 'px;font-family:"Cairo",system-ui,sans-serif;color:#123;z-index:-1}' +
+      '.nfpdf{position:absolute;left:0;top:0;width:' + W + 'px;font-family:"Cairo","Noto Sans Bengali",system-ui,sans-serif;color:#123;z-index:-1}' +
       '.nfpdf *{letter-spacing:normal!important;animation:none!important;transition:none!important}' +
       '.nfpg{width:' + W + 'px;height:' + H + 'px;background:#fff;box-sizing:border-box;padding:' + PADT + 'px ' + PADX + 'px ' + PADB + 'px;display:flex;flex-direction:column;overflow:hidden}' +
       '.nfpb{flex:1 1 auto;min-height:0;overflow:hidden}' +
