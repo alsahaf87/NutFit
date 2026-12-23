@@ -1,3 +1,4 @@
+/* i18n runtime v2: dyn.json */
 /* NutFit — languages (العربية / English / اردو).
    The site is written in Arabic; for English and Urdu this script swaps every Arabic text on the page (static and anything
    the tools draw later) using hand-made dictionaries in /assets/i18n/<lang>/<page>.json. Visitors' own data stays as typed.
