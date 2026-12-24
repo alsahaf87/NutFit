@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html data-ssr="bn" lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রোগা মানুষের স্বাস্থ্যকর ওজন বাড়ানো: চর্বি নয়, পেশি | NutFit</title>
+<meta name="description" content="রোগা মানুষের জন্য স্বাস্থ্যকর ওজন বাড়ানোর প্ল্যান: ক্যালরি ও প্রোটিন ক্যালকুলেটর, প্রস্তাবিত খাওয়ার দিন, বেশি ক্যালরির খাবার, নতুনদের ব্যায়াম, সাপ্তাহিক পর্যালোচনা, আর একজন ফার্মাসিস্টের সাপ্লিমেন্ট সতর্কতা।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/gain?lang=bn">
+<meta property="og:url" content="https://nutfitworld.com/gain?lang=bn">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/gain">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/gain?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/gain?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/gain?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/gain">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"আপনার পকেটে আপনার ডাক্তার","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — আপনার পকেটে আপনার ডাক্তার","inLanguage":"bn","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/gain#page","url":"https://nutfitworld.com/gain","name":"রোগা মানুষের স্বাস্থ্যকর ওজন বাড়ানো: চর্বি নয়, পেশি | NutFit","description":"রোগা মানুষের জন্য স্বাস্থ্যকর ওজন বাড়ানোর প্ল্যান: ক্যালরি ও প্রোটিন ক্যালকুলেটর, প্রস্তাবিত খাওয়ার দিন, বেশি ক্যালরির খাবার, নতুনদের ব্যায়াম, সাপ্তাহিক পর্যালোচনা, আর একজন ফার্মাসিস্টের সাপ্লিমেন্ট সতর্কতা।","inLanguage":"bn","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","স্পোর্টস নিউট্রিশন","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="রোগা মানুষের স্বাস্থ্যকর ওজন বাড়ানো: চর্বি নয়, পেশি | NutFit">
+<meta property="og:description" content="রোগা মানুষের জন্য স্বাস্থ্যকর ওজন বাড়ানোর প্ল্যান: ক্যালরি ও প্রোটিন ক্যালকুলেটর, প্রস্তাবিত খাওয়ার দিন, বেশি ক্যালরির খাবার, নতুনদের ব্যায়াম, সাপ্তাহিক পর্যালোচনা, আর একজন ফার্মাসিস্টের সাপ্লিমেন্ট সতর্কতা।">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="প্রধান মেনু"><div class="wrap">
+  <a class="logo" href="/?lang=bn" aria-label="NutFit — হোম"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">হোম</i><i class="xs">হোম</i></span></a><a class="l" href="today?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>আমার দিন</span></a><a class="l" href="my?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>আমার প্ল্যান</span></a><a class="l" href="pricing?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">প্ল্যান ও মূল্য</i><i class="sw">প্ল্যান</i></span></a><a class="l" href="recipes?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">রেসিপি</i><i class="xs">রেসিপি</i></span></a><a class="l" href="exercises?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ওয়ার্কআউট</i><i class="xs">ব্যায়াম</i></span></a><a class="l" href="injuries?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">ইনজুরি</i><i class="xs">ইনজুরি</i></span></a><a class="l" href="supplements?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">সাপ্লিমেন্ট ও টুলস</i><i class="sw"><i class="xl">সাপ্লিমেন্ট</i><i class="xs">সাপ্লিমেন্ট</i></i></span></a><a class="l" href="about?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">পরিচিতি </i>ডাক্তার</span></a></div>
+  <a class="nfacct" href="account?lang=bn" aria-label="সাইন ইন বা অ্যাকাউন্ট খুলুন"><i aria-hidden="true">👤</i><span>সাইন ইন</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a>
+</div></nav>
+<header class="band ghero"><div class="wrap">
+<div><span class="eyebrow">রোগা শরীর বিভাগ · পেশিসহ স্বাস্থ্যকর ওজন বাড়ানো</span><h1>সঠিক উপায়ে ওজন বাড়ান… চর্বি নয়, পেশি</h1>
+<p class="lead">আপনি রোগা হলে এবং ওজন ও পেশি বাড়াতে চাইলে, যা খুশি খাওয়া সমাধান নয়। দরকার অল্প ক্যালরি উদ্বৃত্ত, যথেষ্ট প্রোটিন, রেজিস্ট্যান্স ট্রেনিং ও ধৈর্য। এখানে সংখ্যায় আপনার প্ল্যান পাবেন, আর প্রতি সপ্তাহে আমরা উন্নতি পর্যালোচনা করি।</p>
+<div class="injstats"><span><b>+300</b> কিলোক্যালরি আপনার খরচের চেয়ে বেশি</span><span><b>1.6–2.2</b> গ্রাম প্রোটিন প্রতি কেজিতে</span><span><b>0.25–0.5%</b> সপ্তাহে বৃদ্ধি</span></div></div>
+</div></header>
+<section class="band" id="gcalc"><div class="wrap narrow">
+<h2>🧮 আপনার প্ল্যান হিসাব করুন</h2>
+<form class="gform" id="gForm" novalidate>
+<div class="full"><span class="lbml">লিঙ্গ</span><div class="seg" id="gSex"><button type="button" data-v="m">পুরুষ</button><button type="button" data-v="f">নারী</button></div></div>
+<label>বয়স<input id="gAge" inputmode="numeric" placeholder="25" aria-label="বয়স"></label>
+<label>উচ্চতা (সেমি)<input id="gH" inputmode="decimal" placeholder="175" aria-label="সেন্টিমিটারে উচ্চতা"></label>
+<label>ওজন (কেজি)<input id="gW" inputmode="decimal" placeholder="58" aria-label="কেজিতে ওজন"></label>
+<label class="full">আপনার কার্যকলাপ<select id="gAct"><option value="1.2">কম সক্রিয় (ডেস্কের কাজ)</option><option value="1.375" selected>হালকা (সপ্তাহে 1-3 দিন ব্যায়াম)</option><option value="1.55">মাঝারি (3-5 দিন)</option><option value="1.725">বেশি (6-7 দিন)</option><option value="1.9">খুব বেশি (শারীরিক কাজ + ব্যায়াম)</option></select></label>
+<button class="btn full" type="submit">ওজন বাড়ানোর প্ল্যান হিসাব করুন</button><p class="strpm full" id="gMsg" role="status" aria-live="polite"></p></form>
+<div id="gOut" hidden></div>
+<p class="note">ক্যালরি মিফলিন-সেন্ট জিওর সমীকরণে হিসাব করা, ঠিক সাইটের ক্যালকুলেটর ও "আমার দিন"-এর মতো, আর 300 কিলোক্যালরি উদ্বৃত্ত নিরাপদ শুরু। দুই সপ্তাহ পর আমরা আপনার ওজন দেখে দরকার হলে ঠিক করি।</p>
+</div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>🩺 শুরুর আগে: আপনার রোগা হওয়ার কোনো কারণ আছে কি?</h2>
+<p>বেশিরভাগ রোগা শরীর আসে শরীরের প্রয়োজনের চেয়ে কম খাওয়া বা শরীরের গঠন থেকে। কিন্তু <b>আগে ডাক্তার দেখান</b> যদি এগুলোর কোনোটি থাকে:</p>
+<ul class="gflags"><li>চেষ্টা ছাড়াই ওজন কমছে (6–12 মাসে ওজনের 5%-এর বেশি)।</li><li>খুব তৃষ্ণা ও ঘন ঘন প্রস্রাব।</li><li>বুক ধড়ফড়, কাঁপুনি, অতিরিক্ত ঘাম, বা গরম সহ্য করতে না পারা (হয়তো থাইরয়েড)।</li><li>খাওয়ার পর ক্রমাগত ডায়রিয়া, পেট ফাঁপা বা পেটে ব্যথা (হয়তো গ্লুটেন সংবেদনশীলতা বা কোলাইটিস)।</li><li>তীব্র ক্লান্তি, জ্বর, রাতে ঘাম, বা দীর্ঘস্থায়ী কাশি।</li><li>ওজন বাড়ার ভয়, ইচ্ছাকৃতভাবে কম খাওয়া, বা খাওয়ার পর বমি করা। এগুলো খাদ্যাভ্যাসজনিত রোগ হতে পারে এবং ওজন বাড়ানোর প্ল্যান নয়, বিশেষজ্ঞের সহায়তা দরকার।</li></ul>
+<p class="gsm">বিশ্ব স্বাস্থ্য সংস্থার মতে 18.5 এর নিচে বডি মাস ইনডেক্স কম ওজন, আর 16 এর নিচে তীব্র রোগা শরীর যার চিকিৎসাগত ফলো-আপ দরকার।</p>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>🏆 স্বাস্থ্যকর ওজন বাড়ানোর সোনালি নিয়ম</h2>
+<div class="gcards">
+<div><span>🔥</span><h3>অল্প ক্যালরি উদ্বৃত্ত</h3><p>খরচের চেয়ে 10–20% উদ্বৃত্ত (প্রায় 300–500 কিলোক্যালরি) সবচেয়ে কম চর্বিসহ পেশি গড়ে। বড় ও দ্রুত বৃদ্ধি মূলত চর্বি।</p></div>
+<div><span>🥩</span><h3>প্রতি কেজিতে 1.6–2.2 গ্রাম প্রোটিন</h3><p>3–6টি খাবারে ভাগ করুন, প্রতিটিতে আপনার ওজনের প্রতি কেজিতে প্রায় 0.4 গ্রাম। 1.6 গ্রামের বেশি উল্লেখযোগ্য পেশি যোগ করে না।</p></div>
+<div><span>🏋️</span><h3>সপ্তাহে 3 বার রেজিস্ট্যান্স ট্রেনিং</h3><p>ব্যায়াম ছাড়া বৃদ্ধি হবে চর্বি। ধীরে ধীরে ওজন বা রেপ বাড়ালে পেশি বাড়ে। আপনার ব্যায়াম লিখুন <a href="lift?lang=bn">লিফটিং লগ</a>.</p></div>
+<div><span>😴</span><h3>7–9 ঘণ্টা ঘুম</h3><p>বিশ্রামের সময় পেশি তৈরি হয়। কম ঘুম স্বাস্থ্যকর খাবারের রুচি কমায় এবং ব্যায়াম দুর্বল করে।</p></div>
+<div><span>⚖️</span><h3>ওজন মাপুন ও প্রতি দুই সপ্তাহে পর্যালোচনা করুন</h3><p>সপ্তাহে এক বা একাধিকবার সকালে টয়লেটের পর ওজন মাপুন। বৃদ্ধি লক্ষ্যের নিচে হলে 150–200 কিলোক্যালরি যোগ করুন; দ্রুত হলে কমান।</p></div>
+<div><span>⏳</span><h3>ধৈর্য ধরুন</h3><p>স্বাস্থ্যকর বৃদ্ধি মাসে 1–2 কেজি। 6 মাস পর 6–10 কেজি বাড়তে পারে, নিয়মিত থাকলে মূলত পেশি।</p></div>
+</div></div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>💡 রুচি কম হলে 10টি কৌশল</h2>
+<ol class="gtips">
+<li><b>প্রতি 3 ঘণ্টায় খান:</b> 3টি বড় খাবারের চেয়ে 5–6টি ছোট খাবার সহজ।</li>
+<li><b>ক্যালরি পান করুন:</b> ফুল ক্রিম দুধ, ফল, ওটস ও পিনাট বাটারের স্মুদি ভারী না লাগিয়ে 700 কিলোক্যালরি দিতে পারে।</li>
+<li><b>পরিমাণ না বাড়িয়ে ক্যালরি যোগ করুন:</b> সালাদ বা ভাতে এক চামচ অলিভ অয়েল (115 কিলোক্যালরি), এক চামচ তাহিনি, আর দইয়ে বাদাম।</li>
+<li><b>খাওয়ার আধা ঘণ্টা আগে বেশি পানি পান করবেন না:</b> এটি পেট ভরিয়ে ফেলে। খাওয়ার পরে ও খাবারের মাঝে পান করুন।</li>
+<li><b>প্রোটিন ও শর্করা দিয়ে শুরু করুন:</b> আর সালাদ পরিমিত রাখুন, যাতে শুধু সবজিতে পেট ভরে না যায়।</li>
+<li><b>সবসময় সাথে একটি স্ন্যাক রাখুন:</b> খেজুর, বাদাম, দই, চিজ ও শুকনো ফল।</li>
+<li><b>ঘুমানোর আগে একটি খাবার:</b> দই, দুধ বা কটেজ চিজ, ধীরে হজম হওয়া প্রোটিনসহ।</li>
+<li><b>স্বাদে বৈচিত্র্য আনুন:</b> প্রতিদিন একই খাবারের চেয়ে বৈচিত্র্য ও মসলা রুচি বেশি বাড়ায়।</li>
+<li><b>ব্যায়াম করুন:</b> রেজিস্ট্যান্স ট্রেনিং নিজেই সময়ের সাথে রুচি বাড়ায়।</li>
+<li><b>এক সপ্তাহ আপনার খাবার লিখুন:</b> অবাক হবেন যে যা ভাবেন তার চেয়ে কম খান। ব্যবহার করুন <a href="diary?lang=bn">খাবারের ডায়েরি</a>.</li>
+</ol></div></section>
+<section class="band"><div class="wrap">
+<h2>🥜 স্বাস্থ্যকর বেশি ক্যালরির খাবার</h2>
+<p class="lead">অল্প পরিমাণে অনেক ক্যালরি, আসল পুষ্টিমানসহ। সংখ্যা NutFit খাবারের টেবিল থেকে।</p>
+<ul class="gfoods"><li><b>পিনাট বাটার</b><span>2 টেবিল-চামচ (32 গ্রাম)</span><i>188 কিলোক্যালরি, 8 গ্রাম প্রোটিন</i></li><li><b>কাঠবাদাম</b><span>এক মুঠো (30 গ্রাম)</span><i>174 কিলোক্যালরি, 6.3 গ্রাম প্রোটিন</i></li><li><b>কাজুবাদাম</b><span>এক মুঠো (30 গ্রাম)</span><i>166 কিলোক্যালরি, 5.4 গ্রাম প্রোটিন</i></li><li><b>ওটস</b><span>আধা কাপ (45 গ্রাম)</span><i>175 কিলোক্যালরি, 7.6 গ্রাম প্রোটিন</i></li><li><b>অ্যাভোকাডো</b><span>আধাটা ফল (100 গ্রাম)</span><i>160 কিলোক্যালরি, 2 গ্রাম প্রোটিন</i></li><li><b>ফুল ক্রিম দুধ</b><span>এক কাপ (250 গ্রাম)</span><i>153 কিলোক্যালরি, 8 গ্রাম প্রোটিন</i></li><li><b>সেদ্ধ ডিম</b><span>2টি ডিম (100 গ্রাম)</span><i>155 কিলোক্যালরি, 13 গ্রাম প্রোটিন</i></li><li><b>গ্রিলড স্যামন</b><span>একটি টুকরো (150 গ্রাম)</span><i>309 কিলোক্যালরি, 33 গ্রাম প্রোটিন</i></li><li><b>অলিভ অয়েল</b><span>এক টেবিল-চামচ (13 গ্রাম)</span><i>115 কিলোক্যালরি, 0 গ্রাম প্রোটিন</i></li><li><b>তাহিনি</b><span>এক টেবিল-চামচ (15 গ্রাম)</span><i>89 কিলোক্যালরি, 2.6 গ্রাম প্রোটিন</i></li><li><b>খেজুর</b><span>5টি ছোট খেজুর (40 গ্রাম)</span><i>113 কিলোক্যালরি, 1 গ্রাম প্রোটিন</i></li><li><b>কিশমিশ</b><span>সিকি কাপ (35 গ্রাম)</span><i>105 কিলোক্যালরি, 1.1 গ্রাম প্রোটিন</i></li><li><b>রুমি চিজ</b><span>2 স্লাইস (30 গ্রাম)</span><i>117 কিলোক্যালরি, 7.5 গ্রাম প্রোটিন</i></li><li><b>তাহিনিসহ হুমুস</b><span>3 টেবিল-চামচ (90 গ্রাম)</span><i>149 কিলোক্যালরি, 7.1 গ্রাম প্রোটিন</i></li></ul></div></section>
+<section class="band soft" id="gplan"><div class="wrap">
+<h2>🍽️ একটি প্রস্তাবিত খাওয়ার দিন (প্রায় 2885 কিলোক্যালরি, 156 গ্রাম প্রোটিন)</h2>
+<p>প্রায় 60–75 কেজি ওজনের ব্যায়াম করা তরুণের জন্য উপযুক্ত। ক্যালকুলেটরের ক্যালরি অনুযায়ী পরিমাণ বাড়ান বা কমান, আর লিখে রাখুন <a href="diary?lang=bn">খাবারের ডায়েরি</a>.</p>
+<div class="gtablew"><table class="gtable"><thead><tr><th>খাবার</th><th>খাবার</th><th>কিলোক্যালরি</th><th>প্রোটিন গ্রাম</th></tr></thead><tbody><tr><th>নাশতা</th><td>ফাভা বিনস 200 গ্রাম, সেদ্ধ ডিম 100 গ্রাম, বালাদি / আরবি রুটি 90 গ্রাম, অলিভ অয়েল 10 গ্রাম</td><td>711</td><td>36</td></tr><tr><th>স্ন্যাক 1: বাল্কিং স্মুদি</th><td>ফুল ক্রিম দুধ 300 গ্রাম, কলা 120 গ্রাম, ওটস 40 গ্রাম, পিনাট বাটার 32 গ্রাম, খেজুর 24 গ্রাম</td><td>701</td><td>26</td></tr><tr><th>দুপুরের খাবার</th><td>রান্না করা সাদা ভাত 250 গ্রাম, গ্রিলড চিকেন ব্রেস্ট 150 গ্রাম, সবুজ সালাদ 150 গ্রাম, অলিভ অয়েল 10 গ্রাম</td><td>691</td><td>55</td></tr><tr><th>স্ন্যাক 2</th><td>দই 170 গ্রাম, কাঠবাদাম 30 গ্রাম, মধু 15 গ্রাম</td><td>323</td><td>12</td></tr><tr><th>রাতের খাবার</th><td>কটেজ চিজ 150 গ্রাম, হোল-গ্রেন রুটি 80 গ্রাম, অ্যাভোকাডো 70 গ্রাম</td><td>459</td><td>26</td></tr></tbody>
+<tfoot><tr><th>মোট</th><td>কার্বস 335 গ্রাম · চর্বি 108 গ্রাম</td><td>2885</td><td>156</td></tr></tfoot></table></div>
+<div class="gsmoothie"><h3>🥤 বাল্কিং স্মুদি (701 কিলোক্যালরি, 26 গ্রাম প্রোটিন)</h3><p>ব্লেন্ড করুন: 300 মিলি ফুল ক্রিম দুধ + একটি মাঝারি কলা (120 গ্রাম) + 40 গ্রাম ওটস + 2 টেবিল-চামচ পিনাট বাটার (32 গ্রাম) + 3টি বিচি ছাড়ানো খেজুর। বেশি প্রোটিনের জন্য এক স্কুপ হুয়ে প্রোটিন যোগ করুন (প্রায় 120 কিলোক্যালরি ও 24 গ্রাম প্রোটিন)।</p></div>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<h2>🏋️ নতুনদের ওজন বাড়ানোর ব্যায়াম: সপ্তাহে 3 দিন</h2>
+<p>পরপর নয় এমন 3 দিন ফুল-বডি ব্যায়াম (যেমন শনি, সোম, বুধ)। প্রতি ব্যায়ামে 3টি সেট 8–12টি রেপ, 1.5–2 মিনিট বিশ্রামসহ:</p>
+<ol class="gtips"><li>স্কোয়াট (বা লেগ প্রেস)</li><li>পুশ-আপ বা বেঞ্চ প্রেস</li><li>পিঠের টান (ল্যাট পুলডাউন বা রো)</li><li>ডাম্বেল রোমানিয়ান ডেডলিফট</li><li>ডাম্বেল শোল্ডার প্রেস</li><li>বাইসেপস ও ট্রাইসেপস (ঐচ্ছিক)</li></ol>
+<p>প্রতিটি সেটে রেপ সীমার শীর্ষে পৌঁছালে একটু ওজন বাড়ান। <a href="lift?lang=bn">লিফটিং লগ</a> ঠিক কখন তা বলে দেয়, আর<a href="exercises?lang=bn">ব্যায়ামের পেজ</a> প্রতিটি ব্যায়াম কীভাবে করবেন দেখায়। কার্ডিও হালকা রাখুন: হৃদযন্ত্রের স্বাস্থ্যের জন্য সপ্তাহে কয়েকবার 20–30 মিনিট হাঁটাই যথেষ্ট।</p>
+</div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>💊 সাপ্লিমেন্ট: কোনটি উপকারী আর কোনটি বিপজ্জনক? (একজন ফার্মাসিস্টের কাছ থেকে)</h2>
+<div class="gsup"><div class="ok"><h3>✅ উপকারী</h3><ul><li><b>ক্রিয়েটিন মনোহাইড্রেট দিনে 3–5 গ্রাম:</b> ব্যায়ামের সাথে শক্তি ও পেশি বাড়ানোর সবচেয়ে বেশি গবেষণা হওয়া সাপ্লিমেন্ট, সুস্থ মানুষের জন্য নিরাপদ। এটি পেশিতে প্রায় এক কেজি পানি যোগ করতে পারে, যা স্বাভাবিক।</li><li><b>হুয়ে প্রোটিন:</b> শুধু খাবার থেকে প্রোটিনের লক্ষ্যে পৌঁছাতে না পারলে। এটি খাবার, জাদু নয়।</li></ul></div>
+<div class="no"><h3>⚠️ এড়িয়ে চলুন</h3><ul><li><b>"মাস গেইনার":</b> মূলত দামি চিনি ও শর্করা। ঘরে তৈরি স্মুদি সস্তা ও স্বাস্থ্যকর।</li><li><b>রুচি বাড়ানোর ট্যাবলেট (যেমন সাইপ্রোহেপ্টাডিন):</b> ঘুম ঘুম ভাব ও চর্বি বাড়ায়, এবং শুধু ডাক্তারের তত্ত্বাবধানে নেওয়া উচিত।</li><li><b>"মোটা হওয়ার ট্যাবলেট ও ইনজেকশন" এবং অজানা উৎসের ভেষজ:</b> অনেকগুলোতে না লিখেই কর্টিসোন বা অ্যানাবলিক হরমোন থাকে। এতে ডায়াবেটিস, উচ্চ রক্তচাপ, অস্টিওপোরোসিস, মুখ ফোলা ও গুরুতর হরমোনজনিত সমস্যা হতে পারে।</li></ul></div></div>
+</div></section>
+<section class="band" id="gweek"><div class="wrap narrow">
+<h2>📊 আপনার সাপ্তাহিক পর্যালোচনা</h2>
+<div class="gcheck" id="gCheck"><p>লোড হচ্ছে…</p></div>
+<p class="note">আমরা আপনার ওজন বাড়ার হার হিসাব করি আপনার ওজন মাপা থেকে <a href="today?lang=bn">আমার দিন</a> গত 4 সপ্তাহে, এবং সপ্তাহে 0.25–0.5% লক্ষ্যের সাথে তুলনা করি। সমন্বয়টি "আমার দিন" ও খাবারের ডায়েরিতে আপনার লক্ষ্যে প্রযোজ্য হয়।</p>
+<div class="isci"><span>🔬 রেফারেন্স</span><p>সাপ্তাহিক 0.25–0.5% বৃদ্ধির হার ও 10–20% ক্যালরি উদ্বৃত্ত: Iraki et al. (2019)। প্রতি কেজিতে 1.6–2.2 গ্রাম প্রোটিন: Morton et al. (2018) ও ইন্টারন্যাশনাল সোসাইটি অব স্পোর্টস নিউট্রিশন (2017)। ক্রিয়েটিন: ইন্টারন্যাশনাল সোসাইটি অব স্পোর্টস নিউট্রিশনের পজিশন স্ট্যান্ড (2017)। রেজিস্ট্যান্স ট্রেনিং: আমেরিকান কলেজ অব স্পোর্টস মেডিসিন। রোগা শরীরের শ্রেণিবিভাগ: বিশ্ব স্বাস্থ্য সংস্থা। <a href="references?lang=bn">সব রেফারেন্স</a>.</p></div>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=bn"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=bn">ডা. মোহাম্মদ সম্পর্কে</a><a href="start?lang=bn">আপনার যাত্রা শুরু করুন</a><a href="pricing?lang=bn">প্ল্যান ও মূল্য</a><a href="book?lang=bn">পরামর্শ বুক করুন</a><a href="nutrition?lang=bn">ডায়েট প্ল্যান</a></div>
+  <div><h4>ফ্রি</h4><a href="my?lang=bn">আমার প্ল্যান (আপনার সব তথ্য সংরক্ষিত)</a><a href="today?lang=bn">আমার দিন (আপনার দৈনিক ড্যাশবোর্ড)</a><a href="labs?lang=bn">আপনার ল্যাব টেস্টের ছবি তুলুন</a><a href="glp1?lang=bn">ওজন কমানোর ইনজেকশন সঙ্গী</a><a href="body?lang=bn">শরীর গড়ুন</a><a href="gain?lang=bn">স্বাস্থ্যকরভাবে ওজন বাড়ানো</a><a href="kids?lang=bn">শিশুদের পুষ্টি</a><a href="news?lang=bn">বিজ্ঞানের আপডেট</a><a href="diary?lang=bn">খাবারের ডায়েরি</a><a href="lift?lang=bn">ওয়েট লিফটিং লগ</a><a href="reps?lang=bn">ক্যামেরা রেপ কাউন্টার</a><a href="/?lang=bn#calc">ক্যালরি ক্যালকুলেটর</a><a href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a><a href="plate?lang=bn">প্লেটের ছবি তুলুন, ক্যালরি জানুন</a><a href="hiit?lang=bn">HIIT ও ইনসুলিন রেজিস্ট্যান্স</a><a href="steps?lang=bn">স্টেপ কাউন্টার</a><a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a><a href="exercises?lang=bn">ব্যায়াম: জিম ও বাসার প্রোগ্রাম</a><a href="training?lang=bn">আপনার ব্যায়াম প্ল্যান তৈরি করুন</a><a href="rescue?lang=bn">রেসকিউ প্ল্যান (ব্যস্ত দিন বা ভ্রমণ)</a><a href="progress?lang=bn">প্রগ্রেস কার্ড</a><a href="me?lang=bn">আমার যাত্রা (লেভেল ও ব্যাজ)</a><a href="tools?lang=bn">পুষ্টি ক্যালকুলেটর</a><a href="foods?lang=bn">খাবারের তালিকা</a><a href="recipes?lang=bn">রেসিপি</a><a href="articles?lang=bn">আর্টিকেল</a><a href="assets/NutFit-7-day-guide.pdf" download>স্বাস্থ্যকর সপ্তাহের গাইড</a><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="privacy?lang=bn">গোপনীয়তা</a> · <a href="terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/gain.js?v=b0ea94bf"></script>
+</body>
+</html>

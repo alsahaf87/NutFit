@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html data-ssr="ur" lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>میرا پلان: آپ کی غذا، ورزشیں اور نتائج محفوظ | NutFit</title>
+<meta name="description" content="NutFit پر آپ کا سارا ڈیٹا ایک جگہ: غذائی پلان، ورزش کا پروگرام، InBody ریڈنگز اور پیش رفت ڈیش بورڈ، خود بخود اپڈیٹ۔">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/my?lang=ur">
+<meta property="og:url" content="https://nutfitworld.com/my?lang=ur">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/my">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/my?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/my?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/my?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/my">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"آپ کا ڈاکٹر آپ کی جیب میں","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — آپ کا ڈاکٹر آپ کی جیب میں","inLanguage":"ur","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/my#page","url":"https://nutfitworld.com/my","name":"میرا پلان: آپ کی غذا، ورزشیں اور نتائج محفوظ | NutFit","description":"NutFit پر آپ کا سارا ڈیٹا ایک جگہ: غذائی پلان، ورزش کا پروگرام، InBody ریڈنگز اور پیش رفت ڈیش بورڈ، خود بخود اپڈیٹ۔","inLanguage":"ur","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","کھلاڑیوں کی غذائیت","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="میرا پلان: آپ کی غذا، ورزشیں اور نتائج محفوظ | NutFit">
+<meta property="og:description" content="NutFit پر آپ کا سارا ڈیٹا ایک جگہ: غذائی پلان، ورزش کا پروگرام، InBody ریڈنگز اور پیش رفت ڈیش بورڈ، خود بخود اپڈیٹ۔">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="مین مینو"><div class="wrap">
+  <a class="logo" href="/?lang=ur" aria-label="NutFit — ہوم"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">ہوم</i><i class="xs">ہوم</i></span></a><a class="l" href="today?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>میرا دن</span></a><a class="l" href="my?lang=ur" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>میرا پلان</span></a><a class="l" href="pricing?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">پلانز اور قیمتیں</i><i class="sw">پلانز</i></span></a><a class="l" href="recipes?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">ترکیبیں</i><i class="xs">ترکیبیں</i></span></a><a class="l" href="exercises?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ورزشیں</i><i class="xs">ورزشیں</i></span></a><a class="l" href="injuries?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">چوٹیں</i><i class="xs">چوٹیں</i></span></a><a class="l" href="supplements?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">سپلیمنٹس اور ٹولز</i><i class="sw"><i class="xl">سپلیمنٹس</i><i class="xs">سپلیمنٹ</i></i></span></a><a class="l" href="about?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">تعارف </i>ڈاکٹر</span></a></div>
+  <a class="nfacct" href="account?lang=ur" aria-label="لاگ اِن کریں یا نیا اکاؤنٹ بنائیں"><i aria-hidden="true">👤</i><span>لاگ اِن</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=ur">InBody سے آپ کا پلان</a>
+</div></nav>
+<header class="band peach myhero"><div class="wrap">
+<div><span class="eyebrow">📋 آپ کی ذاتی جگہ</span><h1>میرا پلان</h1>
+<p class="lead">NutFit پر آپ نے جو کچھ کیا، ایک جگہ محفوظ: آپ کا غذائی پلان، ورزش کا پروگرام، InBody کی تصاویر، نتائج اور پیش رفت کے چارٹس۔ جب بھی آپ کوئی ٹول استعمال کریں یہ خود اپڈیٹ ہو جاتا ہے۔</p></div>
+<div id="mystat" aria-live="polite"></div>
+</div></header>
+<section class="band"><div class="wrap" id="myapp"><p class="note center">آپ کا پلان تیار ہو رہا ہے…</p></div></section>
+<dialog class="lb" id="mydlg"><button class="lbx" id="mydx" type="button" aria-label="بند کریں">×</button><img id="mydi" alt="InBody شیٹ کی تصویر"><p id="mydt"></p></dialog>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=ur"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=ur">ڈاکٹر محمد کا تعارف</a><a href="start?lang=ur">اپنا سفر شروع کریں</a><a href="pricing?lang=ur">پلانز اور قیمتیں</a><a href="book?lang=ur">مشورہ بک کریں</a><a href="nutrition?lang=ur">غذائی پلان</a></div>
+  <div><h4>مفت</h4><a href="my?lang=ur">میرا پلان (آپ کا سارا ڈیٹا محفوظ)</a><a href="today?lang=ur">میرا دن (روزانہ ڈیش بورڈ)</a><a href="labs?lang=ur">اپنے ٹیسٹ کی تصویر لیں</a><a href="glp1?lang=ur">وزن کم کرنے والے انجیکشن کا ساتھی</a><a href="body?lang=ur">اپنا جسم بنائیں</a><a href="gain?lang=ur">صحت مند وزن بڑھانا</a><a href="kids?lang=ur">بچوں کی غذائیت</a><a href="news?lang=ur">سائنس کی تازہ خبریں</a><a href="diary?lang=ur">کھانے کی ڈائری</a><a href="lift?lang=ur">ویٹ ٹریننگ لاگ</a><a href="reps?lang=ur">کیمرہ ریپ کاؤنٹر</a><a href="/?lang=ur#calc">کیلوری کیلکولیٹر</a><a href="inbody?lang=ur">InBody سے آپ کا پلان</a><a href="plate?lang=ur">پلیٹ کی تصویر لیں، کیلوریز جانیں</a><a href="hiit?lang=ur">HIIT اور انسولین مزاحمت</a><a href="steps?lang=ur">قدم شمار</a><a href="supplements?lang=ur">سپلیمنٹس گائیڈ</a><a href="exercises?lang=ur">ورزشیں: جم اور گھر کے پروگرام</a><a href="training?lang=ur">اپنا ورزشی پلان بنائیں</a><a href="rescue?lang=ur">ریسکیو پلان (مصروف دن یا سفر)</a><a href="progress?lang=ur">پیش رفت کارڈ</a><a href="me?lang=ur">میرا سفر (لیولز اور بیجز)</a><a href="tools?lang=ur">غذائی کیلکولیٹرز</a><a href="foods?lang=ur">کھانوں کا جدول</a><a href="recipes?lang=ur">ترکیبیں</a><a href="articles?lang=ur">مضامین</a><a href="assets/NutFit-7-day-guide.pdf" download>صحت مند ہفتے کی گائیڈ</a><a href="references?lang=ur">سائنسی حوالہ جات</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=ur">سائنسی حوالہ جات</a> · <a href="privacy?lang=ur">پرائیویسی</a> · <a href="terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script>window.EXN={"bench": "بنش بريس بالبار", "incbench": "إنكلاين بنش بالبار", "dbbench": "بنش بريس بالدمبل", "incline": "إنكلاين بالدمبل", "fly": "فلاي بالدمبل", "crossover": "كروس أوفر بالكابل", "dipsc": "ديبس للصدر", "pushup": "ضغط", "incpush": "ضغط مائل (للمبتدئين)", "declpush": "ضغط ورجلك على كرسي", "deadlift": "ديدليفت", "latpull": "لات بول داون", "pullup": "عقلة", "cablerow": "سحب أرضي بالكابل", "bbrow": "سحب بالبار منحني", "tbar": "تي بار رو", "dbrow": "سحب دمبل بإيد واحدة", "dbrow2": "سحب دمبلز منحني", "invrow": "سحب مقلوب (تحت ترابيزة)", "superman": "سوبرمان", "hyper": "هايبر إكستنشن", "ohp": "ضغط أكتاف بالبار واقف", "dbpress": "ضغط أكتاف بالدمبل", "arnold": "أرنولد بريس", "lateral": "رفرفة جانبي", "rearfly": "رفرفة خلفي", "facepull": "فيس بول", "pikepush": "ضغط مع لفة جانبية", "shrug": "شراج بالدمبل", "squat": "سكوات بالبار", "hack": "هاك سكوات", "legpress": "ليج بريس", "goblet": "جوبلت سكوات", "dbsquat": "سكوات بالدمبلز", "bwsquat": "سكوات بوزن الجسم", "chairsq": "سكوات على كرسي (للمبتدئين)", "jumpsq": "سكوات بنط", "dblunge": "لانجز بالدمبل", "bwlunge": "لانجز مشي", "revlunge": "لانجز لورا", "split": "سبليت سكوات", "stepup": "ستيب أب", "legext": "ليج إكستنشن", "legcurl": "ليج كيرل", "calf": "سمانة واقف", "calfb": "سمانة على سلمة", "rdl": "رومانيان ديدليفت", "hipthrust": "هيب ثرست", "gbridge": "جلوت بريدج", "sbridge": "بريدج برجل واحدة", "kickback": "كيك باك", "sumo": "سومو ديدليفت", "goodm": "جود مورنينج", "bbcurl": "بايسبس بالبار", "curl": "بايسبس بالدمبل", "hammer": "هامر كيرل", "preacher": "بريتشر كيرل", "pushdown": "ترايسبس بالكابل", "ohtri": "ترايسبس فوق الراس", "skull": "سكل كراشر", "dips": "ديبس على الكرسي", "cgpush": "ضغط ضيق", "plank": "بلانك", "sideb": "بلانك جانبي", "crunch": "كرانش", "revcrunch": "كرانش عكسي", "bike": "بايسكل كرانش", "legraise": "رفع رجل نايم", "hangleg": "رفع رجل متعلق", "cablecrunch": "كرانش بالكابل", "deadbug": "ديد باج", "mclimb": "ماونتن كلايمبر", "flutter": "فلاتر كيكس", "rope": "نط الحبل", "jumpjack": "نط مقص", "tuck": "نط ركب للصدر", "swing": "كيتل بيل سوينج", "incurl": "إنكلاين دمبل كيرل", "spider": "سبايدر كيرل", "zottman": "زوتمان كيرل", "jmpress": "جي إم بريس", "sissy": "سيسي سكوات", "nordic": "نورديك كيرل (جلوت هام)", "seatcurl": "ليج كيرل قاعد", "defrdl": "رومانيان ديدليفت من فوق سلمة", "pullover": "بول أوفر بالدمبل", "cuban": "كوبان بريس", "farmer": "مشي الفلاح", "sled": "دفع الزلاجة (Sled)", "pallof": "بالوف بريس", "abroll": "رول البطن (Ab Wheel)", "ropes": "حبال المعركة", "tgu": "تركش جت أب", "hspu": "ضغط وقوف على الإيدين", "muscleup": "ماسل أب", "kpistol": "بيستول سكوات", "zercher": "زيرشر سكوات", "rower": "جهاز التجديف", "slam": "ميديسن بول سلام", "tread": "مشي ١٢-٣-٣٠", "zone2": "كارديو زون ٢", "land180": "لاندماين ١٨٠", "revhyper": "ريفرس هايبر", "boxjump": "بوكس جامب", "thruster": "ثراستر (سكوات + ضغط كتف)", "sleddrag": "سحب الزلاجة", "spcrawl": "زحف العنكبوت", "ohcurl": "بايسبس كابل فوق", "adduct": "الضامة بالكابل", "inchworm": "الدودة (Inchworm)", "wgs": "أعظم إطالة في العالم", "sapull": "بول داون بدراع مفرود", "lowcross": "كروس أوفر من تحت", "cablelat": "رفرفة جانبي بالكابل", "incfly": "فلاي مائل", "pullthru": "بول ثرو (كابل للمؤخرة)", "pullapart": "باند بول أبارت", "monster": "مونستر ووك بالباند", "elevlunge": "لانج لورا من فوق سلمة", "wristcurl": "رست كيرل بالدمبل (كف لفوق)", "revwrist": "رست كيرل عكسي (كف لتحت)", "bbwrist": "رست كيرل بالبار على البنش", "revcurl": "ريفيرس كيرل (كف لتحت)", "wroller": "رولر الرسغ (لف الحبل)", "pinch": "قبضة الطارات (بينش)", "btbwrist": "رست كيرل بالبار ورا ضهرك", "cablewrist": "رست كيرل بالكابل", "trapbar": "ديدلفت تراب بار (الهيكس بار)", "frontsq": "فرونت سكوات", "pushpress": "بوش برس", "chinup": "عقلة بمسكة عكسية (تشين أب)", "dbclean": "دمبل كلين", "bayes": "بايزيان كيرل", "egypt": "رفرفة جانبي مايلة (Egyptian)", "tib": "تيبياليس ريز", "copen": "كوبنهاجن بلانك", "japanwalk": "المشي الياباني المتقطع", "deficitpush": "ضغط عميق (Deficit Push-Up)", "reversenordic": "ريفرس نورديك", "atgsplit": "ATG سبليت سكوات", "lu": "لو ريز (Lu Raise)", "kelso": "كيلسو شراج", "hipair": "هيب إيربلين", "rucking": "الراكينج (المشي بوزن)", "bridge": "جلوت بريدج برجل واحدة"};</script>
+<script src="assets/repcore.js?v=12d26479"></script>
+<script src="assets/my.js?v=f6969820"></script>
+</body>
+</html>

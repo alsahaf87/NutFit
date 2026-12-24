@@ -3,6 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /clinic
+Disallow: /assets/ssr/
 
 Sitemap: https://nutfitworld.com/sitemap.xml
 Sitemap: https://nutfitworld.com/sitemap-supplements.xml

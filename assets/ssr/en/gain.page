@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy weight gain for thin people: muscle, not fat | NutFit</title>
+<meta name="description" content="A healthy weight-gain plan for thin people: calorie and protein calculator, a suggested eating day, high-calorie foods, beginner workouts, a weekly review, and supplement warnings from a pharmacist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/gain?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/gain?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/gain">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/gain?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/gain?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/gain?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/gain">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/gain#page","url":"https://nutfitworld.com/gain","name":"Healthy weight gain for thin people: muscle, not fat | NutFit","description":"A healthy weight-gain plan for thin people: calorie and protein calculator, a suggested eating day, high-calorie foods, beginner workouts, a weekly review, and supplement warnings from a pharmacist.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","Sports nutrition","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Healthy weight gain for thin people: muscle, not fat | NutFit">
+<meta property="og:description" content="A healthy weight-gain plan for thin people: calorie and protein calculator, a suggested eating day, high-calorie foods, beginner workouts, a weekly review, and supplement warnings from a pharmacist.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<header class="band ghero"><div class="wrap">
+<div><span class="eyebrow">Thinness section · healthy weight gain with muscle</span><h1>Gain weight the right way… muscle, not fat</h1>
+<p class="lead">If you're thin and want to gain weight and build muscle, the key isn't eating anything at all. You need a small calorie surplus, enough protein, resistance training and patience. Here you'll find your plan in numbers, and we review your progress every week.</p>
+<div class="injstats"><span><b>+300</b> kcal above what you burn</span><span><b>1.6–2.2</b> g protein per kg</span><span><b>0.25–0.5%</b> gain per week</span></div></div>
+</div></header>
+<section class="band" id="gcalc"><div class="wrap narrow">
+<h2>🧮 Calculate your plan</h2>
+<form class="gform" id="gForm" novalidate>
+<div class="full"><span class="lbml">Sex</span><div class="seg" id="gSex"><button type="button" data-v="m">Male</button><button type="button" data-v="f">Female</button></div></div>
+<label>Age<input id="gAge" inputmode="numeric" placeholder="25" aria-label="Age"></label>
+<label>Height (cm)<input id="gH" inputmode="decimal" placeholder="175" aria-label="Height in centimeters"></label>
+<label>Weight (kg)<input id="gW" inputmode="decimal" placeholder="58" aria-label="Weight in kilos"></label>
+<label class="full">Your activity<select id="gAct"><option value="1.2">Sedentary (desk job)</option><option value="1.375" selected>Light (exercise 1-3 days)</option><option value="1.55">Moderate (3-5 days)</option><option value="1.725">High (6-7 days)</option><option value="1.9">Very high (physical job + training)</option></select></label>
+<button class="btn full" type="submit">Calculate the gain plan</button><p class="strpm full" id="gMsg" role="status" aria-live="polite"></p></form>
+<div id="gOut" hidden></div>
+<p class="note">Calories are calculated with the Mifflin-St Jeor equation, exactly like the site's calculator and "My Day", and a 300 kcal surplus is a safe start. After two weeks we review your weight and adjust if needed.</p>
+</div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>🩺 Before you start: is there a reason you're thin?</h2>
+<p>Most thinness comes from eating less than the body needs, or from body type. But <b>see a doctor first</b> if you have any of these:</p>
+<ul class="gflags"><li>You're losing weight without trying (more than 5% of your weight in 6–12 months).</li><li>Lots of thirst and frequent urination.</li><li>Palpitations, shaking, excess sweating, or you can't tolerate heat (possibly thyroid).</li><li>Ongoing diarrhea, bloating, or stomach pain after eating (possibly gluten sensitivity or colitis).</li><li>Severe fatigue, fever, night sweats, or a persistent cough.</li><li>Fear of gaining weight, deliberately eating less, or vomiting after eating. These may be eating disorders and need specialist support, not a weight-gain plan.</li></ul>
+<p class="gsm">A body mass index below 18.5 is considered underweight by the World Health Organization, and below 16 is severe thinness that needs medical follow-up.</p>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>🏆 The golden rules for healthy gain</h2>
+<div class="gcards">
+<div><span>🔥</span><h3>A small calorie surplus</h3><p>A 10–20% surplus (about 300–500 kcal) above what you burn builds muscle with the least fat. A big, fast gain is mostly fat.</p></div>
+<div><span>🥩</span><h3>Protein 1.6–2.2 g per kg</h3><p>Spread it over 3–6 meals, each with about 0.4 g per kg of your weight. More than 1.6 g doesn't noticeably add muscle.</p></div>
+<div><span>🏋️</span><h3>Resistance training 3 times a week</h3><p>Without training, the gain will be fat. Muscle grows when you gradually add weight or reps. Log your workout in <a href="lift?lang=en">Lifting log</a>.</p></div>
+<div><span>😴</span><h3>Sleep 7–9 hours</h3><p>Muscle is built while you rest. Lack of sleep reduces appetite for healthy food and weakens your training.</p></div>
+<div><span>⚖️</span><h3>Weigh yourself and review every two weeks</h3><p>Weigh yourself in the morning after the toilet once or more a week. If the gain is below target, add 150–200 kcal; if faster, reduce.</p></div>
+<div><span>⏳</span><h3>Be patient</h3><p>Healthy gain is 1–2 kg a month. After 6 months you could have gained 6–10 kg, mostly muscle if you stick with it.</p></div>
+</div></div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>💡 10 tricks if your appetite is weak</h2>
+<ol class="gtips">
+<li><b>Eat every 3 hours:</b> 5–6 small meals are easier than 3 big ones.</li>
+<li><b>Drink your calories:</b> A smoothie with full-fat milk, fruit, oats and peanut butter can give you 700 kcal without feeling heavy.</li>
+<li><b>Add calories without adding volume:</b> A spoon of olive oil on salad or rice (115 kcal), a spoon of tahini, and nuts on yogurt.</li>
+<li><b>Don't drink lots of water half an hour before eating:</b> it fills your stomach. Drink after eating and between meals.</li>
+<li><b>Start with protein and starches:</b> and keep the salad a reasonable amount, so you don't fill up on vegetables alone.</li>
+<li><b>Always keep a snack with you:</b> dates, nuts, yogurt, cheese and dried fruit.</li>
+<li><b>A meal before bed:</b> yogurt, milk or cottage cheese, with slowly digested protein.</li>
+<li><b>Vary the flavors:</b> Variety and spices boost appetite more than the same dish every day.</li>
+<li><b>Train:</b> Resistance training itself increases appetite over time.</li>
+<li><b>Log your food for a week:</b> you'll be surprised you eat less than you think. Use <a href="diary?lang=en">Food diary</a>.</li>
+</ol></div></section>
+<section class="band"><div class="wrap">
+<h2>🥜 Healthy high-calorie foods</h2>
+<p class="lead">Lots of calories in a small volume, with real nutritional value. Numbers from the NutFit food table.</p>
+<ul class="gfoods"><li><b>Peanut butter</b><span>2 tablespoons (32 g)</span><i>188 kcal, 8 g protein</i></li><li><b>Almonds</b><span>A handful (30 g)</span><i>174 kcal, 6.3 g protein</i></li><li><b>Cashews</b><span>A handful (30 g)</span><i>166 kcal, 5.4 g protein</i></li><li><b>Oats</b><span>Half a cup (45 g)</span><i>175 kcal, 7.6 g protein</i></li><li><b>Avocado</b><span>Half a fruit (100 g)</span><i>160 kcal, 2 g protein</i></li><li><b>Whole milk</b><span>A cup (250 g)</span><i>153 kcal, 8 g protein</i></li><li><b>Boiled egg</b><span>2 eggs (100 g)</span><i>155 kcal, 13 g protein</i></li><li><b>Grilled salmon</b><span>A piece (150 g)</span><i>309 kcal, 33 g protein</i></li><li><b>Olive oil</b><span>A tablespoon (13 g)</span><i>115 kcal, 0 g protein</i></li><li><b>Tahini</b><span>A tablespoon (15 g)</span><i>89 kcal, 2.6 g protein</i></li><li><b>Dates</b><span>5 small dates (40 g)</span><i>113 kcal, 1 g protein</i></li><li><b>Raisins</b><span>A quarter cup (35 g)</span><i>105 kcal, 1.1 g protein</i></li><li><b>Roumy cheese</b><span>2 slices (30 g)</span><i>117 kcal, 7.5 g protein</i></li><li><b>Hummus with tahini</b><span>3 tablespoons (90 g)</span><i>149 kcal, 7.1 g protein</i></li></ul></div></section>
+<section class="band soft" id="gplan"><div class="wrap">
+<h2>🍽️ A suggested eating day (about 2885 kcal, 156 g protein)</h2>
+<p>Suits a young man weighing about 60–75 kg who trains. Scale the amounts up or down according to the calories from the calculator, and log them in <a href="diary?lang=en">Food diary</a>.</p>
+<div class="gtablew"><table class="gtable"><thead><tr><th>Meal</th><th>Food</th><th>kcal</th><th>Protein g</th></tr></thead><tbody><tr><th>Breakfast</th><td>Fava beans 200 g, boiled egg 100 g, baladi / Arabic bread 90 g, olive oil 10 g</td><td>711</td><td>36</td></tr><tr><th>Snack 1: the bulking smoothie</th><td>Full-fat milk 300 g, banana 120 g, oats 40 g, peanut butter 32 g, dates 24 g</td><td>701</td><td>26</td></tr><tr><th>Lunch</th><td>Cooked white rice 250 g, grilled chicken breast 150 g, green salad 150 g, olive oil 10 g</td><td>691</td><td>55</td></tr><tr><th>Snack 2</th><td>Yogurt 170 g, almonds 30 g, honey 15 g</td><td>323</td><td>12</td></tr><tr><th>Dinner</th><td>Cottage cheese 150 g, whole-grain bread 80 g, avocado 70 g</td><td>459</td><td>26</td></tr></tbody>
+<tfoot><tr><th>Total</th><td>Carbs 335 g · Fat 108 g</td><td>2885</td><td>156</td></tr></tfoot></table></div>
+<div class="gsmoothie"><h3>🥤 The bulking smoothie (701 kcal, 26 g protein)</h3><p>Blend: 300 ml full-fat milk + a medium banana (120 g) + 40 g oats + 2 tablespoons peanut butter (32 g) + 3 pitted dates. For more protein, add a scoop of whey protein (about 120 kcal and 24 g protein).</p></div>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<h2>🏋️ Beginner gain workout: 3 days a week</h2>
+<p>A full-body workout 3 non-consecutive days (e.g. Saturday, Monday, Wednesday). 3 sets of 8–12 reps per exercise, with 1.5–2 minutes rest:</p>
+<ol class="gtips"><li>Squat (or leg press)</li><li>Push-ups or bench press</li><li>Back pull (lat pulldown or row)</li><li>Dumbbell Romanian deadlift</li><li>Dumbbell shoulder press</li><li>Biceps and triceps (optional)</li></ol>
+<p>When you do the top of the rep range in every set, add a little weight. <a href="lift?lang=en">Lifting log</a> tells you exactly when, and<a href="exercises?lang=en">the exercises page</a> shows how to do each exercise. Keep cardio light: walking 20–30 minutes a few times a week is enough for heart health.</p>
+</div></section>
+<section class="band soft"><div class="wrap narrow">
+<h2>💊 Supplements: what's useful and what's dangerous? (from a pharmacist)</h2>
+<div class="gsup"><div class="ok"><h3>✅ Useful</h3><ul><li><b>Creatine monohydrate 3–5 g a day:</b> The most studied supplement for increasing strength and muscle with training, and safe for healthy people. It may add about a kilo of water to your muscles, which is normal.</li><li><b>Whey protein:</b> only if you can't reach your protein target from food. It's food, not magic.</li></ul></div>
+<div class="no"><h3>⚠️ Avoid</h3><ul><li><b>"Mass gainers":</b> mostly expensive sugar and starch. A homemade smoothie is cheaper and healthier.</li><li><b>Appetite pills (such as cyproheptadine):</b> cause drowsiness and fat gain, and should only be taken under a doctor's supervision.</li><li><b>"Fattening pills and injections" and herbs of unknown origin:</b> many contain cortisone or anabolic hormones without it being written. This can cause diabetes, high blood pressure, osteoporosis, a swollen face and serious hormonal problems.</li></ul></div></div>
+</div></section>
+<section class="band" id="gweek"><div class="wrap narrow">
+<h2>📊 Your weekly review</h2>
+<div class="gcheck" id="gCheck"><p>Loading…</p></div>
+<p class="note">We calculate your rate of weight gain from your weigh-ins in <a href="today?lang=en">My Day</a> over the last 4 weeks, and compare it with a target of 0.25–0.5% a week. The adjustment applies to your targets in "My Day" and the food diary.</p>
+<div class="isci"><span>🔬 References</span><p>Gain rate 0.25–0.5% weekly and a 10–20% calorie surplus: Iraki et al. (2019). Protein 1.6–2.2 g per kg: Morton et al. (2018) and the International Society of Sports Nutrition (2017). Creatine: International Society of Sports Nutrition position stand (2017). Resistance training: American College of Sports Medicine. Thinness classification: World Health Organization. <a href="references?lang=en">All references</a>.</p></div>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/gain.js?v=b0ea94bf"></script>
+</body>
+</html>

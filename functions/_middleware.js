@@ -3,6 +3,7 @@
 // - Home page hero is a static welcome video now (the weekly SVG episodes were retired in Dec 2026).
 // - Backup scheduler: page views also run the reminder tick, at most every 10 minutes.
 import { onRequest as pushTick } from './api/push/tick.js';
+import { SSR_LANGS, pageOf } from './_i18n.js';
 
 function safeNext(n) {
   return typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') && !n.startsWith('/\\') ? n : '/';
@@ -76,6 +77,22 @@ export async function onRequest(ctx) {
 
   const page = request.method === 'GET' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/assets/');
   if (page && env.DB) ctx.waitUntil(maybeTick(env));
+
+  // English / Urdu / Bengali: serve the page already translated (built by the site build into /assets/ssr/<lang>/<page>.page),
+  // so search engines index a real page per language. The browser runtime still translates anything drawn later.
+  const lang = url.searchParams.get('lang');
+  if (page && SSR_LANGS[lang] && env.ASSETS && !url.pathname.startsWith('/supplement/') && !url.pathname.startsWith('/data')) {
+    const pg = pageOf(url.pathname);
+    if (/^[a-z0-9_-]{1,40}$/.test(pg)) {
+      try {
+        const r = await env.ASSETS.fetch(new Request(url.origin + '/assets/ssr/' + lang + '/' + pg + '.page'));
+        if (r.ok) return new Response(r.body, { status: 200, headers: {
+          'Content-Type': 'text/html; charset=utf-8', 'Content-Language': lang, 'Cache-Control': 'public, max-age=0, must-revalidate',
+          'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Permissions-Policy': 'geolocation=(), microphone=(), camera=(self)', 'X-Frame-Options': 'SAMEORIGIN' } });
+      } catch (e) { /* fall through to the Arabic page */ }
+    }
+  }
 
   return next();
 }

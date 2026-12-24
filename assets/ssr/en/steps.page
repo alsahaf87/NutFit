@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step counter: count your steps, calories and distance from your phone | NutFit</title>
+<meta name="description" content="Put your phone in your pocket and walk, and the site counts your steps and calculates distance, calories burned and active time, with daily and weekly summaries, no app needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/steps?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/steps?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/steps">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/steps?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/steps?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/steps?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/steps">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/steps#page","url":"https://nutfitworld.com/steps","name":"Step counter: count your steps, calories and distance from your phone | NutFit","description":"Put your phone in your pocket and walk, and the site counts your steps and calculates distance, calories burned and active time, with daily and weekly summaries, no app needed.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","Sports nutrition","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Step counter: count your steps, calories and distance from your phone | NutFit">
+<meta property="og:description" content="Put your phone in your pocket and walk, and the site counts your steps and calculates distance, calories burned and active time, with daily and weekly summaries, no app needed.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<header class="band sthero"><div class="wrap">
+<div class="sttop"><div><span class="eyebrow">New · no app needed</span><h1>Step counter</h1>
+<p class="lead">Put your phone in your pocket and walk, and the site counts your steps, distance, calories burned and active time, and sums up your day and week.</p></div></div>
+<div class="stdash">
+<div class="string"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" class="trk"/><circle cx="100" cy="100" r="86" class="val" id="stArc"/></svg>
+<div class="stc"><b id="stSteps">0</b><small>steps today</small><span id="stGoalTxt">Goal 7,000</span></div></div>
+<div class="stkpis">
+<div><span>📍</span><b id="stKm">0</b><small>km</small></div>
+<div><span>🔥</span><b id="stKcal">0</b><small>kcal burned</small></div>
+<div><span>⏱️</span><b id="stMin">0</b><small>active minutes</small></div>
+</div></div>
+<div class="stbtns"><button type="button" class="btn stgo" id="stStart">🚶 Start walking now</button><button type="button" class="btn ghost" id="stAddBtn">➕ Add steps from your phone</button></div>
+<p class="stmsg" id="stMsg" role="status" aria-live="polite"></p>
+</div></header>
+
+<section class="band"><div class="wrap narrow">
+<div class="stnote"><b>📱 How to use it properly</b><ol>
+<li>Tap "Start walking" and allow the site to use the motion sensor if your phone asks.</li>
+<li>Put the phone in your trouser pocket or hold it in your hand, and walk normally.</li>
+<li><b>Keep the screen on</b> and don't close the page. We stop the screen from locking by itself during the walk.</li>
+<li>When you finish, press and hold the "Finish" button for a second, so it doesn't end by mistake in your pocket.</li>
+</ol>
+<p>⚠️ <b>To be honest:</b> No website can count your steps while the screen or page is closed, and it can't read Apple Health or Google Fit on its own. The counter here counts the walks you run it for. If you want your whole day's total, enter the number from your phone's health app with the "Add steps" button.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+<div class="strem">
+<div class="strh"><span class="strbell">⏰</span><div><span class="eyebrow">Daily reminder</span><h2>Remind me to walk every day</h2><p>Choose a time that suits you, and NutFit will send you a notification every day at the same time. Tap the notification to open the step counter directly.</p></div></div>
+<div class="strt"><label>Time<input type="time" id="rT" value="18:00"></label>
+<div class="strq" id="rQ"><button type="button" data-t="07:00">🌅 Early morning</button><button type="button" data-t="14:30">🍽️ After lunch</button><button type="button" data-t="18:00" aria-pressed="true">🌇 Afternoon</button><button type="button" data-t="21:30">🌙 After dinner</button></div></div>
+<div class="strpush" id="rPush">
+<button type="button" class="btn full" id="rPushBtn">🔔 Turn on daily walking notifications</button>
+<div class="strpok" id="rPushOk" hidden><b>✅ Notifications are on</b><span>You'll get a reminder every day at <b id="rPushT">6:00 PM</b>, even when the site is closed.</span><div><button type="button" class="btn ghost" id="rPushTest">Send me a test notification</button><button type="button" class="stlink" id="rPushOff">Turn off notifications</button></div></div>
+<div class="strios" id="rIos" hidden><b>📱 On iPhone, first:</b><ol><li>In Safari, tap the share button <span aria-hidden="true">⬆️</span></li><li>Choose "Add to Home Screen"</li><li>Open NutFit from the new icon, come back here and tap "Turn on notifications"</li></ol></div>
+<p class="strpm" id="rPushMsg" role="status" aria-live="polite"></p>
+</div>
+<details class="strcal"><summary>Or add the reminder to your phone's calendar instead of notifications</summary>
+<div class="strb"><a class="btn" id="rIcs" href="/api/ics?t=18:00">🍎 Add the reminder (iPhone)</a><a class="btn ghost" id="rGcal" href="#" target="_blank" rel="noopener">📅 Add the reminder (Android / Google)</a></div></details>
+<p class="note">💡 Walking 10–15 minutes after a meal is one of the best times for blood-sugar control. You can change the time or stop notifications here any time.</p>
+</div></div></section>
+
+<section class="band peach"><div class="wrap">
+<div class="center"><span class="eyebrow">Your week</span><h2>Last 7 days</h2></div>
+<div class="stweek" id="stWeek"></div>
+<div class="stsum" id="stSum"></div>
+<h3 class="sthh">Today's walks</h3>
+<div class="stlog" id="stLog"></div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+<div class="center"><span class="eyebrow">Your details</span><h2>for a more accurate calculation</h2><p class="lead">Weight and height affect your stride length and the calories you burn. The data stays on your phone only.</p></div>
+<form class="stprof" id="stProf" onsubmit="return false">
+<label>Weight (kg)<input type="number" inputmode="decimal" id="pW" min="30" max="250" placeholder="75"></label>
+<label>Height (cm)<input type="number" inputmode="numeric" id="pH" min="120" max="220" placeholder="170"></label>
+<label>Sex<select id="pS"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label>Your daily goal<select id="pG"><option value="5000">5,000 steps</option><option value="7000" selected>7,000 steps</option><option value="8000">8,000 steps</option><option value="10000">10,000 steps</option><option value="12000">12,000 steps</option></select></label>
+</form>
+<div class="itips"><h3>💡 Why does walking matter so much?</h3><ul>
+<li>Recent studies show that about 7,000 steps a day is clearly linked to better health and a longer life, and more than that brings extra benefit.</li>
+<li>Walking 10 minutes after eating reduces the rise in blood sugar. If you have insulin resistance, also see <a href="hiit?lang=en">HIIT workouts</a>.</li>
+<li>If you're starting from zero, add 1000 steps each week until you reach your goal.</li>
+<li>Brisk walking that leaves you barely able to talk burns many more calories than slow walking in the same time.</li>
+</ul></div>
+<p class="note">These are estimates. Calories are calculated with the American College of Sports Medicine (ACSM) walking and running equations from your speed and weight, and they're the calories burned by movement above your resting rate.</p>
+</div></section>
+
+<div class="stlive" id="stLive" hidden role="dialog" aria-modal="true" aria-label="Walking counter">
+ <button type="button" class="btn stend" id="lEnd"><i></i><span>⏹ Press and hold to finish</span></button>
+ <div class="stlph" id="stLph">🚶 Counting your steps…</div>
+ <div class="stlbig"><b id="lSteps">0</b><small>steps</small></div>
+ <div class="stlgrid">
+  <div><b id="lKm">0.00</b><small>km</small></div>
+  <div><b id="lKcal">0</b><small>kcal</small></div>
+  <div><b id="lTime">0:00</b><small>Time</small></div>
+  <div><b id="lCad">–</b><small>steps/min</small></div>
+ </div>
+ <p class="stlhint" id="lHint">Put the phone in your pocket and walk. Keep the screen on.</p>
+ <div class="stlbtns"><button type="button" class="btn ghost" id="lPause">⏸ Pause</button></div>
+</div>
+
+<div class="stgo1" id="stGo1" hidden role="dialog" aria-modal="true" aria-label="Start walking"><div><span>🚶</span><h2>Let's walk!</h2><p id="stGo1p">Your goal today is 7,000 steps. Put the phone in your pocket and start.</p><button type="button" class="btn stgo" id="stGo1b">Start walking now</button><button type="button" class="stgo1x" id="stGo1x">Not now</button></div></div>
+
+<div class="stadd" id="stAdd" hidden role="dialog" aria-modal="true" aria-label="Add steps">
+ <form class="stadc" id="stAddF">
+ <h3>➕ Add steps</h3>
+ <p>Open your health app (Apple Health, Google Fit or Samsung Health) and enter today's step count, or enter the steps of a walk you did without the site.</p>
+ <label>Number of steps<input type="number" inputmode="numeric" id="aS" min="1" max="100000" required placeholder="e.g. 4500"></label>
+ <div class="seg" id="aMode"><button type="button" data-v="total" aria-pressed="true">This is my whole day's total</button><button type="button" data-v="add" aria-pressed="false">Add them to what I have</button></div>
+ <label>Today<select id="aDay"></select></label>
+ <div class="stadb"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" id="aCancel">Cancel</button></div>
+ </form>
+</div>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/steps.js?v=66375017"></script>
+</body>
+</html>

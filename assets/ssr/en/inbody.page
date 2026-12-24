@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your plan from InBody | NutFit — Dr. Mohamed Alsahaf</title>
+<meta name="description" content="Snap your InBody sheet and get a free week's meal plan based on your body composition, from Dr. Mohamed Alsahaf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/inbody?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/inbody?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/inbody">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/inbody?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/inbody?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/inbody?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/inbody">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/inbody#page","url":"https://nutfitworld.com/inbody","name":"Your plan from InBody | NutFit — Dr. Mohamed Alsahaf","description":"Snap your InBody sheet and get a free week's meal plan based on your body composition, from Dr. Mohamed Alsahaf.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","Sports nutrition","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Your plan from InBody | NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:description" content="Snap your InBody sheet and get a free week's meal plan based on your body composition, from Dr. Mohamed Alsahaf.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<header class="band peach phead ibhero2"><div class="wrap"><div class="ibp2">
+  <div class="ibtxt">
+    <div class="free"><span class="fr1">Free</span><span class="fr2">completely · no subscription</span></div>
+    <h1 class="ibh1">Snap your <bdi>InBody</bdi>, and get a full week's meal plan</h1>
+    <ul class="ibchk">
+      <li>We read your results from the photo in seconds</li>
+      <li>Calories and protein calculated on your real body composition</li>
+      <li>A 7-day plan with recipes from our own food, with photos and portions</li>
+    </ul>
+    <div class="ibbtns" id="ibstart">
+      <label class="btn big ibcam"><input id="ibcam" type="file" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Snap your InBody sheet</label>
+      <label class="btn ghost"><input id="ibgal" type="file" accept="image/*" hidden>Upload a photo from your phone</label>
+      <button class="linkb" type="button" id="ibmanual">No photo? Enter the numbers yourself</button>
+    </div>
+    <p class="note">AI reads the numbers from the photo, then you review and correct them before the plan is made. We don't keep the photo.</p>
+    <a class="ibcmplink" href="#ibh">📈 <b>Have an old InBody?</b> Compare old and new and see your progress →</a>
+  </div>
+  <div class="ibvis" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="phone2"><div class="scr"><img src="assets/inbody-sheet.webp" alt="" width="420" height="840"><i class="scan"></i><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div></div>
+    <div class="chip ch1"><small>Body fat %</small><b>31.4%</b></div>
+    <div class="chip ch2"><small>Muscle mass</small><b>34.1 kg</b></div>
+    <div class="chip ch3"><small>Your daily calories</small><b>1,900</b></div>
+    <div class="stamp">FREE</div>
+  </div>
+</div>
+
+  <ol class="ibsteps h"><li><b>Snap the sheet</b><span>flat and in good light</span></li><li><b>Review the numbers</b><span>and set your goal</span></li><li><b>Get your plan</b><span>7 days with calories and protein</span></li><li><b>Continue with Dr. Mohamed</b><span>on WhatsApp</span></li></ol>
+</div></header>
+<section class="band ibmain"><div class="wrap">
+  <img id="ibprev" class="ibprev" alt="InBody sheet photo" hidden>
+  <div class="ibprog" id="ibprog" hidden><div class="qprog"><i id="ibbar"></i></div><p id="ibmsg"></p></div>
+  <form class="ibform" id="ibform" hidden novalidate>
+    <h2>Review your numbers and set your goal</h2>
+    <div class="ibrev full" id="ibrev" hidden><b>The numbers we read from the photo are marked in green (<span id="ibrevn"></span>).</b><span>Compare each number with the sheet, and if one is wrong or missing, type it correctly yourself. Numbers marked ⚠️ don't match each other and need checking.</span></div>
+    <div class="ibthumbw full" id="ibthumbw" hidden><img id="ibthumb" alt="Photo of your InBody sheet" title="Tap to enlarge the photo"><div><small>Tap the photo to enlarge it and compare the numbers.</small><label class="linkb"><input id="ibre" type="file" accept="image/*" hidden>📷 Retake</label></div></div>
+    <p class="ibwarn full" id="ibwarn" hidden></p>
+    <label class="full">Your name (will be printed on the PDF)<input id="i_name" type="text" autocomplete="name" maxlength="40" placeholder="e.g. Ahmed Mohamed"></label>
+    <label class="full">Sex<div class="seg" id="ibsex"><button type="button" data-v="m" aria-pressed="true">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></div></label>
+    <label>Age<input id="i_age" type="number" inputmode="numeric"></label>
+    <label>Height (cm)<input id="i_h" type="number" inputmode="decimal"></label>
+    <label>Weight (kg)<input id="i_w" type="number" inputmode="decimal"></label>
+    <label>Body fat PBF (%)<input id="i_pbf" type="number" inputmode="decimal"></label>
+    <label>Skeletal muscle SMM (kg)<input id="i_smm" type="number" inputmode="decimal"></label>
+    <label>Fat mass BFM (kg)<input id="i_bfm" type="number" inputmode="decimal"></label>
+    <label>Resting burn BMR (kcal)<input id="i_bmr" type="number" inputmode="numeric"></label>
+    <label>Visceral fat (optional)<input id="i_vfl" type="number" inputmode="numeric"></label>
+    <label class="full">Your goal<div class="seg ibgoal" id="ibgoal"><button type="button" data-v="lose" aria-pressed="true">Fat loss</button><button type="button" data-v="muscle" aria-pressed="false">Muscle building</button><button type="button" data-v="recomp" aria-pressed="false">Both together</button><button type="button" data-v="health" aria-pressed="false">Health &amp; maintenance</button></div></label>
+    <label class="full">Eating plan<div class="seg" id="ibstyle"><button type="button" data-v="std" aria-pressed="true">3 meals + snack</button><button type="button" data-v="if16" aria-pressed="false">Intermittent fasting 16:8</button><button type="button" data-v="if14" aria-pressed="false">Intermittent fasting 14:10</button></div><small class="hint" id="ibstylehint">Breakfast, lunch, dinner and a snack.</small></label>
+    <label class="full">Your activity<select id="i_act"><option value="1.2">Sedentary (desk job)</option><option value="1.375" selected>Training 1–3 days</option><option value="1.55">Training 3–5 days</option><option value="1.725">Training 6–7 days</option></select></label>
+    <label class="full">Do you have any of these?<select id="i_cond"><option value="none">No, none</option><option value="preg">Pregnant or breastfeeding</option><option value="insulin">Diabetes on insulin or diabetes medicines</option><option value="kidney">Kidney problem</option><option value="other">Another health condition or long-term medicines</option></select></label>
+    <p class="note full" id="iberr" hidden></p>
+    <label class="full ibsave"><input type="checkbox" id="i_save" checked> Save this measurement to the "InBody log" so I can compare it later <input id="i_date" type="date" aria-label="Sheet date"></label>
+    <div class="ibpv full" id="ibpv" aria-live="polite"></div>
+    <button class="btn full" type="submit">Make my plan</button>
+  </form>
+  <div id="ibplan" hidden><div id="ibplanbody"></div></div>
+</div></section>
+<section class="band ibhist" id="ibh"><div class="wrap">
+  <h2>📈 InBody log — compare your progress <small id="ibhn"></small></h2>
+  <p class="lead">Save every InBody sheet you do, and the site compares old with new and tells you what improved and what needs adjusting in your food and training.</p>
+  <div id="ibhempty" class="ibhempty"><p>No saved measurements yet. As soon as you make your plan from InBody, the measurement is saved here automatically. You can add an old sheet too.</p></div>
+  <div class="ibhact"><button type="button" class="btn" id="ibhaddb">＋ Add an InBody measurement (new or old)</button></div>
+  <form id="ibhf" class="ibform ibhf" hidden novalidate>
+    <div class="full clib"><label class="btn ghost"><input id="ibhimg" type="file" accept="image/*" hidden>📷 Read the numbers from a photo of the sheet</label><small id="ibhmsg" class="note"></small></div>
+    <label>Measurement date<input id="h_d" type="date" required></label>
+    <label>Weight (kg)<input id="h_w" inputmode="decimal" required></label>
+    <label>Skeletal muscle SMM (kg)<input id="h_smm" inputmode="decimal"></label>
+    <label>Fat mass BFM (kg)<input id="h_bfm" inputmode="decimal"></label>
+    <label>Body fat PBF (%)<input id="h_pbf" inputmode="decimal"></label>
+    <label>Visceral fat<input id="h_vfl" inputmode="decimal"></label>
+    <label>Resting burn BMR<input id="h_bmr" inputmode="numeric"></label>
+    <p class="full aderr" id="ibhferr"></p><button class="btn full" type="submit">💾 Save the measurement</button></form>
+  <div id="ibhbody" hidden>
+    <div id="ibhone" class="note">Add another measurement (old or new) so we can compare them.</div>
+    <div id="ibhcmp"><div class="ibhsel"><label>Compare from<select id="ibha"></select></label><label>for<select id="ibhb"></select></label></div>
+      <div id="ibhrep"></div><div id="ibhchart"></div></div>
+    <details class="ibhlistw"><summary>All saved measurements</summary><div id="ibhlist"></div></details>
+  </div>
+  <p class="note">🔒 Measurements are saved on your phone only. If you clear your browser data, they'll be deleted.</p>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script>window.RECIPES=[{"id": "foul-eggs", "n": "فول بالبيض والطماطم", "m": "فطار", "k": 380, "p": 24, "c": 38, "f": 14}, {"id": "oats-banana", "n": "شوفان باللبن والموز", "m": "فطار", "k": 420, "p": 18, "c": 62, "f": 11}, {"id": "greek-yogurt-bowl", "n": "زبادي يوناني بالفواكه والشيا", "m": "فطار", "k": 310, "p": 22, "c": 34, "f": 9}, {"id": "egg-white-wrap", "n": "راب بياض البيض بالخضار", "m": "فطار", "k": 330, "p": 27, "c": 32, "f": 9}, {"id": "shakshuka", "n": "شكشوكة خفيفة", "m": "فطار", "k": 300, "p": 17, "c": 22, "f": 16}, {"id": "grilled-chicken-rice", "n": "فراخ مشوية مع أرز بسمتي وسلطة", "m": "غدا", "k": 620, "p": 48, "c": 62, "f": 17}, {"id": "kofta-tray", "n": "صينية كفتة بالخضار", "m": "غدا", "k": 560, "p": 38, "c": 35, "f": 29}, {"id": "tilapia-potato", "n": "سمك بلطي مشوي مع بطاطس", "m": "غدا", "k": 480, "p": 42, "c": 45, "f": 12}, {"id": "lentil-soup", "n": "شوربة عدس بالخضار", "m": "غدا", "k": 290, "p": 16, "c": 46, "f": 5}, {"id": "molokhia-chicken", "n": "ملوخية بالفراخ وأرز", "m": "غدا", "k": 540, "p": 40, "c": 55, "f": 16}, {"id": "pasta-mince", "n": "مكرونة باللحمة المفرومة", "m": "غدا", "k": 590, "p": 36, "c": 68, "f": 18}, {"id": "chicken-kabsa", "n": "كبسة دجاج خفيفة", "m": "غدا", "k": 610, "p": 42, "c": 70, "f": 15}, {"id": "tuna-salad", "n": "سلطة تونة بالجبنة القريش", "m": "عشا", "k": 320, "p": 36, "c": 14, "f": 12}, {"id": "cottage-sandwich", "n": "ساندوتش جبنة قريش بالخيار", "m": "عشا", "k": 260, "p": 18, "c": 32, "f": 6}, {"id": "yogurt-cucumber", "n": "زبادي بالخيار مع خبز أسمر", "m": "عشا", "k": 230, "p": 13, "c": 28, "f": 7}, {"id": "omelette-veg", "n": "أومليت خضار بالجبنة", "m": "عشا", "k": 310, "p": 22, "c": 8, "f": 21}, {"id": "grilled-halloumi", "n": "سلطة جرجير بالفراخ الجريل", "m": "عشا", "k": 350, "p": 34, "c": 12, "f": 18}, {"id": "protein-shake", "n": "سموذي بروتين بالموز", "m": "سناك", "k": 260, "p": 27, "c": 30, "f": 4}, {"id": "dates-nuts", "n": "تمر بالمكسرات", "m": "سناك", "k": 180, "p": 4, "c": 26, "f": 8}, {"id": "apple-pb", "n": "تفاح بزبدة الفول السوداني", "m": "سناك", "k": 200, "p": 5, "c": 25, "f": 9}, {"id": "hummus-veg", "n": "حمص بالخضار", "m": "سناك", "k": 190, "p": 7, "c": 20, "f": 9}, {"id": "popcorn", "n": "فشار في البيت", "m": "سناك", "k": 130, "p": 4, "c": 24, "f": 3}, {"id": "rice-pudding-light", "n": "رز بلبن دايت", "m": "سناك", "k": 210, "p": 8, "c": 38, "f": 3}, {"id": "overnight-oats", "n": "شوفان الليلة (أوفرنايت)", "m": "فطار", "k": 390, "p": 22, "c": 52, "f": 10}, {"id": "egg-muffins", "n": "مافن البيض بالخضار", "m": "فطار", "k": 270, "p": 24, "c": 6, "f": 17}, {"id": "protein-pancake", "n": "بان كيك الشوفان بالبروتين", "m": "فطار", "k": 400, "p": 36, "c": 45, "f": 9}, {"id": "labneh-zaatar", "n": "لبنة بالزعتر وخيار وعيش أسمر", "m": "فطار", "k": 290, "p": 12, "c": 30, "f": 13}, {"id": "chia-pudding", "n": "بودنج الشيا بالمانجا", "m": "فطار", "k": 290, "p": 18, "c": 32, "f": 10}, {"id": "avocado-egg-toast", "n": "توست أفوكادو بالبيض", "m": "فطار", "k": 390, "p": 19, "c": 28, "f": 22}, {"id": "spinach-eggs", "n": "بيض بالسبانخ وعيش أسمر", "m": "فطار", "k": 300, "p": 24, "c": 16, "f": 15}, {"id": "cottage-scramble", "n": "بيض مخفوق بالجبنة القريش", "m": "فطار", "k": 280, "p": 26, "c": 15, "f": 13}, {"id": "salmon-quinoa", "n": "سالمون مشوي بالكينوا والسلطة", "m": "غدا", "k": 450, "p": 35, "c": 30, "f": 21}, {"id": "beef-stirfry", "n": "لحمة ستير فراي بالخضار والرز", "m": "غدا", "k": 520, "p": 45, "c": 52, "f": 15}, {"id": "chicken-shawarma-bowl", "n": "بول شاورما الفراخ", "m": "غدا", "k": 480, "p": 51, "c": 40, "f": 12}, {"id": "stuffed-peppers", "n": "فلفل محشي باللحمة والرز", "m": "غدا", "k": 400, "p": 30, "c": 44, "f": 11}, {"id": "shrimp-rice", "n": "صيادية جمبري بالرز البني", "m": "غدا", "k": 410, "p": 44, "c": 38, "f": 9}, {"id": "grain-bowl-chicken", "n": "بول الفريك بالفراخ والخضار", "m": "غدا", "k": 470, "p": 47, "c": 40, "f": 13}, {"id": "beef-veg-tray", "n": "صينية لحمة بالخضار في الفرن", "m": "غدا", "k": 470, "p": 43, "c": 36, "f": 17}, {"id": "chicken-caesar", "n": "سلطة سيزر لايت بالفراخ", "m": "عشا", "k": 360, "p": 43, "c": 14, "f": 14}, {"id": "lentil-salad", "n": "سلطة العدس بالفيتا والنعناع", "m": "عشا", "k": 340, "p": 19, "c": 34, "f": 14}, {"id": "chicken-soup", "n": "شوربة فراخ بالخضار", "m": "عشا", "k": 330, "p": 40, "c": 28, "f": 6}, {"id": "shrimp-veg", "n": "جمبري بالخضار", "m": "عشا", "k": 290, "p": 41, "c": 14, "f": 8}, {"id": "protein-bowl", "n": "بول البروتين: بيض وحلوم وخضار", "m": "عشا", "k": 380, "p": 26, "c": 20, "f": 22}, {"id": "greek-chicken-salad", "n": "سلطة يوناني بالفراخ", "m": "عشا", "k": 400, "p": 44, "c": 12, "f": 20}, {"id": "zucchini-noodles", "n": "مكرونة كوسة بالفراخ", "m": "عشا", "k": 340, "p": 45, "c": 16, "f": 11}, {"id": "protein-balls", "n": "كرات الشوفان والتمر بالبروتين (٢ كورة)", "m": "سناك", "k": 200, "p": 11, "c": 28, "f": 5}, {"id": "yogurt-berries", "n": "زبادي يوناني بالتوت", "m": "سناك", "k": 170, "p": 17, "c": 22, "f": 1}, {"id": "boiled-eggs", "n": "بيضتين مسلوقين وخيار", "m": "سناك", "k": 155, "p": 13, "c": 3, "f": 10}, {"id": "green-smoothie", "n": "سموذي أخضر بالبروتين", "m": "سناك", "k": 210, "p": 26, "c": 20, "f": 3}, {"id": "roasted-chickpeas", "n": "حمص محمص بالبهارات", "m": "سناك", "k": 240, "p": 10, "c": 32, "f": 8}]</script>
+<script src="assets/ocr/tesseract.min.js?v=762c4256" defer></script>
+<script src="assets/planpdf.js?v=14b4078e" defer></script>
+<script src="assets/inbody.js?v=41048728" defer></script>
+<script src="assets/ibcompare.js?v=8ea25e0f" defer></script>
+<script src="assets/ibhist.js?v=a27f0071" defer></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

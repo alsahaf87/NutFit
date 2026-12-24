@@ -65,7 +65,7 @@
     if (cl) { var cu = cl.getAttribute('href').split('?')[0] + '?lang=' + L; cl.setAttribute('href', cu); if (ou) ou.content = cu; }
   } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setCanon); else setCanon();
-  root.classList.add('i18n-wait');
+  if (root.getAttribute('data-ssr') !== L) root.classList.add('i18n-wait');   // pages translated on the server show at once
   if (L === 'bn') { var fb = document.createElement('link'); fb.rel = 'stylesheet'; fb.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap'; document.head.appendChild(fb); }
   if (L === 'ur') { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap'; document.head.appendChild(fl); }
   var unhide = function () { root.classList.remove('i18n-wait'); };
@@ -154,6 +154,7 @@
     if (!LET.test(s)) return latin(s.replace(/٪/g, '%').replace(/،/g, ','));   // numbers only: Latin digits
     var a = s.match(/^\s*/)[0], z = s.match(/\s*$/)[0], core = s.trim().replace(/\s+/g, ' ');
     if (OUT.has(core)) return null;   // our own output (Urdu shares the script)
+    if (L === 'ur' && /[\u06CC\u06A9\u06C1\u06D2\u06BA\u0679\u0688\u0691\u06BE\u06AF]/.test(core) && !/[\u064A\u0643\u0629\u0649]/.test(core)) return null;   // already Urdu (e.g. pages translated on the server)
     var r = trCore(core); if (r == null) { miss.add(core); return null; } OUT.add(r.trim()); return a + r + z;
   }
   api.tr = function (s) { var r = tr(s); return r == null ? s : r; };

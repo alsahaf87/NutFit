@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html data-ssr="bn" lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutFit | ডা. মোহাম্মদ আলসাহাফ — আপনার পকেটে আপনার ডাক্তার</title>
+<meta name="description" content="আপনার চাহিদা অনুযায়ী ব্যক্তিগত ব্যায়াম ও স্বাস্থ্যকর খাবারের প্ল্যান, সাথে ফ্রি ক্যালরি ক্যালকুলেটর ও খাবারের তালিকা।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/?lang=bn">
+<meta property="og:url" content="https://nutfitworld.com/?lang=bn">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"আপনার পকেটে আপনার ডাক্তার","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — আপনার পকেটে আপনার ডাক্তার","inLanguage":"bn","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/#page","url":"https://nutfitworld.com/","name":"NutFit | ডা. মোহাম্মদ আলসাহাফ — আপনার পকেটে আপনার ডাক্তার","description":"আপনার চাহিদা অনুযায়ী ব্যক্তিগত ব্যায়াম ও স্বাস্থ্যকর খাবারের প্ল্যান, সাথে ফ্রি ক্যালরি ক্যালকুলেটর ও খাবারের তালিকা।","inLanguage":"bn","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["ক্লিনিক্যাল নিউট্রিশন","المكملات الغذائية","السمنة والنحافة","স্পোর্টস নিউট্রিশন","ওষুধ ও পুষ্টি","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="NutFit | ডা. মোহাম্মদ আলসাহাফ — আপনার পকেটে আপনার ডাক্তার">
+<meta property="og:description" content="আপনার চাহিদা অনুযায়ী ব্যক্তিগত ব্যায়াম ও স্বাস্থ্যকর খাবারের প্ল্যান, সাথে ফ্রি ক্যালরি ক্যালকুলেটর ও খাবারের তালিকা।">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="প্রধান মেনু"><div class="wrap">
+  <a class="logo" href="/?lang=bn" aria-label="NutFit — হোম"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=bn" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">হোম</i><i class="xs">হোম</i></span></a><a class="l" href="today?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>আমার দিন</span></a><a class="l" href="my?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>আমার প্ল্যান</span></a><a class="l" href="pricing?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">প্ল্যান ও মূল্য</i><i class="sw">প্ল্যান</i></span></a><a class="l" href="recipes?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">রেসিপি</i><i class="xs">রেসিপি</i></span></a><a class="l" href="exercises?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ওয়ার্কআউট</i><i class="xs">ব্যায়াম</i></span></a><a class="l" href="injuries?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">ইনজুরি</i><i class="xs">ইনজুরি</i></span></a><a class="l" href="supplements?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">সাপ্লিমেন্ট ও টুলস</i><i class="sw"><i class="xl">সাপ্লিমেন্ট</i><i class="xs">সাপ্লিমেন্ট</i></i></span></a><a class="l" href="about?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">পরিচিতি </i>ডাক্তার</span></a></div>
+  <a class="nfacct" href="account?lang=bn" aria-label="সাইন ইন বা অ্যাকাউন্ট খুলুন"><i aria-hidden="true">👤</i><span>সাইন ইন</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a>
+</div></nav>
+<header class="hero hv band" id="top">
+<div class="hvmedia" id="welcome">
+  <div class="hvvid"><img class="hvposter" src="assets/video/welcome2-poster.webp" srcset="assets/video/welcome2-poster-720.webp 720w, assets/video/welcome2-poster.webp 1280w" sizes="(max-width:860px) 100vw, 58vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <video id="wvv" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback width="1280" height="720" aria-label="স্বাগত ভিডিও: NutFit-এ স্বাগতম, আপনার পকেটে আপনার ডাক্তার। বাসায় বা জিমে আপনার লক্ষ্যের জন্য পুষ্টি প্ল্যান ও ট্রেনিং প্রোগ্রাম; প্লেটের ছবি তুলে ক্যালরি দেখুন, আর ধাপে ধাপে অগ্রগতি ট্র্যাক করুন। সাইটটি আপাতত সম্পূর্ণ ফ্রি"></video></div>
+  <div class="hvctl">
+    <button type="button" class="hvsnd" id="wvsnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>বার্তাটি শুনুন</span></button>
+    <button type="button" class="hvpp" id="wvpp" aria-label="ভিডিও থামান"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
+  </div>
+</div>
+<script>(function(){
+var v=document.getElementById('wvv'),box=document.getElementById('welcome'),snd=document.getElementById('wvsnd'),pp=document.getElementById('wvpp');
+if(!v)return;var userPaused=false,userMuted=false,loaded=false,vis=true,armed=false;
+function pick(){var w=Math.min(screen.width,innerWidth)*(window.devicePixelRatio||1);return 'assets/video/welcome2-'+(innerWidth>860&&w>1000?'1280':'720')+'.mp4?v=w2a'}
+function load(){if(loaded)return;loaded=true;v.preload='auto';v.src=pick()}
+function ui(){var p=v.paused;pp.setAttribute('aria-label',p?'شغّل الفيديو':'إيقاف الفيديو');pp.classList.toggle('isp',p);
+  var m=v.muted;snd.setAttribute('aria-pressed',String(!m));snd.classList.toggle('on',!m);snd.querySelector('span').textContent=m?'شغّل الصوت':'اكتم الصوت'}
+function still(){box.classList.add('still');ui()}
+function silent(){v.muted=true;v.loop=true;var r=v.play();if(r&&r.catch)r.catch(still);ui()}
+function withSound(fromStart){v.muted=false;v.loop=false;if(fromStart){try{v.currentTime=0}catch(e){}}var r=v.play();ui();return r}
+// browsers only allow sound before the visitor touches the page on some devices; otherwise start silent and
+// turn the sound on at the visitor's first tap/click/key anywhere on the page (unless they muted it themselves)
+function arm(){if(armed)return;armed=true;var ev=['click','touchend','keydown'];
+  var on=function(e){if(e.target&&e.target.closest&&e.target.closest('.hvctl'))return;ev.forEach(function(n){document.removeEventListener(n,on,true)});
+    if(userMuted||userPaused||!v.muted||!vis)return;var r=withSound(true);if(r&&r.catch)r.catch(function(){silent()})};
+  ev.forEach(function(n){document.addEventListener(n,on,{capture:true,passive:true})})}
+function start(){load();var r=withSound(false);if(r&&r.catch)r.catch(function(){silent();arm()})}
+function play(){load();var r=v.play();if(r&&r.catch)r.catch(function(){if(!v.muted){silent();arm()}else still()})}
+v.addEventListener('playing',function(){box.classList.add('live');box.classList.remove('still')});
+var c=navigator.connection||{},calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'');
+if(calm||slow){still()}
+else{var go=function(){if(vis&&!userPaused)start()},idle=function(){('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:800}):setTimeout(go,200)};document.readyState==='complete'?idle():addEventListener('load',idle)}
+pp.onclick=function(){if(v.paused){userPaused=false;load();if(box.classList.contains('still')&&!loaded){start()}else play()}else{userPaused=true;v.pause()}};
+snd.onclick=function(){if(v.muted){userMuted=false;userPaused=false;load();var r=withSound(true);if(r&&r.catch)r.catch(function(){silent()})}else{userMuted=true;v.muted=true;v.loop=true}ui()};
+// after one full play with sound, keep looping silently
+v.addEventListener('ended',function(){silent()});
+['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,ui)});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!loaded)return;if(!vis&&!v.paused){v.pause();box.dataset.auto='1'}else if(vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}},{threshold:.2}).observe(box);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!v.paused){v.pause();box.dataset.auto='1'}else if(!document.hidden&&vis&&box.dataset.auto&&!userPaused){delete box.dataset.auto;play()}});
+setTimeout(function(){snd.classList.add('mini')},12000);
+ui();})();</script>
+
+  <div class="stripes" aria-hidden="true"><i style="inset-inline-start:8%"></i><i style="inset-inline-start:30%"></i><i style="inset-inline-start:52%"></i><i style="inset-inline-start:74%"></i></div>
+  <div class="wrap">
+    <div>
+      <h1>আপনার পকেটে আপনার ডাক্তার</h1>
+      <p class="lead">আপনার লক্ষ্য অনুযায়ী তৈরি ব্যায়াম ও পুষ্টি প্রোগ্রাম দিয়ে প্রথম 30 দিনেই আসল পরিবর্তন দেখুন, ডা. মোহাম্মদ আলসাহাফের তত্ত্বাবধানে।</p>
+      <div class="stats">
+        <div class="stat"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14a7 7 0 0 1-14 0zM9 7c0-1.5 1-2 1-3M13 7c0-1.5 1-2 1-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>+30</b><small>ক্যালরিসহ খাবার</small></div>
+        <div class="stat"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>6</b><small>ধাপে আপনার প্ল্যান</small></div>
+        <div class="stat"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>100%</b><small>ফ্রি টুলস</small></div>
+      </div>
+      <a class="btn" href="start?lang=bn">আপনার পরিবর্তন শুরু করুন</a><a class="herorx" href="rescue?lang=bn">🆘 ব্যস্ত দিন?</a>
+    </div>
+    
+  </div>
+</header>
+<section class="band bdhome"><div class="wrap"><div class="bdhh"><div><span class="eyebrow">✨ নতুন · ফ্রি</span><h2>শরীর গড়ুন</h2><p>এখন আপনার শরীরের গড়ন বেছে নিন, কোথায় পৌঁছাতে চান আর কোন অংশ বিরক্ত করে তা জানান, এবং আপনার জন্য তৈরি ট্রেনিং ও খাবারের প্ল্যান নিন।</p></div>
+<div class="bdhs" role="group" aria-label="লিঙ্গ"><button type="button" data-hsex="m" aria-pressed="true">👨 পুরুষ</button><button type="button" data-hsex="f" aria-pressed="false">👩 নারী</button></div></div>
+<div class="bdhc" id="bdhc"></div>
+<a class="btn" href="body?lang=bn">✨ শুরু করুন ও প্ল্যান নিন</a></div></section>
+<section class="band ibpromo" id="inbody-promo"><div class="wrap"><div class="ibp2">
+  <div class="ibtxt">
+    <div class="free"><span class="fr1">ফ্রি</span><span class="fr2">সম্পূর্ণ · কোনো সাবস্ক্রিপশন নেই</span></div>
+    <h2>ছবি তুলুন আপনার <bdi>InBody</bdi>, আর পেয়ে যান পুরো এক সপ্তাহের খাবারের প্ল্যান</h2>
+    <ul class="ibchk">
+      <li>ছবি থেকে কয়েক সেকেন্ডে আপনার রেজাল্ট পড়ে নিই</li>
+      <li>আপনার আসল শরীরের গঠন অনুযায়ী ক্যালরি ও প্রোটিন হিসাব করা</li>
+      <li>আমাদের নিজস্ব খাবার দিয়ে রেসিপিসহ 7-দিনের প্ল্যান, ছবি ও পরিমাণসহ</li>
+    </ul>
+    <a class="ibcmplink" href="inbody?lang=bn#ibh">📈 <b>পুরনো InBody আছে?</b> পুরনো আর নতুন তুলনা করে আপনার উন্নতি দেখুন →</a><div class="ibcta2"><a class="btn big" href="inbody?lang=bn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>এখনই ছবি তুলুন, ফ্রি</a><small>এক মিনিটেরও কম সময় লাগে · প্ল্যানের আগে আপনি নিজে সংখ্যাগুলো যাচাই করবেন</small></div>
+  </div>
+  <div class="ibvis" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="phone2"><div class="scr"><img src="assets/inbody-sheet.webp" alt="" width="420" height="840"><i class="scan"></i><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div></div>
+    <div class="chip ch1"><small>শরীরের চর্বি %</small><b>31.4%</b></div>
+    <div class="chip ch2"><small>পেশির ভর</small><b>34.1 কেজি</b></div>
+    <div class="chip ch3"><small>আপনার দৈনিক ক্যালরি</small><b>1,900</b></div>
+    <div class="stamp">FREE</div>
+  </div>
+</div></div></section>
+
+<section class="band newtools"><div class="wrap"><div class="center"><span class="eyebrow">নতুন · ফ্রি</span><h2>যে টুলগুলো প্রতি সপ্তাহে আপনার সাথে থাকে</h2></div><div class="nt">
+<a class="ntc lb" href="labs?lang=bn"><div><span class="eyebrow">🩸 নতুন: আপনার ল্যাব টেস্ট স্ক্যান করুন</span><h3>আপনার রক্ত পরীক্ষা বুঝুন</h3><p>আপনার ল্যাব রিপোর্টের ছবি তুলুন: সুগার, কোলেস্টেরল, ভিটামিন ডি, B12, আয়রন, থাইরয়েড, লিভার ও কিডনি। প্রতিটি সংখ্যার মানে কী আর কোন খাবার এটি ভালো করে তা জানবেন, এবং এক টেস্ট থেকে পরের টেস্টে আপনার উন্নতি দেখবেন।</p><span class="btn">আমার টেস্ট বিশ্লেষণ করুন</span></div><img src="assets/labs-card.webp" alt="" loading="lazy" width="480" height="320"></a>
+<a class="ntc rx" href="rescue?lang=bn"><div><span class="eyebrow">🆘 দ্রুত রেসকিউ প্ল্যান</span><h3>ব্যস্ত দিন বা ভ্রমণে?</h3><p>টাইমারসহ 10–20 মিনিটের সরঞ্জাম ছাড়া ব্যায়াম, সাথে সুপারমার্কেট, রেস্তোরাঁ বা এয়ারপোর্টের তৈরি খাবার যা আপনার প্রোটিন ঠিক রাখে।</p><span class="btn">রেসকিউ প্ল্যান শুরু করুন</span></div><img src="assets/ex/mclimb-1.webp" alt="" loading="lazy" width="480" height="320"></a>
+<a class="ntc pg" href="progress?lang=bn"><div><span class="eyebrow">📈 প্রগ্রেস কার্ড</span><h3>আপনার উন্নতি লিখে রাখুন ও শেয়ার করুন</h3><p>আপনার ওজন, নিয়মিততা আর সেরা লিফট লিখুন, স্টোরি বা হোয়াটসঅ্যাপে শেয়ার করার মতো সুন্দর কার্ড পান, আর সপ্তাহে সপ্তাহে আপনার যাত্রা দেখুন।</p><span class="btn">আমার কার্ড বানান</span></div><img src="assets/progress-sample.webp" alt="" loading="lazy" width="540" height="540"></a>
+<a class="ntc hi" href="hiit?lang=bn"><div><span class="eyebrow">🔥 নতুন: HIIT</span><h3>ইনসুলিন রেজিস্ট্যান্স?</h3><p>HIIT ব্যায়াম ইনসুলিনে শরীরের সাড়া উন্নত করে এবং মাত্র 10–25 মিনিটে রক্তের সুগার কমায়। টাইমার, ছবিসহ মুভ ও ভিডিওসহ 4টি প্রোটোকল।</p><span class="btn">HIIT শুরু করুন</span></div><img src="assets/ex/jumpsq-1.webp" alt="" loading="lazy" width="480" height="320"></a>
+<a class="ntc st" href="steps?lang=bn"><div><span class="eyebrow">👟 নতুন: স্টেপ কাউন্টার</span><h3>পকেটের ফোনই আপনার জন্য গুনবে</h3><p>আপনার ধাপ, দূরত্ব, খরচ হওয়া ক্যালরি আর সক্রিয় সময়, দৈনিক ও সাপ্তাহিক সারাংশসহ, কোনো অ্যাপ ডাউনলোড ছাড়াই।</p><span class="btn">গোনা শুরু করুন</span></div><img src="assets/ex/tread-1.webp" alt="" loading="lazy" width="480" height="320"></a>
+</div></div></section>
+<section class="band specsec"><div class="wrap"><span class="eyebrow">বিশেষ বিভাগ</span><h2>প্রতিটি অবস্থার জন্য আলাদা প্ল্যান</h2><div class="specg"><a class="spc sg" href="gain?lang=bn"><span class="spi">💪</span><div><h3>কম ওজনের জন্য: সঠিক উপায়ে ওজন বাড়ান</h3><p>পেশিসহ স্বাস্থ্যকর ওজন বাড়ানোর ক্যালকুলেটর, তৈরি খাবারের একটি দিন, বেশি ক্যালরির খাবার, নতুনদের ব্যায়াম আর সাপ্তাহিক ওজন চেক।</p><b>ওজন বাড়ানোর প্ল্যান শুরু করুন →</b></div></a><a class="spc sk" href="kids?lang=bn"><span class="spi">🧒</span><div><h3>শিশুদের পুষ্টি ও বৃদ্ধি</h3><p>WHO মানদণ্ডে আপনার সন্তানের বৃদ্ধির কার্ভ, বুকের দুধ থেকে 18 বছর পর্যন্ত প্রতিটি বয়সের পুষ্টি, এবং অতিরিক্ত ওজন, কম ওজন ও খাটো উচ্চতা সামলানো।</p><b>আপনার সন্তানের বৃদ্ধি দেখুন →</b></div></a></div></div></section>
+<section class="band jban"><div class="wrap"><div><span class="eyebrow">🏆 নতুন: NUTFIT জার্নি</span><h2>আপনার যাত্রায় লেভেল আছে</h2><p>আপনার অ্যাভাটার বেছে নিন, প্রতিটি টুল ব্যবহারে XP অর্জন করুন, আর ব্যাজ, সাপ্তাহিক চ্যালেঞ্জ ও ডা. মোহাম্মদের কাছ থেকে আসল পুরস্কার আনলক করুন, 🌱 নতুন থেকে 👑 NutFit চ্যাম্পিয়ন পর্যন্ত।</p><a class="btn" href="me?lang=bn">আমার যাত্রা শুরু করুন</a></div><div class="jlv" id="jlv"></div></div></section>
+<script>addEventListener('DOMContentLoaded',()=>{const J=window.NFJ;if(J){const s=J.get()||{};document.getElementById('jlv').innerHTML=J.LV.map(l=>'<span>'+J.emblem(l.n,s.color||'g',s.sym||'💪',84)+'<small>'+l.ar+'</small></span>').join('')}})</script>
+<section class="band plpromo"><div class="wrap"><div class="plpc"><div class="plpw"><div class="plpi"><img src="assets/food/chicken-shawarma-bowl.webp" alt="" loading="lazy"><span class="plscan"></span></div><span class="plchip plc1">🔥 480 কিলোক্যালরি</span><span class="plchip plc2">💪 51 গ্রাম</span></div>
+<div><span class="eyebrow">নতুন · AI চালিত</span><h2>প্লেটের ছবি তুলুন, ক্যালরি জানুন</h2><p>কয়েক সেকেন্ডে ক্যালরি, প্রোটিন, কার্বস, চর্বি ও ফাইবার, সাথে প্লেট ব্যালান্স করার টিপস।</p><a class="btn" href="plate?lang=bn">📷 এখনই ফ্রি চেষ্টা করুন</a></div></div></div></section>
+<section class="band rpban"><div class="wrap"><a class="rpbx" href="reps?lang=bn"><span class="ani"><img src="assets/ex/bwsquat-0.webp" alt="" loading="lazy"><img src="assets/ex/bwsquat-1.webp" alt="" loading="lazy"></span><div><span class="eyebrow">📷 নতুন · AI চালিত</span><h2>ক্যামেরা রেপ কাউন্টার</h2><p>ফোনটি সামনে রেখে ব্যায়াম করুন: ক্যামেরা জোরে জোরে আপনার রেপ গুনবে আর কোনো মুভ ঠিক করা দরকার হলে বলে দেবে। স্কোয়াট, পুশ-আপ, বাইসেপস ও লাঞ্জ। ভিডিও কখনো আপনার ফোনের বাইরে যায় না।</p><span class="btn">📷 এখনই চেষ্টা করুন</span></div></a></div></section>
+<section class="band rpban lbban"><div class="wrap"><a class="rpbx lbbx" href="labs?lang=bn"><img class="lbimg" src="assets/labs-card.webp" alt="" loading="lazy" width="480" height="320"><div><span class="eyebrow">🩸 নতুন · আমেরিকান বোর্ড-সার্টিফায়েড ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্টের কাছ থেকে</span><h2>আপনার ল্যাব টেস্টের ছবি তুলুন… আর বুঝে নিন</h2><p>আপনার রক্ত পরীক্ষার রিপোর্টের ছবি তুলুন এবং প্রতিটি সংখ্যার মানে জানুন: সুগার, কোলেস্টেরল, ভিটামিন ডি, B12, আয়রন, থাইরয়েড, লিভার ও কিডনি। সাথে এগুলো উন্নত করার খাবারের প্ল্যান, আর এক টেস্ট থেকে পরের টেস্টে উন্নতি দেখুন।</p><span class="btn">🩸 আমার টেস্ট বিশ্লেষণ করুন</span></div></a></div></section>
+<section class="band nwsec"><div class="wrap"><span class="eyebrow">🆕 বিজ্ঞানের আপডেট</span><h2>সর্বশেষ আন্তর্জাতিক নির্দেশিকা ও গবেষণা</h2><p class="lead">পুষ্টি ও ব্যায়ামে বিশ্বস্ত বৈজ্ঞানিক সংস্থাগুলোর সবচেয়ে গুরুত্বপূর্ণ নতুন কাজের সহজ সারাংশ, আর কীভাবে প্রয়োগ করবেন।</p><div id="nwhome" class="nwgrid"></div><a class="btn ghost" href="news?lang=bn">সব আপডেট →</a></div></section>
+<section class="band tipsec" id="tips"><div class="wrap">
+<div class="center"><span class="eyebrow">ডা. মোহাম্মদ আলসাহাফের টিপস</span><h2>প্রতিদিনের পুষ্টি টিপস</h2><p class="lead">WHO ও মার্কিন ন্যাশনাল ইনস্টিটিউটস অব হেলথ (NIH)-এর সুপারিশের ভিত্তিতে সহজ তথ্য। সংখ্যাগুলো দেখতে যেকোনো টিপসে চাপুন।</p></div>
+<div class="tipg"><details class="tip" id="tip-vitd"><summary><div class="tvis ph"><img src="assets/tips/vitd.webp?v=2" alt="ভিটামিন ডি" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">💊 D3</em></div><div class="tb2"><small>ভিটামিন ডি পুরো পরিবারের জন্য গুরুত্বপূর্ণ</small><h3>ভিটামিন ডি</h3><p>এটি ক্যালসিয়াম শোষণে সাহায্য করে এবং হাড়, পেশি ও রোগ প্রতিরোধ ক্ষমতা বাড়ায়। উপসাগরীয় দেশ ও মিশরে এর ঘাটতি খুব সাধারণ, তাই অনেকের জন্য সাপ্লিমেন্ট (ক্যাপসুল বা ড্রপ) গুরুত্বপূর্ণ।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li><b>1 বছর পর্যন্ত শিশু:</b> প্রতিদিন 400 IU (ড্রপ)</li><li><b>1 থেকে 70 বছর:</b> প্রতিদিন 600 IU</li><li><b>70 বছরের বেশি:</b> প্রতিদিন 800 IU</li><li><b>প্রাপ্তবয়স্কদের সর্বোচ্চ সীমা:</b> তত্ত্বাবধান ছাড়া প্রতিদিন 4000 IU</li></ul><p class="tnote">💡 ভালো শোষণের জন্য চর্বিযুক্ত খাবারের সাথে নিন। ঘাটতি থাকলে ভিটামিন ডি টেস্ট করান (<bdi dir="ltr">25-OH</bdi>), আর চিকিৎসার ডোজ আপনার ডাক্তার বা ফার্মাসিস্ট ঠিক করবেন।</p></div></details><details class="tip" id="tip-fat"><summary><div class="tvis ph"><img src="assets/tips/fat.webp?v=2" alt="স্বাস্থ্যকর চর্বি শত্রু নয়" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">🫒 ওমেগা-3</em></div><div class="tb2"><small>আপনার শরীরের স্বাস্থ্যকর চর্বি দরকার</small><h3>স্বাস্থ্যকর চর্বি শত্রু নয়</h3><p>হরমোন ও ভিটামিন শোষণের জন্য স্বাস্থ্যকর চর্বি গুরুত্বপূর্ণ <bdi dir="ltr">A, D, E, K</bdi>, আর এগুলো আপনাকে বেশিক্ষণ পেট ভরা রাখে।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li>অলিভ অয়েল, বাদাম, তাহিনি ও অ্যাভোকাডো</li><li>সার্ডিন ও স্যামনের মতো তৈলাক্ত মাছ <b>সপ্তাহে দুইবার</b></li><li>স্যাচুরেটেড ফ্যাট রাখুন <b>10%</b> আপনার ক্যালরির নিচে</li><li>হাইড্রোজেনেটেড ফ্যাট আর বারবার ভাজায় ব্যবহৃত তেল এড়িয়ে চলুন</li></ul><p class="tnote">💡 স্বাস্থ্যকর চর্বিতেও ক্যালরি বেশি, তাই এক চামচ তেল = প্রায় 45 কিলোক্যালরি।</p></div></details><details class="tip" id="tip-protein"><summary><div class="tvis ph"><img src="assets/tips/protein.webp" alt="প্রতিটি খাবারে প্রোটিন" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">💪 30 গ্রাম</em></div><div class="tb2"><small>প্রোটিন আপনার পেশি রক্ষা করে</small><h3>প্রতিটি খাবারে প্রোটিন</h3><p>প্রোটিন সবকিছুর চেয়ে বেশি পেট ভরায় এবং ওজন কমানোর সময় আপনার পেশি রক্ষা করে।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li><b>20–40 গ্রাম</b> প্রতিটি প্রধান খাবারে প্রোটিন</li><li>সস্তা উৎস: ডিম, ফাভা বিনস, মসুর ডাল, টুনা, মুরগি, কটেজ চিজ</li><li>একবারে সব না খেয়ে সারা দিনে ভাগ করে খান</li></ul><p class="tnote">💡 কিডনির রোগ থাকলে আপনার প্রোটিনের পরিমাণ ডাক্তার ঠিক করবেন।</p></div></details><details class="tip" id="tip-fiber"><summary><div class="tvis ph"><img src="assets/tips/fiber.webp" alt="ফাইবার আপনার বন্ধু" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">🥦 25 গ্রাম</em></div><div class="tb2"><small>ফাইবার হজম ও রক্তের সুগার নিয়ন্ত্রণে রাখে</small><h3>ফাইবার আপনার বন্ধু</h3><p>ফাইবার পেট ভরায় এবং রক্তের সুগার বাড়ার গতি কমায়, আর কোলন ও কোলেস্টেরলের জন্য ভালো।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li>কমপক্ষে <b>25 গ্রাম</b> ফাইবার প্রতিদিন</li><li>দুপুর ও রাতের খাবারে প্লেটের অর্ধেক সবজি</li><li>সপ্তাহে কয়েকবার ডাল জাতীয় খাবার (ফাভা বিনস, মসুর, ছোলা)</li><li>ওটস, লাল আটার রুটি আর খোসাসহ ফল</li></ul><p class="tnote">💡 পেট ফাঁপা এড়াতে ফাইবার ধীরে ধীরে বাড়ান এবং যথেষ্ট পানি পান করুন।</p></div></details><details class="tip" id="tip-water"><summary><div class="tvis ph"><img src="assets/tips/water.webp" alt="সবকিছুর আগে পানি" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">💧 2–3 লিটার</em></div><div class="tb2"><small>যথেষ্ট পানি পান করুন</small><h3>সবকিছুর আগে পানি</h3><p>পানি মনোযোগ, হজম ও ব্যায়ামের পারফরম্যান্সে সাহায্য করে, আর কখনো কখনো তৃষ্ণাকে ক্ষুধা ভেবে ভুল করা হয়।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li>প্রায় <b>প্রতি কেজিতে 30–35 মিলি</b> আপনার ওজনের (যেমন 70 কেজি ≈ 2–2.5 লিটার)</li><li>গরম আবহাওয়ায় ও ব্যায়ামের দিনে বেশি</li><li>হালকা রঙের প্রস্রাব মানে আপনি যথেষ্ট পান করছেন</li></ul><p class="tnote">💡 হার্ট বা কিডনির রোগীদের পানির সীমা থাকতে পারে, তাই ডাক্তারকে জিজ্ঞেস করুন।</p></div></details><details class="tip" id="tip-sugar"><summary><div class="tvis ph"><img src="assets/tips/sugar.webp" alt="অতিরিক্ত চিনি কমান" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">🚫 চিনি</em></div><div class="tb2"><small>লুকানো চিনি সবখানে</small><h3>অতিরিক্ত চিনি কমান</h3><p>অতিরিক্ত চিনি পেট না ভরিয়ে ক্যালরি দেয় এবং ডায়াবেটিস, ফ্যাটি লিভার ও দাঁতের ক্ষয়ের ঝুঁকি বাড়ায়।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li>WHO: কম <b>10%</b> আপনার ক্যালরির, আদর্শভাবে কম <b>5%</b> (প্রায় <b>6 চা-চামচ</b> দিনে)</li><li>জুস ও কোমল পানীয় সবচেয়ে বড় উৎস</li><li>লেবেল পড়ুন: সুক্রোজ, গ্লুকোজ, কর্ন সিরাপ = চিনি</li></ul><p class="tnote">💡 জুসের চেয়ে খেজুর ও গোটা ফল ভালো, তবে পরিমাণমতো।</p></div></details><details class="tip" id="tip-sleep"><summary><div class="tvis ph"><img src="assets/tips/sleep.webp" alt="ঘুম ডায়েটের অংশ" loading="lazy" width="800" height="496"><span class="tshine"></span><em class="tfl">🌙 7 ঘণ্টা</em></div><div class="tb2"><small>ঘুম আপনার ওজনকে প্রভাবিত করে</small><h3>ঘুম ডায়েটের অংশ</h3><p>কম ঘুম ক্ষুধা ও মিষ্টির চাহিদা বাড়ায় এবং ব্যায়ামের শক্তি কমায়।</p><span class="tmore2">আরও জানুন ↓</span></div></summary>
+<div class="tdet"><ul><li><b>7 ঘণ্টা বা বেশি</b> প্রাপ্তবয়স্কদের জন্য</li><li>ঘুমানো ও ওঠার নির্দিষ্ট সময়</li><li>বিকেলের পর ক্যাফেইন নয়, আর ঘুমের এক ঘণ্টা আগে ফোন নয়</li></ul><p class="tnote">💡 জোরে নাক ডাকলে বা সবসময় ক্লান্ত হয়ে ঘুম থেকে উঠলে পরীক্ষা করান।</p></div></details></div>
+<p class="note center">এগুলো সুস্থ মানুষের জন্য সাধারণ টিপস, পরামর্শের বিকল্প নয়। <a href="references?lang=bn#tips">সূত্র</a> · <a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a> · <a href="book?lang=bn" data-wa="أهلًا د. محمد، قريت النصايح على NutFit وعايز أسأل عن حالتي.">আপনার অবস্থা নিয়ে ডা. মোহাম্মদকে জিজ্ঞেস করুন</a></p>
+</div></section>
+<section class="band" id="app"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow">NutFit কীভাবে কাজ করে?</span>
+    <h2>এক মিনিটের কম সময়ে শুরু করুন</h2>
+    <p>NutFit হলো শীর্ষ কোচ ও পুষ্টি বিশেষজ্ঞদের তৈরি, AI-এর সাহায্যে আপনার আদর্শ প্রোগ্রাম পাওয়ার সবচেয়ে সহজ ও দ্রুত উপায়।</p>
+  </div>
+  <div class="how">
+    <div>
+      <div class="step"><i>1</i><div><h3>যে লক্ষ্যে পৌঁছাতে চান তা ঠিক করুন</h3><p>আপনার লক্ষ্য ঘিরে আমরা পূর্ণ প্রোগ্রাম তৈরি করি যাতে দ্রুত পৌঁছাতে পারেন।</p></div></div>
+      <div class="step"><i>2</i><div><h3>আপনার শরীর সম্পর্কে বলুন</h3><p>আপনার ওজন, উচ্চতা ও শরীরের চর্বি লিখুন যাতে আমরা ঠিক জানি আপনার কী দরকার।</p></div></div>
+    </div>
+    <img class="phone" src="assets/app-goal.webp" width="480" height="802" alt="অ্যাপে লক্ষ্য বেছে নেওয়ার স্ক্রিন" loading="lazy">
+    <div>
+      <div class="step"><i>3</i><div><h3>আপনার খাবারের পছন্দ বেছে নিন</h3><p>আপনার সব পছন্দ ঠিক করুন যাতে আমরা অনুমান ছাড়াই আপনার জন্য সেরা স্বাস্থ্যকর রেসিপি তৈরি করি।</p></div></div>
+      <div class="step"><i>4</i><div><h3>সীমাহীনভাবে আপনার ব্যায়াম সাজান</h3><p>কোথায় ব্যায়াম করেন, আপনার ফিটনেস লেভেল আর কী সরঞ্জাম আছে বলুন, যাতে সীমা ছাড়াই ব্যায়াম করতে পারেন।</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band peach feat"><div class="wrap">
+  <div>
+    <span class="eyebrow">NutFit কেন সম্পূর্ণ আলাদা?</span>
+    <h2>প্রতিটি লেভেলের জন্য ব্যায়াম</h2>
+    <p>যেকোনো জায়গায়, যেকোনো সময় ব্যায়াম করুন, নতুন হোন বা প্রো, সরঞ্জামসহ বা ছাড়া, পেশাদার কোচদের নির্দেশনায়।</p>
+    <ul class="fl">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#7C35AB"/><path d="M24 23a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 34c1.5-5 5-7 9-7s7.5 2 9 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>শুধু আপনার জন্য তৈরি প্রোগ্রাম</h3><p>আপনার লক্ষ্য বা ফিটনেস লেভেল যাই হোক, আপনার জন্য তৈরি একটি প্রোগ্রাম আছে যা আপনি পছন্দের দিনে, নিজের সরঞ্জাম দিয়ে করতে পারবেন।</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1f3fae"/><path d="M24 14v14M18 22l6 6 6-6M15 33h18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>বাসায় বা জিমে</h3><p>আপনার জায়গা ও সরঞ্জামের সাথে মানানসই প্রোগ্রাম, এমনকি কোনো সরঞ্জাম ছাড়াই।</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1FA93F"/><path d="M26 13l-9 13h7l-2 9 9-13h-7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>এটি আপনার সাথে বাড়ে</h3><p>আপনার উন্নতির ভিত্তিতে আমরা নিয়মিত প্রোগ্রাম ঠিক করি, যাতে আপনি লক্ষ্যের দিকে এগোতে থাকেন।</p></div></li>
+    </ul>
+    <a class="btn" href="start?lang=bn">এখনই আপনার যাত্রা শুরু করুন</a>
+  </div>
+  <div class="shot"><span class="s1"></span><span class="s2"></span><img src="assets/app-workouts.webp" width="520" height="1035" alt="ব্যায়াম প্রোগ্রামের স্ক্রিন" loading="lazy"></div>
+</div></section>
+
+<section class="band feat flip alt"><div class="wrap">
+  <div>
+    <span class="eyebrow">NutFit কেন সম্পূর্ণ আলাদা?</span>
+    <h2>সেরা স্বাস্থ্যকর ডায়েট</h2>
+    <p>প্রতিদিন স্বাস্থ্যকর, সুস্বাদু ও সহজ রেসিপি পান। আপনার ক্যালরির চাহিদা ও রুচি অনুযায়ী খাবার ও উপকরণ বদলান।</p>
+    <ul class="fl">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#7C35AB"/><path d="M15 33c0-11 7-18 18-18 0 11-7 18-18 18zM15 33l9-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>আপনার রুচির সাথে মানানসই প্ল্যান</h3><p>নিরামিষ, ইন্টারমিটেন্ট ফাস্টিং, কম খরচের খাবার, বা মাপা পরিমাণে আপনার সাধারণ খাবার। আমরা একসাথে আপনার উপযুক্তটি বেছে নিই।</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1f3fae"/><path d="M15 19h17l-4-4M33 29H16l4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>প্রতিটি খাবারের বিকল্প</h3><p>প্রতিটি খাবারের একই ক্যালরির বিকল্প আছে, যাতে একঘেয়ে না লাগে এবং চালিয়ে যেতে পারেন।</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1FA93F"/><path d="M20 17h13M20 24h13M20 31h13M15 17h.01M15 24h.01M15 31h.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>কেনাকাটার তালিকা</h3><p>সময় ও শ্রম বাঁচাতে যা লাগবে তার সাপ্তাহিক তালিকা।</p></div></li>
+    </ul>
+    <a class="btn" href="start?lang=bn">এখনই আপনার যাত্রা শুরু করুন</a>
+  </div>
+  <div class="shot"><span class="s1"></span><span class="s2"></span><img src="assets/app-nutrition.webp" width="520" height="1043" alt="অ্যাপে খাবারের স্ক্রিন" loading="lazy"></div>
+</div></section>
+
+<section class="band peach feat"><div class="wrap">
+  <div>
+    <span class="eyebrow">NutFit কেন সম্পূর্ণ আলাদা?</span>
+    <h2>সারাদিন ব্যক্তিগত ফলো-আপ</h2>
+    <p>পেশাদার কোচ ও পুষ্টি বিশেষজ্ঞদের সরাসরি ফলো-আপ উপভোগ করুন, যারা আপনাকে গাইড করবেন, সব প্রশ্নের উত্তর দেবেন এবং অনুপ্রাণিত রাখবেন।</p>
+    <ul class="fl">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#7C35AB"/><path d="M14 16h20v13H22l-6 5v-5h-2z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>ডা. মোহাম্মদের সাথে ফলো-আপ</h3><p>আপনার প্রশ্নের উত্তর ও প্ল্যান ঠিক করতে হোয়াটসঅ্যাপে ব্যক্তিগত ফলো-আপ।</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1f3fae"/><path d="M17 30V22a7 7 0 0 1 14 0v8l2 2H15zM22 34a2 2 0 0 0 4 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>আপনার ল্যাব টেস্ট ও ওষুধের পর্যালোচনা</h3><p>একজন ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্টের অভিজ্ঞতায়, আপনার প্ল্যান আপনার স্বাস্থ্য ও ওষুধের সাথে মিলিয়ে কাজ করে।</p></div></li>
+    </ul>
+    <a class="btn" href="start?lang=bn">এখনই আপনার যাত্রা শুরু করুন</a>
+  </div>
+  <div class="shot"><span class="s1"></span><span class="s2"></span><img src="assets/app-chat.webp" width="520" height="1041" alt="কোচের সাথে চ্যাটের স্ক্রিন" loading="lazy"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="cards3">
+    <div class="pc"><h3>30 দিনের কম সময়ে পরিবর্তন</h3><p>সপ্তাহে সপ্তাহে আপনার ওজন ও শরীরের চর্বি কমা দেখুন, আর নিজের চোখে পরিবর্তন দেখুন।</p><img src="assets/stat-change.webp" width="520" height="539" alt="অ্যাপে ওজন কমার চার্ট" loading="lazy"></div>
+    <div class="pc"><h3>আপনার উন্নতি দেখুন</h3><p>প্রতি চেক-ইনে আমরা আপনার ওজন ও মাপ লিখে রাখি, যাতে সংখ্যায় উন্নতি দেখেন।</p><img src="assets/stat-progress.webp" width="520" height="527" alt="উন্নতি ট্র্যাকিং স্ক্রিন" loading="lazy"></div>
+    <div class="pc"><h3>ধাপে ধাপে</h3><p>প্রতি সপ্তাহে ছোট লক্ষ্য, আর প্রতিটি জয় আপনাকে বড় লক্ষ্যের কাছে নিয়ে যায়।</p><img src="assets/stat-level.webp" width="520" height="539" alt="নতুন লেভেলের স্ক্রিন" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band peach" style="padding-bottom:0"><div class="wrap center">
+  <span class="eyebrow">NutFit-এর ফ্রি টুলস</span>
+  <h2>এখনই নিজে নিজে শুরু করুন</h2>
+  <p>আপনার দৈনিক চাহিদা হিসাব করুন এবং খাবারের ক্যালরি জানুন, কোনো সাইন-আপ লাগবে না।</p>
+</div></section>
+<section class="band peach" id="calc" style="padding-top:24px"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow">আপনার চাহিদা হিসাব করুন</span>
+    <h2>আপনার দৈনিক চাহিদা জানুন</h2>
+    <p>আপনার তথ্য লিখুন, ফলাফল সাথে সাথে আপডেট হবে। আপনার তথ্য শুধু আপনার ডিভাইসেই সংরক্ষিত থাকে।</p>
+  </div>
+  <div class="calc">
+    <form id="f" novalidate>
+      <label class="full">লিঙ্গ
+        <div class="seg" id="sex">
+          <button type="button" data-v="m" aria-pressed="true">পুরুষ</button>
+          <button type="button" data-v="f" aria-pressed="false">নারী</button>
+        </div>
+      </label>
+      <label>বয়স (বছর)<input id="age" type="number" inputmode="numeric" min="15" max="90" value="28"></label>
+      <label>উচ্চতা (সেমি)<input id="h" type="number" inputmode="numeric" min="120" max="230" value="172"></label>
+      <label>ওজন (কেজি)<input id="w" type="number" inputmode="decimal" min="35" max="250" value="78"></label>
+      <label>কার্যকলাপ
+        <select id="act">
+          <option value="1.2">কম সক্রিয় (ডেস্কের কাজ)</option>
+          <option value="1.375" selected>হালকা (সপ্তাহে 1-3 দিন ব্যায়াম)</option>
+          <option value="1.55">মাঝারি (3-5 দিন)</option>
+          <option value="1.725">বেশি (6-7 দিন)</option>
+          <option value="1.9">খুব বেশি (শারীরিক কাজ + ব্যায়াম)</option>
+        </select>
+      </label>
+      <label class="full">আপনার লক্ষ্য
+        <div class="seg goal3" id="goal">
+          <button type="button" data-v="lose" aria-pressed="false">ওজন কমানো</button>
+          <button type="button" data-v="keep" aria-pressed="true">ওজন ধরে রাখা</button>
+          <button type="button" data-v="gain" aria-pressed="false">পেশি বাড়ানো</button>
+        </div>
+      </label>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="big">
+        <small id="goalTxt">ওজন ধরে রাখতে আপনার দৈনিক ক্যালরি</small>
+        <div class="n"><output id="kcal">0</output><span>কিলোক্যালরি</span></div>
+        <div class="mac">
+          <div class="row"><span>প্রোটিন</span><div class="bar"><i id="bp"></i></div><b id="gp">0 g</b></div>
+          <div class="row"><span>কার্বোহাইড্রেট</span><div class="bar"><i id="bc"></i></div><b id="gc">0 g</b></div>
+          <div class="row"><span>চর্বি</span><div class="bar"><i id="bf"></i></div><b id="gf">0 g</b></div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small>বডি মাস ইনডেক্স</small><div class="v" id="bmi">0</div><span class="chip" id="bmiCat">—</span></div>
+        <div class="tile"><small>দিনে পানি</small><div class="v"><span id="water">0</span> <span>লিটার</span></div><span class="note" id="cups">—</span></div>
+        <div class="tile"><small>বিশ্রামে ক্যালরি খরচ</small><div class="v"><span id="bmr">0</span> <span>কিলোক্যালরি</span></div><span class="note">BMR</span></div>
+      </div>
+      <p class="note">মিফলিন-সেন্ট জিওর সমীকরণ দিয়ে হিসাব করা (Am J Clin Nutr, 1990), ISSN অনুযায়ী কার্যকলাপ ও প্রোটিনের গুণক দিয়ে; এগুলো আনুমানিক। <a href="references?lang=bn#calc">সূত্র</a>। আপনার কোনো স্বাস্থ্য সমস্যা থাকলে, গর্ভবতী বা স্তন্যদানকারী হলে ডাক্তার বা ডায়েটিশিয়ানের সাথে কথা বলুন।</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="foods"><div class="wrap">
+  <div class="fhead">
+    <div><span class="eyebrow">ক্যালরি টেবিল</span><h2>আপনার খাবারের ক্যালরি জানুন</h2><p>প্রতি 100 গ্রামে। খাবারটি প্লেটে যোগ করতে + চাপুন।</p></div>
+  </div>
+  <div class="fbar">
+    <input id="q" type="search" placeholder="খাবার খুঁজুন… যেমন ফাভা বিনস" aria-label="খাবার খুঁজুন">
+    <div class="chips" id="chips" aria-label="ক্যাটাগরি"></div>
+  </div>
+  <div class="stripw">
+    <button class="sarr" id="sprev" type="button" aria-label="আগের">›</button>
+    <div class="strip" id="strip"></div>
+    <button class="sarr" id="snext" type="button" aria-label="পরের">‹</button>
+  </div>
+  <div class="fact">
+    <details class="platebar">
+      <summary>আমার প্লেট <span id="pcount">খালি</span></summary>
+      <div class="pin">
+        <div id="plist"></div>
+        <div class="tot">
+          <div><b id="tk">0</b><small>কিলোক্যালরি</small></div>
+          <div><b id="tp">0</b><small>প্রোটিন গ্রাম</small></div>
+          <div><b id="tc">0</b><small>কার্বস গ্রাম</small></div>
+          <div><b id="tf">0</b><small>চর্বি গ্রাম</small></div>
+        </div>
+        <p class="note" id="share" style="margin:10px 0 4px"></p>
+        <button class="btn ghost" id="clr" type="button" style="width:100%">প্লেট খালি করুন</button>
+      </div>
+    </details>
+    <a class="btn allbtn" href="foods?lang=bn">সব আইটেম দেখুন</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="center"><span class="eyebrow">NutFit-এর রান্নাঘর থেকে</span><h2>ক্যালরি গোনা স্বাস্থ্যকর রেসিপি</h2></div><div class="rgrid" style="margin-top:24px"><a class="rc" href="recipes?lang=bn#oats-banana"><span class="ph"><img src="assets/food/oats-banana.webp" alt="দুধ ও কলা দিয়ে ওটস" loading="lazy" width="640" height="640"><span class="kb">420 কিলোক্যালরি</span></span><span class="rb"><small>নাশতা, 7 মিনিট</small><b>দুধ ও কলা দিয়ে ওটস</b><span class="rm"><span>P 18</span></span></span></a><a class="rc" href="recipes?lang=bn#grilled-chicken-rice"><span class="ph"><img src="assets/food/grilled-chicken-rice.webp" alt="বাসমতি ভাত ও সালাদের সাথে গ্রিলড চিকেন" loading="lazy" width="640" height="640"><span class="kb">620 কিলোক্যালরি</span></span><span class="rb"><small>দুপুরের খাবার, 35 মিনিট</small><b>বাসমতি ভাত ও সালাদের সাথে গ্রিলড চিকেন</b><span class="rm"><span>P 48</span></span></span></a><a class="rc" href="recipes?lang=bn#tuna-salad"><span class="ph"><img src="assets/food/tuna-salad.webp" alt="কটেজ চিজ দিয়ে টুনা সালাদ" loading="lazy" width="640" height="640"><span class="kb">320 কিলোক্যালরি</span></span><span class="rb"><small>রাতের খাবার, 5 মিনিট</small><b>কটেজ চিজ দিয়ে টুনা সালাদ</b><span class="rm"><span>P 36</span></span></span></a><a class="rc" href="recipes?lang=bn#protein-shake"><span class="ph"><img src="assets/food/protein-shake.webp" alt="কলার প্রোটিন স্মুদি" loading="lazy" width="640" height="640"><span class="kb">260 কিলোক্যালরি</span></span><span class="rb"><small>স্ন্যাক, 3 মিনিট</small><b>কলার প্রোটিন স্মুদি</b><span class="rm"><span>P 27</span></span></span></a></div><div class="center" style="margin-top:24px"><a class="btn ghost" href="recipes?lang=bn">সব রেসিপি</a></div></div></section>
+<section class="band exhero exprom"><div class="wrap"><div><span class="eyebrow">নতুন · ফ্রি</span><h2>ব্যায়াম: ছবিসহ জিম ও বাসার প্রোগ্রাম</h2><p class="lead">পুশ / পুল / লেগস, আপার / লোয়ার, ফুল বডি, আর সরঞ্জামসহ বা ছাড়া বাসার প্রোগ্রাম। সাথে ছবিসহ 133টি ব্যায়ামের লাইব্রেরি, ফোরআর্মের ব্যায়াম, কম্পাউন্ড লিফট ও নতুন ট্রেন্ডিং মুভ, আর প্রতিটি প্রোগ্রাম PDF হিসেবে ডাউনলোড হয়।</p><div class="extabs"><a class="on" href="exercises?lang=bn">💪 ব্যায়াম খুলুন</a><a href="exercises?lang=bn#library">🔎 ব্যায়ামের লাইব্রেরি</a></div></div><figure class="coach"><img src="assets/brand/dr-gym.webp" alt="জিমে ডা. মোহাম্মদ আলসাহাফ" width="742" height="760" loading="lazy"><figcaption><b>ডা. মোহাম্মদ আলসাহাফ</b><span>আপনার কোচ ও পুষ্টিবিদ</span></figcaption></figure></div></div></section>
+<section class="band peach guide-cta"><div class="wrap"><div><span class="eyebrow">ফ্রি উপহার</span><h2>ডা. মোহাম্মদের স্বাস্থ্যকর সপ্তাহের গাইড</h2><p>7-দিনের খাবারের প্ল্যান, কেনাকাটার তালিকা ও ব্যবহারিক টিপস। ফ্রি PDF।</p></div><a class="btn" href="assets/NutFit-7-day-guide.pdf" download>গাইডটি ফ্রি ডাউনলোড করুন</a></div></section>
+<section class="band gain"><div class="wrap">
+  <div class="txt">
+    <h2>আপনার স্বাস্থ্যে বিনিয়োগ করুন</h2>
+    <p>জীবনকে ভালোর দিকে বদলানোর প্রথম পদক্ষেপ নিন।</p><a class="btn light" href="start?lang=bn">এখনই আপনার যাত্রা শুরু করুন</a>
+  </div>
+  <img class="gainlogo" src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy">
+</div></section>
+
+<section class="band"><div class="wrap"><div class="center"><span class="eyebrow">পড়ুন</span><h2>NutFit-এর আর্টিকেল থেকে</h2></div><div class="posts"><a class="post" href="articles?lang=bn#mounjaro-glp1"><span class="cov"></span><div class="b"><span class="meta">ওষুধ ও পুষ্টি</span><h3>মৌনজারো ও <span class="nw" dir="ltr">GLP-1</span> ইনজেকশন: আসলে কী করে, আর সর্বশেষ গবেষণা অনুযায়ী ঝুঁকি কী?</h3><p>গবেষণায় এগুলোর ওজন কমানোর ফল খুবই ভালো, তবে পার্শ্বপ্রতিক্রিয়া আছে, কিছু মানুষের এগুলো নেওয়া একদম নিষেধ, আর পরিকল্পনা ছাড়া বন্ধ করলে ওজন ফিরে আসে। পুরো চিত্রটা এখানে।</p></div></a><a class="post" href="articles?lang=bn#pcos-insulin"><span class="cov"></span><div class="b"><span class="meta">ক্লিনিক্যাল নিউট্রিশন</span><h3>PCOS ও ইনসুলিন রেজিস্ট্যান্স: খাবার কীভাবে পার্থক্য আনে?</h3><p>PCOS আছে এমন মেয়ে ও নারীদের মধ্যে ইনসুলিন রেজিস্ট্যান্স খুব সাধারণ, আর সঠিক খাবার এটি উন্নত করতে সাহায্য করে।</p></div></a><a class="post" href="articles?lang=bn#drugs-food"><span class="cov"></span><div class="b"><span class="meta">ওষুধ ও পুষ্টি</span><h3>আপনার ওষুধ ও খাবার: যে মিথস্ক্রিয়াগুলো জানা দরকার</h3><p>কিছু খাবার ও পানীয় ওষুধের কার্যকারিতা কমাতে বা পার্শ্বপ্রতিক্রিয়া বাড়াতে পারে। এগুলো সবচেয়ে সাধারণ উদাহরণ।</p></div></a></div><div class="center" style="margin-top:24px"><a class="btn ghost" href="articles?lang=bn">সব আর্টিকেল</a></div></div></section>
+<section class="band drband"><div class="wrap"><img src="assets/brand/dr-full.webp" alt="ডা. মোহাম্মদ আলসাহাফ" loading="lazy" width="360"><div><span class="eyebrow">কে আপনার ফলো-আপ করবেন?</span><h2>ডা. মোহাম্মদ আলসাহাফ</h2><p class="lead">14 বছরের অভিজ্ঞ একজন ফার্মাসিস্ট, ফার্মাকোথেরাপিতে আমেরিকান বোর্ড-সার্টিফায়েড (BCPS), এবং প্রফেশনাল মাস্টার্সধারী ক্লিনিক্যাল নিউট্রিশনিস্ট। তিনি আপনার ওষুধ ও স্বাস্থ্যের অবস্থা অনুযায়ী আপনার প্ল্যান তৈরি করেন।</p><div class="ibact"><a class="btn" href="about?lang=bn">ডাক্তার সম্পর্কে আরও</a><button class="btn ghost" type="button" data-asst>স্মার্ট অ্যাসিস্ট্যান্টকে জিজ্ঞেস করুন</button></div></div></div></section>
+<section class="band" id="faq"><div class="wrap">
+  <div class="center"><span class="eyebrow">কোনো প্রশ্ন আছে?</span><h2>সাধারণ প্রশ্ন</h2></div>
+  <div class="fqs"><details class="fq"><summary>আমাকে কি প্রিয় খাবার ছেড়ে দিতে হবে?</summary><p>না। প্ল্যানটি মাপা পরিমাণে আপনার সাধারণ খাবার দিয়ে তৈরি, প্রতিটি খাবারের বিকল্পসহ। লক্ষ্য এমন একটি প্ল্যান যা আপনি চালিয়ে যেতে পারেন, দুই সপ্তাহের কষ্ট নয়।</p></details><details class="fq"><summary>ডায়াবেটিস, উচ্চ রক্তচাপ বা PCOS থাকলে কি ফলো-আপ পাব?</summary><p>হ্যাঁ, এগুলো ক্লিনিক্যাল নিউট্রিশনের সবচেয়ে গুরুত্বপূর্ণ অবস্থাগুলোর মধ্যে। আমরা আপনার টেস্ট ও ওষুধ পর্যালোচনা করে এগুলোর সাথে মানানসই প্ল্যান তৈরি করি, আর আপনি আপনার ডাক্তারের কাছেও যেতে থাকবেন।</p></details><details class="fq"><summary>ফলো-আপ কীভাবে হয়?</summary><p>সম্পূর্ণ অনলাইনে: আপনি তথ্য ও টেস্ট পাঠান, খাবারের প্ল্যান ও ব্যায়ামের প্রোগ্রাম পান, আর হোয়াটসঅ্যাপে নিয়মিত ফলো-আপে উন্নতি অনুযায়ী প্ল্যান ঠিক হয়।</p></details><details class="fq"><summary>কবে ফলাফল দেখব?</summary><p>প্রথম পরিবর্তন সাধারণত প্রথম 2 থেকে 4 সপ্তাহে দেখা যায়, আর স্বাস্থ্যকর হারে ওজন কমা সপ্তাহে প্রায় আধা কেজি থেকে এক কেজি, অবস্থাভেদে।</p></details><details class="fq"><summary>জিমে যেতেই হবে?</summary><p>না। সরঞ্জাম ছাড়া বাসার প্রোগ্রাম আর জিমের প্রোগ্রাম দুটোই আছে, যেটা আপনার সুবিধা।</p></details><details class="fq"><summary>গর্ভবতী বা স্তন্যদানকারী নারী ও শিশুদের জন্য কি উপযুক্ত?</summary><p>হ্যাঁ, প্রতিটি অবস্থার জন্য আলাদা প্ল্যানে এবং চিকিৎসক ডাক্তারের সাথে সমন্বয় করে।</p></details></div>
+  <div class="center" style="margin-top:24px"><a class="btn" href="book?lang=bn">সরাসরি ডা. মোহাম্মদকে জিজ্ঞেস করুন</a></div>
+</div></section>
+<section class="band goal">
+  <div class="gs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div><h2>এ বছর আপনার লক্ষ্য কী?</h2><p>আপনার লক্ষ্য বা লেভেল যাই হোক, NutFit আপনাকে সহজে ও দ্রুত সেখানে পৌঁছাতে সাহায্য করবে। আজই শুরু করুন।</p></div>
+    <a class="btn" href="start?lang=bn">আপনার পরিবর্তন শুরু করুন</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=bn"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=bn">ডা. মোহাম্মদ সম্পর্কে</a><a href="start?lang=bn">আপনার যাত্রা শুরু করুন</a><a href="pricing?lang=bn">প্ল্যান ও মূল্য</a><a href="book?lang=bn">পরামর্শ বুক করুন</a><a href="nutrition?lang=bn">ডায়েট প্ল্যান</a></div>
+  <div><h4>ফ্রি</h4><a href="my?lang=bn">আমার প্ল্যান (আপনার সব তথ্য সংরক্ষিত)</a><a href="today?lang=bn">আমার দিন (আপনার দৈনিক ড্যাশবোর্ড)</a><a href="labs?lang=bn">আপনার ল্যাব টেস্টের ছবি তুলুন</a><a href="glp1?lang=bn">ওজন কমানোর ইনজেকশন সঙ্গী</a><a href="body?lang=bn">শরীর গড়ুন</a><a href="gain?lang=bn">স্বাস্থ্যকরভাবে ওজন বাড়ানো</a><a href="kids?lang=bn">শিশুদের পুষ্টি</a><a href="news?lang=bn">বিজ্ঞানের আপডেট</a><a href="diary?lang=bn">খাবারের ডায়েরি</a><a href="lift?lang=bn">ওয়েট লিফটিং লগ</a><a href="reps?lang=bn">ক্যামেরা রেপ কাউন্টার</a><a href="/?lang=bn#calc">ক্যালরি ক্যালকুলেটর</a><a href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a><a href="plate?lang=bn">প্লেটের ছবি তুলুন, ক্যালরি জানুন</a><a href="hiit?lang=bn">HIIT ও ইনসুলিন রেজিস্ট্যান্স</a><a href="steps?lang=bn">স্টেপ কাউন্টার</a><a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a><a href="exercises?lang=bn">ব্যায়াম: জিম ও বাসার প্রোগ্রাম</a><a href="training?lang=bn">আপনার ব্যায়াম প্ল্যান তৈরি করুন</a><a href="rescue?lang=bn">রেসকিউ প্ল্যান (ব্যস্ত দিন বা ভ্রমণ)</a><a href="progress?lang=bn">প্রগ্রেস কার্ড</a><a href="me?lang=bn">আমার যাত্রা (লেভেল ও ব্যাজ)</a><a href="tools?lang=bn">পুষ্টি ক্যালকুলেটর</a><a href="foods?lang=bn">খাবারের তালিকা</a><a href="recipes?lang=bn">রেসিপি</a><a href="articles?lang=bn">আর্টিকেল</a><a href="assets/NutFit-7-day-guide.pdf" download>স্বাস্থ্যকর সপ্তাহের গাইড</a><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="privacy?lang=bn">গোপনীয়তা</a> · <a href="terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/foods.js?v=46987ce4"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- calculator ---------- */
+const st=Object.assign({sex:'m',age:28,h:172,w:78,act:'1.375',goal:'keep'},store.get('nut-calc',{}));
+const seg=(id,key)=>{const el=$(id);const sync=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[key]));
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;sync();calc()});sync()};
+seg('sex','sex');seg('goal','goal');
+['age','h','w','act'].forEach(k=>{$(k).value=st[k];$(k).addEventListener('input',()=>{st[k]=$(k).value;calc()})});
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const goalTxt={lose:'سعراتك اليومية لنزول الوزن (عجز حوالي ٥٠٠ سعر)',keep:'سعراتك اليومية للحفاظ على وزنك',gain:'سعراتك اليومية لزيادة العضل (زيادة حوالي ٣٠٠ سعر)'};
+function calc(){
+  const a=+st.age,h=+st.h,w=+st.w,act=+st.act;
+  if(!(a>0&&h>0&&w>0))return;
+  const bmr=10*w+6.25*h-5*a+(st.sex==='m'?5:-161);
+  const tdee=bmr*act;
+  let k=tdee+(st.goal==='lose'?-500:st.goal==='gain'?300:0);
+  const floor=st.sex==='m'?1500:1200; if(k<floor)k=floor;
+  const pPerKg=st.goal==='lose'?2:st.goal==='gain'?1.8:1.6;
+  const p=w*pPerKg,f=k*.25/9,c=Math.max(0,(k-p*4-f*9)/4);
+  $('kcal').textContent=fmt(k);$('goalTxt').textContent=goalTxt[st.goal];
+  $('gp').textContent=Math.round(p)+' g';$('gc').textContent=Math.round(c)+' g';$('gf').textContent=Math.round(f)+' g';
+  const tot=p*4+c*4+f*9||1;
+  $('bp').style.width=(p*4/tot*100)+'%';$('bc').style.width=(c*4/tot*100)+'%';$('bf').style.width=(f*9/tot*100)+'%';
+  const bmi=w/((h/100)**2);
+  $('bmi').textContent=bmi.toFixed(1);
+  $('bmiCat').textContent=bmi<18.5?'نحافة':bmi<25?'وزن طبيعي':bmi<30?'زيادة وزن':'سمنة';
+  const L=w*0.035;$('water').textContent=L.toFixed(1);$('cups').textContent='حوالي '+fmt(L*4)+' كوباية';
+  $('bmr').textContent=fmt(bmr);
+  st.kcal=k;store.set('nut-calc',st);window.NFplate&&NFplate.render();
+}
+
+$('yr').textContent=new Date().getFullYear();
+calc();
+}
+</script>
+</body>
+</html>
+
+<script src="assets/news.js?v=aef6831c" defer></script>
+<script src="assets/bodyfig.js?v=226d1da2" defer></script>
+<script src="assets/bodyhome.js?v=81da9cbc" defer></script>
+<script>{const st=document.getElementById('stage'),b=document.getElementById('stagePause');if(st&&b){b.addEventListener('click',()=>{const p=st.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'تشغيل الحركة':'إيقاف الحركة');b.innerHTML=p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>'})}}</script>
+</body>
+</html>

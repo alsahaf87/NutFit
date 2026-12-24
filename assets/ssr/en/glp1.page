@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight-Loss Injection Companion: Mounjaro, Ozempic, Wegovy &amp; Saxenda | NutFit</title>
+<meta name="description" content="Keep track of your injection day, know what to do if you miss a dose, work out how much protein you need, handle nausea, constipation and other side effects, and follow your weight. Free, from a US board-certified pharmacist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/glp1?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/glp1?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/glp1">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/glp1?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/glp1?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/glp1?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/glp1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/glp1#page","url":"https://nutfitworld.com/glp1","name":"Weight-Loss Injection Companion: Mounjaro, Ozempic, Wegovy & Saxenda | NutFit","description":"Keep track of your injection day, know what to do if you miss a dose, work out how much protein you need, handle nausea, constipation and other side effects, and follow your weight. Free, from a US board-certified pharmacist.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","Sports nutrition","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Weight-Loss Injection Companion: Mounjaro, Ozempic, Wegovy &amp; Saxenda | NutFit">
+<meta property="og:description" content="Keep track of your injection day, know what to do if you miss a dose, work out how much protein you need, handle nausea, constipation and other side effects, and follow your weight. Free, from a US board-certified pharmacist.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<header class="band g1hero"><div class="wrap">
+<div><span class="eyebrow">💉 New · Free</span><h1>Weight-Loss Injection Companion</h1>
+<p class="lead">On Mounjaro, Ozempic, Wegovy or Saxenda? Keep track of your injection day, know how much protein you need, handle side effects the right way, and follow your weight without losing muscle.</p>
+<p class="g1by">By Dr. Mohamed Alsahaf: pharmacist with 14 years of experience, US board-certified in pharmacotherapy (BCPS), and clinical nutrition specialist.</p>
+<p class="g1priv">🔒 Your data stays on your phone only.</p></div>
+<svg class="g1art" viewBox="0 0 220 180" aria-hidden="true"><rect x="22" y="40" width="120" height="112" rx="16" fill="#fff" stroke="#259D4E" stroke-width="4"/><rect x="22" y="40" width="120" height="30" rx="14" fill="#259D4E"/><g fill="#d8eee0"><rect x="36" y="82" width="18" height="16" rx="4"/><rect x="62" y="82" width="18" height="16" rx="4"/><rect x="88" y="82" width="18" height="16" rx="4"/><rect x="114" y="82" width="18" height="16" rx="4"/><rect x="36" y="106" width="18" height="16" rx="4"/><rect x="62" y="106" width="18" height="16" rx="4"/><rect x="114" y="106" width="18" height="16" rx="4"/><rect x="36" y="130" width="18" height="12" rx="4"/></g><rect x="88" y="106" width="18" height="16" rx="4" fill="#259D4E"/><path d="M92 114l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-38 160 100)"><rect x="140" y="40" width="34" height="112" rx="14" fill="#7C35AB"/><rect x="146" y="70" width="22" height="34" rx="6" fill="#efe3f7"/><rect x="150" y="152" width="14" height="10" rx="3" fill="#bbb"/><path d="M157 162v16" stroke="#888" stroke-width="3" stroke-linecap="round"/><rect x="146" y="30" width="22" height="12" rx="4" fill="#5a2380"/></g></svg>
+</div></header>
+
+<section class="band g1warn"><div class="wrap"><p>⚠️ This page is for organising and awareness, not a replacement for your doctor. <b>Only start, stop or change the dose with your treating doctor.</b></p></div></section>
+
+<section class="band" id="setup" hidden><div class="wrap g1narrow"><div class="g1c">
+<h2>⚙️ Tell us about your injection</h2><p class="note">One minute and the whole page is set up for you.</p>
+<form id="g1f" class="g1form">
+<label>Medicine<select id="g1drug" required><option value="">Choose…</option><option value="mj">Mounjaro (tirzepatide) · weekly</option><option value="oz">Ozempic (semaglutide) · weekly</option><option value="wg">Wegovy (semaglutide) · weekly</option><option value="sx">Saxenda (liraglutide) · daily</option><option value="ot">Another injection</option></select></label>
+<label>Current dose<select id="g1dose"></select></label>
+<label id="g1dayw">Injection day<select id="g1day"><option value="6">Saturday</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option></select></label>
+<label>At<input type="time" id="g1hm" value="20:00" step="60"></label>
+<label id="g1lastw">When was your last injection?<input type="date" id="g1last"></label>
+<label>When did you start treatment?<input type="date" id="g1start"></label>
+<label>Weight before you started (kg)<input id="g1w0" inputmode="decimal" placeholder="e.g. 105"></label>
+<label>Your weight now (kg)<input id="g1w" inputmode="decimal" placeholder="e.g. 98" required></label>
+<label>Height (cm)<input id="g1h" inputmode="numeric" placeholder="e.g. 170" required></label>
+<label>Sex<select id="g1sex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<p class="g1err" id="g1err" role="alert"></p>
+<button class="btn full" type="submit">✅ Save and start</button>
+</form></div></div></section>
+
+<section class="band" id="dash" hidden><div class="wrap g1grid">
+
+<div class="g1c g1dose" id="dose"><div class="g1h"><h2>💉 Your injection</h2><button type="button" class="g1edit" id="g1editBtn">✏️ Edit</button></div>
+<p class="g1med" id="g1med"></p>
+<div class="g1next" id="g1next"></div>
+<div class="g1rule" id="g1rule" hidden></div>
+<div class="g1site"><span>Injection site</span><div id="g1sites" class="g1sites"></div></div>
+<button type="button" class="btn full" id="g1took">✅ I took my injection</button>
+<p class="g1st" id="g1tookMsg" role="status"></p>
+<details class="g1hist"><summary>Injection log</summary><ol id="g1log"></ol></details>
+<div class="g1rem"><label class="g1sw"><input type="checkbox" id="g1remOn"><span></span> 🔔 Remind me of my injection</label><p class="g1st" id="g1remSt" role="status"></p>
+<p class="remios" id="g1ios" hidden>📱 <b>On iPhone:</b> The reminder only works when the site is on your home screen: the Share button <b>⬆️</b> ← «<b>Add to Home Screen</b>", then open the site from its icon.</p>
+<p class="note">The notification only says "Time for your dose", without the medicine's name.</p></div>
+</div>
+
+<div class="g1c" id="targets"><h2>🎯 Your daily targets</h2>
+<div class="g1tg"><div><span>🥩</span><b id="g1P"></b><small>protein a day</small></div><div><span>🍽️</span><b id="g1Pm"></b><small>protein per meal</small></div><div><span>💧</span><b id="g1Wt"></b><small>water</small></div><div><span>🏋️</span><b>3 times</b><small>strength training a week</small></div></div>
+<div class="g1bar"><div class="g1bl"><span>🥩 Protein today</span><b id="g1Pnow"></b></div><div class="dmb"><i id="g1Pbar"></i></div><a href="diary?lang=en" class="g1lnk">📒 Log your food in the diary →</a></div>
+<div class="g1bar"><div class="g1bl"><span>💧 Water today</span><b id="g1Wnow"></b></div><div class="dmb"><i id="g1Wbar"></i></div><div class="g1wb"><button type="button" class="btn ghost sm" data-g1w="250">+ glass</button><button type="button" class="btn ghost sm" data-g1w="500">+ 500 ml</button></div></div>
+<p class="note" id="g1Pnote"></p>
+<p class="note">Why protein? On these injections you eat much less, and part of the weight you lose can be muscle. Enough protein plus strength training is what protects your muscle.</p>
+</div>
+
+<div class="g1c" id="check"><h2>✅ Today's habits</h2>
+<div class="g1ck" id="g1ck">
+<label><input type="checkbox" data-c="p"><span>🥩 Started every meal with protein</span></label>
+<label><input type="checkbox" data-c="w"><span>💧 Drank water through the day</span></label>
+<label><input type="checkbox" data-c="f"><span>🥦 Ate vegetables or fibre</span></label>
+<label><input type="checkbox" data-c="s"><span>🐢 Ate slowly and stopped when full</span></label>
+<label><input type="checkbox" data-c="e"><span>🏋️ Did strength training</span></label>
+</div>
+<p class="g1wk" id="g1wk"></p>
+<div class="g1go"><a href="training?lang=en">💪 Workout plan with pictures</a><a href="steps?lang=en">👟 Step counter</a><a href="lift?lang=en">🏋️ Lifting log</a></div>
+</div>
+
+<div class="g1c" id="sym"><h2>🩺 How do you feel today?</h2>
+<p class="note">Tap a symptom; each tap changes its severity (mild → moderate → severe → off). Tips to help you appear below.</p>
+<div class="g1syms" id="g1syms"><button type="button" class="g1s" data-s="nau" aria-pressed="false"><span>🤢</span><b>Nausea</b><em data-lv></em></button><button type="button" class="g1s" data-s="vom" aria-pressed="false"><span>🤮</span><b>Vomiting</b><em data-lv></em></button><button type="button" class="g1s" data-s="dia" aria-pressed="false"><span>💧</span><b>Diarrhoea</b><em data-lv></em></button><button type="button" class="g1s" data-s="con" aria-pressed="false"><span>🚽</span><b>Constipation</b><em data-lv></em></button><button type="button" class="g1s" data-s="hb" aria-pressed="false"><span>🔥</span><b>Heartburn &amp; reflux</b><em data-lv></em></button><button type="button" class="g1s" data-s="tir" aria-pressed="false"><span>😴</span><b>Tiredness</b><em data-lv></em></button><button type="button" class="g1s" data-s="app" aria-pressed="false"><span>🍽️</span><b>No appetite at all</b><em data-lv></em></button><button type="button" class="g1s" data-s="diz" aria-pressed="false"><span>💫</span><b>Dizziness</b><em data-lv></em></button><button type="button" class="g1s" data-s="hair" aria-pressed="false"><span>💇</span><b>Hair loss</b><em data-lv></em></button></div>
+<button type="button" class="g1none" id="g1none">😊 No symptoms today</button>
+<div id="g1tips" class="g1tips"></div>
+<div class="g1wkdots" id="g1dots"></div>
+</div>
+
+<div class="g1c" id="weight"><h2>⚖️ Your weight</h2>
+<form class="g1wf" id="g1wf"><input id="g1wIn" inputmode="decimal" placeholder="Your weight today (kg)" aria-label="Your weight in kilos"><button class="btn" type="submit">Log</button></form>
+<div class="g1ws" id="g1ws"></div>
+<div class="g1sp" id="g1sp"></div>
+<p class="g1st" id="g1wMsg" role="status"></p>
+<p class="note">Weigh yourself once a week, in the morning after the toilet and before eating.</p>
+</div>
+
+<div class="g1c g1red" id="red"><h2>🚨 Go to the ER or call your doctor right away if:</h2><ul>
+<li>Severe, persistent belly pain that may spread to your back, with or without vomiting.</li>
+<li>Pain in the upper right side, fever, or yellow eyes or skin.</li>
+<li>Vomiting or diarrhoea so you can't keep fluids down, scanty dark urine, or severe dizziness.</li>
+<li>Sudden loss of vision.</li>
+<li>Shaking, sweating and dizziness while on insulin or other diabetes medicines (it could be low sugar).</li>
+<li>A lump in the neck, trouble swallowing, or lasting hoarseness.</li>
+<li>Swelling of the face or lips, or trouble breathing.</li>
+<li>A big change in mood, or depressive thoughts.</li>
+</ul></div>
+
+</div></section>
+
+<section class="band peach" id="food"><div class="wrap">
+<div class="center"><span class="eyebrow">Food guide</span><h2>How to eat while on the injection</h2><p class="lead">Based on the joint advice of four US nutrition and obesity societies (2025).</p></div>
+<div class="g1guide">
+<div class="g1c"><h3>🍽️ To keep your stomach comfortable</h3><ul>
+<li>A small breakfast, then small meals every 3–4 hours.</li>
+<li>Eat slowly and stop as soon as you feel full, even if there's food left on the plate.</li>
+<li>Cut down on fatty, fried and heavy food, especially in the first days and after a dose increase.</li>
+<li>Sip water through the day.</li>
+<li>Ginger or peppermint tea can help with nausea.</li>
+<li>Don't lie down right after eating.</li></ul></div>
+<div class="g1c"><h3>🥩 Protein first</h3><p>Start your plate with protein, then vegetables, then starches. Easy examples:</p><ul class="g1foods"><li><span>🥚</span><b>2 eggs</b><em>about 12 g</em></li><li><span>🍗</span><b>Grilled chicken breast 100 g</b><em>about 30 g</em></li><li><span>🐟</span><b>Grilled tilapia or salmon 100 g</b><em>about 25 g</em></li><li><span>🥫</span><b>Drained can of tuna (100 g)</b><em>about 25 g</em></li><li><span>🥣</span><b>Greek yoghurt 170 g</b><em>about 17 g</em></li><li><span>🧀</span><b>Cottage cheese 100 g</b><em>about 11 g</em></li><li><span>🫘</span><b>Ful medames (1 cup)</b><em>about 13 g</em></li><li><span>🍲</span><b>Lentils (1 cup)</b><em>about 18 g</em></li><li><span>🥛</span><b>A glass of milk</b><em>about 8 g</em></li></ul><p class="note">Approximate figures from the USDA food database. If eating is hard, Greek yoghurt and protein shakes make it easier.</p></div>
+<div class="g1c"><h3>💊 Vitamins and minerals to watch</h3><p>When you eat less, you can run low on: iron, calcium, magnesium, zinc, and vitamins A, D, E, K, B1, B12 and C.</p><ul>
+<li>Vary your food (vegetables, fruit, pulses, dairy and protein).</li>
+<li>Your doctor may suggest vitamin D, calcium, B12 or a multivitamin, based on your tests.</li>
+<li>Get regular tests, and<a href="labs?lang=en">scan your results here</a> to understand them.</li>
+<li>The risk of deficiency rises if you eat less than 1200 kcal (women) or 1800 kcal (men) for a long time.</li></ul></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<div class="center"><span class="eyebrow">Very important</span><h2>Things you need to know</h2></div>
+<div class="g1guide">
+<div class="g1c"><h3>🏥 Before any surgery or endoscopy</h3><p>Tell the anaesthetist you take the injection. The stomach empties slowly, which can let food enter the lungs during anaesthesia.</p></div>
+<div class="g1c"><h3>👶 For women</h3><p>Mounjaro can make birth-control pills less effective, so use an extra non-oral method for 4 weeks after starting and after each dose increase. These injections must not be used in pregnancy or breastfeeding, and you need to stop them a while before trying to conceive; agree the timing with your doctor.</p></div>
+<div class="g1c"><h3>❄️ Storage</h3><p>Keep new pens in the fridge at 2–8°C, never frozen, and away from sunlight. How long a pen can stay out of the fridge differs by brand, so check the leaflet.</p></div>
+<div class="g1c"><h3>🚫 Beware of fakes</h3><p>The US FDA has received many reports about unknown and counterfeit injections. Buy from a licensed pharmacy with a prescription, never from social media.</p></div>
+<div class="g1c"><h3>🔁 If you'll stop the injection</h3><p>In the SURMOUNT-4 trial, 82% of people who stopped Mounjaro regained more than a quarter of the weight they had lost within a year. So have a steady eating and exercise plan before you stop, agreed with your doctor.</p></div>
+<div class="g1c"><h3>📖 Want to know more?</h3><p>Read our full article on these injections: how they work, their results and their side effects, based on the latest studies.</p><a class="btn ghost" href="articles?lang=en#mounjaro-glp1">Read the article</a></div>
+</div>
+<div class="g1cta"><div><h3>Want an eating plan built around your injection and medicines?</h3><p>Dr. Mohamed is a pharmacist and clinical nutrition specialist. He builds you a plan that protects your muscle, eases side effects and prepares you for stopping the injection.</p></div><a class="btn" href="book?lang=en" data-wa="أهلًا د. محمد، أنا بستخدم حقن التخسيس وعايز متابعة تغذية معاك.">💬 Chat with Dr. Mohamed on WhatsApp</a></div>
+<details class="g1refs"><summary>📚 Scientific sources</summary><ol><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/" target="_blank" rel="noopener">Mozaffarian D., et al. Nutritional priorities to support GLP-1 therapy for obesity: joint Advisory (ACLM, ASN, OMA, TOS). Am J Clin Nutr / Obesity 2025.</a></li><li><a href="https://pi.lilly.com/us/mounjaro-uspi.pdf" target="_blank" rel="noopener">Mounjaro (tirzepatide) — US Prescribing Information (missed dose, contraception, aspiration, warnings).</a></li><li><a href="https://medical.lilly.com/us/products/answers/what-should-a-patient-do-if-they-miss-a-dose-of-zepbound-tirzepatide-209169" target="_blank" rel="noopener">Lilly Medical — What to do if a dose of tirzepatide is missed.</a></li><li><a href="https://www.novo-pi.com/ozempic.pdf" target="_blank" rel="noopener">Ozempic (semaglutide) — US Prescribing Information (missed dose, warnings).</a></li><li><a href="https://www.novo-pi.com/wegovy.pdf" target="_blank" rel="noopener">Wegovy (semaglutide) — US Prescribing Information (missed dose, warnings).</a></li><li><a href="https://www.novo-pi.com/saxenda.pdf" target="_blank" rel="noopener">Saxenda (liraglutide) — US Prescribing Information (missed doses, re-starting).</a></li><li><a href="https://doi.org/10.1001/jama.2023.24945" target="_blank" rel="noopener">Aronne L.J., et al. Continued Treatment With Tirzepatide for Maintenance of Weight Reduction (SURMOUNT-4). JAMA 2024.</a></li><li><a href="https://www.ema.europa.eu/en/news/prac-concludes-eye-condition-naion-very-rare-side-effect-semaglutide-medicines-ozempic-rybelsus-wegovy" target="_blank" rel="noopener">EMA PRAC — NAION: very rare side effect of semaglutide medicines, 2025.</a></li><li><a href="https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">FDA — Concerns with unapproved GLP-1 drugs used for weight loss.</a></li><li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central — protein content of foods.</a></li></ol></details>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/push.js?v=000ab9e1"></script>
+<script src="assets/glp1.js?v=b7965a78"></script>
+</body>
+</html>

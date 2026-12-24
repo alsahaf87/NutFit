@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout program with photos | NutFit — Dr. Mohamed Alsahaf</title>
+<meta name="description" content="A free weekly workout program with photos based on your goal and place, built on ACSM recommendations and training-volume studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/training?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/training?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/training">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/training?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/training?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/training?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/training">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/training#page","url":"https://nutfitworld.com/training","name":"Workout program with photos | NutFit — Dr. Mohamed Alsahaf","description":"A free weekly workout program with photos based on your goal and place, built on ACSM recommendations and training-volume studies.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","Sports nutrition","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Workout program with photos | NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:description" content="A free weekly workout program with photos based on your goal and place, built on ACSM recommendations and training-volume studies.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<header class="band peach trhero"><div class="wrap">
+  <div><span class="eyebrow">Free · with photos</span><h1>A workout program made for you</h1>
+  <p class="lead">Choose your goal, place and number of days, and get a weekly program with photos of every exercise plus sets, reps and rest — based on ACSM recommendations and the latest training-volume studies.</p></div>
+  <div class="trpics" aria-hidden="true"><img src="assets/ex/goblet-1.webp" alt=""><img src="assets/ex/dbrow-1.webp" alt=""><img src="assets/ex/pushup-1.webp" alt=""></div>
+</div></header>
+<section class="band"><div class="wrap narrow">
+<form class="ibform trform" id="trf">
+  <label class="full">Your goal<div class="seg" data-k="goal"><button type="button" data-v="lose" aria-pressed="true">Fat loss</button><button type="button" data-v="muscle" aria-pressed="false">Muscle building</button><button type="button" data-v="recomp" aria-pressed="false">Both together</button><button type="button" data-v="health" aria-pressed="false">Fitness &amp; health</button></div></label>
+  <label class="full">Where will you train?<div class="seg" data-k="place"><button type="button" data-v="g" aria-pressed="true">Gym</button><button type="button" data-v="d" aria-pressed="false">Home with dumbbells</button><button type="button" data-v="b" aria-pressed="false">Home, no equipment</button></div></label>
+  <label class="full">Your level<div class="seg" data-k="level"><button type="button" data-v="beg" aria-pressed="true">Beginner</button><button type="button" data-v="int" aria-pressed="false">Moderate</button><button type="button" data-v="adv" aria-pressed="false">Advanced</button></div></label>
+  <label class="full">How many days a week?<div class="seg" data-k="days"><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="6" aria-pressed="false">6</button></div></label>
+  <label class="full">Workout length<select id="trmin"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">hr</option><option value="75">1 hour 15 minutes</option></select></label>
+  <label class="full dmchk trcp"><input type="checkbox" id="trcp"> 🏋️ Focus on compound lifts: squat, deadlift, bench, rows and shoulder press</label>
+  <button class="btn full" type="submit">Build my program</button>
+</form>
+<div id="trout" hidden></div>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script>window.EXERCISES=[{"k": "squat", "n": "سكوات بالبار", "en": "Barbell Squat", "m": "الأرجل والمؤخرة", "eq": "g", "v": "gcNh17Ckjgg"}, {"k": "goblet", "n": "جوبلت سكوات", "en": "Goblet Squat", "m": "الأرجل والمؤخرة", "eq": "d", "v": "MeIiIdhvXT4"}, {"k": "bwsquat", "n": "سكوات بوزن الجسم", "en": "Bodyweight Squat", "m": "الأرجل والمؤخرة", "eq": "b", "v": "gsNoPYwWXeM"}, {"k": "legpress", "n": "ليج بريس", "en": "Leg Press", "m": "الأرجل", "eq": "g", "v": "oujca3_Shgw"}, {"k": "rdl", "n": "رومانيان ديدليفت", "en": "Romanian Deadlift", "m": "الخلفية والمؤخرة", "eq": "g", "v": "_oyxCn2iSjU"}, {"k": "dblunge", "n": "لانجز بالدمبل", "en": "Dumbbell Lunges", "m": "الأرجل والمؤخرة", "eq": "d", "v": "D7KaRcUTQeE"}, {"k": "bwlunge", "n": "لانجز بوزن الجسم", "en": "Bodyweight Walking Lunge", "m": "الأرجل والمؤخرة", "eq": "b", "v": "3XDriUn0udo"}, {"k": "hipthrust", "n": "هيب ثرست", "en": "Barbell Hip Thrust", "m": "المؤخرة", "eq": "g", "v": "xDmFkJxPzeM"}, {"k": "bridge", "n": "جلوت بريدج برجل واحدة", "en": "Single Leg Glute Bridge", "m": "المؤخرة", "eq": "b", "v": "tl6xvm4-Qk0"}, {"k": "legcurl", "n": "ليج كيرل", "en": "Lying Leg Curls", "m": "الخلفية", "eq": "g", "v": "1Tq3QdYUuHs"}, {"k": "legext", "n": "ليج إكستنشن", "en": "Leg Extensions", "m": "الأمامية", "eq": "g", "v": "ljO4jkwv8wQ"}, {"k": "calf", "n": "سمانة واقف", "en": "Standing Calf Raises", "m": "السمانة", "eq": "g", "v": "YMmgqO8Jo-k"}, {"k": "bench", "n": "بنش بريس بالبار", "en": "Barbell Bench Press - Medium Grip", "m": "الصدر", "eq": "g", "v": "4Y2ZdHCOXok"}, {"k": "dbbench", "n": "بنش بريس بالدمبل", "en": "Dumbbell Bench Press", "m": "الصدر", "eq": "d", "v": "QsYre__-aro"}, {"k": "incline", "n": "إنكلاين دمبل بريس", "en": "Incline Dumbbell Press", "m": "الصدر العلوي", "eq": "d", "v": "hChjZQhX1Ls"}, {"k": "pushup", "n": "ضغط", "en": "Pushups", "m": "الصدر والترايسبس", "eq": "b", "v": "Z88Rl5bpnmI"}, {"k": "latpull", "n": "لات بول داون", "en": "Wide-Grip Lat Pulldown", "m": "الظهر", "eq": "g", "v": "lueEJGjTuPQ"}, {"k": "pullup", "n": "عقلة", "en": "Pullups", "m": "الظهر", "eq": "b", "v": "Hdc7Mw6BIEE"}, {"k": "cablerow", "n": "سحب أرضي بالكابل", "en": "Seated Cable Rows", "m": "الظهر", "eq": "g", "v": "GZbfZ033f74"}, {"k": "dbrow", "n": "سحب دمبل بإيد واحدة", "en": "One-Arm Dumbbell Row", "m": "الظهر", "eq": "d", "v": "djKXLt7kv7Q"}, {"k": "invrow", "n": "سحب مقلوب", "en": "Inverted Row", "m": "الظهر", "eq": "b", "v": "hXTc1mDnZCw"}, {"k": "dbpress", "n": "ضغط أكتاف بالدمبل", "en": "Dumbbell Shoulder Press", "m": "الأكتاف", "eq": "d", "v": "qEwKCR5JCog"}, {"k": "lateral", "n": "رفرفة جانبي", "en": "Side Lateral Raise", "m": "الأكتاف", "eq": "d", "v": "3VcKaXpzqRo"}, {"k": "facepull", "n": "فيس بول", "en": "Face Pull", "m": "الكتف الخلفي", "eq": "g", "v": "rep-qVOkqgk"}, {"k": "curl", "n": "بايسبس بالدمبل", "en": "Dumbbell Bicep Curl", "m": "البايسبس", "eq": "d", "v": "jjnJHhzZUUM"}, {"k": "hammer", "n": "هامر كيرل", "en": "Hammer Curls", "m": "البايسبس", "eq": "d", "v": "zC3nLlEvin4"}, {"k": "pushdown", "n": "ترايسبس بالكابل", "en": "Triceps Pushdown", "m": "الترايسبس", "eq": "g", "v": "2-LAMcpzODU"}, {"k": "dips", "n": "ديبس على الكرسي", "en": "Bench Dips", "m": "الترايسبس", "eq": "b", "v": "c3ZGl4pAwZ4"}, {"k": "plank", "n": "بلانك", "en": "Plank", "m": "البطن", "eq": "b", "v": "pSHjTRCQxIw"}, {"k": "crunch", "n": "كرانش", "en": "Crunches", "m": "البطن", "eq": "b", "v": "NGRKFMKhF8s"}, {"k": "mclimb", "n": "ماونتن كلايمبر", "en": "Mountain Climbers", "m": "البطن والكارديو", "eq": "b", "v": "ixxk9Qfn61o"}, {"k": "deadbug", "n": "ديد باج", "en": "Dead Bug", "m": "البطن", "eq": "b", "v": "0XVbn86Btj0"}, {"k": "superman", "n": "سوبرمان", "en": "Superman", "m": "أسفل الظهر", "eq": "b", "v": "UXUGfiNL1lI"}, {"k": "wristcurl", "n": "رست كيرل بالدمبل", "en": "Seated Dumbbell Palms-Up Wrist Curl", "m": "السواعد", "eq": "d"}, {"k": "revcurl", "n": "ريفيرس كيرل", "en": "Standing Dumbbell Reverse Curl", "m": "السواعد والبايسبس", "eq": "d"}, {"k": "trapbar", "n": "ديدلفت تراب بار", "en": "Trap Bar Deadlift", "m": "الأرجل والمؤخرة والظهر", "eq": "g"}, {"k": "frontsq", "n": "فرونت سكوات", "en": "Front Squat", "m": "الأرجل والجذع", "eq": "g"}, {"k": "chinup", "n": "عقلة بمسكة عكسية", "en": "Chin-Up", "m": "الظهر والبايسبس", "eq": "b"}, {"k": "ohp", "n": "ضغط كتف بالبار واقف", "en": "Standing Military Press", "m": "الأكتاف والترايسبس", "eq": "g", "v": "2yjwXTZQDDI"}, {"k": "pushpress", "n": "بوش برس", "en": "Push Press", "m": "الأكتاف والأرجل", "eq": "g"}, {"k": "bbrow", "n": "سحب بار منحني", "en": "Bent Over Barbell Row", "m": "الظهر", "eq": "g", "v": "kBWAon7ItDw"}, {"k": "deadlift", "n": "ديدلفت", "en": "Barbell Deadlift", "m": "الخلفية والظهر", "eq": "g", "v": "XxWcirHIwVo"}, {"k": "split", "n": "بلغاري سبليت سكوات", "en": "Split Squats", "m": "الأرجل والمؤخرة", "eq": "d", "v": "2C-uNgKwPLE"}, {"k": "farmer", "n": "مشي الفلاح", "en": "Farmer's Walk", "m": "القبضة والجذع", "eq": "d"}]</script>
+<script src="assets/planpdf.js?v=14b4078e" defer></script>
+<script src="assets/training.js?v=28bcc5f3" defer></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

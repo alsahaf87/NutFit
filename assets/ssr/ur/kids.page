@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html data-ssr="ur" lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بچوں کی غذائیت اور گروتھ چارٹس (عالمی ادارہ صحت) | NutFit</title>
+<meta name="description" content="عالمی ادارہ صحت کے چارٹس پر پیدائش سے 19 سال تک جانیں کہ بچہ ٹھیک بڑھ رہا ہے یا نہیں، ساتھ ہر عمر کی غذائیت اور زیادہ وزن، دبلے پن یا قد کی سست بڑھوتری سے کیسے نمٹیں۔">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/kids?lang=ur">
+<meta property="og:url" content="https://nutfitworld.com/kids?lang=ur">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/kids">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/kids?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/kids?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/kids?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/kids">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"آپ کا ڈاکٹر آپ کی جیب میں","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — آپ کا ڈاکٹر آپ کی جیب میں","inLanguage":"ur","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/kids#page","url":"https://nutfitworld.com/kids","name":"بچوں کی غذائیت اور گروتھ چارٹس (عالمی ادارہ صحت) | NutFit","description":"عالمی ادارہ صحت کے چارٹس پر پیدائش سے 19 سال تک جانیں کہ بچہ ٹھیک بڑھ رہا ہے یا نہیں، ساتھ ہر عمر کی غذائیت اور زیادہ وزن، دبلے پن یا قد کی سست بڑھوتری سے کیسے نمٹیں۔","inLanguage":"ur","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","کھلاڑیوں کی غذائیت","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="بچوں کی غذائیت اور گروتھ چارٹس (عالمی ادارہ صحت) | NutFit">
+<meta property="og:description" content="عالمی ادارہ صحت کے چارٹس پر پیدائش سے 19 سال تک جانیں کہ بچہ ٹھیک بڑھ رہا ہے یا نہیں، ساتھ ہر عمر کی غذائیت اور زیادہ وزن، دبلے پن یا قد کی سست بڑھوتری سے کیسے نمٹیں۔">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="مین مینو"><div class="wrap">
+  <a class="logo" href="/?lang=ur" aria-label="NutFit — ہوم"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">ہوم</i><i class="xs">ہوم</i></span></a><a class="l" href="today?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>میرا دن</span></a><a class="l" href="my?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>میرا پلان</span></a><a class="l" href="pricing?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">پلانز اور قیمتیں</i><i class="sw">پلانز</i></span></a><a class="l" href="recipes?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">ترکیبیں</i><i class="xs">ترکیبیں</i></span></a><a class="l" href="exercises?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ورزشیں</i><i class="xs">ورزشیں</i></span></a><a class="l" href="injuries?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">چوٹیں</i><i class="xs">چوٹیں</i></span></a><a class="l" href="supplements?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">سپلیمنٹس اور ٹولز</i><i class="sw"><i class="xl">سپلیمنٹس</i><i class="xs">سپلیمنٹ</i></i></span></a><a class="l" href="about?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">تعارف </i>ڈاکٹر</span></a></div>
+  <a class="nfacct" href="account?lang=ur" aria-label="لاگ اِن کریں یا نیا اکاؤنٹ بنائیں"><i aria-hidden="true">👤</i><span>لاگ اِن</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=ur">InBody سے آپ کا پلان</a>
+</div></nav>
+<header class="band khero"><div class="wrap">
+<div><span class="eyebrow">بچوں کا حصہ · دودھ پلانے سے 18 سال تک</span><h1>بچوں کی غذائیت اور نشوونما</h1>
+<p class="lead">عالمی ادارہ صحت کے سرکاری گروتھ چارٹس پر جانیں کہ آپ کا بچہ ٹھیک بڑھ رہا ہے یا نہیں۔ ساتھ میں ہر عمر کی غذائیت، اور اگر وزن زیادہ یا کم ہو یا قد پیچھے ہو تو کیا کریں۔</p>
+<div class="injstats"><span><b>0–19</b> سال</span><span><b>WHO</b> سرکاری چارٹس</span><span><b>6</b> عمر کے مراحل</span></div></div>
+</div></header>
+<section class="band" id="kcalc"><div class="wrap narrow">
+<h2>📈 آپ کے بچے کا گروتھ چارٹ</h2>
+<form class="gform" id="kForm" novalidate>
+<label class="full">بچے کا نام (اختیاری)<input id="kName" maxlength="30" placeholder="مثلاً یوسف" aria-label="بچے کا نام"></label>
+<div class="full"><span class="lbml">جنس</span><div class="seg" id="kSex"><button type="button" data-v="1">لڑکا</button><button type="button" data-v="2">لڑکی</button></div></div>
+<label>تاریخ پیدائش<input type="date" id="kBirth" aria-label="تاریخ پیدائش"></label>
+<label>پیمائش کی تاریخ<input type="date" id="kDate" aria-label="پیمائش کی تاریخ"></label>
+<label>وزن (کلوگرام)<input id="kW" inputmode="decimal" placeholder="24.5" aria-label="وزن کلو میں"></label>
+<label>قد (سینٹی میٹر)<input id="kH" inputmode="decimal" placeholder="122" aria-label="قد سینٹی میٹر میں"></label>
+<div class="full" id="kMethodW" hidden><span class="lbml">قد کیسے ناپا گیا؟</span><div class="seg" id="kMethod"><button type="button" data-v="">جیسے ہونا چاہیے</button><button type="button" data-v="L">لیٹ کر</button><button type="button" data-v="H">کھڑے ہو کر</button></div><small class="gsm" id="kMethodHint"></small></div>
+<button class="btn full" type="submit">گروتھ چارٹ دیکھیں</button><p class="strpm full" id="kMsg" role="status" aria-live="polite"></p></form>
+<div id="kOut" hidden></div>
+<section id="kListW" hidden><h3>👨‍👩‍👧 آپ کے بچے</h3><div class="klist" id="kList"></div></section>
+<div class="isci"><span>🔬 ہم حساب کیسے کرتے ہیں؟</span><p>ہم استعمال کرتے ہیں <b>عالمی ادارہ صحت کے بچوں کی نشوونما کے معیارات (2006)</b> پیدائش سے 5 سال تک، اور<b>عالمی ادارہ صحت کا گروتھ ریفرنس (2007)</b> 5 سے 19 سال تک، ادارے کے سرکاری سافٹ ویئر جیسے حساب کے طریقے سے۔ ہم نے حساب ادارے کے سرکاری ٹیسٹ ڈیٹا سے چیک کیا اور یہ مطابقت رکھتا ہے۔ درجہ بندی: 5 سال سے کم، +2 SD سے زیادہ وزن زیادہ اور +3 سے زیادہ موٹاپا۔ 5 سال سے، +1 سے زیادہ وزن زیادہ اور +2 سے زیادہ موٹاپا۔ −2 سے کم دبلا پن، اور قد −2 سے کم چھوٹا قد (نشوونما میں رکاوٹ)۔</p></div>
+<p class="note">آپ کے بچوں کا ڈیٹا صرف آپ کے موبائل پر محفوظ ہے۔</p>
+</div></section>
+<section class="band soft" id="kages"><div class="wrap narrow">
+<h2>🍽️ ہر عمر کی غذائیت</h2>
+<div class="ktabs" role="tablist"><button type="button" role="tab" data-a="0-6" aria-selected="true">🍼 0–6 مہینے</button><button type="button" role="tab" data-a="6-12" aria-selected="false">🥣 6–12 مہینے</button><button type="button" role="tab" data-a="1-3" aria-selected="false">🧒 1–3 سال</button><button type="button" role="tab" data-a="4-8" aria-selected="false">🎒 4–8 سال</button><button type="button" role="tab" data-a="9-13" aria-selected="false">⚽ 9–13 سال</button><button type="button" role="tab" data-a="14-18" aria-selected="false">🎓 14–18 سال</button></div><div class="kage" data-a="0-6" role="tabpanel"><h3>🍼 0–6 مہینے</h3><ul><li><b>صرف ماں کا دودھ</b> پہلے 6 مہینے (عالمی ادارہ صحت کی سفارش)۔ پانی، جوس، سونف یا جڑی بوٹیاں نہیں۔</li><li>اگر فارمولا دودھ استعمال کرتی ہیں: بالکل بتائی گئی مقدار سے تیار کریں۔ پتلا یا گاڑھا کرنا بچے کو نقصان دیتا ہے۔</li><li><b>وٹامن ڈی روزانہ 400 یونٹ</b> مکمل یا جزوی طور پر ماں کا دودھ پینے والے بچوں کے لیے، پہلے دنوں سے (امریکن اکیڈمی آف پیڈیاٹرکس)۔</li><li>بچے کے کافی دودھ پینے کی علامت: پہلے ہفتے کے بعد روزانہ 6 یا زیادہ گیلے ڈائپر، اور ڈاکٹر کے معائنوں میں وزن بڑھنا۔</li><li>4 مہینے سے پہلے کھانا شروع نہ کریں؛ بہتر ہے تقریباً 6 مہینے پر۔</li></ul></div><div class="kage" data-a="6-12" role="tabpanel" hidden><h3>🥣 6–12 مہینے</h3><ul><li>تقریباً 6 مہینے پر تکمیلی غذا شروع کریں، <b>دودھ پلانا جاری رکھتے ہوئے</b>.</li><li>پہلی غذائیں <b>آئرن سے بھرپور</b>: پسا ہوا گوشت یا چکن، انڈے کی زردی، دال، اور آئرن والا سیریل۔</li><li>ساخت آہستہ آہستہ بڑھائیں: پیسٹ ← قیمہ ← نرم ٹکڑے جو خود پکڑے۔</li><li><b>ایک سال سے پہلے شہد نہیں</b> (بوٹولزم کا خطرہ)۔</li><li>ایک سال سے پہلے گائے کا دودھ بنیادی مشروب نہیں، اور ایک سال سے پہلے جوس بالکل نہیں۔</li><li>دو سال تک اضافی نمک یا چینی نہیں۔</li><li>مونگ پھلی (پتلا ملائم مکھن) اور انڈا جلد متعارف کروائیں؛ اس سے الرجی کا خطرہ کم ہوتا ہے۔ اگر بچے کو شدید ایگزیما یا انڈے کی الرجی ہو تو پہلے ڈاکٹر سے پوچھیں۔</li><li>دم گھٹنے کا خطرہ: 4 سال سے پہلے ثابت میوے، ثابت انگور، پاپ کارن یا سخت ٹافیاں نہیں۔</li></ul></div><div class="kage" data-a="1-3" role="tabpanel" hidden><h3>🧒 1–3 سال</h3><ul><li>مقررہ اوقات میں 3 کھانے اور 2 اسنیکس، پورا خاندان ساتھ کھائے۔</li><li>ایک سے دو سال تک پورا گائے کا دودھ، <b>روزانہ 2–3 کپ سے زیادہ نہیں</b>، کیونکہ زیادہ دودھ کھانا کم کرتا اور خون کی کمی کرتا ہے۔</li><li>100% قدرتی جوس <b>روزانہ زیادہ سے زیادہ 120 ملی لیٹر</b>، کپ میں نہ کہ بوتل میں، اور سونے سے پہلے نہیں۔ ثابت پھل بہتر ہے۔</li><li>اس عمر میں کھانے سے انکار اور چنیدہ کھانا نارمل ہے۔ نیا کھانا بغیر دباؤ کے 8–15 بار پیش کریں۔</li><li>ایک حصہ بڑے کا تقریباً چوتھائی ہے۔ آسان اصول: عمر کے ہر سال کے لیے ہر چیز کا ایک بڑا چمچ۔</li><li>دو سال سے پہلے اسکرین نہیں (ویڈیو کال کے علاوہ)، اور دو سے 4 سال تک روزانہ ایک گھنٹے سے کم۔</li></ul></div><div class="kage" data-a="4-8" role="tabpanel" hidden><h3>🎒 4–8 سال</h3><ul><li>اسکول سے پہلے روز ناشتہ: پروٹین (انڈے، پنیر، فول)، ثابت اناج اور پھل۔</li><li>جوس روزانہ زیادہ سے زیادہ 120–180 ملی لیٹر (4–6 سال)، اور پانی بنیادی مشروب۔</li><li>کیلشیم کے لیے روزانہ 2–3 حصے دودھ کی مصنوعات: دودھ، دہی یا پنیر۔</li><li><b>روزانہ کم از کم ایک گھنٹہ حرکت اور کھیل</b> (عالمی ادارہ صحت)۔</li><li>9–12 گھنٹے نیند (6 سال سے)۔</li><li>انہیں کھانا بنانے اور خریداری میں شامل کریں؛ اس سے وہ نئے کھانے آزماتے ہیں۔</li></ul></div><div class="kage" data-a="9-13" role="tabpanel" hidden><h3>⚽ 9–13 سال</h3><ul><li>تیز نشوونما کا مرحلہ: کھانے کی ضرورت بڑھتی ہے، جو نارمل ہے۔</li><li><b>کیلشیم روزانہ 1300 ملی گرام</b> (9 سے 18 سال): 3 حصے دودھ کی مصنوعات یا متبادل۔</li><li>بچوں اور نوعمروں کے لیے انرجی ڈرنکس بالکل نہیں، اور کیفین کم کریں۔</li><li>جوس روزانہ زیادہ سے زیادہ ایک کپ (240 ملی لیٹر)۔</li><li>روزانہ ایک گھنٹہ حرکت، جس میں ہفتے میں 3 بار پٹھوں اور ہڈیوں کو مضبوط کرنے والی ورزش شامل ہو۔</li><li>9–12 گھنٹے نیند۔</li></ul></div><div class="kage" data-a="14-18" role="tabpanel" hidden><h3>🎓 14–18 سال</h3><ul><li>لڑکیوں کو ماہواری کی وجہ سے زیادہ آئرن (روزانہ 15 ملی گرام) چاہیے: گوشت، کلیجی، اور وٹامن سی کے ساتھ دالیں۔</li><li>اس عمر میں سخت ڈائٹ اور «وزن کم کرنے» یا «وزن بڑھانے» والے سپلیمنٹس سے بچیں۔</li><li>نوعمر کھلاڑی کے لیے کھانے سے پروٹین کافی ہے۔ کریٹین اور پروٹین پاؤڈر کے لیے مشورہ چاہیے۔</li><li><b>توجہ طلب علامات:</b> وزن کا شدید خوف، بہت کم کھانا، کھانے کے بعد قے، یا حد سے زیادہ ورزش۔ یہ کھانے کا عارضہ ہو سکتا ہے؛ ماہر کی مدد لیں۔</li><li>8–10 گھنٹے نیند، رات کو موبائل کمرے سے باہر۔</li><li>پڑھائی میں توجہ کے لیے ناشتہ اور پانی اہم ہیں۔</li></ul></div>
+</div></section>
+<section class="band" id="kover"><div class="wrap narrow">
+<h2>🍎 میرے بچے کا وزن زیادہ ہے: کیا کروں؟</h2>
+<p class="lead">امریکن اکیڈمی آف پیڈیاٹرکس (2023) کہتی ہے کہ <b>انتظار کرنا کہ وہ «بڑا ہو کر خود پتلا ہو جائے گا» درست نہیں</b>، اور جلد علاج جس میں پورا خاندان شامل ہو سب سے کامیاب ہے۔ ساتھ ہی <b>سخت ڈائٹ منع ہے</b>: بچہ ابھی لمبا ہو رہا ہے، اس لیے اکثر کافی ہے کہ قد بڑھتے ہوئے وزن مستحکم رہے۔</p>
+<div class="kgrid"><div class="kbox"><h3>✅ روزانہ 5-2-1-0 کا اصول</h3><ul><li><b>5</b> حصے سبزیاں اور پھل۔</li><li><b>2</b> گھنٹے تفریحی اسکرین زیادہ سے زیادہ (چھوٹوں کے لیے کم)۔</li><li><b>1</b> گھنٹہ حرکت اور کھیل کم از کم۔</li><li><b>0</b> میٹھے مشروبات: نہ ڈبے کے جوس نہ سافٹ ڈرنکس۔ پانی اور دودھ۔</li></ul></div>
+<div class="kbox"><h3>🏠 گھر کی عادات</h3><ul><li>پورا خاندان ایک جیسا کھانا کھائے؛ بچہ اکیلا «ڈائٹ پر» نہ ہو۔</li><li>مقررہ اوقات پر کھانا، میز پر نہ کہ ٹی وی کے سامنے۔</li><li>کھانے کو انعام یا سزا کے طور پر استعمال نہ کریں۔</li><li>ان کی شکل یا وزن پر تبصرہ نہ کریں۔ صحت اور طاقت کی بات کریں۔</li><li>چپس اور میٹھے منع کرنے کے بجائے گھر سے ہٹا دیں۔</li><li>کافی نیند، کیونکہ نیند کی کمی بھوک بڑھاتی ہے۔</li></ul></div></div>
+<p class="kdoc">🩺 <b>بچوں کے ڈاکٹر کو دکھائیں اگر:</b> موٹاپا (اوپر کے چارٹ کے مطابق)، خراٹے اور نیند میں سانس رکنا، گردن یا بغل کی جلد کا سیاہ ہونا، گھٹنوں میں درد، یا خاندان میں کسی کو ذیابیطس ہو۔ ڈاکٹر 10 سال کی عمر سے ٹیسٹ (شوگر، چکنائی اور جگر) کروا سکتا ہے۔ دوائیں (12 سال سے) اور سرجری (13 سال سے) صرف شدید موٹاپے کے لیے ماہرانہ فیصلے ہیں۔</p>
+</div></section>
+<section class="band soft" id="kunder"><div class="wrap narrow">
+<h2>🥑 میرے بچے کا وزن کم ہے یا کم کھاتا ہے</h2>
+<div class="kgrid"><div class="kbox"><h3>✅ صحت مند کیلوریز بڑھائیں</h3><ul><li>سبزیوں، چاول اور پاستا پر ایک چمچ زیتون کا تیل یا مکھن۔</li><li>پوری چکنائی والی دودھ کی مصنوعات: دودھ، دہی اور پنیر۔</li><li>روٹی پر مونگ پھلی کا مکھن یا طحینی (4 سال سے پہلے ثابت میوے نہیں)۔</li><li>انڈے، ایووکاڈو، پسی کھجور اور کیلا۔</li><li>مقررہ اوقات پر 3 کھانے اور 2–3 اسنیکس۔</li><li>زیادہ جوس اور دودھ معدہ بھر دیتے ہیں، اس لیے کھانے کے بعد دیں، پہلے نہیں۔</li></ul></div>
+<div class="kbox"><h3>🤝 بغیر دباؤ کے</h3><ul><li>آپ طے کریں کیا، کب اور کہاں کھانا ہے، اور بچہ طے کرے کتنا کھانا ہے۔</li><li>زبردستی نہ کھلائیں اور کھانا لے کر پیچھے نہ بھاگیں۔ دباؤ کھانا کم کرتا ہے۔</li><li>ساتھ کھائیں اور کھانے کو خوشگوار بنائیں۔</li><li>نیا کھانا کئی بار پسندیدہ کھانے کے ساتھ پیش کریں۔</li></ul></div></div>
+<p class="kdoc">💊 <b>فارماسسٹ کی طرف سے:</b> بھوک بڑھانے والے شربت (جیسے سائپروہیپٹاڈین) غنودگی کرتے ہیں اور صرف ڈاکٹر کے نسخے سے لینے چاہئیں۔ وٹامنز کھانے کا متبادل نہیں۔ اگر بچہ پیلا یا تھکا ہو تو آئرن کی کمی سے خون کی کمی ہو سکتی ہے، اور ڈاکٹر خون کا ٹیسٹ اور فیریٹین کروا سکتا ہے۔</p>
+<p class="kdoc">🩺 <b>بچوں کے ڈاکٹر کو دکھائیں اگر:</b> وزن کم ہو رہا ہے، یا 3 مہینوں میں نہیں بڑھا (چھوٹے بچوں میں)، یا نچلے چارٹ پر جا رہا ہے، یا مسلسل اسہال یا قے، تھکن، یا قد عمر سے پیچھے ہو۔</p>
+</div></section>
+<section class="band"><div class="wrap narrow">
+<h2>🍬 تمام بچوں کے لیے اہم اصول</h2>
+<div class="kgrid"><div class="kbox"><h3>چینی</h3><p>دو سے 18 سال تک روزانہ 25 گرام سے کم اضافی چینی (تقریباً 6 چھوٹے چمچ)، اور<b>دو سال سے پہلے اضافی چینی بالکل نہیں</b> (امریکن ہارٹ ایسوسی ایشن)۔</p></div>
+<div class="kbox"><h3>جوس</h3><p>ایک سال سے پہلے جوس نہیں۔ 1 سے 3 سال تک زیادہ سے زیادہ 120 ملی لیٹر، 4 سے 6 تک 120–180 ملی لیٹر، اور 7 سے 18 تک 240 ملی لیٹر (امریکن اکیڈمی آف پیڈیاٹرکس)۔</p></div>
+<div class="kbox"><h3>نیند</h3><p>4–12 مہینے: 12–16 گھنٹے۔ 1–2 سال: 11–14۔ 3–5: 10–13۔ 6–12: 9–12۔ 13–18: 8–10 گھنٹے (امریکن اکیڈمی آف سلیپ میڈیسن)۔</p></div>
+<div class="kbox"><h3>حرکت</h3><p>5 سے 17 سال: روزانہ کم از کم 60 منٹ درمیانی سے تیز حرکت (عالمی ادارہ صحت 2020)۔ چھوٹے بچے دن بھر خوب کھیلیں اور حرکت کریں۔</p></div></div>
+<h3>🎒 صحت مند لنچ باکس کے آئیڈیاز</h3>
+<ul class="gtips"><li>عربی روٹی کاٹیج چیز اور کھیرے کے ساتھ + سیب + پانی۔</li><li>ابلا انڈا + ثابت اناج کی روٹی + کھیرے اور گاجر کی ڈنڈیاں + دہی۔</li><li>طحینی اور لیموں کے ساتھ فول سینڈوچ + مالٹا۔</li><li>ٹونا سینڈوچ (پانی والی) + سلاد پتہ + کیلا۔</li><li>رومی یا چیڈر پنیر + بغیر چینی کے جئی کے بسکٹ + انگور (چھوٹوں کے لیے کاٹ کر)۔</li></ul>
+<p class="note">یہ معلومات آگاہی کے لیے ہیں اور بچوں کے ڈاکٹر کی نگرانی کا متبادل نہیں۔ حاملہ خواتین اور بیمار بچوں کی خاص ضروریات ہیں۔ <a href="references?lang=ur">سائنسی حوالہ جات</a>.</p>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=ur"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=ur">ڈاکٹر محمد کا تعارف</a><a href="start?lang=ur">اپنا سفر شروع کریں</a><a href="pricing?lang=ur">پلانز اور قیمتیں</a><a href="book?lang=ur">مشورہ بک کریں</a><a href="nutrition?lang=ur">غذائی پلان</a></div>
+  <div><h4>مفت</h4><a href="my?lang=ur">میرا پلان (آپ کا سارا ڈیٹا محفوظ)</a><a href="today?lang=ur">میرا دن (روزانہ ڈیش بورڈ)</a><a href="labs?lang=ur">اپنے ٹیسٹ کی تصویر لیں</a><a href="glp1?lang=ur">وزن کم کرنے والے انجیکشن کا ساتھی</a><a href="body?lang=ur">اپنا جسم بنائیں</a><a href="gain?lang=ur">صحت مند وزن بڑھانا</a><a href="kids?lang=ur">بچوں کی غذائیت</a><a href="news?lang=ur">سائنس کی تازہ خبریں</a><a href="diary?lang=ur">کھانے کی ڈائری</a><a href="lift?lang=ur">ویٹ ٹریننگ لاگ</a><a href="reps?lang=ur">کیمرہ ریپ کاؤنٹر</a><a href="/?lang=ur#calc">کیلوری کیلکولیٹر</a><a href="inbody?lang=ur">InBody سے آپ کا پلان</a><a href="plate?lang=ur">پلیٹ کی تصویر لیں، کیلوریز جانیں</a><a href="hiit?lang=ur">HIIT اور انسولین مزاحمت</a><a href="steps?lang=ur">قدم شمار</a><a href="supplements?lang=ur">سپلیمنٹس گائیڈ</a><a href="exercises?lang=ur">ورزشیں: جم اور گھر کے پروگرام</a><a href="training?lang=ur">اپنا ورزشی پلان بنائیں</a><a href="rescue?lang=ur">ریسکیو پلان (مصروف دن یا سفر)</a><a href="progress?lang=ur">پیش رفت کارڈ</a><a href="me?lang=ur">میرا سفر (لیولز اور بیجز)</a><a href="tools?lang=ur">غذائی کیلکولیٹرز</a><a href="foods?lang=ur">کھانوں کا جدول</a><a href="recipes?lang=ur">ترکیبیں</a><a href="articles?lang=ur">مضامین</a><a href="assets/NutFit-7-day-guide.pdf" download>صحت مند ہفتے کی گائیڈ</a><a href="references?lang=ur">سائنسی حوالہ جات</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=ur">سائنسی حوالہ جات</a> · <a href="privacy?lang=ur">پرائیویسی</a> · <a href="terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/whogrowth.js?v=69376bf0"></script>
+<script src="assets/kidscore.js?v=dd84c700"></script>
+<script src="assets/kids.js?v=038837de"></script>
+</body>
+</html>

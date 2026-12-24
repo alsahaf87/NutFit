@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html data-ssr="bn" lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্ল্যান ও মূল্য | NutFit — ডা. মোহাম্মদ আলসাহাফ</title>
+<meta name="description" content="ডা. মোহাম্মদ আলসাহাফের ফলো-আপ প্ল্যান: 1 মাস $40, 3 মাস $100, 6 মাস $180, আর প্রথম 100 সাবস্ক্রাইবারের জন্য NUTFIT15 কোডে 15% ছাড়।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/pricing?lang=bn">
+<meta property="og:url" content="https://nutfitworld.com/pricing?lang=bn">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/pricing">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/pricing?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/pricing?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/pricing?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/pricing">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"আপনার পকেটে আপনার ডাক্তার","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — আপনার পকেটে আপনার ডাক্তার","inLanguage":"bn","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/pricing#page","url":"https://nutfitworld.com/pricing","name":"প্ল্যান ও মূল্য | NutFit — ডা. মোহাম্মদ আলসাহাফ","description":"ডা. মোহাম্মদ আলসাহাফের ফলো-আপ প্ল্যান: 1 মাস $40, 3 মাস $100, 6 মাস $180, আর প্রথম 100 সাবস্ক্রাইবারের জন্য NUTFIT15 কোডে 15% ছাড়।","inLanguage":"bn","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","স্পোর্টস নিউট্রিশন","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="প্ল্যান ও মূল্য | NutFit — ডা. মোহাম্মদ আলসাহাফ">
+<meta property="og:description" content="ডা. মোহাম্মদ আলসাহাফের ফলো-আপ প্ল্যান: 1 মাস $40, 3 মাস $100, 6 মাস $180, আর প্রথম 100 সাবস্ক্রাইবারের জন্য NUTFIT15 কোডে 15% ছাড়।">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="প্রধান মেনু"><div class="wrap">
+  <a class="logo" href="/?lang=bn" aria-label="NutFit — হোম"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">হোম</i><i class="xs">হোম</i></span></a><a class="l" href="today?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>আমার দিন</span></a><a class="l" href="my?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>আমার প্ল্যান</span></a><a class="l" href="pricing?lang=bn" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">প্ল্যান ও মূল্য</i><i class="sw">প্ল্যান</i></span></a><a class="l" href="recipes?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">রেসিপি</i><i class="xs">রেসিপি</i></span></a><a class="l" href="exercises?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ওয়ার্কআউট</i><i class="xs">ব্যায়াম</i></span></a><a class="l" href="injuries?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">ইনজুরি</i><i class="xs">ইনজুরি</i></span></a><a class="l" href="supplements?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">সাপ্লিমেন্ট ও টুলস</i><i class="sw"><i class="xl">সাপ্লিমেন্ট</i><i class="xs">সাপ্লিমেন্ট</i></i></span></a><a class="l" href="about?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">পরিচিতি </i>ডাক্তার</span></a></div>
+  <a class="nfacct" href="account?lang=bn" aria-label="সাইন ইন বা অ্যাকাউন্ট খুলুন"><i aria-hidden="true">👤</i><span>সাইন ইন</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a>
+</div></nav>
+<header class="band peach phead center"><div class="wrap">
+  <span class="eyebrow">NutFit Plus</span>
+  <h1>আপনার উপযুক্ত প্ল্যান বেছে নিন</h1>
+  <p class="lead" style="margin-inline:auto">সব প্ল্যানে NutFit Plus-এর একই সুবিধা আছে। পার্থক্য শুধু সাবস্ক্রিপশনের মেয়াদে।</p>
+</div></header><section class="promo" id="promo" aria-label="প্রথম 100 সাবস্ক্রাইবারের জন্য 15% ডিসকাউন্ট কোড"><div class="wrap">
+<div class="pticker" aria-hidden="true"><div class="ptrack"><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span><span>🎉 <b dir="ltr">15%</b> ছাড় প্রথম <b>100</b> সাবস্ক্রাইবারদের জন্য</span><span>কোড <b dir="ltr">NUTFIT15</b></span><span>⏳ সীমিত অফার</span></div></div>
+<div class="pcard2"><div class="pglow" aria-hidden="true"></div>
+<div class="pleft"><span class="pbadge2">লঞ্চ অফার</span><h2>পান <span class="pct" dir="ltr">15%</span> ছাড় আপনার সাবস্ক্রিপশনে</h2>
+<p>ছাড় প্রথম <b>100 সাবস্ক্রাইবার</b> জনের জন্য, ডা. মোহাম্মদ আলসাহাফের সাথে। কোড কপি করতে চাপুন এবং ছাড়ের প্ল্যান দেখুন।</p>
+<div class="pleftn" id="pleft" hidden></div></div>
+<div class="pticket"><small>ডিসকাউন্ট কোড</small><button type="button" class="pcode" id="pcode" aria-label="ডিসকাউন্ট কোড NUTFIT15 কপি করুন"><b dir="ltr">NUTFIT15</b><span class="pcopy">কোড কপি করুন</span></button>
+<a class="btn pgo" href="pricing?lang=bn#plans">ছাড়ের প্ল্যান দেখুন →</a>
+<small class="pterms">ছাড় শুধু আপনার প্রথম সাবস্ক্রিপশনে প্রযোজ্য এবং অন্য অফারের সাথে মিলবে না।</small></div>
+</div></div><div class="ptoast" id="ptoast" role="status" aria-live="polite"></div></section>
+<section class="band" style="padding-top:32px"><div class="wrap">
+  <div class="plans" id="plans" role="radiogroup" aria-label="ফলো-আপ প্ল্যান">
+    <button class="plan" type="button" role="radio" aria-checked="false" data-p="متابعة شهر" data-price="$40" data-after="$34"><h3>1 মাসের ফলো-আপ</h3><div class="price"><b>$40</b></div><small>সিস্টেমটি চেষ্টা করার ভালো শুরু</small><span class="after">কোড দিয়ে <b dir="ltr">NUTFIT15</b>: <s dir="ltr">$40</s> <b dir="ltr">$34</b></span></button>
+    <button class="plan" type="button" role="radio" aria-checked="true" data-p="متابعة ٣ شهور" data-price="$100" data-after="$85"><span class="tag">সবচেয়ে জনপ্রিয়</span><h3>3-মাসের ফলো-আপ</h3><div class="price"><b>$100</b></div><small>পরিষ্কার ফলাফলের জন্য যথেষ্ট সময়</small><span class="after">কোড দিয়ে <b dir="ltr">NUTFIT15</b>: <s dir="ltr">$100</s> <b dir="ltr">$85</b></span></button>
+    <button class="plan" type="button" role="radio" aria-checked="false" data-p="متابعة ٦ شهور" data-price="$180" data-after="$153"><h3>6-মাসের ফলো-আপ</h3><div class="price"><b>$180</b></div><small>স্থায়ী পূর্ণ পরিবর্তন</small><span class="after">কোড দিয়ে <b dir="ltr">NUTFIT15</b>: <s dir="ltr">$180</s> <b dir="ltr">$153</b></span></button>
+  </div>
+  <div class="pcta">
+    <a class="btn" id="go" href="book?plan=متابعة ٣ شهور&amp;lang=bn">এই প্ল্যানটি বুক করুন</a><small class="pnote">দাম মার্কিন ডলারে, আর হোয়াটসঅ্যাপে ডা. মোহাম্মদের সাথে যোগাযোগের পর পেমেন্ট করা হয়।</small>
+  </div>
+  <div class="feats">
+    <div class="fhd"><img src="assets/brand/logo-icon.webp" alt="" width="40" height="40"><h3>NutFit Plus-এর সুবিধা</h3></div>
+    <ul>
+      <li><img src="assets/icons/pay-chat.svg" alt="" width="24" height="24">হোয়াটসঅ্যাপে ডা. মোহাম্মদের ব্যক্তিগত ফলো-আপ</li>
+      <li><img src="assets/icons/pay-fire.svg" alt="" width="24" height="24">আপনার লেভেল ও জায়গার সাথে মানানসই ব্যায়াম প্রোগ্রাম</li>
+      <li><img src="assets/icons/pay-food.svg" alt="" width="24" height="24">আপনার পছন্দ অনুযায়ী পূর্ণ খাবারের প্ল্যান</li>
+      <li><img src="assets/icons/pay-food.svg" alt="" width="24" height="24">ফার্মাসিস্টের তত্ত্বাবধানে সাপ্লিমেন্ট পরামর্শ: ডোজ, বিশ্বস্ত ব্র্যান্ড ও কোথায় কিনবেন</li>
+      <li><img src="assets/icons/pay-fire.svg" alt="" width="24" height="24">ওজন কমানোর ইনজেকশন নিলে বা ইনজেকশন ছাড়া ফল চাইলে পূর্ণ প্রোগ্রাম</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band solx"><div class="wrap">
+<div class="center"><span class="eyebrow">পুষ্টি ও স্থূলতার পূর্ণ সমাধান</span><h2>ডা. মোহাম্মদ আলসাহাফের সাথে যা পাবেন</h2><p class="lead">14 বছরের ফার্মেসি অভিজ্ঞতা, সাথে ক্লিনিক্যাল নিউট্রিশন ও ট্রেনিং, সব এক প্ল্যানে।</p></div>
+<div class="solg">
+<div class="sol s1"><span class="si">💊</span><h3>ফার্মাসিস্টের তত্ত্বাবধানে সাপ্লিমেন্ট</h3><ul>
+<li>শুধু বৈজ্ঞানিক প্রমাণসহ সাপ্লিমেন্ট, যা আপনার অবস্থা, টেস্ট ও লক্ষ্যের সাথে মানানসই।</li>
+<li>সঠিক ডোজ আর কখন নেবেন।</li>
+<li>বিশ্বস্ত, নিবন্ধিত ব্র্যান্ড, আর কোথায় কিনবেন।</li>
+<li>আপনার ওষুধের সাথে মিথস্ক্রিয়া যাচাই, যেমন ডায়াবেটিস, রক্তচাপ ও থাইরয়েডের ওষুধ।</li></ul>
+<small>সাপ্লিমেন্ট সাহায্য করে কিন্তু একা চিকিৎসা করে না। ইনসুলিন রেজিস্ট্যান্স বা ডায়াবেটিসের যেকোনো ওষুধ আপনার ডাক্তারের সাথে ঠিক করা হয়। <a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a></small></div>
+<div class="sol s2"><span class="si">🥗</span><h3>ইনজেকশন ছাড়া ওজন কমাতে চান?</h3><ul>
+<li>আপনার শরীর (InBody) ও পছন্দের খাবার অনুযায়ী হিসাব করা খাবারের প্ল্যান।</li>
+<li>আপনার জায়গা ও সময়ের সাথে মানানসই ব্যায়াম প্রোগ্রাম।</li>
+<li>লক্ষ্যে পৌঁছানো পর্যন্ত সাপ্তাহিক ফলো-আপ ও নিয়মিত সমন্বয়।</li>
+<li>আপনার জন্য উপযুক্ত যদি ইনজেকশন না চান, বা ইনজেকশন আপনার অবস্থার সাথে না মেলে।</li></ul>
+<small>খাবার ও ব্যায়ামে ওজন কমা ইনজেকশনের চেয়ে ধীর, কিন্তু জীবনযাত্রা হয়ে গেলে বেশি দিন টেকে।</small></div>
+<div class="sol s3"><span class="si">💉</span><h3>মৌনজারো, ওজেম্পিক বা ওয়েগোভি নিচ্ছেন?</h3><ul>
+<li>ওজন কমার সময় পেশি ধরে রাখতে যথেষ্ট প্রোটিন ও রেজিস্ট্যান্স ট্রেনিং।</li>
+<li>বমিভাব, কোষ্ঠকাঠিন্য ও অন্যান্য উপসর্গ কমায় এমন খাবার।</li>
+<li>ইনজেকশন বন্ধ করলে ওজন ধরে রাখার প্ল্যান। SURMOUNT-4 গবেষণায়, যারা বন্ধ করেছিলেন তাদের বেশিরভাগ এক বছরের মধ্যে ওজনের বড় অংশ ফিরে পেয়েছিলেন।</li></ul>
+<small>আমরা আপনার ডাক্তারের পাশাপাশি কাজ করি, আর ইনজেকশন ও এর ডোজের সিদ্ধান্ত তাঁর। <a href="articles?lang=bn#mounjaro-glp1">আর্টিকেলটি পড়ুন</a></small></div>
+</div>
+<div class="center" style="margin-top:22px"><a class="btn" href="#plans">আপনার প্ল্যান বেছে নিন</a></div>
+</div></section>
+<section class="band peach"><div class="wrap center">
+  <h2>NutFit Plus দিয়ে আসল পরিবর্তন দেখুন</h2>
+  <p>প্রথম সপ্তাহগুলো থেকেই আসল পরিবর্তন দেখতে যা দরকার সব।</p>
+  <div class="pfs"><div class="pf"><div class="pimg"><img src="assets/plus/../app-chat.webp" width="400" height="796" alt="" loading="lazy"></div><h3>আপনার কোচের সাথে ব্যক্তিগত ফলো-আপ</h3><p>হোয়াটসঅ্যাপে ব্যক্তিগত ফলো-আপ ও নিয়মিত উৎসাহ।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/customize-your-program.webp" width="400" height="796" alt="" loading="lazy"></div><h3>আপনার লক্ষ্য ও লেভেল অনুযায়ী প্রোগ্রাম সাজান</h3><p>আপনার লক্ষ্য ও ফিটনেস লেভেল বেছে নিন, আর আমরা আপনার উপযুক্ত ব্যায়াম প্ল্যান তৈরি করব যা সবচেয়ে ভালোভাবে ফলাফলে পৌঁছে দেবে।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/../app-workouts.webp" width="400" height="796" alt="" loading="lazy"></div><h3>স্মার্ট, বৈচিত্র্যময় ব্যায়াম</h3><p>আপনার উন্নতির সাথে মানিয়ে নেয় এমন ব্যায়াম প্রোগ্রাম যাতে দ্রুত লক্ষ্যে পৌঁছান।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/nutrition-program.webp" width="400" height="796" alt="" loading="lazy"></div><h3>আপনার রুচিমতো পূর্ণ খাবারের প্ল্যান</h3><p>মাপা পরিমাণে আপনার সাধারণ খাবার, বিকল্প ও কেনাকাটার তালিকাসহ।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/progress-metrics.webp" width="400" height="796" alt="" loading="lazy"></div><h3>সংখ্যায় আপনার উন্নতি দেখুন</h3><p>ওজন, কোমর ও শরীরের চর্বির নিয়মিত মাপ যাতে সংখ্যায় উন্নতি দেখেন।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/suppliments.webp" width="400" height="796" alt="" loading="lazy"></div><h3>হিসাব করা ডোজসহ সাপ্লিমেন্ট প্রোগ্রাম</h3><p>আপনার লক্ষ্য ও শরীরের চাহিদা অনুযায়ী গোছানো সাপ্লিমেন্ট প্ল্যান, সঠিক ও নিরাপদ ডোজসহ।</p></div><div class="pf"><div class="pimg"><img src="assets/plus/workout-replacement.webp" width="400" height="796" alt="" loading="lazy"></div><h3>ব্যায়ামের বিকল্প</h3><p>কোনো ব্যায়াম আপনার উপযুক্ত না হলে বা বদলাতে চাইলে, আপনার লেভেলের বিকল্প পাবেন যাতে ব্যায়াম শেষ করতে পারেন।</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="free" id="free">
+    <div><h2>ফ্রি প্ল্যান নিন</h2>
+      <ul class="chk">
+        <li class="ok">ফ্রি ক্যালকুলেটর, খাবারের তালিকা, রেসিপি ও আর্টিকেল</li>
+        <li>ডা. মোহাম্মদের ব্যক্তিগত ফলো-আপ</li>
+        <li>আপনার লক্ষ্য ও চাহিদার উপযুক্ত খাবারের প্ল্যান</li>
+        <li>আপনার প্রিয় খাবার দিয়ে সহজ খাবারের প্ল্যান</li>
+      </ul>
+      <p class="note">তালা চিহ্নের সুবিধাগুলো NutFit Plus-এ পাওয়া যায়।</p></div>
+    <div class="center"><a class="btn ghost big" href="start?lang=bn">ফ্রি সাইন আপ</a><p class="note">আপনি যেকোনো সময় সাবস্ক্রাইব করতে পারেন</p></div>
+  </div>
+</div></section>
+<section class="band" id="faq"><div class="wrap">
+  <div class="center"><span class="eyebrow">কোনো প্রশ্ন আছে?</span><h2>ফলো-আপ নিয়ে প্রশ্ন</h2></div>
+  <div class="fqs"><details class="fq"><summary>আমাকে কি প্রিয় খাবার ছেড়ে দিতে হবে?</summary><p>না। প্ল্যানটি মাপা পরিমাণে আপনার সাধারণ খাবার দিয়ে তৈরি, প্রতিটি খাবারের বিকল্পসহ। লক্ষ্য এমন একটি প্ল্যান যা আপনি চালিয়ে যেতে পারেন, দুই সপ্তাহের কষ্ট নয়।</p></details><details class="fq"><summary>ডায়াবেটিস, উচ্চ রক্তচাপ বা PCOS থাকলে কি ফলো-আপ পাব?</summary><p>হ্যাঁ, এগুলো ক্লিনিক্যাল নিউট্রিশনের সবচেয়ে গুরুত্বপূর্ণ অবস্থাগুলোর মধ্যে। আমরা আপনার টেস্ট ও ওষুধ পর্যালোচনা করে এগুলোর সাথে মানানসই প্ল্যান তৈরি করি, আর আপনি আপনার ডাক্তারের কাছেও যেতে থাকবেন।</p></details><details class="fq"><summary>ফলো-আপ কীভাবে হয়?</summary><p>সম্পূর্ণ অনলাইনে: আপনি তথ্য ও টেস্ট পাঠান, খাবারের প্ল্যান ও ব্যায়ামের প্রোগ্রাম পান, আর হোয়াটসঅ্যাপে নিয়মিত ফলো-আপে উন্নতি অনুযায়ী প্ল্যান ঠিক হয়।</p></details><details class="fq"><summary>কবে ফলাফল দেখব?</summary><p>প্রথম পরিবর্তন সাধারণত প্রথম 2 থেকে 4 সপ্তাহে দেখা যায়, আর স্বাস্থ্যকর হারে ওজন কমা সপ্তাহে প্রায় আধা কেজি থেকে এক কেজি, অবস্থাভেদে।</p></details><details class="fq"><summary>জিমে যেতেই হবে?</summary><p>না। সরঞ্জাম ছাড়া বাসার প্রোগ্রাম আর জিমের প্রোগ্রাম দুটোই আছে, যেটা আপনার সুবিধা।</p></details><details class="fq"><summary>গর্ভবতী বা স্তন্যদানকারী নারী ও শিশুদের জন্য কি উপযুক্ত?</summary><p>হ্যাঁ, প্রতিটি অবস্থার জন্য আলাদা প্ল্যানে এবং চিকিৎসক ডাক্তারের সাথে সমন্বয় করে।</p></details></div>
+  <div class="center" style="margin-top:24px"><a class="btn" href="book?lang=bn">সরাসরি ডা. মোহাম্মদকে জিজ্ঞেস করুন</a></div>
+</div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=bn"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=bn">ডা. মোহাম্মদ সম্পর্কে</a><a href="start?lang=bn">আপনার যাত্রা শুরু করুন</a><a href="pricing?lang=bn">প্ল্যান ও মূল্য</a><a href="book?lang=bn">পরামর্শ বুক করুন</a><a href="nutrition?lang=bn">ডায়েট প্ল্যান</a></div>
+  <div><h4>ফ্রি</h4><a href="my?lang=bn">আমার প্ল্যান (আপনার সব তথ্য সংরক্ষিত)</a><a href="today?lang=bn">আমার দিন (আপনার দৈনিক ড্যাশবোর্ড)</a><a href="labs?lang=bn">আপনার ল্যাব টেস্টের ছবি তুলুন</a><a href="glp1?lang=bn">ওজন কমানোর ইনজেকশন সঙ্গী</a><a href="body?lang=bn">শরীর গড়ুন</a><a href="gain?lang=bn">স্বাস্থ্যকরভাবে ওজন বাড়ানো</a><a href="kids?lang=bn">শিশুদের পুষ্টি</a><a href="news?lang=bn">বিজ্ঞানের আপডেট</a><a href="diary?lang=bn">খাবারের ডায়েরি</a><a href="lift?lang=bn">ওয়েট লিফটিং লগ</a><a href="reps?lang=bn">ক্যামেরা রেপ কাউন্টার</a><a href="/?lang=bn#calc">ক্যালরি ক্যালকুলেটর</a><a href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a><a href="plate?lang=bn">প্লেটের ছবি তুলুন, ক্যালরি জানুন</a><a href="hiit?lang=bn">HIIT ও ইনসুলিন রেজিস্ট্যান্স</a><a href="steps?lang=bn">স্টেপ কাউন্টার</a><a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a><a href="exercises?lang=bn">ব্যায়াম: জিম ও বাসার প্রোগ্রাম</a><a href="training?lang=bn">আপনার ব্যায়াম প্ল্যান তৈরি করুন</a><a href="rescue?lang=bn">রেসকিউ প্ল্যান (ব্যস্ত দিন বা ভ্রমণ)</a><a href="progress?lang=bn">প্রগ্রেস কার্ড</a><a href="me?lang=bn">আমার যাত্রা (লেভেল ও ব্যাজ)</a><a href="tools?lang=bn">পুষ্টি ক্যালকুলেটর</a><a href="foods?lang=bn">খাবারের তালিকা</a><a href="recipes?lang=bn">রেসিপি</a><a href="articles?lang=bn">আর্টিকেল</a><a href="assets/NutFit-7-day-guide.pdf" download>স্বাস্থ্যকর সপ্তাহের গাইড</a><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="privacy?lang=bn">গোপনীয়তা</a> · <a href="terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script>{const ps=document.querySelectorAll('.plan'),go=document.getElementById('go');ps.forEach(p=>p.addEventListener('click',()=>{ps.forEach(x=>x.setAttribute('aria-checked',x===p));go.href=(window.NF&&NF.wa)?NF.waLink('أهلًا د. محمد، عايز أحجز '+p.dataset.p+' ('+p.dataset.price+') مع NutFit، ومعايا كود الخصم NUTFIT15 (السعر بعد الخصم '+p.dataset.after+').'):'book.html?plan='+encodeURIComponent(p.dataset.p)}));const c=document.querySelector('.plan[aria-checked=true]');if(c)c.click();}</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html data-ssr="bn" lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পুষ্টি আর্টিকেল | NutFit — ডা. মোহাম্মদ আলসাহাফ</title>
+<meta name="description" content="ক্লিনিক্যাল নিউট্রিশন, পলিসিস্টিক ওভারি, লিভারের চর্বি, ওষুধ ও খাবার এবং প্রোটিন নিয়ে আর্টিকেল।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=a69bf364"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/articles?lang=bn">
+<meta property="og:url" content="https://nutfitworld.com/articles?lang=bn">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/articles">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/articles?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/articles?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/articles?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/articles">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"আপনার পকেটে আপনার ডাক্তার","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — আপনার পকেটে আপনার ডাক্তার","inLanguage":"bn","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/articles#page","url":"https://nutfitworld.com/articles","name":"পুষ্টি আর্টিকেল | NutFit — ডা. মোহাম্মদ আলসাহাফ","description":"ক্লিনিক্যাল নিউট্রিশন, পলিসিস্টিক ওভারি, লিভারের চর্বি, ওষুধ ও খাবার এবং প্রোটিন নিয়ে আর্টিকেল।","inLanguage":"bn","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"صيدلي وأخصائي تغذية علاجية ومدرب معتمد","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["التغذية العلاجية","المكملات الغذائية","السمنة والنحافة","স্পোর্টস নিউট্রিশন","الأدوية والتغذية","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"ماجستير مهني في التغذية العلاجية","recognizedBy":{"@type":"CollegeOrUniversity","name":"الجامعة الأمريكية للعلوم"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="পুষ্টি আর্টিকেল | NutFit — ডা. মোহাম্মদ আলসাহাফ">
+<meta property="og:description" content="ক্লিনিক্যাল নিউট্রিশন, পলিসিস্টিক ওভারি, লিভারের চর্বি, ওষুধ ও খাবার এবং প্রোটিন নিয়ে আর্টিকেল।">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=5e3cfcb5">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="প্রধান মেনু"><div class="wrap">
+  <a class="logo" href="/?lang=bn" aria-label="NutFit — হোম"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">হোম</i><i class="xs">হোম</i></span></a><a class="l" href="today?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>আমার দিন</span></a><a class="l" href="my?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>আমার প্ল্যান</span></a><a class="l" href="pricing?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">প্ল্যান ও মূল্য</i><i class="sw">প্ল্যান</i></span></a><a class="l" href="recipes?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">রেসিপি</i><i class="xs">রেসিপি</i></span></a><a class="l" href="exercises?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ওয়ার্কআউট</i><i class="xs">ব্যায়াম</i></span></a><a class="l" href="injuries?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">ইনজুরি</i><i class="xs">ইনজুরি</i></span></a><a class="l" href="supplements?lang=bn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">সাপ্লিমেন্ট ও টুলস</i><i class="sw"><i class="xl">সাপ্লিমেন্ট</i><i class="xs">সাপ্লিমেন্ট</i></i></span></a><a class="l" href="about?lang=bn" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">পরিচিতি </i>ডাক্তার</span></a></div>
+  <a class="nfacct" href="account?lang=bn" aria-label="সাইন ইন বা অ্যাকাউন্ট খুলুন"><i aria-hidden="true">👤</i><span>সাইন ইন</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a>
+</div></nav>
+<header class="band peach phead" id="ahead"><div class="wrap">
+  <span class="eyebrow">NutFit আর্টিকেল</span><h1>আপনার খাবার ও স্বাস্থ্য সম্পর্কে আরও জানুন</h1>
+  <p class="lead">ডা. মোহাম্মদ আলসাহাফ, ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্টের তত্ত্বাবধানে সংক্ষিপ্ত, সহজ আর্টিকেল।</p>
+</div></header>
+<section class="band" id="alist"><div class="wrap"><div class="posts"><a class="post" href="#mounjaro-glp1"><span class="cov"></span><div class="b"><span class="meta">ওষুধ ও পুষ্টি, 8 মিনিটে পড়া</span><h3>মৌনজারো ও <span class="nw" dir="ltr">GLP-1</span> ইনজেকশন: আসলে কী করে, আর সর্বশেষ গবেষণা অনুযায়ী ঝুঁকি কী?</h3><p>গবেষণায় এগুলোর ওজন কমানোর ফল খুবই ভালো, তবে পার্শ্বপ্রতিক্রিয়া আছে, কিছু মানুষের এগুলো নেওয়া একদম নিষেধ, আর পরিকল্পনা ছাড়া বন্ধ করলে ওজন ফিরে আসে। পুরো চিত্রটা এখানে।</p></div></a><a class="post" href="#pcos-insulin"><span class="cov"></span><div class="b"><span class="meta">ক্লিনিক্যাল নিউট্রিশন, 5 মিনিটে পড়া</span><h3>PCOS ও ইনসুলিন রেজিস্ট্যান্স: খাবার কীভাবে পার্থক্য আনে?</h3><p>PCOS আছে এমন মেয়ে ও নারীদের মধ্যে ইনসুলিন রেজিস্ট্যান্স খুব সাধারণ, আর সঠিক খাবার এটি উন্নত করতে সাহায্য করে।</p></div></a><a class="post" href="#drugs-food"><span class="cov"></span><div class="b"><span class="meta">ওষুধ ও পুষ্টি, 5 মিনিটে পড়া</span><h3>আপনার ওষুধ ও খাবার: যে মিথস্ক্রিয়াগুলো জানা দরকার</h3><p>কিছু খাবার ও পানীয় ওষুধের কার্যকারিতা কমাতে বা পার্শ্বপ্রতিক্রিয়া বাড়াতে পারে। এগুলো সবচেয়ে সাধারণ উদাহরণ।</p></div></a><a class="post" href="#fatty-liver"><span class="cov"></span><div class="b"><span class="meta">ক্লিনিক্যাল নিউট্রিশন, 4 মিনিটে পড়া</span><h3>ফ্যাটি লিভার: আসলে কী পার্থক্য আনে?</h3><p>ফ্যাটি লিভার খুব সাধারণ, আর সুখবর হলো জীবনযাত্রাই এর সবচেয়ে গুরুত্বপূর্ণ চিকিৎসা।</p></div></a><a class="post" href="#protein-day"><span class="cov"></span><div class="b"><span class="meta">স্পোর্টস নিউট্রিশন, 3 মিনিটে পড়া</span><h3>দিনে কত প্রোটিন দরকার?</h3><p>চাহিদা আপনার ওজন, লক্ষ্য ও কার্যকলাপভেদে আলাদা। হিসাব করার একটি সহজ উপায় এখানে।</p></div></a><a class="post" href="#diet-mistakes"><span class="cov"></span><div class="b"><span class="meta">স্থূলতা ও রোগা শরীর, 4 মিনিটে পড়া</span><h3>ওজন কমা থামিয়ে দেয় এমন 6টি ভুল</h3><p>কখনো সব ঠিক করেও স্কেল নড়ে না। কারণ সাধারণত এগুলোর একটি।</p></div></a><a class="post" href="#water"><span class="cov"></span><div class="b"><span class="meta">স্বাস্থ্যকর অভ্যাস, 3 মিনিটে পড়া</span><h3>পানি: কতটা ও কখন?</h3><p>পানি পেট ভরা, মনোযোগ ও খেলাধুলার পারফরম্যান্সে সাহায্য করে। আপনার চাহিদা হিসাবের একটি সহজ উপায় এখানে।</p></div></a></div></div></section>
+<section class="band" id="aview" hidden><div class="wrap"><article class="art" id="mounjaro-glp1" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">ওষুধ ও পুষ্টি, 8 মিনিটে পড়া</span><h2 class="ath">মৌনজারো ও <span class="nw" dir="ltr">GLP-1</span> ইনজেকশন: আসলে কী করে, আর সর্বশেষ গবেষণা অনুযায়ী ঝুঁকি কী?</h2><p class="lead">গবেষণায় এগুলোর ওজন কমানোর ফল খুবই ভালো, তবে পার্শ্বপ্রতিক্রিয়া আছে, কিছু মানুষের এগুলো নেওয়া একদম নিষেধ, আর পরিকল্পনা ছাড়া বন্ধ করলে ওজন ফিরে আসে। পুরো চিত্রটা এখানে।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p><b>মৌনজারো</b> এর বৈজ্ঞানিক নাম <bdi>tirzepatide</bdi>, এবং এটি সাপ্তাহিক একটি ইনজেকশন যা একই সাথে দুটি হরমোনে কাজ করে: <b>GLP-1</b> এবং<b>GIP</b>। শুধু GLP-1 এ কাজ করা ওষুধগুলোর মধ্যে সবচেয়ে পরিচিত <bdi>semaglutide</bdi> (ওজেম্পিক ও ওয়েগোভি) এবং<bdi>liraglutide</bdi> (স্যাক্সেন্ডা)। এই ওষুধগুলো প্রথমে টাইপ 2 ডায়াবেটিসের মানুষের জন্য তৈরি হয়েছিল, পরে স্থূলতার চিকিৎসায়ও অনুমোদিত হয়।</p>
+<h3>এগুলো কীভাবে কাজ করে?</h3>
+<ul><li>মস্তিষ্কে সংকেত পাঠিয়ে ক্ষুধা কমায় এবং দ্রুত পেট ভরা অনুভব করায়।</li>
+<li>পাকস্থলী খালি হওয়া ধীর করে, তাই খাবার সেখানে বেশিক্ষণ থাকে।</li>
+<li>সুগার বেশি হলে ইনসুলিন নিঃসরণ উন্নত করে।</li></ul>
+<p>ফলে একই ক্ষুধা অনুভব না করে কম খান। তাই এগুলো নিজে চর্বি পোড়ায় না; ক্যালরি ঘাটতি মেনে চলা সহজ করে।</p>
+
+<h3>ফলাফল নিয়ে গবেষণা কী বলে?</h3>
+<ul><li><b>SURMOUNT-1</b> (NEJM 2022): মৌনজারোর সর্বোচ্চ ডোজ গড়ে ওজন প্রায় কমিয়েছে <b>21%</b> 72 সপ্তাহে, স্বাস্থ্যকর খাবার ও কার্যকলাপসহ।</li>
+<li><b>SURMOUNT-5</b> (NEJM 2025): মৌনজারো ও ওয়েগোভির প্রথম সরাসরি তুলনা। মৌনজারো ওজন কমিয়েছে <b>20.2%</b> বনাম <b>13.7%</b> ওয়েগোভির ক্ষেত্রে 72 সপ্তাহে।</li>
+<li><b>SURPASS-CVOT</b>: আগস্ট 2026-এ মার্কিন খাদ্য ও ওষুধ প্রশাসন (FDA) টাইপ 2 ডায়াবেটিস ও হৃদরোগ থাকা মানুষের কার্ডিওভাসকুলার ঘটনার ঝুঁকি কমাতে মৌনজারো অনুমোদন দিয়েছে।</li></ul>
+<p class="note">এই সংখ্যাগুলো চিকিৎসা তত্ত্বাবধানে গবেষণার গড়। কেউ বেশি কমান আর কেউ অনেক কম, আর কেউ পার্শ্বপ্রতিক্রিয়ার কারণে চালিয়ে যেতে পারেন না।</p>
+
+<h3>ক্ষতি ও পার্শ্বপ্রতিক্রিয়া</h3>
+<h4>সাধারণ (সাধারণত হালকা থেকে মাঝারি)</h4>
+<ul><li><b>হজমের সমস্যা:</b> বমিভাব, বমি, ডায়রিয়া, কোষ্ঠকাঠিন্য ও বুকজ্বালা। এগুলো 40% পর্যন্ত ব্যবহারকারীর মধ্যে দেখা যায়, বেশিরভাগ শুরুতে ও প্রতিবার ডোজ বাড়ালে।</li>
+<li><b>উপসর্গের কারণে চিকিৎসা বন্ধ করা মানুষের হার</b> গবেষণায় 4% থেকে 16%, প্লাসিবোতে 3% থেকে 8%।</li>
+<li>কিছু মানুষের চুল পড়া, সাধারণত দ্রুত ওজন কমা ও কম প্রোটিনের সাথে যুক্ত।</li></ul>
+<h4>কম সাধারণ কিন্তু বেশি গুরুতর</h4>
+<ul><li><b>পিত্তথলি:</b> সম্মিলিত গবেষণায় পিত্তথলির পাথর ও প্রদাহের বাড়তি ঝুঁকি দেখা যায়, যা দ্রুত ওজন কমার সাথেও যুক্ত।</li>
+<li><b>তীব্র প্যানক্রিয়াটাইটিস:</b> বিরল, এবং অফিসিয়াল সতর্কতায় উল্লিখিত। পিঠ পর্যন্ত ছড়ানো তীব্র পেটব্যথা হলে ইনজেকশন বন্ধ করে জরুরি বিভাগে যান।</li>
+<li><b>কিডনি:</b> তীব্র বমি ও ডায়রিয়া পানিশূন্যতা ঘটিয়ে কিডনিতে প্রভাব ফেলতে পারে, বিশেষত বয়স্ক ও কিডনি রোগীদের ক্ষেত্রে।</li>
+<li><b>অ্যানেসথেসিয়া ও সার্জারি:</b> পাকস্থলী ধীরে খালি হওয়ায় অ্যানেসথেসিয়ার সময় খাবার ফুসফুসে যাওয়ার ঘটনা রিপোর্ট হয়েছে। যেকোনো সার্জারি বা এন্ডোস্কোপির আগে অ্যানেসথেটিস্টকে জানাতে হবে যে আপনি ইনজেকশন নেন।</li>
+<li><b>থাইরয়েড:</b> ইঁদুরের উপর গবেষণায় থাইরয়েডের C কোষে টিউমার দেখা গেছে। মানুষের ক্ষেত্রে এমন হয় কিনা এখনো জানা যায়নি, কিন্তু মেডুলারি থাইরয়েড ক্যান্সার (MTC) বা MEN2 সিনড্রোমের ব্যক্তিগত বা পারিবারিক ইতিহাস থাকলে ওষুধটি নিষেধ।</li>
+<li><b>চোখ:</b> 2025-এ ইউরোপিয়ান মেডিসিনস এজেন্সি (EMA) সিদ্ধান্তে পৌঁছেছে যে NAION, একটি অপটিক নার্ভের অবস্থা, সেমাগ্লুটাইডের "খুব বিরল" পার্শ্বপ্রতিক্রিয়া, প্রতি 10,000 ব্যবহারকারীর মধ্যে সর্বোচ্চ এক জনের হারে। হঠাৎ দৃষ্টি কমে গেলে সাথে সাথে পরীক্ষা করান।</li>
+<li><b>পেশি হারানো:</b> কমা ওজনের একটি অংশ চর্বিহীন ভর থেকে আসে, যা ওজন কমানোর যেকোনো পদ্ধতিতে হয়। কিন্তু কম খাবার ও প্রোটিনসহ দ্রুত কমানো এই ক্ষতি বাড়ায়।</li></ul>
+
+<h3>নারীদের জন্য গুরুত্বপূর্ণ সতর্কতা</h3>
+<ul><li>মৌনজারো কার্যকারিতা কমাতে পারে <b>জন্মনিয়ন্ত্রণ পিলের</b>। তাই নিয়ন্ত্রকরা শুরুর পর এবং প্রতিবার ডোজ বাড়ানোর পর 4 সপ্তাহ একটি বাড়তি মুখে খাওয়ার নয় এমন পদ্ধতি (যেমন কনডম) ব্যবহারের পরামর্শ দেন।</li>
+<li>এই ওষুধগুলো নিষেধ <b>গর্ভাবস্থা ও স্তন্যদানের সময়</b> এবং গর্ভধারণের পরিকল্পনা থাকলে। যুক্তরাজ্যের ওষুধ নিয়ন্ত্রক (MHRA) গর্ভধারণের চেষ্টার অন্তত দুই মাস আগে বন্ধ করার পরামর্শ দেয়।</li></ul>
+
+<h3>বন্ধ করলে কী হয়?</h3>
+<p>গবেষণায় <b>SURMOUNT-4</b> (JAMA), যারা 9 মাস পর ওজনের 10% বা বেশি কমিয়ে মৌনজারো বন্ধ করেছিলেন: <b>82%</b> তাদের এক বছরের মধ্যে কমা ওজনের এক চতুর্থাংশের বেশি ফিরে এসেছে। রক্তচাপ, সুগার ও লিপিডের উন্নতির বেশিরভাগও ফিরে গেছে। তাই ইনজেকশন <b>দ্রুত সমাধান নয়</b>, আর বন্ধ করার আগে খাবার ও ব্যায়ামের স্পষ্ট প্ল্যান থাকতে হবে।</p>
+
+<h3>নকল ও অজানা ইনজেকশন থেকে সাবধান</h3>
+<p>মার্কিন খাদ্য ও ওষুধ প্রশাসন (FDA) অননুমোদিত "কম্পাউন্ডেড" টারজেপাটাইডের সাথে যুক্ত পার্শ্বপ্রতিক্রিয়ার 730টির বেশি রিপোর্ট পেয়েছে, যার মধ্যে নকল লেবেল ও ভুল ডোজের পেনও আছে। <b>কিনবেন না</b> ইনস্টাগ্রাম থেকে বা প্রেসক্রিপশন ছাড়া বিক্রি করা কারো কাছ থেকে ইনজেকশন; আপনাকে ফলো করা ডাক্তারের প্রেসক্রিপশন নিয়ে লাইসেন্সপ্রাপ্ত ফার্মেসি থেকে কিনুন।</p>
+
+<p class="g1art-cta">💉 <b>সত্যিই ইনজেকশন নিচ্ছেন?</b> চেষ্টা করুন <a href="glp1?lang=bn">ওজন কমানোর ইনজেকশন সঙ্গী</a> ফ্রি সঙ্গী: আপনাকে ডোজের সময় মনে করিয়ে দেয়, আপনার প্রোটিন হিসাব করে, আর পার্শ্বপ্রতিক্রিয়ায় সাহায্য করে।</p>
+<h3>এটি নিলে পুষ্টির ভূমিকা</h3>
+<ul><li><b>প্রোটিন আগে:</b> পেশি রক্ষায় দিনে অন্তত প্রতি কেজিতে 1.2 গ্রাম, খাবারে ভাগ করে।</li>
+<li><b>রেজিস্ট্যান্স ট্রেনিং</b> সপ্তাহে 2–3 বার; চেষ্টা করুন <a href="training?lang=bn">ছবিসহ ব্যায়াম প্রোগ্রাম</a> ফ্রিতে।</li>
+<li>ছোট খাবার, ধীরে খাওয়া, আর পেট ভরা লাগলেই থামা। বমিভাবের কারণে ভারী চর্বি ও ভাজাপোড়া কমান।</li>
+<li><b>পানি ও ফাইবার</b> কোষ্ঠকাঠিন্য ও পানিশূন্যতার জন্য, আর কম খাওয়ায় ভিটামিন ও খনিজের দিকে খেয়াল রাখুন।</li></ul>
+
+<div class="dryes"><img src="assets/brand/dr-avatar.webp" alt="" width="72" height="72" loading="lazy"><div>
+<h3>ডা. মোহাম্মদ আলসাহাফ কি এটি সুপারিশ করেন?</h3>
+<p>উত্তর <b>মানুষভেদে আলাদা</b>। এটি নির্ভর করে আপনার ওজন ও টেস্ট, অন্য ওষুধ, চিকিৎসার ইতিহাস, লক্ষ্য এবং আগে কী চেষ্টা করেছেন তার উপর। কারো জন্য চিকিৎসা তত্ত্বাবধানে ইনজেকশন আসল সুযোগ হতে পারে, আর কারো দরকার নেই বা একদম নেওয়া যায় না।</p>
+<p><b>আপনার অবস্থা নিয়ে ডা. মোহাম্মদের মতামত পেতে যোগাযোগ করুন</b>: এটি আপনার উপযুক্ত কিনা, ভালো কোনো পথ আছে কিনা, আর ইতিমধ্যে নিলে কীভাবে পেশি ও ওজন রক্ষা করবেন।</p>
+<a class="btn" href="book?lang=bn" data-wa="أهلًا د. محمد، قريت مقال إبر المونجارو على NutFit وعايز أعرف رأيك في حالتي.">হোয়াটসঅ্যাপে ডা. মোহাম্মদকে জিজ্ঞেস করুন</a></div></div>
+<p class="note">এই আর্টিকেল শুধু সচেতনতার জন্য এবং ডাক্তারের বিকল্প নয়। ইনজেকশন শুরু, বন্ধ বা ডোজ বদলানোর যেকোনো সিদ্ধান্ত চিকিৎসক ডাক্তারের সাথে নিতে হবে।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://doi.org/10.1056/NEJMoa2206038" rel="noopener"><bdi>Jastreboff A.M., et al. Tirzepatide Once Weekly for the Treatment of Obesity (SURMOUNT-1). NEJM 2022.</bdi></a></li><li><a href="https://doi.org/10.1056/NEJMoa2416394" rel="noopener"><bdi>Aronne L.J., et al. Tirzepatide as Compared with Semaglutide for the Treatment of Obesity (SURMOUNT-5). NEJM 2025.</bdi></a></li><li><a href="https://doi.org/10.1001/jama.2023.24945" rel="noopener"><bdi>Aronne L.J., et al. Continued Treatment With Tirzepatide for Maintenance of Weight Reduction (SURMOUNT-4). JAMA 2024.</bdi></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12645400/" rel="noopener"><bdi>Horn D.B., et al. Cardiometabolic Parameter Change by Weight Regain on Tirzepatide Withdrawal (SURMOUNT-4 post hoc). JAMA Intern Med 2025.</bdi></a></li><li><a href="https://investor.lilly.com/node/54866" rel="noopener"><bdi>Eli Lilly — FDA approves Mounjaro to reduce cardiovascular risk in adults with type 2 diabetes (SURPASS-CVOT), Aug 2026.</bdi></a></li><li><a href="https://pi.lilly.com/us/mounjaro-uspi.pdf" rel="noopener"><bdi>Mounjaro (tirzepatide) — US Prescribing Information, FDA label (boxed warning, contraception, aspiration).</bdi></a></li><li><a href="https://doi.org/10.4093/dmj.2025.0242" rel="noopener"><bdi>Kim & Yoo. Exploring the Side Effects of GLP-1 Receptor Agonist. Diabetes Metab J 2025;49(4):525–541.</bdi></a></li><li><a href="https://www.ema.europa.eu/en/news/prac-concludes-eye-condition-naion-very-rare-side-effect-semaglutide-medicines-ozempic-rybelsus-wegovy" rel="noopener"><bdi>EMA PRAC — NAION is a very rare side effect of semaglutide medicines, 2025.</bdi></a></li><li><a href="https://www.pulsetoday.co.uk/news/clinical-areas/womens-health-gynaecology-obstetrics/mhra-issues-warning-on-contraception-use-alongside-weight-loss-injections" rel="noopener"><bdi>MHRA — GLP-1 medicines: contraception and pregnancy guidance, June 2025 (via Pulse).</bdi></a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/40450457/" rel="noopener"><bdi>Mozaffarian D., et al. Nutritional priorities to support GLP-1 therapy for obesity: joint Advisory (ACLM, ASN, OMA, TOS). 2025.</bdi></a></li><li><a href="https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" rel="noopener"><bdi>FDA — Concerns with Unapproved GLP-1 Drugs Used for Weight Loss.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="pcos-insulin" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">ক্লিনিক্যাল নিউট্রিশন, 5 মিনিটে পড়া</span><h2 class="ath">PCOS ও ইনসুলিন রেজিস্ট্যান্স: খাবার কীভাবে পার্থক্য আনে?</h2><p class="lead">PCOS আছে এমন মেয়ে ও নারীদের মধ্যে ইনসুলিন রেজিস্ট্যান্স খুব সাধারণ, আর সঠিক খাবার এটি উন্নত করতে সাহায্য করে।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p>পলিসিস্টিক ওভারি সিনড্রোম প্রজননক্ষম বয়সের নারীদের সবচেয়ে সাধারণ হরমোনজনিত সমস্যাগুলোর একটি, আর তাদের অনেকের থাকে <b>ইনসুলিন রেজিস্ট্যান্স</b>, অর্থাৎ সুগার সামলাতে শরীরের বেশি ইনসুলিন লাগে। এই বেশি ইনসুলিন পুরুষ হরমোন বাড়াতে এবং ওজন কমানো কঠিন করতে পারে।</p>
+<h3>কী সাহায্য করে?</h3>
+<ul><li><b>অল্প ওজন কমলেও পার্থক্য আসে:</b> ওজনের মাত্র 5% কমলেও মাসিকের নিয়মিততা ও সুগারের মাত্রা উন্নত হতে পারে।</li>
+<li><b>ধীর কার্বস:</b> সাদা ভাত ও চিনির বদলে ওটস, হোল-গ্রেন রুটি, ডাল জাতীয় খাবার ও বাদামি চাল।</li>
+<li><b>প্রতি খাবারে প্রোটিন:</b> রক্তের সুগার শান্ত রাখে এবং বেশিক্ষণ পেট ভরা রাখে।</li>
+<li><b>প্রচুর ফাইবার:</b> প্লেটের প্রায় অর্ধেক সবজি।</li>
+<li><b>নড়াচড়া:</b> ব্যায়াম, বিশেষ করে রেজিস্ট্যান্স ট্রেনিং, শরীরের ইনসুলিন সংবেদনশীলতা উন্নত করে।</li></ul>
+<h3>কী কমাবেন?</h3>
+<p>জুস ও কোমল পানীয়, মিষ্টি, বেশি পরিমাণে সাদা রুটি, আর ভাজাপোড়া।</p>
+<p class="note">এই আর্টিকেল সাধারণ সচেতনতার জন্য। রোগনির্ণয় ও চিকিৎসা বিশেষজ্ঞ ডাক্তারের কাছে, আর ডায়েট প্রতিটি অবস্থার জন্য আলাদা করে সাজানো হয়।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://doi.org/10.1093/humrep/dead156" rel="noopener"><bdi>Teede H.J., et al. International Evidence-based Guideline for PCOS. Human Reproduction 2023.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="drugs-food" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">ওষুধ ও পুষ্টি, 5 মিনিটে পড়া</span><h2 class="ath">আপনার ওষুধ ও খাবার: যে মিথস্ক্রিয়াগুলো জানা দরকার</h2><p class="lead">কিছু খাবার ও পানীয় ওষুধের কার্যকারিতা কমাতে বা পার্শ্বপ্রতিক্রিয়া বাড়াতে পারে। এগুলো সবচেয়ে সাধারণ উদাহরণ।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p>ফার্মেসিতে বছরের পর বছরের অভিজ্ঞতায়, অনেক সমস্যা আসে খাবারের সাথে ওষুধের সময় থেকে, ওষুধ থেকে নয়। সাধারণ কিছু উদাহরণ:</p>
+<ul><li><b>থাইরয়েডের ওষুধ (লেভোথাইরক্সিন):</b> খালি পেটে নেওয়া হয়, সাধারণত নাশতার আধা থেকে এক ঘণ্টা আগে। এর সাথে কফি, ক্যালসিয়াম ও আয়রন নিলে শোষণ কমতে পারে।</li>
+<li><b>আয়রন:</b> চা, কফি ও দুধ এর শোষণ কমায়, আর ভিটামিন সি (যেমন কমলা) সাহায্য করে।</li>
+<li><b>ওয়ারফারিন (রক্ত পাতলা করার ওষুধ):</b> পালং শাক ও আরুগুলার মতো ভিটামিন কে-সমৃদ্ধ খাবার নিষেধ নয়, তবে পরিমাণ দিনে দিনে স্থির রাখা উচিত।</li>
+<li><b>গ্রেপফ্রুট:</b> অনেক ওষুধের সাথে মিথস্ক্রিয়া করে, কিছু কোলেস্টেরল ও রক্তচাপের ওষুধসহ।</li>
+<li><b>মেটফরমিন:</b> পেটের অস্বস্তি কমাতে সাধারণত খাবারের সাথে বা পরে নেওয়া হয়।</li>
+<li><b>কিছু অ্যান্টিবায়োটিক:</b> দুধ ও ক্যালসিয়াম কিছু ধরনের শোষণ কমায়।</li></ul>
+<p class="note">প্রতিটি ওষুধের নিজস্ব নির্দেশনা আছে। আপনার ওষুধ নিয়ে ফার্মাসিস্ট বা ডাক্তারকে জিজ্ঞেস করুন, আর পরামর্শ ছাড়া কোনো ওষুধ বন্ধ বা পরিবর্তন করবেন না।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="references?lang=bn#drugs" rel="noopener"><bdi>Krause and Mahan's Food & the Nutrition Care Process, 16th ed. — Food-Drug Interactions.</bdi></a></li><li><a href="https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix" rel="noopener"><bdi>FDA — Grapefruit Juice and Some Drugs Don’t Mix.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="fatty-liver" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">ক্লিনিক্যাল নিউট্রিশন, 4 মিনিটে পড়া</span><h2 class="ath">ফ্যাটি লিভার: আসলে কী পার্থক্য আনে?</h2><p class="lead">ফ্যাটি লিভার খুব সাধারণ, আর সুখবর হলো জীবনযাত্রাই এর সবচেয়ে গুরুত্বপূর্ণ চিকিৎসা।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p>লিভারে চর্বি সাধারণত অতিরিক্ত ওজন, ইনসুলিন রেজিস্ট্যান্স ও নিষ্ক্রিয়তায় জমে। কোনো একক খাবার চর্বি দূর করে না, তবে পার্থক্য আনার প্রমাণিত অভ্যাস আছে:</p>
+<ul><li><b>ধীরে ধীরে ওজন কমানো:</b> ওজনের প্রায় 7 থেকে 10% কমানো লিভারের চর্বিতে স্পষ্ট উন্নতির সাথে যুক্ত।</li>
+<li><b>যোগ করা চিনি ও মিষ্টি পানীয় কমানো</b>, বিশেষ করে বেশি ফ্রুক্টোজযুক্তগুলো।</li>
+<li><b>স্বাস্থ্যকর চর্বি:</b> ঘি ও ভাজাপোড়ার বদলে অলিভ অয়েল, বাদাম ও মাছ।</li>
+<li><b>নিয়মিত কার্যকলাপ:</b> সপ্তাহে প্রায় 150 মিনিট দ্রুত হাঁটা বা যেকোনো মাঝারি কার্যকলাপ।</li></ul>
+<p>লেবু, দারুচিনি, আদা ও অ্যাপল সিডার ভিনেগার স্বাস্থ্যকর, বৈচিত্র্যময় ডায়েটের অংশ হতে পারে, কিন্তু উপরের পদক্ষেপগুলোর বিকল্প নয়।</p>
+<p class="note">ফ্যাটি লিভার থাকলে ডাক্তারের সাথে ফলো-আপ ও টেস্ট গুরুত্বপূর্ণ।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://doi.org/10.1159/000539371" rel="noopener"><bdi>EASL–EASD–EASO Clinical Practice Guidelines on MASLD, 2024.</bdi></a></li><li><a href="https://doi.org/10.1053/j.gastro.2015.04.005" rel="noopener"><bdi>Vilar-Gomez E., et al. Gastroenterology 2015.</bdi></a></li><li><a href="https://www.who.int/publications/i/item/9789240015128" rel="noopener"><bdi>WHO guidelines on physical activity, 2020.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="protein-day" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">স্পোর্টস নিউট্রিশন, 3 মিনিটে পড়া</span><h2 class="ath">দিনে কত প্রোটিন দরকার?</h2><p class="lead">চাহিদা আপনার ওজন, লক্ষ্য ও কার্যকলাপভেদে আলাদা। হিসাব করার একটি সহজ উপায় এখানে।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p>নিষ্ক্রিয় প্রাপ্তবয়স্কের মৌলিক চাহিদা প্রায় <b>প্রতি কেজিতে 0.8 গ্রাম</b> শরীরের ওজনের। ব্যায়াম করলে বা পেশি ধরে রেখে ওজন কমাতে চাইলে চাহিদা সাধারণত বেড়ে প্রায় হয় <b>প্রতি কেজিতে 1.2 থেকে 2 গ্রাম</b>.</p>
+<h3>উদাহরণ</h3><p>80 কেজি ওজনের একজন যিনি সপ্তাহে 4 দিন ব্যায়াম করেন: 80 × 1.6 = দিনে প্রায় 130 গ্রাম প্রোটিন।</p>
+<h3>কোথা থেকে পাব?</h3>
+<ul><li>100 গ্রাম চিকেন ব্রেস্ট ≈ 31 গ্রাম প্রোটিন</li><li>2টি ডিম ≈ 13 গ্রাম</li><li>এক ক্যান টুনা ≈ 26 গ্রাম</li><li>100 গ্রাম কটেজ চিজ ≈ 11 গ্রাম</li><li>100 গ্রাম ফাভা বিনস ≈ 8 গ্রাম</li></ul>
+<p>একবারে সব না খেয়ে খাবারে ভাগ করে খাওয়া ভালো। আপনার সঠিক চাহিদা হিসাব করতে পারেন <a href="tools?lang=bn#protein">প্রোটিন ক্যালকুলেটর দিয়ে</a>.</p>
+<p class="note">কিডনি রোগীদের চাহিদা আলাদা, যা তাদের ডাক্তারের সাথে ঠিক করতে হবে।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://doi.org/10.1186/s12970-017-0177-8" rel="noopener"><bdi>Jäger R., et al. ISSN Position Stand: protein and exercise. JISSN 2017.</bdi></a></li><li><a href="https://www.nationalacademies.org/our-work/dietary-reference-intakes" rel="noopener"><bdi>Dietary Reference Intakes — National Academies.</bdi></a></li><li><a href="https://fdc.nal.usda.gov/" rel="noopener"><bdi>USDA FoodData Central.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="diet-mistakes" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">স্থূলতা ও রোগা শরীর, 4 মিনিটে পড়া</span><h2 class="ath">ওজন কমা থামিয়ে দেয় এমন 6টি ভুল</h2><p class="lead">কখনো সব ঠিক করেও স্কেল নড়ে না। কারণ সাধারণত এগুলোর একটি।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><ol><li><b>কঠোর সীমাবদ্ধতা:</b> খুব কম ক্যালরি সাধারণত পরে অতিরিক্ত খাওয়ায় শেষ হয়।</li>
+<li><b>লুকানো ক্যালরি:</b> রান্নার তেল, চায়ের চিনি, সস ও জুস।</li>
+<li><b>কম প্রোটিন:</b> বেশি ক্ষুধা ও পেশি হারানো।</li>
+<li><b>কম ঘুম:</b> ক্ষুধা ও মিষ্টির চাহিদা বাড়ায়।</li>
+<li><b>শুধু স্কেলের উপর নির্ভর করা:</b> পানি দিনে দিনে আপনার ওজন বদলায়, তাই কোমরও মাপুন।</li>
+<li><b>সপ্তাহান্ত:</b> দুই দিনের মুক্ত খাওয়া 5 দিনের পরিশ্রম নষ্ট করতে পারে।</li></ol>
+<p>আপনার আসল ক্যালরি জানতে চাইলে চেষ্টা করুন <a href="/?lang=bn#calc">ক্যালরি ক্যালকুলেটর</a>.</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://www.dietaryguidelines.gov/" rel="noopener"><bdi>Dietary Guidelines for Americans, 2025–2030.</bdi></a></li><li><a href="https://doi.org/10.1093/ajcn/51.2.241" rel="noopener"><bdi>Mifflin M.D., St Jeor S.T., et al. Am J Clin Nutr 1990.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article><article class="art" id="water" hidden><a class="back" href="#">→ সব আর্টিকেল</a><span class="eyebrow">স্বাস্থ্যকর অভ্যাস, 3 মিনিটে পড়া</span><h2 class="ath">পানি: কতটা ও কখন?</h2><p class="lead">পানি পেট ভরা, মনোযোগ ও খেলাধুলার পারফরম্যান্সে সাহায্য করে। আপনার চাহিদা হিসাবের একটি সহজ উপায় এখানে।</p><div class="by"><img src="assets/brand/dr-avatar.webp" alt="" width="44" height="44"><span><b>ডা. মোহাম্মদ আলসাহাফ</b><small>ফার্মাসিস্ট ও ক্লিনিক্যাল নিউট্রিশনিস্ট</small></span></div><p>একটি ব্যবহারিক পদ্ধতি: প্রায় <b>প্রতি কেজিতে 30 থেকে 35 মিলি</b> আপনার ওজনের দিনে, গরম আবহাওয়ায় ও ব্যায়ামের সময় বেশি।</p>
+<ul><li>এক গ্লাস পানি দিয়ে দিন শুরু করুন।</li><li>প্রতি খাবারের আগে এক গ্লাস পেট ভরা অনুভবে সাহায্য করে।</li><li>হালকা রঙের প্রস্রাব যথেষ্ট পান করার ভালো লক্ষণ।</li><li>চা ও কফি গোনা হয়, তবে প্রধান বিকল্প হওয়া উচিত নয়।</li></ul>
+<p>আপনার সঠিক চাহিদা হিসাব করুন <a href="tools?lang=bn#water">পানির ক্যালকুলেটর দিয়ে</a>.</p>
+<p class="note">হার্ট ও কিডনি রোগীদের ডাক্তার নির্ধারিত পানির সীমা থাকতে পারে।</p><div class="artref"><h3>রেফারেন্স</h3><ol><li><a href="https://www.nationalacademies.org/our-work/dietary-reference-intakes" rel="noopener"><bdi>Dietary Reference Intakes for Water — National Academies.</bdi></a></li><li><a href="https://www.dietaryguidelines.gov/" rel="noopener"><bdi>Dietary Guidelines for Americans, 2025–2030.</bdi></a></li></ol><a href="references?lang=bn">সাইটের সব রেফারেন্স →</a></div><div class="artcta"><b>আপনার অবস্থার জন্য তৈরি প্ল্যান চান?</b><a class="btn" href="book?lang=bn">পরামর্শ বুক করুন</a></div></article></div></section>
+<section class="band peach guide-cta" id="guide"><div class="wrap"><div><h2>ফ্রি স্বাস্থ্যকর সপ্তাহের গাইড</h2><p>7-দিনের খাবারের প্ল্যান, কেনাকাটার তালিকা ও ডা. মোহাম্মদের ব্যবহারিক টিপস।</p></div><a class="btn" href="assets/NutFit-7-day-guide.pdf" download>PDF গাইড ডাউনলোড করুন</a></div></section>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=bn"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=bn">ডা. মোহাম্মদ সম্পর্কে</a><a href="start?lang=bn">আপনার যাত্রা শুরু করুন</a><a href="pricing?lang=bn">প্ল্যান ও মূল্য</a><a href="book?lang=bn">পরামর্শ বুক করুন</a><a href="nutrition?lang=bn">ডায়েট প্ল্যান</a></div>
+  <div><h4>ফ্রি</h4><a href="my?lang=bn">আমার প্ল্যান (আপনার সব তথ্য সংরক্ষিত)</a><a href="today?lang=bn">আমার দিন (আপনার দৈনিক ড্যাশবোর্ড)</a><a href="labs?lang=bn">আপনার ল্যাব টেস্টের ছবি তুলুন</a><a href="glp1?lang=bn">ওজন কমানোর ইনজেকশন সঙ্গী</a><a href="body?lang=bn">শরীর গড়ুন</a><a href="gain?lang=bn">স্বাস্থ্যকরভাবে ওজন বাড়ানো</a><a href="kids?lang=bn">শিশুদের পুষ্টি</a><a href="news?lang=bn">বিজ্ঞানের আপডেট</a><a href="diary?lang=bn">খাবারের ডায়েরি</a><a href="lift?lang=bn">ওয়েট লিফটিং লগ</a><a href="reps?lang=bn">ক্যামেরা রেপ কাউন্টার</a><a href="/?lang=bn#calc">ক্যালরি ক্যালকুলেটর</a><a href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a><a href="plate?lang=bn">প্লেটের ছবি তুলুন, ক্যালরি জানুন</a><a href="hiit?lang=bn">HIIT ও ইনসুলিন রেজিস্ট্যান্স</a><a href="steps?lang=bn">স্টেপ কাউন্টার</a><a href="supplements?lang=bn">সাপ্লিমেন্ট গাইড</a><a href="exercises?lang=bn">ব্যায়াম: জিম ও বাসার প্রোগ্রাম</a><a href="training?lang=bn">আপনার ব্যায়াম প্ল্যান তৈরি করুন</a><a href="rescue?lang=bn">রেসকিউ প্ল্যান (ব্যস্ত দিন বা ভ্রমণ)</a><a href="progress?lang=bn">প্রগ্রেস কার্ড</a><a href="me?lang=bn">আমার যাত্রা (লেভেল ও ব্যাজ)</a><a href="tools?lang=bn">পুষ্টি ক্যালকুলেটর</a><a href="foods?lang=bn">খাবারের তালিকা</a><a href="recipes?lang=bn">রেসিপি</a><a href="articles?lang=bn">আর্টিকেল</a><a href="assets/NutFit-7-day-guide.pdf" download>স্বাস্থ্যকর সপ্তাহের গাইড</a><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="privacy?lang=bn">গোপনীয়তা</a> · <a href="terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
+</footer>
+<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script>{const ids=[...document.querySelectorAll('.art')].map(a=>a.id);
+const show=()=>{const h=location.hash.slice(1);const on=ids.includes(h);document.getElementById('alist').hidden=on;document.getElementById('ahead').hidden=on;document.getElementById('aview').hidden=!on;document.querySelectorAll('.art').forEach(a=>a.hidden=a.id!==h);if(on)window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();}</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
