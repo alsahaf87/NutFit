@@ -121,7 +121,25 @@
     return null;
   }
   var SPLIT = /(\s*[·•|]\s*|\s+[—–-]\s+|:\s+|،\s*|؛\s*|\n|[()«»"“”]|\s*←\s*|\s*→\s*)/;
+  var COARSE = [/(\n)/, /(:\s+)/, /(\s*[·•|]\s*)/, /(\s+[—–-]\s+)/, /(؛\s*)/, /(،\s*)/];
+  function coarse(core) {   // "label: text" / "a · b" / "a — b" / lines: try one kind of separator at a time, each part translated whole
+    for (var si = 0; si < COARSE.length; si++) {
+      var parts = core.split(COARSE[si]); if (parts.length < 2) continue;
+      var ok = true;
+      for (var i = 0; i < parts.length && ok; i += 2) { var c = parts[i].trim(); if (!c || !AR.test(c)) continue; var t = trCore(c); if (t == null) ok = false; else parts[i] = parts[i].replace(c, function () { return t; }); }
+      if (!ok && parts.length > 3) {   // only the first separator: "label: text that has its own colon"
+        var m = COARSE[si].exec(core), h = core.slice(0, m.index).trim(), rest = core.slice(m.index + m[0].length).trim();
+        var th = h && AR.test(h) ? trCore(h) : h, tt = rest && AR.test(rest) ? trCore(rest) : rest;
+        if (th != null && tt != null) return th + m[0].replace('،', ',').replace('؛', ';') + tt;
+      }
+      if (!ok) continue;
+      for (var j = 1; j < parts.length; j += 2) parts[j] = parts[j].replace('،', ',').replace('؛', ';');
+      return parts.join('');
+    }
+    return null;
+  }
   function bySegments(core) {
+    var cr = coarse(core); if (cr != null) return cr;
     var parts = core.split(SPLIT); if (parts.length < 2) return null;
     var changed = false;
     for (var i = 0; i < parts.length; i++) {

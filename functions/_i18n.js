@@ -6,6 +6,7 @@ export const SSR_LANGS = { en: 1, ur: 1, bn: 1 };
 const AR = /[؀-ۿ]/;
 const LET = /[\u0621-\u064A\u0671-\u06D3]/;
 const NUM = /[0-9٠-٩۰-۹]+(?:[.,٫٬][0-9٠-٩۰-۹]+)*/g;
+const COARSE = [/(\n)/, /(:\s+)/, /(\s*[·•|]\s*)/, /(\s+[—–-]\s+)/, /(؛\s*)/, /(،\s*)/];
 const SPLIT = /(\s*[·•|]\s*|\s+[—–-]\s+|:\s+|،\s*|؛\s*|\n|[()«»"“”]|\s*←\s*|\s*→\s*)/;
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const latin = n => n.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/٫/g, '.').replace(/٬/g, ',');
@@ -39,7 +40,24 @@ export function makeTranslator(L, dict, dyn, used) {   // used (optional Set): r
     }
     return null;
   }
+  function coarse(core) {   // "label: text" / "a · b" / "a — b" / lines: try one kind of separator at a time, each part translated whole
+    for (const sep of COARSE) {
+      const parts = core.split(sep); if (parts.length < 2) continue;
+      let ok = true;
+      for (let i = 0; i < parts.length && ok; i += 2) { const c = parts[i].trim(); if (!c || !AR.test(c)) continue; const t = trCore(c); if (t == null) ok = false; else parts[i] = parts[i].replace(c, () => t); }
+      if (!ok && parts.length > 3) {   // only the first separator: "label: text that has its own colon"
+        const m = sep.exec(core), h = core.slice(0, m.index).trim(), rest = core.slice(m.index + m[0].length).trim();
+        const th = h && AR.test(h) ? trCore(h) : h, tt = rest && AR.test(rest) ? trCore(rest) : rest;
+        if (th != null && tt != null) return th + m[0].replace('،', ',').replace('؛', ';') + tt;
+      }
+      if (!ok) continue;
+      for (let i = 1; i < parts.length; i += 2) parts[i] = parts[i].replace('،', ',').replace('؛', ';');
+      return parts.join('');
+    }
+    return null;
+  }
   function bySegments(core) {
+    const cr = coarse(core); if (cr != null) return cr;
     const parts = core.split(SPLIT); if (parts.length < 2) return null;
     let changed = false;
     for (let i = 0; i < parts.length; i++) {
@@ -90,7 +108,7 @@ const ATTRS = new Set(['placeholder', 'title', 'aria-label', 'alt', 'data-tip', 
 const META_TR = /^(description|og:title|og:description|twitter:title|twitter:description|og:image:alt)$/;
 
 function trJson(v, tr) {
-  if (typeof v === 'string') return tr(v);
+  if (typeof v === 'string') return v.indexOf('\n') >= 0 ? v.split('\n').map(x => tr(x)).join('\n') : tr(v);
   if (Array.isArray(v)) return v.map(x => trJson(x, tr));
   if (v && typeof v === 'object') { const o = {}; for (const k in v) o[k] = (k === '@context' || k === '@type' || k === 'url' || k === '@id' || k === 'image' || k === 'sameAs') ? v[k] : trJson(v[k], tr); return o; }
   return v;

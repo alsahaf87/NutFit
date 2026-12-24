@@ -37,10 +37,10 @@ export function renderSupp(shell, D, id) {
                     : `<span class="spimg tile c-${E(s.c)}"><b>${E(s.ic || '💊')}</b><i dir="ltr">${E(s.en)}</i></span>`;
   const rel = D.items.filter(x => x.c === s.c && x.id !== s.id).sort((a, b) => (b.ev - a.ev) || String(a.n).localeCompare(String(b.n), 'ar')).slice(0, 6);
   const faq = [
-    [s.n + ' بيفيد في إيه؟', `<p>${E(vdl)}</p><ul>${li(s.use)}</ul>`, s.vd + ' ' + (s.use || []).join(' ')],
+    [s.n + ' بيفيد في إيه؟', `<p>${E(vdl)}</p><ul>${li(s.use)}</ul>`, s.vd + '\n' + (s.use || []).join('\n')],
     ['إيه الجرعة المعتادة من ' + s.n + '؟', `<p>${E(s.dose)}</p>`, s.dose],
-    ['هل ' + s.n + ' ليه آثار جانبية؟', `<ul>${li(s.side)}</ul>`, (s.side || []).join(' ')],
-    ['مين لازم ياخد باله قبل ما ياخد ' + s.n + '؟', `<ul>${li(s.caution)}</ul>`, (s.caution || []).join(' ')],
+    ['هل ' + s.n + ' ليه آثار جانبية؟', `<ul>${li(s.side)}</ul>`, (s.side || []).join('\n')],
+    ['مين لازم ياخد باله قبل ما ياخد ' + s.n + '؟', `<ul>${li(s.caution)}</ul>`, (s.caution || []).join('\n')],
     ['هل ' + s.n + ' مثبت علميًا؟', `<p><span class="sev e${ev}">${E(EVL)}<i>${dots}</i></span></p><p>${E(vdl)}</p>`, EVL + ': ' + s.vd],
   ];
   const refs = s.refs || [];
@@ -108,7 +108,7 @@ ${rel.length ? `<section class="band sxrel"><div class="wrap"><div class="sxrh">
       publisher: { '@id': SITE + '/#org' }, author: person, reviewedBy: person, lastReviewed: reviewed, dateModified: reviewed, datePublished: s.added || D.built, citation: refs.map(r => r[1]).filter(u => /^https:/.test(u)), mainContentOfPage: { '@type': 'WebPageElement', cssSelector: '.sxmain' },
       ...(s.img ? { primaryImageOfPage: SITE + '/assets/' + s.im } : {}),
       about: { '@type': 'DietarySupplement', name: s.n, alternateName: s.en, description: s.what,
-               ...((s.caution || []).length ? { safetyConsideration: s.caution.join(' ') } : {}) },
+               ...((s.caution || []).length ? { safetyConsideration: s.caution.join('\n') } : {}) },
       breadcrumb: { '@id': url + '#crumbs' } },
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE + '/' },
