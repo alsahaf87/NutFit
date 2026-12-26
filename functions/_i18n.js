@@ -185,5 +185,7 @@ function setLang(j, L) {
 // which dictionary a path uses (same rule as the browser runtime)
 export function pageOf(pathname) {
   if (/^\/supplement\/[^/]+/.test(pathname)) return 'supplement';
+  const m = /^\/(exercise|recipe|diet)\/([a-z0-9-]{1,60})(?:\.html)?\/?$/.exec(pathname);
+  if (m) return m[1] + '/' + m[2];
   return ((pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index');
 }

@@ -37,9 +37,9 @@ export function renderSupp(shell, D, id) {
                     : `<span class="spimg tile c-${E(s.c)}"><b>${E(s.ic || '💊')}</b><i dir="ltr">${E(s.en)}</i></span>`;
   const rel = D.items.filter(x => x.c === s.c && x.id !== s.id).sort((a, b) => (b.ev - a.ev) || String(a.n).localeCompare(String(b.n), 'ar')).slice(0, 6);
   const faq = [
-    [s.n + ' بيفيد في إيه؟', `<p>${E(vdl)}</p><ul>${li(s.use)}</ul>`, s.vd + '\n' + (s.use || []).join('\n')],
-    ['إيه الجرعة المعتادة من ' + s.n + '؟', `<p>${E(s.dose)}</p>`, s.dose],
-    ['هل ' + s.n + ' ليه آثار جانبية؟', `<ul>${li(s.side)}</ul>`, (s.side || []).join('\n')],
+    ['فوائد ' + s.n + ' إيه؟', `<p>${E(vdl)}</p><ul>${li(s.use)}</ul>`, s.vd + '\n' + (s.use || []).join('\n')],
+    ['جرعة ' + s.n + ' للكبار كام؟', `<p>${E(s.dose)}</p>`, s.dose],
+    ['أضرار ' + s.n + ' إيه؟ وهل ليه آثار جانبية؟', `<ul>${li(s.side)}</ul>`, (s.side || []).join('\n')],
     ['مين لازم ياخد باله قبل ما ياخد ' + s.n + '؟', `<ul>${li(s.caution)}</ul>`, (s.caution || []).join('\n')],
     ['هل ' + s.n + ' مثبت علميًا؟', `<p><span class="sev e${ev}">${E(EVL)}<i>${dots}</i></span></p><p>${E(vdl)}</p>`, EVL + ': ' + s.vd],
   ];

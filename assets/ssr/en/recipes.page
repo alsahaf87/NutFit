@@ -29,7 +29,7 @@ q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].
 document.body.appendChild(d)}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
 </script>
-<script src="assets/i18n.js?v=1d32ac07"></script>
+<script src="assets/i18n.js?v=ee303f5a"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
@@ -216,6 +216,49 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <span class="rb"><small>Snack, 30 min</small><b>Spiced roasted chickpeas</b>
   <span class="rm"><span>P 10</span><span>C 32</span><span>F 8</span></span></span></button></div><p class="empty" id="rempty" hidden>No recipe with that name.</p></div></section>
 <dialog class="lb rdlg" id="rd"><button class="lbx" id="rdx" type="button" aria-label="Close">×</button><div id="rdb"></div></dialog>
+<!--AZ--><section class="band" id="az"><div class="wrap"><style>
+.xpw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px;max-width:900px}
+.xpw section>h2{margin:0 0 12px}
+.xpbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 34px -26px rgba(11,42,28,.5)}
+.xpcues{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpmist{background:#fff4ec;border:1px solid #ffd7bd;border-radius:16px;padding:14px 16px;line-height:1.85}
+.xpwhy{background:var(--soft);border-radius:16px;padding:14px 16px;line-height:1.85;margin:0}
+.xpchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.xpchips span,.xpchips a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.xpfr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xpfr figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
+.xpfr img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:contain;background:#fff}
+.xpfr figcaption{font-weight:800;padding:8px;color:var(--mute)}
+.xpbtns{display:flex;flex-wrap:wrap;gap:10px}
+.xpmac{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.xpmac div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.xpmac b{display:block;font-size:24px;line-height:1.2;color:var(--or)}
+.xpmac small{color:var(--mute);font-weight:700}
+.xping{margin:0;padding-inline-start:22px;display:grid;gap:8px;font-size:17px;line-height:1.8}
+.xpnote{color:var(--mute);font-size:14px;margin:10px 0 0}
+.xpday{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.xpday a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:10px}
+.xpday img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.xpday small,.xpday b{padding-inline:12px}
+.xpday small{color:var(--or);font-weight:800}
+.xplist{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpwarn{background:#fff1f1;border:1px solid #f6c9c9;border-radius:18px;padding:16px 18px}
+.xpwarn ul{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.8}
+.xpaz{columns:4 180px;column-gap:18px;margin:0;padding:0;list-style:none}
+.xpaz li{break-inside:avoid;padding:4px 0}
+.xpaz a{color:var(--ink);text-decoration:none;font-weight:700}
+.xpaz a:hover{color:var(--or)}
+.xpaz small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.xprel .sxrg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.xprel .sxc img,.xprel .xpico{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:grid;place-items:center;font-size:54px}
+.xprel .sxc b,.xprel .sxc small{padding-inline:10px}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.dcards a{display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px -28px rgba(11,42,28,.5)}
+.dcards a span{font-size:30px}
+.dcards a b{font-size:19px}
+.dcards a small{color:var(--mute);line-height:1.7}
+@media (max-width:640px){.xpmac{grid-template-columns:repeat(2,1fr)}.xpfr{gap:8px}.xprel .sxrg{grid-template-columns:1fr 1fr}}
+</style><h2>A page for every recipe</h2><ul class="xpaz"><li><a href="/recipe/omelette-veg?lang=en">Vegetable omelette with cheese<small>310 kcal</small></a></li><li><a href="/recipe/protein-pancake?lang=en">Protein oat pancakes<small>400 kcal</small></a></li><li><a href="/recipe/chia-pudding?lang=en">Chia pudding with mango<small>290 kcal</small></a></li><li><a href="/recipe/protein-bowl?lang=en">Protein bowl: eggs, halloumi and vegetables<small>380 kcal</small></a></li><li><a href="/recipe/grain-bowl-chicken?lang=en">Freekeh bowl with chicken and vegetables<small>470 kcal</small></a></li><li><a href="/recipe/chicken-shawarma-bowl?lang=en">Chicken shawarma bowl<small>480 kcal</small></a></li><li><a href="/recipe/boiled-eggs?lang=en">Two boiled eggs and a cucumber<small>155 kcal</small></a></li><li><a href="/recipe/apple-pb?lang=en">Apple with peanut butter<small>200 kcal</small></a></li><li><a href="/recipe/dates-nuts?lang=en">Dates with nuts<small>180 kcal</small></a></li><li><a href="/recipe/shrimp-veg?lang=en">Shrimp with vegetables<small>290 kcal</small></a></li><li><a href="/recipe/hummus-veg?lang=en">Hummus with vegetables<small>190 kcal</small></a></li><li><a href="/recipe/roasted-chickpeas?lang=en">Spiced roasted chickpeas<small>240 kcal</small></a></li><li><a href="/recipe/rice-pudding-light?lang=en">Diet rice pudding<small>210 kcal</small></a></li><li><a href="/recipe/yogurt-berries?lang=en">Greek yogurt with berries<small>170 kcal</small></a></li><li><a href="/recipe/greek-yogurt-bowl?lang=en">Greek yogurt with fruit and chia<small>310 kcal</small></a></li><li><a href="/recipe/salmon-quinoa?lang=en">Grilled salmon with quinoa and salad<small>450 kcal</small></a></li><li><a href="/recipe/lentil-salad?lang=en">Lentil salad with feta and mint<small>340 kcal</small></a></li><li><a href="/recipe/tuna-salad?lang=en">Tuna salad with cottage cheese<small>320 kcal</small></a></li><li><a href="/recipe/grilled-halloumi?lang=en">Arugula salad with grilled chicken<small>350 kcal</small></a></li><li><a href="/recipe/greek-chicken-salad?lang=en">Greek salad with chicken<small>400 kcal</small></a></li><li><a href="/recipe/tilapia-potato?lang=en">Grilled tilapia with potatoes<small>480 kcal</small></a></li><li><a href="/recipe/green-smoothie?lang=en">Green protein smoothie<small>210 kcal</small></a></li><li><a href="/recipe/protein-shake?lang=en">Banana protein smoothie<small>260 kcal</small></a></li><li><a href="/recipe/shakshuka?lang=en">Light shakshuka<small>300 kcal</small></a></li><li><a href="/recipe/lentil-soup?lang=en">Lentil soup with vegetables<small>290 kcal</small></a></li><li><a href="/recipe/chicken-soup?lang=en">Chicken and vegetable soup<small>330 kcal</small></a></li><li><a href="/recipe/overnight-oats?lang=en">Overnight oats<small>390 kcal</small></a></li><li><a href="/recipe/oats-banana?lang=en">Oats with milk and banana<small>420 kcal</small></a></li><li><a href="/recipe/shrimp-rice?lang=en">Shrimp sayadeya with brown rice<small>410 kcal</small></a></li><li><a href="/recipe/kofta-tray?lang=en">Kofta tray with vegetables<small>560 kcal</small></a></li><li><a href="/recipe/beef-veg-tray?lang=en">Oven-baked meat and vegetable tray<small>470 kcal</small></a></li><li><a href="/recipe/grilled-chicken-rice?lang=en">Grilled chicken with basmati rice and salad<small>620 kcal</small></a></li><li><a href="/recipe/popcorn?lang=en">Homemade popcorn<small>130 kcal</small></a></li><li><a href="/recipe/stuffed-peppers?lang=en">Peppers stuffed with meat and rice<small>400 kcal</small></a></li><li><a href="/recipe/chicken-kabsa?lang=en">Light chicken kabsa<small>610 kcal</small></a></li><li><a href="/recipe/protein-balls?lang=en">Protein oat and date balls (2 balls)<small>200 kcal</small></a></li><li><a href="/recipe/beef-stirfry?lang=en">Beef stir-fry with vegetables and rice<small>520 kcal</small></a></li><li><a href="/recipe/egg-muffins?lang=en">Egg muffins with vegetables<small>270 kcal</small></a></li><li><a href="/recipe/pasta-mince?lang=en">Pasta with minced meat<small>590 kcal</small></a></li><li><a href="/recipe/zucchini-noodles?lang=en">Zucchini noodles with chicken<small>340 kcal</small></a></li><li><a href="/recipe/molokhia-chicken?lang=en">Molokhia with chicken and rice<small>540 kcal</small></a></li></ul><h2 style="margin-top:26px">Healthy diet plans</h2><div class="dcards"><a href="/diet/weight-loss?lang=en"><span aria-hidden="true">⚖️</span><b>Weight-loss diet plan</b><small>Healthy weight loss means losing fat, not muscle: a moderate calorie deficit, enough protein and resistance training.</small></a><a href="/diet/diabetes?lang=en"><span aria-hidden="true">🩸</span><b>Diet plan for diabetes</b><small>There is no single diet for everyone with diabetes. The goal is steady blood sugar, a better weight and a protected heart.</small></a><a href="/diet/muscle-gain?lang=en"><span aria-hidden="true">💪</span><b>Diet plan for building muscle</b><small>Muscle is built with regular resistance training, enough protein and enough calories.</small></a><a href="/diet/fatty-liver?lang=en"><span aria-hidden="true">🫀</span><b>Diet plan for fatty liver</b><small>Fatty liver improves with diet and activity, and weight loss is the most important treatment.</small></a><a href="/diet/pcos?lang=en"><span aria-hidden="true">🌸</span><b>Diet plan for PCOS</b><small>There is no magic diet for PCOS. International guidelines recommend any healthy, balanced diet you can stick with.</small></a><a href="/diet/blood-pressure?lang=en"><span aria-hidden="true">❤️</span><b>Diet plan for high blood pressure</b><small>The DASH diet is one of the best-proven diets for lowering blood pressure.</small></a></div></div></section><!--/AZ-->
 <footer><div class="wrap">
   <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
   <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>

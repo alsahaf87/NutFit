@@ -29,7 +29,7 @@ q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].
 document.body.appendChild(d)}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
 </script>
-<script src="assets/i18n.js?v=1d32ac07"></script>
+<script src="assets/i18n.js?v=ee303f5a"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
@@ -216,6 +216,49 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <span class="rb"><small>اسنیک، 30 منٹ</small><b>مصالحے دار بھنے چنے</b>
   <span class="rm"><span>P 10</span><span>C 32</span><span>F 8</span></span></span></button></div><p class="empty" id="rempty" hidden>اس نام کی کوئی ترکیب نہیں۔</p></div></section>
 <dialog class="lb rdlg" id="rd"><button class="lbx" id="rdx" type="button" aria-label="بند کریں">×</button><div id="rdb"></div></dialog>
+<!--AZ--><section class="band" id="az"><div class="wrap"><style>
+.xpw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px;max-width:900px}
+.xpw section>h2{margin:0 0 12px}
+.xpbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 34px -26px rgba(11,42,28,.5)}
+.xpcues{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpmist{background:#fff4ec;border:1px solid #ffd7bd;border-radius:16px;padding:14px 16px;line-height:1.85}
+.xpwhy{background:var(--soft);border-radius:16px;padding:14px 16px;line-height:1.85;margin:0}
+.xpchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.xpchips span,.xpchips a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.xpfr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xpfr figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
+.xpfr img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:contain;background:#fff}
+.xpfr figcaption{font-weight:800;padding:8px;color:var(--mute)}
+.xpbtns{display:flex;flex-wrap:wrap;gap:10px}
+.xpmac{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.xpmac div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.xpmac b{display:block;font-size:24px;line-height:1.2;color:var(--or)}
+.xpmac small{color:var(--mute);font-weight:700}
+.xping{margin:0;padding-inline-start:22px;display:grid;gap:8px;font-size:17px;line-height:1.8}
+.xpnote{color:var(--mute);font-size:14px;margin:10px 0 0}
+.xpday{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.xpday a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:10px}
+.xpday img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.xpday small,.xpday b{padding-inline:12px}
+.xpday small{color:var(--or);font-weight:800}
+.xplist{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpwarn{background:#fff1f1;border:1px solid #f6c9c9;border-radius:18px;padding:16px 18px}
+.xpwarn ul{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.8}
+.xpaz{columns:4 180px;column-gap:18px;margin:0;padding:0;list-style:none}
+.xpaz li{break-inside:avoid;padding:4px 0}
+.xpaz a{color:var(--ink);text-decoration:none;font-weight:700}
+.xpaz a:hover{color:var(--or)}
+.xpaz small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.xprel .sxrg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.xprel .sxc img,.xprel .xpico{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:grid;place-items:center;font-size:54px}
+.xprel .sxc b,.xprel .sxc small{padding-inline:10px}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.dcards a{display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px -28px rgba(11,42,28,.5)}
+.dcards a span{font-size:30px}
+.dcards a b{font-size:19px}
+.dcards a small{color:var(--mute);line-height:1.7}
+@media (max-width:640px){.xpmac{grid-template-columns:repeat(2,1fr)}.xpfr{gap:8px}.xprel .sxrg{grid-template-columns:1fr 1fr}}
+</style><h2>ہر ترکیب کا الگ صفحہ</h2><ul class="xpaz"><li><a href="/recipe/omelette-veg?lang=ur">پنیر کے ساتھ سبزیوں کا آملیٹ<small>310 کیلوریز</small></a></li><li><a href="/recipe/protein-pancake?lang=ur">پروٹین اوٹس پین کیک<small>400 کیلوریز</small></a></li><li><a href="/recipe/chia-pudding?lang=ur">آم کے ساتھ چیا پڈنگ<small>290 کیلوریز</small></a></li><li><a href="/recipe/protein-bowl?lang=ur">پروٹین باؤل: انڈے، حلومی اور سبزیاں<small>380 کیلوریز</small></a></li><li><a href="/recipe/grain-bowl-chicken?lang=ur">چکن اور سبزیوں کے ساتھ فریکہ باؤل<small>470 کیلوریز</small></a></li><li><a href="/recipe/chicken-shawarma-bowl?lang=ur">چکن شوارما باؤل<small>480 کیلوریز</small></a></li><li><a href="/recipe/boiled-eggs?lang=ur">دو ابلے انڈے اور ایک کھیرا<small>155 کیلوریز</small></a></li><li><a href="/recipe/apple-pb?lang=ur">مونگ پھلی کے مکھن کے ساتھ سیب<small>200 کیلوریز</small></a></li><li><a href="/recipe/dates-nuts?lang=ur">میووں کے ساتھ کھجور<small>180 کیلوریز</small></a></li><li><a href="/recipe/shrimp-veg?lang=ur">سبزیوں کے ساتھ جھینگے<small>290 کیلوریز</small></a></li><li><a href="/recipe/hummus-veg?lang=ur">سبزیوں کے ساتھ حمص<small>190 کیلوریز</small></a></li><li><a href="/recipe/roasted-chickpeas?lang=ur">مصالحے دار بھنے چنے<small>240 کیلوریز</small></a></li><li><a href="/recipe/rice-pudding-light?lang=ur">ڈائٹ کھیر<small>210 کیلوریز</small></a></li><li><a href="/recipe/yogurt-berries?lang=ur">بیریز کے ساتھ یونانی دہی<small>170 کیلوریز</small></a></li><li><a href="/recipe/greek-yogurt-bowl?lang=ur">پھلوں اور چیا کے ساتھ یونانی دہی<small>310 کیلوریز</small></a></li><li><a href="/recipe/salmon-quinoa?lang=ur">کینوا اور سلاد کے ساتھ گرلڈ سالمن<small>450 کیلوریز</small></a></li><li><a href="/recipe/lentil-salad?lang=ur">فیٹا اور پودینے کے ساتھ دال کا سلاد<small>340 کیلوریز</small></a></li><li><a href="/recipe/tuna-salad?lang=ur">کاٹیج چیز کے ساتھ ٹونا سلاد<small>320 کیلوریز</small></a></li><li><a href="/recipe/grilled-halloumi?lang=ur">گرلڈ چکن کے ساتھ جرجیر سلاد<small>350 کیلوریز</small></a></li><li><a href="/recipe/greek-chicken-salad?lang=ur">چکن کے ساتھ یونانی سلاد<small>400 کیلوریز</small></a></li><li><a href="/recipe/tilapia-potato?lang=ur">آلو کے ساتھ گرلڈ تلاپیا<small>480 کیلوریز</small></a></li><li><a href="/recipe/green-smoothie?lang=ur">سبز پروٹین اسموتھی<small>210 کیلوریز</small></a></li><li><a href="/recipe/protein-shake?lang=ur">کیلے کا پروٹین اسموتھی<small>260 کیلوریز</small></a></li><li><a href="/recipe/shakshuka?lang=ur">ہلکی شکشوکہ<small>300 کیلوریز</small></a></li><li><a href="/recipe/lentil-soup?lang=ur">سبزیوں کے ساتھ دال کا سوپ<small>290 کیلوریز</small></a></li><li><a href="/recipe/chicken-soup?lang=ur">چکن اور سبزیوں کا سوپ<small>330 کیلوریز</small></a></li><li><a href="/recipe/overnight-oats?lang=ur">اوور نائٹ اوٹس<small>390 کیلوریز</small></a></li><li><a href="/recipe/oats-banana?lang=ur">دودھ اور کیلے کے ساتھ جئی<small>420 کیلوریز</small></a></li><li><a href="/recipe/shrimp-rice?lang=ur">براؤن چاول کے ساتھ جھینگا صیادیہ<small>410 کیلوریز</small></a></li><li><a href="/recipe/kofta-tray?lang=ur">سبزیوں کے ساتھ کوفتہ ٹرے<small>560 کیلوریز</small></a></li><li><a href="/recipe/beef-veg-tray?lang=ur">اوون میں گوشت اور سبزیوں کی ٹرے<small>470 کیلوریز</small></a></li><li><a href="/recipe/grilled-chicken-rice?lang=ur">باسمتی چاول اور سلاد کے ساتھ گرلڈ چکن<small>620 کیلوریز</small></a></li><li><a href="/recipe/popcorn?lang=ur">گھر کا پاپ کارن<small>130 کیلوریز</small></a></li><li><a href="/recipe/stuffed-peppers?lang=ur">گوشت اور چاول سے بھری شملہ مرچ<small>400 کیلوریز</small></a></li><li><a href="/recipe/chicken-kabsa?lang=ur">ہلکا چکن کبسہ<small>610 کیلوریز</small></a></li><li><a href="/recipe/protein-balls?lang=ur">پروٹین اوٹس اور کھجور کی گولیاں (2 گولیاں)<small>200 کیلوریز</small></a></li><li><a href="/recipe/beef-stirfry?lang=ur">سبزیوں اور چاول کے ساتھ بیف اسٹر فرائی<small>520 کیلوریز</small></a></li><li><a href="/recipe/egg-muffins?lang=ur">سبزیوں والے انڈے کے مفنز<small>270 کیلوریز</small></a></li><li><a href="/recipe/pasta-mince?lang=ur">قیمے کے ساتھ پاستا<small>590 کیلوریز</small></a></li><li><a href="/recipe/zucchini-noodles?lang=ur">چکن کے ساتھ زوکینی نوڈلز<small>340 کیلوریز</small></a></li><li><a href="/recipe/molokhia-chicken?lang=ur">چکن اور چاول کے ساتھ ملوخیہ<small>540 کیلوریز</small></a></li></ul><h2 style="margin-top:26px">صحت مند ڈائٹ پلانز</h2><div class="dcards"><a href="/diet/weight-loss?lang=ur"><span aria-hidden="true">⚖️</span><b>وزن کم کرنے کا ڈائٹ پلان</b><small>صحت مند طریقے سے وزن کم کرنے کا مطلب ہے چربی کم کرنا، پٹھے نہیں: معتدل کیلوری کی کمی، کافی پروٹین اور مزاحمتی ورزش۔</small></a><a href="/diet/diabetes?lang=ur"><span aria-hidden="true">🩸</span><b>شوگر کے مریضوں کے لیے ڈائٹ پلان</b><small>شوگر کے ہر مریض کے لیے ایک ہی ڈائٹ نہیں۔ مقصد یہ ہے کہ شوگر مستحکم رہے، وزن بہتر ہو اور دل محفوظ رہے۔</small></a><a href="/diet/muscle-gain?lang=ur"><span aria-hidden="true">💪</span><b>پٹھے بنانے کا ڈائٹ پلان</b><small>پٹھے باقاعدہ مزاحمتی ورزش، کافی پروٹین اور کافی کیلوریز سے بنتے ہیں۔</small></a><a href="/diet/fatty-liver?lang=ur"><span aria-hidden="true">🫀</span><b>فیٹی لیور کا ڈائٹ پلان</b><small>فیٹی لیور کھانے اور ورزش سے بہتر ہوتا ہے، اور وزن کم کرنا سب سے اہم علاج ہے۔</small></a><a href="/diet/pcos?lang=ur"><span aria-hidden="true">🌸</span><b>PCOS کا ڈائٹ پلان</b><small>PCOS کے لیے کوئی جادوئی ڈائٹ نہیں۔ بین الاقوامی رہنما اصول کہتے ہیں کوئی بھی صحت مند متوازن ڈائٹ جسے آپ جاری رکھ سکیں۔</small></a><a href="/diet/blood-pressure?lang=ur"><span aria-hidden="true">❤️</span><b>ہائی بلڈ پریشر کا ڈائٹ پلان</b><small>DASH ڈائٹ بلڈ پریشر کم کرنے کے لیے سب سے زیادہ ثابت شدہ ڈائٹس میں سے ہے۔</small></a></div></div></section><!--/AZ-->
 <footer><div class="wrap">
   <div><a class="flogo" href="/?lang=ur"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
   <div><h4>NutFit</h4><a href="about?lang=ur">ڈاکٹر محمد کا تعارف</a><a href="start?lang=ur">اپنا سفر شروع کریں</a><a href="pricing?lang=ur">پلانز اور قیمتیں</a><a href="book?lang=ur">مشورہ بک کریں</a><a href="nutrition?lang=ur">غذائی پلان</a></div>

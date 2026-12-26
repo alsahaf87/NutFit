@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump rope (Rope Jumping): correct form, muscles worked and common mistakes | NutFit</title>
+<meta name="description" content="How to do Jump rope (Rope Jumping) with correct form, step by step with pictures: the muscle it works, the most common mistake and how to avoid it. From NutFit with Dr. Mohamed Alsahaf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="/assets/i18n.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/exercise/rope?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/exercise/rope?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/exercise/rope">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/exercise/rope?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/exercise/rope?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/exercise/rope?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/exercise/rope">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/exercise/rope#page","url":"https://nutfitworld.com/exercise/rope","name":"Jump rope (Rope Jumping): correct form, muscles worked and common mistakes | NutFit","description":"How to do Jump rope (Rope Jumping) with correct form, step by step with pictures: the muscle it works, the most common mistake and how to avoid it. From NutFit with Dr. Mohamed Alsahaf.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"Pharmacist, clinical nutrition specialist and certified trainer","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["Clinical nutrition","Dietary supplements","Obesity and underweight","Sports nutrition","Medicines and nutrition","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Professional master's in clinical nutrition","recognizedBy":{"@type":"CollegeOrUniversity","name":"American University of Science"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Jump rope (Rope Jumping): correct form, muscles worked and common mistakes | NutFit">
+<meta property="og:description" content="How to do Jump rope (Rope Jumping) with correct form, step by step with pictures: the muscle it works, the most common mistake and how to avoid it. From NutFit with Dr. Mohamed Alsahaf.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Workouts","item":"https://nutfitworld.com/exercises"},{"@type":"ListItem","position":3,"name":"Cardio","item":"https://nutfitworld.com/exercises#library"},{"@type":"ListItem","position":4,"name":"Jump rope","item":"https://nutfitworld.com/exercise/rope"}]},{"@type":"HowTo","name":"طريقة أداء نط الحبل","image":["https://nutfitworld.com/assets/ex/rope-0.webp","https://nutfitworld.com/assets/ex/rope-1.webp"],"inLanguage":"en","author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"step":[{"@type":"HowToStep","position":1,"text":"Jump on the balls of your feet"},{"@type":"HowToStep","position":2,"text":"Turn the rope with your wrists, not your arms"},{"@type":"HowToStep","position":3,"text":"Start with short intervals"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which muscle does Jump rope work?","acceptedAnswer":{"@type":"Answer","text":"Main muscle: Cardio"}},{"@type":"Question","name":"What is the most common mistake in Jump rope?","acceptedAnswer":{"@type":"Answer","text":"Jumping too high"}},{"@type":"Question","name":"Can I do Jump rope at home?","acceptedAnswer":{"@type":"Answer","text":"Yes, with your bodyweight and no equipment."}}]}]}</script>
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="/assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="/today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="/my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="/pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="/recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="/exercises?lang=en" aria-current="page"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="/injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="/supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l6-6a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7M17 3v4M15 5h4"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="/about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="/account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="/inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<style>
+.xpw{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px;max-width:900px}
+.xpw section>h2{margin:0 0 12px}
+.xpbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 34px -26px rgba(11,42,28,.5)}
+.xpcues{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpmist{background:#fff4ec;border:1px solid #ffd7bd;border-radius:16px;padding:14px 16px;line-height:1.85}
+.xpwhy{background:var(--soft);border-radius:16px;padding:14px 16px;line-height:1.85;margin:0}
+.xpchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.xpchips span,.xpchips a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.xpfr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xpfr figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
+.xpfr img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:contain;background:#fff}
+.xpfr figcaption{font-weight:800;padding:8px;color:var(--mute)}
+.xpbtns{display:flex;flex-wrap:wrap;gap:10px}
+.xpmac{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.xpmac div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.xpmac b{display:block;font-size:24px;line-height:1.2;color:var(--or)}
+.xpmac small{color:var(--mute);font-weight:700}
+.xping{margin:0;padding-inline-start:22px;display:grid;gap:8px;font-size:17px;line-height:1.8}
+.xpnote{color:var(--mute);font-size:14px;margin:10px 0 0}
+.xpday{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.xpday a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:10px}
+.xpday img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.xpday small,.xpday b{padding-inline:12px}
+.xpday small{color:var(--or);font-weight:800}
+.xplist{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:17px;line-height:1.85}
+.xpwarn{background:#fff1f1;border:1px solid #f6c9c9;border-radius:18px;padding:16px 18px}
+.xpwarn ul{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.8}
+.xpaz{columns:4 180px;column-gap:18px;margin:0;padding:0;list-style:none}
+.xpaz li{break-inside:avoid;padding:4px 0}
+.xpaz a{color:var(--ink);text-decoration:none;font-weight:700}
+.xpaz a:hover{color:var(--or)}
+.xpaz small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.xprel .sxrg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.xprel .sxc img,.xprel .xpico{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:grid;place-items:center;font-size:54px}
+.xprel .sxc b,.xprel .sxc small{padding-inline:10px}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.dcards a{display:grid;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px -28px rgba(11,42,28,.5)}
+.dcards a span{font-size:30px}
+.dcards a b{font-size:19px}
+.dcards a small{color:var(--mute);line-height:1.7}
+@media (max-width:640px){.xpmac{grid-template-columns:repeat(2,1fr)}.xpfr{gap:8px}.xprel .sxrg{grid-template-columns:1fr 1fr}}
+</style><div class="crumbs" role="navigation" aria-label="Breadcrumb"><div class="wrap"><a href="/?lang=en">Home</a><span aria-hidden="true">‹</span><a href="/exercises?lang=en">Workouts</a><span aria-hidden="true">‹</span><a href="/exercises?lang=en#library">Cardio</a><span aria-hidden="true">‹</span><b>Jump rope</b></div></div><header class="sxh"><div class="wrap sxhg"><div class="sxht"><a class="sxcat" href="/exercises?lang=en#library">💪 Cardio</a><h1>Jump rope<span class="sxvh">: </span><span class="sxsub">Correct form, muscles worked and common mistakes</span></h1><p class="sxen" dir="ltr">Rope Jumping</p><div class="xpchips"><span>💪 Cardio</span><span>🏠 Bodyweight</span></div><div class="sxby"><img src="/assets/brand/dr-full.webp" alt="Dr. Mohamed Alsahaf" width="52" height="52" loading="lazy"><span><small>Medically reviewed by</small><b>Dr. Mohamed Alsahaf</b><small>BCPS pharmacist, MSc in clinical nutrition, NASM-certified trainer</small></span></div></div><figure class="sxfig xpfig"><span class="ani big"><img src="/assets/ex/rope-0.webp" alt="Jump rope — start" width="600" height="600" fetchpriority="high"><img src="/assets/ex/rope-1.webp" alt="Jump rope — finish" width="600" height="600"></span></figure></div></header><div class="wrap xpw"><article style="display:grid;gap:22px"><section class="xpbox"><h2>How to do it</h2><ol class="xpcues"><li>Jump on the balls of your feet</li><li>Turn the rope with your wrists, not your arms</li><li>Start with short intervals</li></ol></section><div class="xpmist"><b>⚠️ Common mistake:</b> Jumping too high</div><section><h2>Start and finish</h2><div class="xpfr"><figure><img src="/assets/ex/rope-0.webp" alt="Jump rope — start" loading="lazy" width="600" height="600"><figcaption>Start</figcaption></figure><figure><img src="/assets/ex/rope-1.webp" alt="Jump rope — finish" loading="lazy" width="600" height="600"><figcaption>Finish</figcaption></figure></div></section><div class="xpbtns"><a class="btn ghost" href="https://www.youtube.com/watch?v=kDOGb9C5kp0" target="_blank" rel="noopener">▶ Watch the correct form on YouTube</a></div><section class="spfaq xpfaq"><h2>FAQs</h2><details><summary>Which muscle does Jump rope work?</summary><div><p>Main muscle: Cardio</p></div></details><details><summary>What is the most common mistake in Jump rope?</summary><div><p>Jumping too high</p></div></details><details><summary>Can I do Jump rope at home?</summary><div><p>Yes, with your bodyweight and no equipment.</p></div></details></section></article></div><section class="band sxcta"><div class="wrap"><div><h2>Want a full workout program made for you?</h2><p>Choose your goal, place and number of days, and get a free program with pictures.</p></div><a class="btn" href="/training?lang=en">Build your program for free →</a></div></section><section class="band sxrel xprel"><div class="wrap"><div class="sxrh"><h2>More exercises for the same muscle</h2><a href="/exercises?lang=en#library">See all →</a></div><div class="sxrg"><a class="sxc" href="/exercise/mclimb?lang=en"><img src="/assets/ex/mclimb-0.webp" alt="" loading="lazy" width="600" height="600"><b>Mountain climber</b><small dir="ltr">Mountain Climbers</small></a><a class="sxc" href="/exercise/jumpjack?lang=en"><img src="/assets/ex/jumpjack-0.webp" alt="" loading="lazy" width="600" height="600"><b>Jumping jacks</b><small dir="ltr">Scissors Jump</small></a><a class="sxc" href="/exercise/tuck?lang=en"><img src="/assets/ex/tuck-0.webp" alt="" loading="lazy" width="600" height="600"><b>Tuck jumps</b><small dir="ltr">Knee Tuck Jump</small></a><a class="sxc" href="/exercise/swing?lang=en"><img src="/assets/ex/swing-0.webp" alt="" loading="lazy" width="600" height="600"><b>Kettlebell swing</b><small dir="ltr">One-Arm Kettlebell Swings</small></a><a class="sxc" href="/exercise/farmer?lang=en"><img src="/assets/ex/farmer-0.webp" alt="" loading="lazy" width="600" height="600"><b>Farmer's walk</b><small dir="ltr">Farmer&#x27;s Walk</small></a><a class="sxc" href="/exercise/sled?lang=en"><img src="/assets/ex/sled-0.webp" alt="" loading="lazy" width="600" height="600"><b>Sled push</b><small dir="ltr">Sled Push</small></a><a class="sxc" href="/exercise/ropes?lang=en"><img src="/assets/ex/ropes-0.webp" alt="" loading="lazy" width="600" height="600"><b>Battle ropes</b><small dir="ltr">Battling Ropes</small></a><a class="sxc" href="/exercise/rower?lang=en"><img src="/assets/ex/rower-0.webp" alt="" loading="lazy" width="600" height="600"><b>Rowing machine</b><small dir="ltr">Rowing, Stationary</small></a></div></div></section><div class="wrap"><p class="note sxnote">This information is for general awareness and is not a substitute for medical advice.</p></div>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="/assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="/about?lang=en">About Dr. Mohamed</a><a href="/start?lang=en">Start your journey</a><a href="/pricing?lang=en">Plans &amp; Pricing</a><a href="/book?lang=en">Book a consultation</a><a href="/nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="/my?lang=en">My Plan (all your data saved)</a><a href="/today?lang=en">My Day (your daily dashboard)</a><a href="/labs?lang=en">Scan your lab tests</a><a href="/glp1?lang=en">Weight-Loss Injection Companion</a><a href="/body?lang=en">Shape Your Body</a><a href="/gain?lang=en">Healthy weight gain</a><a href="/kids?lang=en">Kids' nutrition</a><a href="/news?lang=en">Science updates</a><a href="/diary?lang=en">Food diary</a><a href="/lift?lang=en">Lifting log</a><a href="/reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="/inbody?lang=en">Your plan from InBody</a><a href="/plate?lang=en">Snap your plate, get its calories</a><a href="/hiit?lang=en">HIIT &amp; insulin resistance</a><a href="/steps?lang=en">Step counter</a><a href="/supplements?lang=en">Supplements guide</a><a href="/exercises?lang=en">Workouts: gym &amp; home programs</a><a href="/training?lang=en">Build your workout plan</a><a href="/rescue?lang=en">Rescue plan (busy day or travel)</a><a href="/progress?lang=en">Progress card</a><a href="/me?lang=en">My journey (levels &amp; badges)</a><a href="/tools?lang=en">Nutrition calculators</a><a href="/foods?lang=en">Food table</a><a href="/recipes?lang=en">Recipes</a><a href="/articles?lang=en">Articles</a><a href="/assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="/references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=en">Scientific references</a> · <a href="/privacy?lang=en">Privacy</a> · <a href="/terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/acct.js"></script>
+<script src="/assets/common.js"></script>
+<script src="/assets/nfdata.js"></script>
+<script src="/assets/assistant.js" defer></script>
+<script src="/assets/journey.js"></script>
+<script src="/assets/t.js" defer></script>
+<script src="/assets/push.js" defer></script>
+<script src="/assets/remind.js" defer></script>
+
+</body>
+</html>
