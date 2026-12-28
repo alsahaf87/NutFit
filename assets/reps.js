@@ -38,7 +38,7 @@ function NW(n){if(vMode==='en')return String(n);const a=vMode==='ar'?NUM:NUMS[vM
 
 const UA=navigator.userAgent||'',INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter|LinkedInApp/i.test(UA);
 const TO=(p,ms,tag)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error(tag||'timeout'),{name:tag||'TimeoutError'})),ms))]);
-let starting=false,flipping=false,reopening=false,reopenN=0,lastLoop=0,lastFrameAt=0,detErr=0,usingGPU=false,vision=null,files=null;
+let nextDet=0,detMs=0,starting=false,flipping=false,reopening=false,reopenN=0,lastLoop=0,lastFrameAt=0,detErr=0,usingGPU=false,vision=null,files=null;
 const mkLM=d=>vision.PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'/assets/vendor/mp/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6});
 function loadModel(quiet){
   if(lm)return Promise.resolve(lm);
@@ -47,18 +47,25 @@ function loadModel(quiet){
     vision=vision||await import('/assets/vendor/mp/vision_bundle.mjs');
     files=files||await vision.FilesetResolver.forVisionTasks('/assets/vendor/mp/wasm');
     // the phone's graphics chip is faster, but on some phones it never answers: give it 12 s, then use the processor
-    try{lm=await TO(mkLM('GPU'),12000);usingGPU=true}catch(e){lm=await mkLM('CPU');usingGPU=false}
+    const gp=mkLM('GPU');try{lm=await TO(gp,12000);usingGPU=true}catch(e){gp.then(x=>{try{x.close()}catch(_){}},()=>{});lm=await mkLM('CPU');usingGPU=false}
     return lm})().catch(e=>{lmP=null;throw e});
   return lmP.finally(()=>{$('rpLoad').hidden=true});
 }
 // warm the model up in the background so the camera opens fast (skipped on data-saver)
-try{if(!(navigator.connection&&navigator.connection.saveData)){const w=()=>loadModel(true).catch(()=>{});('requestIdleCallback' in window)?requestIdleCallback(w,{timeout:4000}):setTimeout(w,2500)}}catch(e){}
+try{const weak=(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4);if(!weak&&!(navigator.connection&&navigator.connection.saveData)){const w=()=>loadModel(true).catch(()=>{});('requestIdleCallback' in window)?requestIdleCallback(w,{timeout:4000}):setTimeout(w,2500)}}catch(e){}
 // open the camera; if the phone refuses the exact size or side, ask more simply (never hang: 15 s limit per try)
+async function camPerm(){try{return (await TO(navigator.permissions.query({name:'camera'}),1500)).state}catch(e){return ''}}
 async function openCam(face){
   const tries=[{video:{facingMode:face,width:{ideal:640},height:{ideal:480}},audio:false},{video:{facingMode:face},audio:false},{video:true,audio:false}];
+  // while the phone shows "allow camera?", give the person time to answer (60 s instead of 15 s)
+  const lim=(await camPerm())==='granted'?15000:60000;
   let last=null;
-  for(const c of tries){try{return await TO(navigator.mediaDevices.getUserMedia(c),15000,'CamTimeout')}
-    catch(e){last=e;if(e&&/NotAllowed|Security|CamTimeout/.test(e.name||''))break}}
+  for(const c of tries){const g=navigator.mediaDevices.getUserMedia(c);
+    try{return await TO(g,lim,'CamTimeout')}
+    catch(e){last=e;
+      // if the camera answers after we gave up, switch it off at once, so it is not left busy for the next try
+      if(e&&e.name==='CamTimeout')g.then(s=>s.getTracks().forEach(t=>t.stop()),()=>{});
+      if(e&&/NotAllowed|Security|CamTimeout/.test(e.name||''))break}}
   throw last||new Error('cam');
 }
 function camMsg(e){const n=(e&&e.name)||'';
@@ -130,9 +137,11 @@ function loop(){
   if(!reopening&&now-lastFrameAt>4000){reopen()}
   if(v.readyState>=2&&v.currentTime!==lastVT){const ts=performance.now();lastFrameAt=ts;if(ts>lastTs){lastTs=ts;lastVT=v.currentTime;
     if(!lm){draw(null);raf=requestAnimationFrame(loop);return}
-    let res=null;try{res=lm.detectForVideo(v,ts);detErr=0}catch(e){detErr++;
+    if(ts<nextDet){raf=requestAnimationFrame(loop);return}
+    let res=null;const d0=performance.now();try{res=lm.detectForVideo(v,ts);detErr=0}catch(e){detErr++;
       // the graphics chip stopped answering (it happens on some phones): switch to the processor once
       if(detErr===20&&usingGPU&&vision){const old=lm;lm=null;usingGPU=false;mkLM('CPU').then(x=>{lm=x;try{old.close()}catch(e){}}).catch(()=>{lm=old})}}
+    {const dt=performance.now()-d0;detMs=detMs?detMs*.8+dt*.2:dt;nextDet=detMs>28?performance.now()+detMs*.6:0}
     const l=res&&res.landmarks&&res.landmarks[0];draw(l);
     if(!counting){if(!l&&performance.now()-cueAt>2500){setCue('مش شايفينك. ظبّط الموبايل لحد ما جسمك يبان');cueAt=performance.now()}}
     else if(l){const ev=counter.step(R.merge(l,res.worldLandmarks&&res.worldLandmarks[0]),ts);
@@ -183,5 +192,6 @@ function renderLog(){const H=(()=>{try{return JSON.parse(localStorage.getItem('n
   $('rpLog').innerHTML=H.length?H.map(x=>`<li><b>${R.EXS[x.type]?R.EXS[x.type].n:x.type}</b> ${A(x.n)} عدة · ${x.score!=null?'تقييم '+A(x.score)+'/١٠٠':'أداء صح '+A(Math.round(x.good/x.n*100))+'٪'} <small>${new Date(x.t).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}</small></li>`).join(''):'<li class="dempty">لسه مفيش جلسات.</li>'}
 renderLog();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)finish(false)});
+addEventListener('pagehide',()=>{if(running)stop()});
 addEventListener('pagehide',()=>{if(running)finish(false)});
 }
