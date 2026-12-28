@@ -66,7 +66,7 @@ function render(o,SP,restored){
   const WL=window.NF&&NF.waLink?NF.waLink(msg):'book.html';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   if(!document.getElementById('sigfont')){const l=document.createElement('link');l.id='sigfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
-  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>`;
+  const FOOT=`<div class="pdf"><img src="assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>د. محمد الصحاف</b><small>صيدلي BCPS · ماجستير تغذية علاجية</small><small>مدرب معتمد NASM · معتمد SCOPE</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>`;
   $('trout').innerHTML=`<article id="trdoc"><table class="ptbl"><tfoot class="pronly"><tr><td>${FOOT}</td></tr></tfoot><tbody><tr><td>
   <header class="pdh pronly"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>برنامج تمرين أسبوعي</b><small>دكتورك في جيبك · ${today}</small></div></header>
   <div class="trhead"><span class="eyebrow">برنامجك جاهز</span><h2>${A(n)} أيام، ${GOAL[o.goal]}، ${PLACE[o.place]}</h2>
@@ -77,7 +77,7 @@ function render(o,SP,restored){
    <li>اختار وزن تقدر تعمل بيه العدات المطلوبة وفاضلك تقريبًا ٢–٣ عدات قبل ما تتعب خالص.</li>
    <li>زوّد الوزن أو العدات شوية كل أسبوع أو اتنين (Progressive Overload).</li>${cardio}
    <li>لو حسيت بألم في المفاصل (مش تعب العضلة) وقّف التمرينة.</li></ul></div>
-  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ البرنامج على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي وأخصائي تغذية علاجية · مدرب معتمد</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>
+  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ البرنامج على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي BCPS · ماجستير تغذية علاجية</span><span>مدرب معتمد NASM · معتمد SCOPE</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>
   <div class="ibcta noprint"><div><h3>عايز برنامج متابَع ومعدّل على حالتك؟</h3><p>د. محمد يظبط البرنامج مع نظامك الغذائي ويتابع تقدمك كل أسبوع.</p></div><a class="btn" href="${WL}">كمّل مع د. محمد على الواتساب</a></div>
   <div class="ibact noprint"><button class="btn" type="button" id="trprint">⬇ احفظ البرنامج PDF</button><a class="btn ghost" href="inbody.html">اعمل نظام أكل كمان</a><a class="btn ghost" href="progress.html">📈 سجّل تقدّمك كل أسبوع</a></div>
   <p class="note">البرنامج استرشادي للأشخاص الأصحاء، ومبني على توصيات ACSM ومنظمة الصحة العالمية ودراسات حجم التمرين. لو عندك إصابة أو مرض في القلب أو ضغط غير منتظم، استشر طبيبك الأول. <a href="references.html#training">المصادر العلمية</a>. صور التمارين من <bdi>free-exercise-db</bdi> (ملكية عامة).</p>

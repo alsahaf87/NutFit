@@ -97,6 +97,9 @@
     [].slice.call(c.querySelectorAll('details')).forEach(function (d) { d.setAttribute('open', ''); });
     fixText(c);
     var ft = c.querySelector('tfoot td'), foot = ft ? ft.innerHTML : '';
+    // every PDF carries the doctor's name and titles at the bottom, even when the page has no footer of its own
+    if (!foot) { var T = function (x) { try { return LANG() !== 'ar' && window.NFI18N && NFI18N.tr ? NFI18N.tr(x) : x; } catch (e) { return x; } };
+      foot = '<div class="pdf"><img src="/assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>' + T('د. محمد الصحاف') + '</b><small>' + T('صيدلي BCPS · ماجستير تغذية علاجية') + '</small><small>' + T('مدرب معتمد NASM · معتمد SCOPE') + '</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>'; }
     var bodyTd = c.querySelector('tbody > tr > td') || c;
     var blocks = [].slice.call(bodyTd.children);
     (opt.flatten || []).forEach(function (sel) {

@@ -6,7 +6,7 @@ const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const fmt = (n, d) => AR((+n).toFixed(d || 0));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = () => { try { return sessionStorage.getItem('nf_adm') || localStorage.getItem('nf_adm') || ''; } catch (e) { return ''; } };
-const DR = { name: 'د. محمد الصحاف', title: 'أخصائي تغذية علاجية · صيدلي', board: 'البورد الأمريكي في العلاج الدوائي / الفارماكوثيرابي (BCPS)', site: 'nutfit.pages.dev' };
+const DR = { name: 'د. محمد الصحاف', title: 'صيدلي BCPS · ماجستير تغذية علاجية', board: 'مدرب معتمد NASM · معتمد SCOPE', site: 'nutfit.pages.dev' };
 const CONDS = [['diabetes', 'سكر النوع التاني'], ['prediabetes', 'ما قبل السكر / مقاومة إنسولين'], ['htn', 'ضغط مرتفع'], ['dyslip', 'كوليسترول / دهون عالية'], ['ckd', 'مرض كلى مزمن (من غير غسيل)'], ['fattyliver', 'كبد دهني'], ['gout', 'نقرس / حمض بوليك'], ['pcos', 'تكيس المبايض'], ['hypothyroid', 'خمول الغدة الدرقية'], ['anemia', 'أنيميا نقص الحديد'], ['gerd', 'ارتجاع / حموضة'], ['osteoporosis', 'هشاشة عظام'], ['celiac', 'حساسية القمح (سيلياك)'], ['lactose', 'عدم تحمل اللاكتوز'], ['g6pd', 'أنيميا الفول (G6PD)'], ['hf', 'ضعف عضلة القلب']];
 const ACTS = [[1.2, 'خامل (مكتب، من غير رياضة)'], [1.375, 'نشاط خفيف (رياضة ١–٣ أيام)'], [1.55, 'نشاط متوسط (٣–٥ أيام)'], [1.725, 'نشاط عالي (٦–٧ أيام)'], [1.9, 'رياضي / شغل بدني جامد']];
 let FOODS = null, last = null, cur = null;

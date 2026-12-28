@@ -1814,7 +1814,7 @@ html{overflow-x:clip}
 .pdm,.pdm.m3,.pdm.m6{display:block}.pdm>div{display:flex;gap:8px;align-items:baseline;padding:3px 8px 4px;border-inline-start:0;border-top:1px dashed #e3eee7}.pdm>div:first-child{border-top:0}
 .pdm h5{flex:none;width:3.4em;font-size:.86em}.pdm p{flex:1;font-size:.84em;line-height:1.6}.pdl{width:70px}
 .xpg p{max-width:none;color:inherit}.pdm p{color:#223}.ptip p{color:#334}.xpg .note{color:#567}
-.xpgw{padding:0 24px}.xpgw .phdr small:last-child{display:none}.xpgw .xph{padding:10px 0 6px}.xpgw .phav{width:40px;height:40px}.xpgw .phlogo{height:30px}.xpgw .xpf{inset-inline:24px}
+.xpgw{padding:0 24px}.xpgw .xph{padding:10px 0 6px}.xpgw .phav{width:40px;height:40px}.xpgw .phlogo{height:30px}.xpgw .xpf{inset-inline:24px}
 .xpgw .pdl{width:58px;padding:4px 2px}.xpgw .pdm>div{padding:2px 6px 3px}.xpgw .pwk{margin:2px 0 4px}
 @media(max-width:640px){.sprow{grid-template-columns:1fr 1fr auto;grid-template-areas:"n n x" "d t t"}.sprow b{grid-area:n;grid-column:auto}.sprow .btn{grid-area:x;grid-column:auto;padding:4px 10px;border-width:1px}.sprow label:nth-of-type(1){grid-area:d}.sprow label:nth-of-type(2){grid-area:t}}
 /* shopping list */
