@@ -30,7 +30,7 @@ q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].
 document.body.appendChild(d)}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
 </script>
-<script src="/assets/i18n.js"></script>
+<script src="/assets/i18n.js?v=bf080e67"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=5a839220">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"রেসিপি","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"হালকা চিকেন কাবসা","item":"https://nutfitworld.com/recipe/chicken-kabsa"}]},{"@type":"Recipe","name":"হালকা চিকেন কাবসা","image":["https://nutfitworld.com/assets/food/chicken-kabsa.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"inLanguage":"bn","description":"স্বাস্থ্যকর হালকা চিকেন কাবসা বানানোর নিয়ম: প্রতি সার্ভিংয়ে 610 ক্যালরি ও 42 গ্রাম প্রোটিন, উপকরণ ও ধাপসহ। NutFit-এর রেসিপি, ডা. মোহাম্মদ আলসাহাফের সাথে।","recipeCategory":"দুপুরের খাবার","recipeCuisine":"আরবি","totalTime":"PT50M","recipeYield":"1","keywords":"স্বাস্থ্যকর রেসিপি, ক্যালরি, দুপুরের খাবার","nutrition":{"@type":"NutritionInformation","calories":"610 kcal","proteinContent":"42 g","carbohydrateContent":"70 g","fatContent":"15 g"},"recipeIngredient":["150 গ্রাম মুরগি","70 গ্রাম বাসমতি চাল (শুকনো)","একটি পেঁয়াজ ও একটি টমেটো","কাবসার মশলা","এক চা-চামচ তেল"],"recipeInstructions":[{"@type":"HowToStep","text":"মশলা দিয়ে পেঁয়াজ ও মুরগি ভাজুন।"},{"@type":"HowToStep","text":"টমেটো ও পানি যোগ করে মুরগি রান্না করুন।"},{"@type":"HowToStep","text":"চাল যোগ করে কম আঁচে রান্না হতে দিন।"}]}]}</script>
 </head>
 <body>
@@ -147,15 +147,15 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="/privacy?lang=bn">গোপনীয়তা</a> · <a href="/terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
 </footer>
-<script src="/assets/config.js"></script>
-<script src="/assets/acct.js"></script>
-<script src="/assets/common.js"></script>
-<script src="/assets/nfdata.js"></script>
-<script src="/assets/assistant.js" defer></script>
-<script src="/assets/journey.js"></script>
-<script src="/assets/t.js" defer></script>
-<script src="/assets/push.js" defer></script>
-<script src="/assets/remind.js" defer></script>
+<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/acct.js?v=56bdcf43"></script>
+<script src="/assets/common.js?v=d5415096"></script>
+<script src="/assets/nfdata.js?v=33845693"></script>
+<script src="/assets/assistant.js?v=1e397854" defer></script>
+<script src="/assets/journey.js?v=c3e7c24a"></script>
+<script src="/assets/t.js?v=d7290cbc" defer></script>
+<script src="/assets/push.js?v=000ab9e1" defer></script>
+<script src="/assets/remind.js?v=2d777b8e" defer></script>
 
 </body>
 </html>
