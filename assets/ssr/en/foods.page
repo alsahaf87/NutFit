@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All foods and their calories | NutFit — Dr. Mohamed Alsahaf</title>
-<meta name="description" content="A calorie table of foods per 100 grams with protein, carbs and fat, and build your plate.">
+<title>How much protein, carbs and fat is in your food? | NutFit — Dr. Mohamed Alsahaf</title>
+<meta name="description" content="See the protein, carbs, fat and calories in any food: an egg, chicken breast, rice, oats and 200+ more, by grams or by cup and spoon. USDA values.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].
 document.body.appendChild(d)}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
 </script>
-<script src="assets/i18n.js?v=ee303f5a"></script>
+<script src="assets/i18n.js?v=48a7d5b0"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
@@ -42,18 +42,18 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <link rel="alternate" hreflang="ur" href="https://nutfitworld.com/foods?lang=ur">
 <link rel="alternate" hreflang="bn" href="https://nutfitworld.com/foods?lang=bn">
 <link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/foods">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/foods#page","url":"https://nutfitworld.com/foods","name":"All foods and their calories | NutFit — Dr. Mohamed Alsahaf","description":"A calorie table of foods per 100 grams with protein, carbs and fat, and build your plate.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"Pharmacist, clinical nutrition specialist and certified trainer","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["Clinical nutrition","Dietary supplements","Obesity and underweight","Sports nutrition","Medicines and nutrition","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Professional master's in clinical nutrition","recognizedBy":{"@type":"CollegeOrUniversity","name":"American University of Science"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/foods#page","url":"https://nutfitworld.com/foods","name":"How much protein, carbs and fat is in your food? | NutFit — Dr. Mohamed Alsahaf","description":"See the protein, carbs, fat and calories in any food: an egg, chicken breast, rice, oats and 200+ more, by grams or by cup and spoon. USDA values.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"Pharmacist, clinical nutrition specialist and certified trainer","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["Clinical nutrition","Dietary supplements","Obesity and underweight","Sports nutrition","Medicines and nutrition","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Professional master's in clinical nutrition","recognizedBy":{"@type":"CollegeOrUniversity","name":"American University of Science"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
-<meta property="og:title" content="All foods and their calories | NutFit — Dr. Mohamed Alsahaf">
-<meta property="og:description" content="A calorie table of foods per 100 grams with protein, carbs and fat, and build your plate.">
+<meta property="og:title" content="How much protein, carbs and fat is in your food? | NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:description" content="See the protein, carbs, fat and calories in any food: an egg, chicken breast, rice, oats and 200+ more, by grams or by cup and spoon. USDA values.">
 <meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=419e273e">
+<link rel="stylesheet" href="assets/site.css?v=0a6ec1b4">
 </head>
 <body>
 
@@ -97,8 +97,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 
 <section class="band peach" style="padding-bottom:28px"><div class="wrap">
   <a href="/?lang=en#foods" style="text-decoration:none;font-weight:700;color:var(--or)">→ Back to home</a>
-  <h1 style="font-size:clamp(32px,5vw,52px);margin-top:10px">All foods and their calories</h1>
-  <p>Values are per 100 grams and approximate. Tap + to add a food to your plate, and change the amount in grams. Your plate is saved and also shows on the home page.</p>
+  <h1 style="font-size:clamp(32px,5vw,52px);margin-top:10px">How much protein, carbs and fat is in your food?</h1>
+  <p>Type any food and choose the amount (an egg, a cup, a spoon, or grams) to see its calories, protein, carbs, fat and fiber. Most values come from the USDA FoodData Central database; local dishes are estimates. Tap + to add a food to your plate.</p>
   <div class="fbar" style="margin-bottom:0">
     <input id="q" type="search" placeholder="Search for a food… e.g. fava beans" aria-label="Search for a food">
     <div class="chips" id="chips" aria-label="Categories"></div>
@@ -137,16 +137,16 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
 </footer>
-<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/config.js?v=4f29518d"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/common.js?v=df6ed8b0"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
 <script src="assets/t.js?v=d7290cbc" defer></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=2d777b8e" defer></script>
-<script src="assets/foods.js?v=46987ce4"></script>
+<script src="assets/foods.js?v=e411ac02"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>

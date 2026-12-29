@@ -198,6 +198,7 @@
     }
     if (el.tagName === 'INPUT' && /^(button|submit|reset)$/i.test(el.type) && AR.test(el.value)) { var r2 = tr(el.value); if (r2) el.value = r2; }
   }
+  api.apply = function (el) { if (D) walk(el); };
   function walk(rootNode) {
     if (!rootNode) return;
     if (rootNode.nodeType === 3) { doText(rootNode); return; }

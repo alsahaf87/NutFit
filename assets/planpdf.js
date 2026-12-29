@@ -96,11 +96,11 @@
     [].slice.call(c.querySelectorAll('.noprint,.mysaved,script')).forEach(function (e) { e.remove(); });
     [].slice.call(c.querySelectorAll('details')).forEach(function (d) { d.setAttribute('open', ''); });
     fixText(c);
-    var ft = c.querySelector('tfoot td'), foot = ft ? ft.innerHTML : '';
+    var ft = c.querySelector('table.ptbl > tfoot td'), foot = ft ? ft.innerHTML : '';
     // every PDF carries the doctor's name and titles at the bottom, even when the page has no footer of its own
     if (!foot) { var T = function (x) { try { return LANG() !== 'ar' && window.NFI18N && NFI18N.tr ? NFI18N.tr(x) : x; } catch (e) { return x; } };
-      foot = '<div class="pdf"><img src="/assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>' + T('د. محمد الصحاف') + '</b><small>' + T('صيدلي BCPS · ماجستير تغذية علاجية') + '</small><small>' + T('مدرب معتمد NASM · معتمد SCOPE') + '</small></div><span dir="ltr">nutfitworld.com · WhatsApp +966 56 861 7682</span></div>'; }
-    var bodyTd = c.querySelector('tbody > tr > td') || c;
+      foot = '<div class="pdf"><img src="/assets/brand/dr-avatar.webp" alt="" width="40" height="40"><div><b>' + T('د. محمد الصحاف') + '</b><small>' + T('صيدلي BCPS · ماجستير تغذية علاجية') + '</small><small>' + T('مدرب معتمد NASM · معتمد SCOPE') + '</small></div><span dir="ltr"><a href="https://nutfitworld.com">nutfitworld.com</a> · <a href="https://wa.me/966568617682">WhatsApp +966 56 861 7682</a></span></div>'; }
+    var bodyTd = c.querySelector('table.ptbl > tbody > tr > td') || c;
     var blocks = [].slice.call(bodyTd.children);
     (opt.flatten || []).forEach(function (sel) {
       var out = []; blocks.forEach(function (b) { if (b.matches(sel)) out.push.apply(out, [].slice.call(b.children)); else out.push(b); }); blocks = out;
@@ -113,7 +113,7 @@
       root.appendChild(pg); pages.push(pg); body = pg.firstChild;
       art = doc.createElement(shellTag); if (shellId) art.id = shellId; if (shellCls) art.className = shellCls; body.appendChild(art);
     }
-    function over() { return art.scrollHeight > body.clientHeight + 1; }
+    function over() { return art.scrollHeight > body.clientHeight - 10; } // a little room: text can draw slightly taller in the image than in the layout
     // a title (and its short note) never stays alone at the bottom of a page: it moves with what follows it
     function carry() {
       var keep = [], k = art.lastElementChild;
@@ -163,6 +163,17 @@
         }), 60000);
         if (i) pdf.addPage();
         pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
+        // links stay clickable in the PDF (exercise videos, the site, WhatsApp)
+        try {
+          var pr = P.pages[i].getBoundingClientRect(), kx = 210 / pr.width, ky = 297 / pr.height;
+          [].forEach.call(P.pages[i].querySelectorAll('a[href]'), function (a) {
+            var u = a.href; if (!/^(https?:|mailto:|tel:)/.test(u)) return;
+            [].forEach.call(a.getClientRects(), function (r) {
+              if (r.width < 2 || r.height < 2 || r.bottom <= pr.top || r.top >= pr.bottom) return;
+              pdf.link((r.left - pr.left) * kx, (r.top - pr.top) * ky, r.width * kx, r.height * ky, { url: u });
+            });
+          });
+        } catch (e) {}
       }
       var nm = safeName(typeof opt.name === 'function' ? opt.name() : opt.name);
       return { blob: pdf.output('blob'), fn: 'NutFit-' + (nm || (opt.fallbackName || 'plan')) + '.pdf', pages: P.pages.length };

@@ -29,7 +29,7 @@ q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].
 document.body.appendChild(d)}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
 </script>
-<script src="assets/i18n.js?v=ee303f5a"></script>
+<script src="assets/i18n.js?v=48a7d5b0"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
@@ -53,7 +53,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=419e273e">
+<link rel="stylesheet" href="assets/site.css?v=0a6ec1b4">
 </head>
 <body>
 
@@ -122,9 +122,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=ur">سائنسی حوالہ جات</a> · <a href="privacy?lang=ur">پرائیویسی</a> · <a href="terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
 </footer>
-<script src="assets/config.js?v=404eb677"></script>
+<script src="assets/config.js?v=4f29518d"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=f1fdec34"></script>
+<script src="assets/common.js?v=df6ed8b0"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>

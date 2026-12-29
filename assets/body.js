@@ -124,6 +124,114 @@ function numbers(dir) {
   return out;
 }
 const WHY = ['💡 مفيش تمرين بيحرق الدهون من مكان واحد', 'تحليل تجميعي لـ ١٣ دراسة على أكتر من ١١٠٠ شخص لقى إن تمرين عضلة معينة ما بينزّلش الدهون اللي فوقها أكتر من باقي الجسم. الدهون بتنزل من الجسم كله مع عجز السعرات، وتمرين المنطقة بيشد العضلة اللي تحتها ويحسّن شكلها.'];
+/* ---------- nutrition plan (meals with grams) + the PDF document ---------- */
+// per 100 g (cooked/ready to eat), USDA FoodData Central values rounded
+const FD = {
+  chicken: ['صدر فراخ مشوي', 165, 31, 0, 3.6, 10, 80, 300], fish: ['سمك بلطي مشوي', 128, 26.2, 0, 2.7, 10, 100, 300], beef: ['لحمة حمرا قليلة الدهن مشوية', 170, 26, 0, 7, 10, 80, 250],
+  salmon: ['سلمون مشوي', 206, 22, 0, 12.4, 10, 80, 200], tuna: ['تونة مصفّاة من المية', 116, 25.5, 0, 0.8, 10, 60, 200],
+  egg: ['كاملة (مسلوقة أو أومليت من غير زيت)', 143, 12.6, 0.7, 9.5, 50, 50, 150], white: ['بياض بيض', 52, 10.9, 0.7, 0.2, 33, 0, 200],
+  greek: ['زبادي يوناني خالي الدسم', 59, 10.2, 3.6, 0.4, 10, 100, 350], cottage: ['جبنة قريش', 72, 12.4, 2.7, 1, 10, 80, 300], milk: ['لبن خالي الدسم', 34, 3.4, 5, 0.1, 50, 200, 400],
+  oats: ['شوفان', 379, 13.2, 67.7, 6.5, 5, 30, 120], rice: ['رز مطبوخ', 130, 2.7, 28.2, 0.3, 10, 50, 400], potato: ['بطاطس مسلوقة', 87, 1.9, 20.1, 0.1, 10, 80, 450],
+  sweet: ['بطاطا مشوية', 90, 2, 20.7, 0.2, 10, 80, 400], bulgur: ['برغل مطبوخ', 83, 3.1, 18.6, 0.2, 10, 80, 400], foul: ['فول مدمس', 110, 7.6, 19.6, 0.4, 10, 80, 350],
+  chick: ['حمص مسلوق', 164, 8.9, 27.4, 2.6, 10, 40, 250], lentil: ['عدس مطبوخ', 116, 9, 20, 0.4, 10, 80, 350],
+  banana: ['موز', 89, 1.1, 22.8, 0.3, 10, 0, 240], apple: ['تفاح', 52, 0.3, 13.8, 0.2, 10, 0, 300], berries: ['فراولة أو توت', 32, 0.7, 7.7, 0.3, 10, 0, 250], dates: ['تمر', 282, 2.5, 75, 0.4, 8, 0, 64],
+  salad: ['سلطة خضرا (خيار وطماطم وخس)', 18, 0.9, 3.6, 0.2, 10, 0, 300], veg: ['خضار سوتيه أو مشوي', 40, 2, 7, 0.3, 10, 0, 300],
+  oil: ['زيت زيتون', 884, 0, 0, 100, 5, 0, 15], almond: ['لوز', 579, 21.2, 21.6, 49.9, 5, 0, 40], pb: ['زبدة فول سوداني', 588, 25, 20, 50, 5, 0, 30],
+  avocado: ['أفوكادو', 160, 2, 8.5, 14.7, 10, 0, 150], tahini: ['طحينة', 595, 17, 21, 54, 5, 0, 30]
+};
+// each meal: [protein food, carb food, fat food, fixed [[food, g]]]
+const MEALS = [
+  ['فطار', .25, [['egg', 'oats', 'almond', [['white', 99], ['berries', 100]]], ['greek', 'oats', 'pb', [['banana', 0]]], ['egg', 'foul', 'oil', [['salad', 150]]]]],
+  ['غدا', .35, [['chicken', 'rice', 'oil', [['salad', 200]]], ['fish', 'potato', 'oil', [['veg', 200]]], ['beef', 'bulgur', 'tahini', [['salad', 200]]]]],
+  ['سناك', .15, [['greek', 'apple', 'almond', []], ['cottage', 'berries', 'almond', []], ['milk', 'dates', 'pb', []]]],
+  ['عشا', .25, [['tuna', 'sweet', 'oil', [['salad', 200]]], ['chicken', 'chick', 'avocado', [['salad', 200]]], ['salmon', 'potato', 'oil', [['veg', 200]]]]]
+];
+const mac = (k, g) => { const f = FD[k]; return [f[1] * g / 100, f[2] * g / 100, f[3] * g / 100, f[4] * g / 100]; };
+const rnd = (k, g) => { const f = FD[k]; return Math.max(f[6], Math.min(f[7], Math.round(g / f[5]) * f[5])); };
+function solveMeal([pk, ck, fk, fixed], T) { // T = [P, C, F] grams for the meal
+  const items = fixed.filter(([k, g]) => g > 0 && g !== 99).map(([k, g]) => [k, g]);
+  const sum = (arr) => arr.reduce((s, [k, g]) => { const m = mac(k, g); return [s[0] + m[1], s[1] + m[2], s[2] + m[3]]; }, [0, 0, 0]);
+  const extra = fixed.find(([k, g]) => g === 99); // egg whites: tops up protein next to whole eggs
+  const fruitAdj = fixed.find(([k, g]) => g === 0); // a fruit that shares the carbs with the carb food
+  let pg = 0, cg = 0, wg = 0, xg = 0;
+  for (let it = 0; it < 4; it++) {
+    const base = sum(items), cP = mac(ck, cg)[1] + (fruitAdj ? mac(fruitAdj[0], xg)[1] : 0);
+    if (pk === 'egg' && extra) { pg = 100; wg = Math.max(0, (T[0] - base[0] - cP - mac('egg', pg)[1]) / FD.white[2] * 100); }
+    else pg = Math.max(0, (T[0] - base[0] - cP) / FD[pk][2] * 100);
+    const pC = mac(pk, pg)[2] + mac('white', wg)[2];
+    if (fruitAdj) { xg = Math.min(FD[fruitAdj[0]][7], Math.max(0, (T[1] - base[1] - pC) * .4 / FD[fruitAdj[0]][3] * 100)); }
+    cg = Math.max(0, (T[1] - base[1] - pC - (fruitAdj ? mac(fruitAdj[0], xg)[2] : 0)) / FD[ck][3] * 100);
+  }
+  const out = [[pk, rnd(pk, pg)]]; if (wg > 15) out.push(['white', rnd('white', wg)]);
+  out.push([ck, rnd(ck, cg)]); if (fruitAdj && xg > 30) out.push([fruitAdj[0], rnd(fruitAdj[0], xg)]);
+  items.forEach(x => out.push(x));
+  const now = sum(out); const fg = Math.max(0, (T[2] - now[2]) / FD[fk][4] * 100); if (fg >= (fk === 'oil' ? 3 : 8)) out.push([fk, Math.max(fk === 'oil' ? 5 : 10, rnd(fk, fg))]);
+  return out.filter(([k, g]) => g > 0);
+}
+function amount(k, g) {
+  if (k === 'egg') return AD(Math.round(g / 50)) + (Math.round(g / 50) > 2 ? ' بيضات' : ' بيضة');
+  if (k === 'white') return AD(Math.round(g / 33));
+  if (k === 'oil') return AD(Math.round(g / 5)) + ' معلقة صغيرة';
+  if (k === 'tahini' || k === 'pb') return AD(Math.round(g / 15 * 2) / 2).replace('.', '٫') + ' معلقة كبيرة';
+  if (k === 'dates') return AD(Math.round(g / 8)) + ' تمرات';
+  if (k === 'milk') return AD(g) + ' مل';
+  return AD(g) + ' جم';
+}
+// portions by hand when weight/height/age were not entered
+const HAND = { chicken: 'قد كف إيدك', fish: 'قد كف إيدك', beef: 'قد كف إيدك', salmon: 'قد كف إيدك', tuna: 'علبة صغيرة', egg: '٢–٣ بيضات', white: '', greek: 'علبة (١٧٠ جم)', cottage: '٤ معالق كبيرة', milk: 'كوب',
+  oats: '٤ معالق كبيرة', rice: 'قد قبضة إيدك', potato: 'قد قبضة إيدك', sweet: 'قد قبضة إيدك', bulgur: 'قد قبضة إيدك', foul: 'نص طبق صغير', chick: 'نص كوب', lentil: 'طبق صغير',
+  banana: 'موزة صغيرة', apple: 'تفاحة', berries: 'كوب', dates: '٢–٣ تمرات', salad: 'طبق كبير', veg: 'طبق', oil: 'معلقة صغيرة', almond: 'قبضة صغيرة', pb: 'معلقة كبيرة', avocado: 'ربع حبة', tahini: 'معلقة كبيرة' };
+function macroTargets(N, dir) {
+  if (!N) return null;
+  const kcal = N.kcal, p = Math.min((N.p[0] + N.p[1]) / 2, kcal * .35 / 4), f = kcal * (dir === 'bulk' ? .25 : .28) / 9, c = Math.max(0, (kcal - p * 4 - f * 9) / 4);
+  return { kcal, p: Math.round(p), c: Math.round(c), f: Math.round(f) };
+}
+function mealDays(M) {
+  return [0, 1, 2].map(d => {
+    let tot = [0, 0, 0, 0];
+    const rows = MEALS.map(([name, sh, opts]) => {
+      const o = opts[d];
+      let items;
+      if (M) items = solveMeal(o, [M.p * sh, M.c * sh, M.f * sh]);
+      else items = [[o[0], 0], [o[1], 0], ...o[3].filter(([k, g]) => g !== 99).map(x => x), [o[2], 0]].filter(([k]) => HAND[k]);
+      const m = items.reduce((s, [k, g]) => { const x = mac(k, g); return s.map((v, i) => v + x[i]); }, [0, 0, 0, 0]);
+      tot = tot.map((v, i) => v + m[i]);
+      return `<div class="bdpm"><h5><span>${name}</span>${M ? `<b>${AD(Math.round(m[0]))}</b><small>سعرة</small>` : ''}</h5><ul>${items.map(([k, g]) => `<li><b>${M ? amount(k, g) : HAND[k]}</b> <span>${FD[k][0]}</span></li>`).join('')}</ul></div>`;
+    }).join('');
+    return `<div class="bdpday"><h4><span>${AD(d + 1)}</span>اليوم ${['الأول', 'التاني', 'التالت'][d]}</h4><div class="bdpmg">${rows}</div>${M ? `<p class="bdptot"><span>المجموع</span><b>${AD(Math.round(tot[0]))}</b><small>سعرة</small><b>${AD(Math.round(tot[1]))}</b><small>جم بروتين</small><b>${AD(Math.round(tot[2]))}</b><small>جم كارب</small><b>${AD(Math.round(tot[3]))}</b><small>جم دهون</small></p>` : ''}</div>`;
+  });
+}
+const WEEK = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 3, 4, 5] };
+const DAYN = ['السبت', 'الأحد', 'الإتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة'];
+const ytOf = k => { const x = E[k] || {}; return x.yt || x.v ? 'https://www.youtube.com/watch?v=' + (x.yt || x.v) : 'https://www.youtube.com/results?search_query=' + encodeURIComponent((x.en || k) + ' exercise proper form'); };
+function pdfDoc(dir, N, ses, areaSet, cardio, food) {
+  const M = macroTargets(N, dir), cur = CUR[S.cur], tg = TGT[S.tgt];
+  const today = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+  const place = S.place === 'gym' ? 'في الجيم' : S.place === 'home_db' ? 'في البيت بدمبلز' : 'في البيت من غير أدوات';
+  const wk = WEEK[S.days] || WEEK[3];
+  const el = document.createElement('article'); el.className = 'bdp';
+  const box = (ic, v, l) => `<div><span>${ic}</span><b>${v}</b><small>${l}</small></div>`;
+  el.innerHTML = `
+  <header class="pdh"><img src="assets/brand/logo-h.webp" alt="NutFit" height="44"><div><b>خطة «شكّل جسمك»</b><small>دكتورك في جيبك · ${today}</small></div></header>
+  <section class="bdpsum"><div class="bdppath"><div>${fig(S.cur, { size: 130 })}<small>دلوقتي: ${cur[0]}</small></div><span aria-hidden="true">←</span><div>${fig(S.tgt, { size: 130, areas: [] })}<small>هدفك: ${tg[0]}</small></div></div>
+   <div><span class="eyebrow">خطتك</span><h2>${DIRN[dir][0]}</h2><p>${DIRN[dir][1]}</p></div></section>
+  ${M ? `<div class="bdpnums">${box('🔥', AD(M.kcal), 'سعرة في اليوم')}${box('🥩', AD(M.p) + ' جم', 'بروتين')}${box('🍚', AD(M.c) + ' جم', 'كربوهيدرات')}${box('🥑', AD(M.f) + ' جم', 'دهون')}${box('💧', AD((Math.round(N.w * 35 / 250) * 250 / 1000).toFixed(2).replace(/\.?0+$/, '')).replace('.', '٫') + ' لتر', 'مية في اليوم')}${N.loss ? box('📅', AD(N.wk[0]) + '–' + AD(N.wk[1]) + ' أسبوع', 'عشان توصل لهدفك') : box('📅', dir === 'bulk' ? '٣–٦ شهور' : '٨–١٢ أسبوع', 'لتغيير واضح')}</div>` : `<p class="bdpask">📏 الكميات هنا بحجم إيدك. لو كتبت وزنك وطولك وسنك في الموقع، الخطة هتطلع بالجرامات والسعرات المظبوطة ليك.</p>`}
+  <h3 class="bdph"><span>🍽️</span>النظام الغذائي</h3>
+  <p class="note bdpnote">${M ? 'الكميات بعد الطبخ. بدّل بين الأيام التلاتة طول الأسبوع، وممكن تبدّل وجبة بوجبة من نفس النوع في يوم تاني.' : 'بدّل بين الأيام التلاتة طول الأسبوع، وممكن تبدّل وجبة بوجبة من نفس النوع في يوم تاني.'}</p>
+  ${mealDays(M).join('')}
+  <div class="bdpbox"><h4>✅ قواعد أكلك</h4><ul>${food.map(x => `<li>${x}</li>`).join('')}<li>اشرب مية قبل كل وجبة، وقلّل السكر والعصاير والمشروبات الغازية.</li><li>البدائل: الفراخ ↔ السمك ↔ اللحمة قليلة الدهن، والرز ↔ البطاطس ↔ البرغل ↔ البطاطا، بنفس الوزن تقريبًا.</li></ul></div>
+  <h3 class="bdph"><span>🏋️</span>النظام التدريبي: ${AD(S.days)} أيام في الأسبوع ${place}</h3>
+  <p class="note bdpnote">اضغط على صورة أي تمرين أو اسمه يفتحلك فيديو الأداء الصحيح على يوتيوب. ارتاح ٦٠–٩٠ ثانية بين المجموعات، وزوّد الوزن أو العدات شوية كل أسبوع.</p>
+  <div class="bdpweek">${DAYN.map((n, i) => { const j = wk.indexOf(i); return `<span class="${j >= 0 ? 'on' : ''}"><b>${n}</b><small>${j >= 0 ? 'تمرين ' + AD(j + 1) : 'راحة'}</small></span>`; }).join('')}</div>
+  ${ses.map(([t, xs], i) => `<div class="bdpses"><h4><span>${AD(i + 1)}</span>${t}<small>${DAYN[wk[i]] || ''}</small></h4><div class="bdpxs">${xs.map(k => { const e = E[k]; if (!e) return ''; return `<a class="bdpx" href="${ytOf(k)}" target="_blank" rel="noopener"><i><img src="${img(k)}" alt="" width="320" height="200"><em>▶</em>${areaSet.has(k) ? '<u>🎯 لمنطقتك</u>' : ''}</i><b>${e.n}</b><small>${reps(k)}</small></a>`; }).join('')}</div></div>`).join('')}
+  <div class="bdpbox"><h4>🏃 الكارديو والحركة</h4><ul>${cardio.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  <div class="bdpbox"><h4>📈 هتلاحظ إيه؟</h4><ul><li><b>أول ٢–٤ أسابيع:</b> طاقة وقوة أحسن، والتمارين أسهل.</li><li><b>٤–٨ أسابيع:</b> مقاس الوسط والهدوم بيبدأ يتغير.</li><li><b>٨–١٢ أسبوع:</b> فرق واضح في الصور والمراية.</li><li>قيس وسطك وصوّر نفسك كل أسبوعين، لأن الميزان لوحده ممكن يضحك عليك لما العضل يزيد والدهون تنزل.</li></ul></div>
+  <p class="bdpwarn">⚠️ الخطة دي للتوعية والبداية، ومش بديل عن الكشف الطبي. لو عندك مرض مزمن، أو إصابة، أو حامل، أو بتاخد أدوية، اسأل دكتورك قبل ما تبدأ.</p>
+  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ الخطة على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي BCPS · ماجستير تغذية علاجية</span><span>مدرب معتمد NASM · معتمد SCOPE</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>`;
+  try { if (window.NFI18N && NFI18N.apply) NFI18N.apply(el); } catch (e) {}
+  return el;
+}
+let PD = null;
 function plan() {
   const dir = direction(), N = numbers(dir), ses = sessions(dir), areaSet = new Set(S.areas.flatMap(a => (AREAX[a] ? AREAX[a][0] : []).filter(ok).slice(0, 2)));
   const cur = CUR[S.cur], tg = TGT[S.tgt];
@@ -155,9 +263,12 @@ function plan() {
   <h3 class="bdh3">🏋️ تمرينك: ${AD(S.days)} أيام في الأسبوع ${S.place === 'gym' ? 'في الجيم' : S.place === 'home_db' ? 'في البيت بدمبلز' : 'في البيت من غير أدوات'}</h3>
   <p class="note">دوس على أي تمرين تشوف طريقته بالصور والفيديو. ارتاح ٦٠–٩٠ ثانية بين المجموعات، وزوّد الوزن أو العدات شوية كل أسبوع.</p>
   <div class="bdses">${ses.map(([t, xs], i) => `<div class="bdday"><h4><span>${AD(i + 1)}</span>${t}</h4><div class="bdxs">${xs.map(k => exCard(k, areaSet.has(k))).join('')}</div></div>`).join('')}</div>
+  <h3 class="bdh3">🍽️ نظامك الغذائي</h3>
+  <p class="note">${macroTargets(N, dir) ? `${AD(macroTargets(N, dir).kcal)} سعرة: بروتين ${AD(macroTargets(N, dir).p)} جم، كارب ${AD(macroTargets(N, dir).c)} جم، دهون ${AD(macroTargets(N, dir).f)} جم. الكميات بعد الطبخ، وبدّل بين الأيام التلاتة.` : 'الكميات هنا بحجم إيدك. اكتب وزنك وطولك وسنك فوق عشان الخطة تطلع بالجرامات والسعرات المظبوطة ليك.'}</p>
+  <div class="bdmeals">${mealDays(macroTargets(N, dir)).join('')}</div>
   <div class="bdgrid2">
     <div class="bdcard"><h3>🏃 الكارديو والحركة</h3><ul>${cardio.map(x => `<li>${x}</li>`).join('')}</ul>${belly && dir !== 'bulk' ? '<p class="bdsci">🔬 مراجعة منهجية لقت إن الكارديو المعتدل والعالي الشدة أقوى نوع تمرين بينزّل الدهون الحشوية اللي حوالين أعضاء البطن.</p>' : ''}<a class="bdlnk" href="hiit.html">⚡ تمارين HIIT جاهزة ←</a></div>
-    <div class="bdcard"><h3>🍽️ أكلك</h3><ul>${food.map(x => `<li>${x}</li>`).join('')}</ul><a class="bdlnk" href="index.html#calc">🧮 احسب سعراتك بالتفصيل ←</a><a class="bdlnk" href="recipes.html">🥗 وصفات صحية ←</a></div>
+    <div class="bdcard"><h3>🍽️ قواعد أكلك</h3><ul>${food.map(x => `<li>${x}</li>`).join('')}</ul><a class="bdlnk" href="index.html#calc">🧮 احسب سعراتك بالتفصيل ←</a><a class="bdlnk" href="recipes.html">🥗 وصفات صحية ←</a></div>
   </div>
   <div class="bdtl"><h3>📈 هتلاحظ إيه؟</h3><ol><li><b>أول ٢–٤ أسابيع:</b> طاقة وقوة أحسن، والتمارين أسهل.</li><li><b>٤–٨ أسابيع:</b> مقاس الوسط والهدوم بيبدأ يتغير.</li><li><b>٨–١٢ أسبوع:</b> فرق واضح في الصور والمراية.</li></ol><p class="note">قيس وسطك وصوّر نفسك كل أسبوعين، لأن الميزان لوحده ممكن يضحك عليك لما العضل يزيد والدهون تنزل.</p></div>
   <div class="bdact"><button type="button" class="btn" id="bdpdf">⬇ حمّل خطتك PDF</button><a class="btn ghost" href="training.html">💪 برنامج تمرين كامل</a><a class="btn ghost" href="book.html" data-wa="أهلًا د. محمد، عملت خطة «شكّل جسمك» وعايز متابعة: هدفي ${tg[0]}.">💬 متابعة مع د. محمد</a></div>
@@ -169,7 +280,8 @@ function plan() {
    <li><a href="https://doi.org/10.1186/s12970-017-0174-y" target="_blank" rel="noopener">Aragon AA, et al. ISSN position stand: diets and body composition. JISSN 2017.</a></li>
    <li><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">WHO guidelines on physical activity and sedentary behaviour, 2020.</a></li></ol></details>`;
   $('bdresw').hidden = false;
-  if (window.NFPDF) NFPDF.attach($('bdpdf'), { doc: () => $('bdres'), name: 'خطة-شكل-جسمك' });
+  PD = null; const mk = () => PD || (PD = pdfDoc(dir, N, ses, areaSet, cardio, food));
+  if (window.NFPDF) NFPDF.attach($('bdpdf'), { doc: mk, name: 'خطة-شكل-جسمك' });
   setTimeout(() => $('bdresw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   try { if (window.NFJ && NFJ.award) NFJ.award('body'); } catch (e) {}
 }
