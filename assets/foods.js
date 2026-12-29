@@ -276,13 +276,13 @@ function plateTotals(){
 
 /* ----- food lookup card (foods page): any food, any amount → calories, protein, carbs, fat, fiber ----- */
 (function(){
-  const tb=$('tb'),q=$('q');if(!tb||!q)return;
+  const tb=$('tb'),q=$('q'),home=!tb&&$('strip');if(!q||(!tb&&!home))return;
   const AD=n=>document.documentElement.lang==='ar'||document.documentElement.lang==='ur'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫'):String(n);
   const r1=x=>Math.round(x*10)/10, num=x=>AD(x>=100?Math.round(x):r1(x));
-  const band=document.createElement('section');band.className='band flk';band.id='lookup';
-  band.innerHTML=`<div class="wrap"><div class="flkc" id="flkc" aria-live="polite"></div>
+  const band=document.createElement(home?'div':'section');band.className=home?'flk flkhome':'band flk';band.id='lookup';
+  band.innerHTML=`<div class="${home?'':'wrap'}"><div class="flkc" id="flkc" aria-live="polite"></div>
    <div class="flkpop"><span>الأكثر بحثًا:</span>${['بيض مسلوق','صدر دجاج مشوي','أرز أبيض مطبوخ','شوفان','موز','تونة معلبة بالماء','زبادي يوناني لايت','فول مدمس','بطاطس مسلوقة','لوز'].filter(n=>IDX(n)>=0).map(n=>`<button type="button" class="fopen" data-o="${IDX(n)}">${n}</button>`).join('')}</div></div>`;
-  const pageSec=tb.closest('section');pageSec.parentNode.insertBefore(band,pageSec);
+  if(home){const sw=document.querySelector('#foods .stripw');sw.parentNode.insertBefore(band,sw)}else{const pageSec=tb.closest('section');pageSec.parentNode.insertBefore(band,pageSec)}
   // suggestions under the search box
   const box=q.parentNode;box.classList.add('flkq');
   const sug=document.createElement('div');sug.className='flks';sug.id='flks';sug.setAttribute('role','listbox');sug.hidden=true;box.appendChild(sug);
@@ -306,7 +306,7 @@ function plateTotals(){
     const f=FOODS[i];if(!f)return;sel=i;sug.hidden=true;
     const units=(f[8]||[]);unit=units.length?1:0;g=units.length?units[0][1]:100;
     draw();
-    try{const u=new URL(location.href);u.searchParams.set('f',f[0]);history.replaceState(null,'',u)}catch(e){}
+    if(!home)try{const u=new URL(location.href);u.searchParams.set('f',f[0]);history.replaceState(null,'',u)}catch(e){}
     if(scroll)band.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function draw(){
@@ -335,7 +335,7 @@ function plateTotals(){
     const d=e.target.closest('[data-d]');if(d){const step=g>=100?10:5;g=Math.max(1,Math.min(3000,Math.round(g+step*(+d.dataset.d))));unit=-1;draw();return}
   });
   band.addEventListener('change',e=>{if(e.target.id!=='flkgi')return;g=Math.max(1,Math.min(3000,+e.target.value||100));unit=-1;draw()});
-  const want=new URLSearchParams(location.search).get('f');
+  const want=home?null:new URLSearchParams(location.search).get('f');
   open(want&&IDX(want)>=0?IDX(want):IDX('بيض مسلوق'),!!want);
 })();
 window.NFplate={render:plateRender};

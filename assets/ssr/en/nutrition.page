@@ -53,7 +53,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=a9ad51bc">
+<link rel="stylesheet" href="assets/site.css?v=0b679a63">
 </head>
 <body>
 
@@ -107,7 +107,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
     <div class="nc wide"><span class="num">3</span><h2>Nutritional values</h2><p>The percentages of protein, fat and carbohydrates are set by your goal. For example, if your goal is weight gain, about 40% of your daily calories come from protein, 30% from fat and 30% from carbohydrates; the ratios differ by goal.</p>
       <div class="split" role="img" aria-label="Example calorie split for a weight-gain goal: 40% protein, 30% fat, 30% carbohydrates">
         <div style="flex:40;background:var(--or)"><b>40%</b>Protein</div><div style="flex:30;background:var(--pu)"><b>30%</b>Fat</div><div style="flex:30;background:#1f3fae"><b>30%</b>Carbohydrates</div>
-      </div><p class="note" style="margin-top:8px">Example for a weight-gain goal.</p></div>
+      </div><p class="note" style="margin-top:8px">Example for a weight-gain goal.</p><a class="more" href="foods?lang=en">Check the protein, carbs and fat in any food →</a></div>
     <div class="nc wide"><span class="num">4</span><h2>Meal plans and recipes</h2><p>NutFit offers full and vegetarian plans, with a different meal layout tailored to each user according to the right calorie target for their details and health goal.</p><p>Recipes are made from our usual food in measured portions, for balanced nutrients with clear, easy preparation steps.</p></div>
   </div>
   <p class="note" style="margin-top:28px"><b>References:</b> Mifflin-St Jeor (Am J Clin Nutr, 1990), ISSN Position Stand: protein and exercise (2017), Dietary Guidelines for Americans 2025–2030, USDA FoodData Central. <a href="references?lang=en">All scientific references</a></p>

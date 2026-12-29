@@ -53,7 +53,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=a9ad51bc">
+<link rel="stylesheet" href="assets/site.css?v=0b679a63">
 </head>
 <body>
 
@@ -107,7 +107,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
     <div class="nc wide"><span class="num">3</span><h2>غذائی اقدار</h2><p>پروٹین، چکنائی اور کاربوہائیڈریٹس کا تناسب آپ کے ہدف کے مطابق طے ہوتا ہے۔ مثلاً اگر ہدف وزن بڑھانا ہے تو روزانہ کیلوریز کا تقریباً 40% پروٹین سے، 30% چکنائی سے اور 30% کاربوہائیڈریٹس سے آتا ہے؛ ہدف کے ساتھ تناسب بدلتا ہے۔</p>
       <div class="split" role="img" aria-label="وزن بڑھانے کے ہدف کے لیے کیلوریز کی مثال: 40% پروٹین، 30% چکنائی، 30% کاربوہائیڈریٹس">
         <div style="flex:40;background:var(--or)"><b>40%</b>پروٹین</div><div style="flex:30;background:var(--pu)"><b>30%</b>چکنائی</div><div style="flex:30;background:#1f3fae"><b>30%</b>کاربوہائیڈریٹس</div>
-      </div><p class="note" style="margin-top:8px">وزن بڑھانے کے ہدف کی مثال۔</p></div>
+      </div><p class="note" style="margin-top:8px">وزن بڑھانے کے ہدف کی مثال۔</p><a class="more" href="foods?lang=ur">کسی بھی کھانے میں پروٹین، کاربس اور چکنائی جانیں ←</a></div>
     <div class="nc wide"><span class="num">4</span><h2>غذائی پلان اور ترکیبیں</h2><p>NutFit مکمل اور سبزی خور پلان فراہم کرتا ہے، ہر صارف کے لیے اس کی معلومات اور صحت کے ہدف کے مطابق کیلوریز کے حساب سے کھانوں کی الگ ترتیب کے ساتھ۔</p><p>ترکیبیں ہمارے روزمرہ کھانوں سے ناپی ہوئی مقدار میں بنتی ہیں، متوازن غذائیت اور واضح، آسان تیاری کے مراحل کے ساتھ۔</p></div>
   </div>
   <p class="note" style="margin-top:28px"><b>حوالہ جات:</b> Mifflin-St Jeor (Am J Clin Nutr, 1990), ISSN Position Stand: protein and exercise (2017), Dietary Guidelines for Americans 2025–2030, USDA FoodData Central. <a href="references?lang=ur">تمام سائنسی حوالہ جات</a></p>
