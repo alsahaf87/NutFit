@@ -326,10 +326,12 @@ function plateTotals(){
         <div class="mf"><span>دهون</span><b>${num(fa)} <small>جم</small></b><i><em style="width:${pf}%"></em></i><small>${AD(pf)}٪ من السعرات</small></div>
         <div class="mx"><span>ألياف</span><b>${fi==null?'—':num(fi)+' <small>جم</small>'}</b></div>
       </div></div>
-    <div class="flka"><button type="button" class="btn add" data-i="${sel}" data-g="${Math.round(g)}">＋ أضف ${AD(Math.round(g))} جم لطبقي</button>
+    <div class="flka"><button type="button" class="btn add" data-i="${sel}" data-g="${Math.round(g)}">＋ أضف ${AD(Math.round(g))} جم لطبقي</button><button type="button" class="btn share" id="flksh">📤 شارك</button>
       <span class="note">القيم لـ ${AD(Math.round(g))} جم ${f[7]?'(اللحوم والنشويات بعد الطبخ إلا لو مكتوب غير كده)':''}.</span></div>`;
   }
-  $('flkc')||0;
+  band.addEventListener('click',e=>{const b=e.target.closest('#flksh');if(!b||!window.NFShare||b.disabled)return;
+    NFShare.run(b,()=>{const f=FOODS[sel],k=g/100;return{kicker:'كام في '+AD(Math.round(g))+' جم؟',title:f[0],file:'food',path:'/foods?f='+encodeURIComponent(f[0]),showPath:'/foods',big:AD(Math.round(f[2]*k)),bigLabel:'سعرة',
+      stats:[['بروتين',num(f[3]*k)+' جم'],['كارب',num(f[4]*k)+' جم'],['دهون',num(f[5]*k)+' جم']],tip:f[7]?'المصدر: USDA FoodData Central':'قيمة تقديرية لطريقة الطبخ المعتادة',cta:'اعرف القيم الغذائية لأي أكلة',shareText:'اعرف البروتين والكارب والدهون في أي أكلة من NutFit 🥗:'}})});
   band.addEventListener('click',e=>{
     const u=e.target.closest('[data-u]');if(u){const f=FOODS[sel];unit=+u.dataset.u;g=unit?f[8][unit-1][1]:100;draw();return}
     const d=e.target.closest('[data-d]');if(d){const step=g>=100?10:5;g=Math.max(1,Math.min(3000,Math.round(g+step*(+d.dataset.d))));unit=-1;draw();return}

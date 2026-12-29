@@ -272,7 +272,7 @@ function plan() {
     <div class="bdcard"><h3>🍽️ قواعد أكلك</h3><ul>${food.map(x => `<li>${x}</li>`).join('')}</ul><a class="bdlnk" href="index.html#calc">🧮 احسب سعراتك بالتفصيل ←</a><a class="bdlnk" href="recipes.html">🥗 وصفات صحية ←</a></div>
   </div>
   <div class="bdtl"><h3>📈 هتلاحظ إيه؟</h3><ol><li><b>أول ٢–٤ أسابيع:</b> طاقة وقوة أحسن، والتمارين أسهل.</li><li><b>٤–٨ أسابيع:</b> مقاس الوسط والهدوم بيبدأ يتغير.</li><li><b>٨–١٢ أسبوع:</b> فرق واضح في الصور والمراية.</li></ol><p class="note">قيس وسطك وصوّر نفسك كل أسبوعين، لأن الميزان لوحده ممكن يضحك عليك لما العضل يزيد والدهون تنزل.</p></div>
-  <div class="bdact"><button type="button" class="btn" id="bdpdf">⬇ حمّل خطتك PDF</button><a class="btn ghost" href="training.html">💪 برنامج تمرين كامل</a><a class="btn ghost" href="book.html" data-wa="أهلًا د. محمد، عملت خطة «شكّل جسمك» وعايز متابعة: هدفي ${tg[0]}.">💬 متابعة مع د. محمد</a></div>
+  <div class="bdact"><button type="button" class="btn" id="bdpdf">⬇ حمّل خطتك PDF</button><button type="button" class="btn share" id="bdshare">📤 شارك نتيجتك</button><a class="btn ghost" href="training.html">💪 برنامج تمرين كامل</a><a class="btn ghost" href="book.html" data-wa="أهلًا د. محمد، عملت خطة «شكّل جسمك» وعايز متابعة: هدفي ${tg[0]}.">💬 متابعة مع د. محمد</a></div>
   <details class="bdrefs"><summary>📚 المصادر العلمية</summary><ol>
    <li><a href="https://doi.org/10.5114/hm.2022.110373" target="_blank" rel="noopener">Ramirez-Campillo R, et al. Spot reduction: systematic review with meta-analysis. Human Movement 2022.</a></li>
    <li><a href="https://doi.org/10.1371/journal.pone.0056415" target="_blank" rel="noopener">Vissers D, et al. The effect of exercise on visceral adipose tissue in overweight adults: systematic review and meta-analysis. PLoS One 2013.</a></li>
@@ -283,6 +283,10 @@ function plan() {
   $('bdresw').hidden = false;
   PD = null; const mk = () => PD || (PD = pdfDoc(dir, N, ses, areaSet, cardio, food));
   if (window.NFPDF) NFPDF.attach($('bdpdf'), { doc: mk, name: 'خطة-شكل-جسمك' });
+  if (window.NFShare) { const M = macroTargets(N, dir); NFShare.attach($('bdshare'), () => ({ kicker: 'خطة «شكّل جسمك»', title: DIRN[dir][0], file: 'body-plan', path: '/body',
+    big: M ? AD(M.kcal) : '', bigLabel: M ? 'سعرة في اليوم' : '',
+    stats: M ? [['بروتين', AD(M.p) + ' جم'], ['تمرين', AD(S.days) + ' أيام'], ['الأسابيع', N.loss ? AD(N.wk[0]) + '–' + AD(N.wk[1]) : (dir === 'bulk' ? '١٢–٢٤' : '٨–١٢')]] : [['تمرين', AD(S.days) + ' أيام في الأسبوع'], ['نظام أكل', '٣ أيام بالتبادل'], ['فيديوهات', 'لكل تمرين']],
+    tip: 'خطة أكل وتمرين على مقاس جسمي، اعمل خطتك إنت كمان', cta: 'اعمل خطتك ببلاش', shareText: 'عملت خطة أكل وتمرين على مقاس جسمي من NutFit 💪 اعمل خطتك ببلاش:' })); }
   setTimeout(() => $('bdresw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   try { if (window.NFJ && NFJ.award) NFJ.award('body'); } catch (e) {}
 }
