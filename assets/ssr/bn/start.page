@@ -53,7 +53,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=0b679a63">
+<link rel="stylesheet" href="assets/site.css?v=cbbb8c46">
 </head>
 <body>
 
@@ -116,9 +116,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="privacy?lang=bn">গোপনীয়তা</a> · <a href="terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
 </footer>
-<script src="assets/config.js?v=4f29518d"></script>
+<script src="assets/config.js?v=de16a530"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=df6ed8b0"></script>
+<script src="assets/common.js?v=0189700d"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
