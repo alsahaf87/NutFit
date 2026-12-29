@@ -2686,11 +2686,11 @@ footer .fsocr .fs-snapchat{color:#111;background:#FFFC00;border-color:#f0e800}fo
 .ftw{max-width:1180px;margin:0 auto}
 /* ===== menu restyle (Dec 2026): line icons, quiet gray, only the current page in green ===== */
 nav a.l{background:transparent!important;border:0!important;box-shadow:none!important;color:#4a5750!important;transform:none!important;transition:background .15s,color .15s}
-nav a.l .ni{background:transparent!important;box-shadow:none!important;border-radius:12px;transition:background .15s}
+nav a.l .ni{background-color:transparent!important;box-shadow:none!important;border-radius:12px;transition:background .15s}
 nav a.l svg{stroke:currentColor!important;stroke-width:1.7!important}
 nav a.l:hover{background:#f1f7f3!important;color:#123!important;transform:none!important}
 nav a.l[aria-current=page]{background:#e7f5ec!important;color:#1d7a3e!important}
-nav a.l[aria-current=page] .ni{background:transparent!important}
+nav a.l[aria-current=page] .ni{background-color:transparent!important}
 nav a.l[aria-current=page] svg{stroke-width:2.1!important}
 @media(min-width:1101px){
  nav a.l{padding:8px 12px!important;border-radius:12px!important;gap:6px!important;font-weight:700}
@@ -2703,8 +2703,27 @@ nav a.l[aria-current=page] svg{stroke-width:2.1!important}
  nav a.l{gap:3px!important;padding:4px 0 4px!important}
  nav a.l .ni{width:48px!important;height:30px!important;border-radius:16px!important;margin:0 auto}
  nav a.l svg{width:22px!important;height:22px!important}
- nav a.l[aria-current=page] .ni{background:#d7efdf!important}
+ nav a.l[aria-current=page] .ni{background-color:#d7efdf!important}
  nav a.l span{color:inherit}
 }
 @media(max-width:440px){nav a.l .ni{width:100%!important;max-width:44px;height:28px!important}nav a.l svg{width:21px!important;height:21px!important}}
 @media(min-width:1101px){nav a.l,nav a.l span,nav a.l i{font-weight:700!important}}
+
+/* ===== menu: 3D icons (Microsoft Fluent Emoji 3D, MIT licence, see assets/nav3d/LICENSE.txt) ===== */
+nav a.l .ni svg{display:none!important}
+nav a.l .ni{background-repeat:no-repeat!important;background-position:center!important;background-size:30px 30px!important}
+nav a.l[href="/"] .ni,nav a.l[href="index.html"] .ni,nav a.l[href^="/?"] .ni{background-image:url(/assets/nav3d/home.webp)!important}
+nav a.l[href*="today"] .ni{background-image:url(/assets/nav3d/today.webp)!important}
+nav a.l[href$="my.html"] .ni,nav a.l[href^="my?"] .ni,nav a.l[href^="/my?"] .ni{background-image:url(/assets/nav3d/my.webp)!important}
+nav a.l[href*="pricing"] .ni{background-image:url(/assets/nav3d/pricing.webp)!important}
+nav a.l[href*="recipes"] .ni{background-image:url(/assets/nav3d/recipes.webp)!important}
+nav a.l[href*="exercises"] .ni{background-image:url(/assets/nav3d/exercises.webp)!important}
+nav a.l[href*="injuries"] .ni{background-image:url(/assets/nav3d/injuries.webp)!important}
+nav a.l[href*="supplements"] .ni{background-image:url(/assets/nav3d/supplements.webp)!important}
+nav a.l[href*="about"] .ni{background-image:url(/assets/nav3d/about.webp)!important}
+@media(min-width:1101px){nav a.l .ni{width:32px!important;height:32px!important}nav a.l{padding:6px 12px 6px 10px!important}}
+nav a.l .ni{transition:transform .18s ease}nav a.l:hover .ni{transform:translateY(-2px) scale(1.08)}
+nav a.l[aria-current=page] .ni{background-color:transparent!important}
+@media(max-width:1100px){nav a.l .ni{height:38px!important;background-size:32px 32px!important}nav a.l[aria-current=page] .ni{background-color:#d7efdf!important;border-radius:14px!important}}
+@media(max-width:440px){nav a.l .ni{height:34px!important;background-size:28px 28px!important}}
+@media(prefers-reduced-motion:reduce){nav a.l:hover .ni{transform:none}}
