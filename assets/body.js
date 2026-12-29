@@ -204,6 +204,7 @@ function mealDays(M) {
 const WEEK = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 3, 4, 5] };
 const DAYN = ['السبت', 'الأحد', 'الإتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة'];
 const ytOf = k => { const x = E[k] || {}; return x.yt || x.v ? 'https://www.youtube.com/watch?v=' + (x.yt || x.v) : 'https://www.youtube.com/results?search_query=' + encodeURIComponent((x.en || k) + ' exercise proper form'); };
+const YTI = 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 20" width="56" height="40"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path fill="#FFFFFF" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg>');
 function pdfDoc(dir, N, ses, areaSet, cardio, food) {
   const M = macroTargets(N, dir), cur = CUR[S.cur], tg = TGT[S.tgt];
   const today = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -223,7 +224,7 @@ function pdfDoc(dir, N, ses, areaSet, cardio, food) {
   <h3 class="bdph"><span>🏋️</span>النظام التدريبي: ${AD(S.days)} أيام في الأسبوع ${place}</h3>
   <p class="note bdpnote">اضغط على صورة أي تمرين أو اسمه يفتحلك فيديو الأداء الصحيح على يوتيوب. ارتاح ٦٠–٩٠ ثانية بين المجموعات، وزوّد الوزن أو العدات شوية كل أسبوع.</p>
   <div class="bdpweek">${DAYN.map((n, i) => { const j = wk.indexOf(i); return `<span class="${j >= 0 ? 'on' : ''}"><b>${n}</b><small>${j >= 0 ? 'تمرين ' + AD(j + 1) : 'راحة'}</small></span>`; }).join('')}</div>
-  ${ses.map(([t, xs], i) => `<div class="bdpses"><h4><span>${AD(i + 1)}</span>${t}<small>${DAYN[wk[i]] || ''}</small></h4><div class="bdpxs">${xs.map(k => { const e = E[k]; if (!e) return ''; return `<a class="bdpx" href="${ytOf(k)}" target="_blank" rel="noopener"><i><img src="${img(k)}" alt="" width="320" height="200"><em>▶</em>${areaSet.has(k) ? '<u>🎯 لمنطقتك</u>' : ''}</i><b>${e.n}</b><small>${reps(k)}</small></a>`; }).join('')}</div></div>`).join('')}
+  ${ses.map(([t, xs], i) => `<div class="bdpses"><h4><span>${AD(i + 1)}</span>${t}<small>${DAYN[wk[i]] || ''}</small></h4><div class="bdpxs">${xs.map(k => { const e = E[k]; if (!e) return ''; return `<a class="bdpx" href="${ytOf(k)}" target="_blank" rel="noopener"><i><img src="${img(k)}" alt="" width="320" height="200">${areaSet.has(k) ? '<u>🎯 لمنطقتك</u>' : ''}</i><b>${e.n}</b><small>${reps(k)}</small><span class="bdpyt"><img src="${YTI}" alt="" width="22" height="16"><b>شوف الفيديو</b></span></a>`; }).join('')}</div></div>`).join('')}
   <div class="bdpbox"><h4>🏃 الكارديو والحركة</h4><ul>${cardio.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="bdpbox"><h4>📈 هتلاحظ إيه؟</h4><ul><li><b>أول ٢–٤ أسابيع:</b> طاقة وقوة أحسن، والتمارين أسهل.</li><li><b>٤–٨ أسابيع:</b> مقاس الوسط والهدوم بيبدأ يتغير.</li><li><b>٨–١٢ أسبوع:</b> فرق واضح في الصور والمراية.</li><li>قيس وسطك وصوّر نفسك كل أسبوعين، لأن الميزان لوحده ممكن يضحك عليك لما العضل يزيد والدهون تنزل.</li></ul></div>
   <p class="bdpwarn">⚠️ الخطة دي للتوعية والبداية، ومش بديل عن الكشف الطبي. لو عندك مرض مزمن، أو إصابة، أو حامل، أو بتاخد أدوية، اسأل دكتورك قبل ما تبدأ.</p>
