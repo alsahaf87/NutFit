@@ -2676,3 +2676,11 @@ footer .fsocr .fs-snapchat{color:#111;background:#FFFC00;border-color:#f0e800}fo
 .btn.share{background:#0b2a1c;color:#fff}
 .kshare{margin:14px 0 4px;display:flex;justify-content:center}.kshare .btn{min-width:220px}
 .nfsh-big b{line-height:1.2}.nfsh-big{margin-bottom:18px}
+.nflsug span+button~button:not(.x){background:rgba(255,255,255,.16)}
+.ftrust{border-bottom:1px solid var(--line);padding:22px 0 18px;margin-bottom:26px}
+.ftg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.fti{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.fti svg{flex:none;color:#259D4E}.fti b{display:block;font-size:14px;line-height:1.4;color:var(--ink)}.fti small{display:block;font-size:12px;line-height:1.4;color:var(--mute)}
+.ftl{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:1100px){.ftg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.fti{padding:9px 10px}.fti b{font-size:13px}}
+.ftw{max-width:1180px;margin:0 auto}

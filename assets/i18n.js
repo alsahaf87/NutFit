@@ -1,5 +1,5 @@
 /* i18n runtime v2: dyn.json */
-/* NutFit — languages (العربية / English / اردو).
+/* NutFit — languages (العربية / English / اردو / বাংলা).
    The site is written in Arabic; for English and Urdu this script swaps every Arabic text on the page (static and anything
    the tools draw later) using hand-made dictionaries in /assets/i18n/<lang>/<page>.json. Visitors' own data stays as typed.
    Loaded first in <head> so the page appears directly in the chosen language and direction. */
@@ -38,11 +38,10 @@
     if (!chosen && L === 'ar' && nl && !/^ar/.test(nl)) {
       var sug = /^ur/.test(nl) ? 'ur' : /^bn/.test(nl) ? 'bn' : 'en';
       var t = document.createElement('div'); t.className = 'nflsug'; t.setAttribute('data-noi18n', ''); t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'Language');
-      t.innerHTML = sug === 'bn'
-        ? '<span lang="bn" dir="ltr">এই ওয়েবসাইটটি বাংলায় দেখবেন?</span><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="en">English</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>'
-        : sug === 'ur'
-        ? '<span lang="ur">یہ ویب سائٹ اردو میں دیکھیں؟</span><button type="button" data-l="ur" lang="ur">اردو</button><button type="button" data-l="en">English</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>'
-        : '<span lang="en" dir="ltr">View this site in English?</span><button type="button" data-l="en">English</button><button type="button" data-l="ur" lang="ur">اردو</button><button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>';
+      // the suggested language first, then the other three, so every visitor sees all four
+      var Q = { bn: '<span lang="bn" dir="ltr">এই ওয়েবসাইটটি বাংলায় দেখবেন?</span>', ur: '<span lang="ur">یہ ویب سائٹ اردو میں دیکھیں؟</span>', en: '<span lang="en" dir="ltr">View this site in English?</span>' };
+      var B = { en: '<button type="button" data-l="en">English</button>', ur: '<button type="button" data-l="ur" lang="ur">اردو</button>', bn: '<button type="button" data-l="bn" lang="bn">বাংলা</button>' };
+      t.innerHTML = Q[sug] + B[sug] + ['en', 'ur', 'bn'].filter(function (k) { return k !== sug; }).map(function (k) { return B[k]; }).join('') + '<button type="button" class="x" data-l="ar" aria-label="العربية">عربي</button>';
       document.body.appendChild(t);
       [].forEach.call(t.querySelectorAll('[data-l]'), function (x) { x.addEventListener('click', function () { var l = x.getAttribute('data-l'); remember(l); if (l === 'ar') t.remove(); else api.set(l); }); });
     }
