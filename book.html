@@ -95,23 +95,37 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <a class="btn ghost" href="inbody.html">نظامك من InBody</a>
 </div></nav>
 <header class="band peach phead"><div class="wrap">
-  <span class="eyebrow">احجز استشارة</span><h1>ابدأ متابعتك مع د. محمد</h1>
-  <p class="lead">املأ البيانات دي، وهتتبعت رسالة جاهزة على الواتساب، ونرد عليك ونحدد معاك الخطة.</p>
+  <span class="eyebrow">احجز استشارة</span><h1>قول لد. محمد عن نفسك في دقيقة 💚</h1>
+  <p class="lead">جاوب على كام سؤال بسيط، ورسالتك هتتكتب لوحدها وتتفتح على الواتساب. دوس إرسال بس، وكل بياناتك تبقى قدام الدكتور من أول رسالة.</p>
 </div></header>
-<section class="band"><div class="wrap bookw">
-  <form class="bform" id="bf" novalidate>
-    <label>الاسم<input id="bn" required autocomplete="name"></label>
-    <label>العمر<input id="ba" type="number" inputmode="numeric" min="5" max="100"></label>
-    <label>الوزن الحالي (كجم)<input id="bw" type="number" inputmode="decimal"></label>
-    <label>الطول (سم)<input id="bh" type="number" inputmode="decimal"></label>
-    <label class="full">الخدمة
-      <select id="bs"><option>متابعة نزول وزن</option><option>بناء عضل / زيادة وزن</option><option>تغذية علاجية (سكر، ضغط، تكيس، كبد…)</option><option>تغذية حامل أو مرضع</option><option>تغذية أطفال</option><option>استشارة أدوية ومكملات</option><option>حاجة تانية</option></select></label>
-    <label class="full">الباقة<select id="bp"><option>لسه مش محدد</option><option>متابعة شهر</option><option>متابعة ٣ شهور</option><option>متابعة ٦ شهور</option></select></label>
-    <label class="full">عندك أمراض أو بتاخد أدوية؟ (اختياري)<textarea id="bx" rows="3"></textarea></label>
-    <p class="note full">بياناتك بتتبعت في رسالة الواتساب بس، والموقع مش بيحفظها.</p>
-    <button class="btn full" type="submit">ابعت على الواتساب</button>
+<style>.band.bks{padding-top:18px}.bkp{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 10px;margin-bottom:10px;display:flex;align-items:center;gap:12px}.bkp b{font-size:14px;flex:none}.bkb{flex:1;height:9px;border-radius:9px;background:var(--soft);overflow:hidden}.bkb i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .3s}.bookw h2{font-size:21px;margin:22px 0 10px}.bookw .bform{align-items:end;gap:14px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bookw .bform .full{grid-column:1/-1}.bookw .bform label{font-weight:700;font-size:15px}.bookw .bform input,.bookw .bform textarea,.bookw .bform select{margin-top:6px;font-weight:400}.bke{display:block;color:#c0261c;font-weight:700;font-size:13px;min-height:0}.bad{border-color:#c0261c!important}.bookw .qc{min-height:46px;padding:6px 15px;text-align:start}.bkx{background:var(--peach);border-radius:14px;padding:12px 14px;margin:0 0 4px;font-size:14px}.bkx p{margin:6px 0 0;white-space:pre-wrap;max-height:110px;overflow:auto}.bkv{background:#e7ded3;border-radius:18px;padding:14px;margin:8px 0 14px}.bkv div{background:#d9fdd3;color:#111b21;border-radius:14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75;box-shadow:0 1px 1px rgba(0,0,0,.14)}.bookw .btn.big2{width:100%;min-height:58px;font-size:18px;background:var(--or);color:#fff}.bout .btn{margin-top:10px;background:var(--or);color:#fff;width:100%}</style>
+<section class="band bks"><div class="wrap bookw">
+  <div class="bkp"><b id="bkt" aria-live="polite">👋 يلا نبدأ، دقيقة واحدة بس</b><div class="bkb"><i id="bkbar"></i></div></div>
+  <div class="bkx" id="bkx" hidden><b>📎 هنرفق مع رسالتك اللي عملته على الموقع</b><p id="bkxt"></p></div>
+  <form id="bf" novalidate>
+    <h2>👤 بياناتك</h2>
+    <div class="bform">
+      <label class="full">الاسم<input id="bn" required maxlength="60" autocomplete="name"><small class="bke" id="bne" role="alert"></small></label>
+      <div class="full"><div class="seg" id="bsex" role="group" aria-label="النوع"><button type="button" data-v="ذكر" aria-pressed="false">ذكر</button><button type="button" data-v="أنثى" aria-pressed="false">أنثى</button></div><small class="bke" id="bsexe" role="alert"></small></div>
+      <label>العمر (سنة)<input id="ba" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="32" required><small class="bke" id="bae" role="alert"></small></label><label>الطول (سم)<input id="bh" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="170" required><small class="bke" id="bhe" role="alert"></small></label><label>الوزن دلوقتي (كجم)<input id="bw" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="85" required><small class="bke" id="bwe" role="alert"></small></label><label>نفسك توصل لكام؟ (اختياري)<input id="bt" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="72" ><small class="bke" id="bte" role="alert"></small></label>
+    </div>
+    <h2>🎯 هدفك إيه؟</h2>
+    <div class="qchips" id="bg" role="group"><button type="button" class="qc" data-v="🔥 نزول وزن" aria-pressed="false">🔥 نزول وزن</button><button type="button" class="qc" data-v="💪 عضل أو زيادة وزن" aria-pressed="false">💪 عضل أو زيادة وزن</button><button type="button" class="qc" data-v="🩺 تغذية علاجية (سكر، ضغط، كبد)" aria-pressed="false">🩺 تغذية علاجية (سكر، ضغط، كبد)</button><button type="button" class="qc" data-v="🍼 حمل أو رضاعة" aria-pressed="false">🍼 حمل أو رضاعة</button><button type="button" class="qc" data-v="🧒 تغذية أطفال" aria-pressed="false">🧒 تغذية أطفال</button><button type="button" class="qc" data-v="🏋️ تمرين أو إصابة" aria-pressed="false">🏋️ تمرين أو إصابة</button><button type="button" class="qc" data-v="💊 أدوية ومكملات" aria-pressed="false">💊 أدوية ومكملات</button><button type="button" class="qc" data-v="💬 حاجة تانية" aria-pressed="false">💬 حاجة تانية</button></div><small class="bke" id="bge" role="alert"></small>
+    <h2>🩺 حاجات تساعد الدكتور (اختياري)</h2>
+    <div class="bform">
+      <div class="full"><b>نشاطك في اليوم</b><div class="qchips" id="bact" role="group"><button type="button" class="qc" data-v="🪑 قاعد أغلب اليوم" aria-pressed="false">🪑 قاعد أغلب اليوم</button><button type="button" class="qc" data-v="🚶 بتحرّك شوية" aria-pressed="false">🚶 بتحرّك شوية</button><button type="button" class="qc" data-v="🏃 بتمرّن بانتظام" aria-pressed="false">🏃 بتمرّن بانتظام</button></div></div>
+      <label class="full">أمراض (سكر، ضغط، غدة…)<input id="bill" maxlength="200" autocomplete="off"></label>
+      <label class="full">أدوية أو مكملات بتاخدها<input id="bmed" maxlength="200" autocomplete="off"></label>
+      <label class="full">حساسية أو أكل مش بتحبه<input id="bal" maxlength="200" autocomplete="off"></label>
+      <label class="full">الباقة<select id="bp"><option value="">لسه مش محدد</option><option value="متابعة شهر">متابعة شهر</option><option value="متابعة ٣ شهور">متابعة ٣ شهور</option><option value="متابعة ٦ شهور">متابعة ٦ شهور</option></select></label>
+      <label class="full">عايز تقول إيه للدكتور؟<textarea id="bx" rows="3" maxlength="500" placeholder="مثلًا: جرّبت دايت كتير ومش بلتزم"></textarea></label>
+    </div>
+    <h2>👀 رسالتك شكلها كده</h2>
+    <div class="bkv" data-noi18n><div id="bpv" dir="rtl" lang="ar"></div></div>
+    <button class="btn big2" type="submit">🚀 ابعت رسالتي للدكتور</button>
+    <p class="note">🔒 الموقع مش بيحفظ بياناتك. بتروح للدكتور على الواتساب لما تدوس إرسال هناك.</p>
   </form>
-  <div class="bout" id="bo" hidden><h3>رسالتك جاهزة</h3><p id="bmsg"></p><pre id="btext"></pre><button class="btn" id="bcopy" type="button">انسخ الرسالة</button></div>
+  <div class="bout" id="bo" hidden><h3>✅ رسالتك جاهزة</h3><p>لو الواتساب مافتحش لوحده، دوس الزرار ده.</p><a class="btn" id="bopen" href="#" rel="noopener">💬 افتح الواتساب</a><button class="btn" id="bcopy" type="button">انسخ الرسالة</button></div>
 </div></section>
 <footer><div class="wrap">
   <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
@@ -123,20 +137,14 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </footer>
 <script src="assets/config.js?v=de16a530"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=d5415096"></script>
+<script src="assets/common.js?v=ac0939c8"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
-<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/t.js?v=7405c3cd" defer></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=2d777b8e" defer></script>
-<script>{const $=i=>document.getElementById(i);const pre=new URLSearchParams(location.search).get('plan');if(pre)[...$('bp').options].forEach(o=>{if(o.text===pre)o.selected=true});
-const pl=localStorage&&(()=>{try{return JSON.parse(localStorage.getItem('nut-calc')||'{}')}catch(e){return{}}})();if(pl){if(pl.w)$('bw').value=pl.w;if(pl.h)$('bh').value=pl.h;if(pl.age)$('ba').value=pl.age}
-$('bf').addEventListener('submit',e=>{e.preventDefault();if(!$('bn').value.trim()){$('bn').focus();return}
- const t=`أهلًا د. محمد، عايز أحجز متابعة مع NutFit\nالاسم: ${$('bn').value}\nالعمر: ${$('ba').value||'-'}\nالوزن: ${$('bw').value||'-'} كجم\nالطول: ${$('bh').value||'-'} سم\nالخدمة: ${$('bs').value}\nالباقة: ${$('bp').value}\nأمراض / أدوية: ${$('bx').value||'لا يوجد'}`;
- const L=window.NF&&NF.waLink?NF.waLink(t):'';if(L){try{window.NFT&&NFT('wa')}catch(e){}location.href=L;return}
- $('bo').hidden=false;$('btext').textContent=t;$('bmsg').textContent='رقم الواتساب هيتفعل قريبًا. انسخ الرسالة وابعتها لنا على حساباتنا.';$('bo').scrollIntoView({behavior:'smooth'})});
-$('bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('btext').textContent);$('bcopy').textContent='اتنسخت ✓'}catch(e){}});}</script>
+<script src="assets/book.js?v=4726d8fb"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>

@@ -196,11 +196,11 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </footer>
 <script src="assets/config.js?v=de16a530"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=d5415096"></script>
+<script src="assets/common.js?v=ac0939c8"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
-<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/t.js?v=7405c3cd" defer></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=2d777b8e" defer></script>
 <script src="assets/steps.js?v=66375017"></script>

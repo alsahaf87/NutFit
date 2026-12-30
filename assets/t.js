@@ -11,5 +11,5 @@ function send(e,x){try{const b=JSON.stringify(Object.assign({e,p:path,d:dev},x||
 window.NFT=send;
 send('view',{u,n,r:ref});
 document.addEventListener('click',e=>{const a=e.target.closest('a,[data-wa]');if(!a)return;const h=a.getAttribute('href')||'';
-  if(/wa\.me|whatsapp/i.test(h)||a.hasAttribute('data-wa'))send('wa');else if(/\.pdf($|\?)/i.test(h))send('pdf')},true);
+  if(/wa\.me|whatsapp/i.test(h))send('wa');else if(/\.pdf($|\?)/i.test(h))send('pdf')},true);
 })();

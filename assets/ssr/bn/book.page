@@ -95,23 +95,37 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <a class="btn ghost" href="inbody?lang=bn">InBody থেকে আপনার প্ল্যান</a>
 </div></nav>
 <header class="band peach phead"><div class="wrap">
-  <span class="eyebrow">পরামর্শ বুক করুন</span><h1>ডা. মোহাম্মদের সাথে আপনার ফলো-আপ শুরু করুন</h1>
-  <p class="lead">এই তথ্যগুলো পূরণ করুন, হোয়াটসঅ্যাপে একটি তৈরি মেসেজ যাবে, আর আপনার প্ল্যান ঠিক করতে আমরা উত্তর দেব।</p>
+  <span class="eyebrow">পরামর্শ বুক করুন</span><h1>এক মিনিটে ডা. মোহামেদকে নিজের সম্পর্কে বলুন 💚</h1>
+  <p class="lead">কয়েকটি সহজ প্রশ্নের উত্তর দিন, আপনার মেসেজ নিজে থেকেই লেখা হয়ে হোয়াটসঅ্যাপে খুলবে। শুধু সেন্ড চাপুন, প্রথম মেসেজেই ডাক্তার আপনার সব তথ্য পাবেন।</p>
 </div></header>
-<section class="band"><div class="wrap bookw">
-  <form class="bform" id="bf" novalidate>
-    <label>নাম<input id="bn" required autocomplete="name"></label>
-    <label>বয়স<input id="ba" type="number" inputmode="numeric" min="5" max="100"></label>
-    <label>বর্তমান ওজন (কেজি)<input id="bw" type="number" inputmode="decimal"></label>
-    <label>উচ্চতা (সেমি)<input id="bh" type="number" inputmode="decimal"></label>
-    <label class="full">সেবা
-      <select id="bs"><option>ওজন কমানোর ফলো-আপ</option><option>পেশি গঠন / ওজন বাড়ানো</option><option>ক্লিনিক্যাল নিউট্রিশন (ডায়াবেটিস, রক্তচাপ, PCOS, লিভার…)</option><option>গর্ভাবস্থা বা স্তন্যদানের পুষ্টি</option><option>শিশুদের পুষ্টি</option><option>ওষুধ ও সাপ্লিমেন্ট পরামর্শ</option><option>অন্য কিছু</option></select></label>
-    <label class="full">প্ল্যান<select id="bp"><option>এখনো ঠিক করিনি</option><option>1 মাসের ফলো-আপ</option><option>3-মাসের ফলো-আপ</option><option>6-মাসের ফলো-আপ</option></select></label>
-    <label class="full">কোনো রোগ বা ওষুধ? (ঐচ্ছিক)<textarea id="bx" rows="3"></textarea></label>
-    <p class="note full">আপনার তথ্য শুধু হোয়াটসঅ্যাপ মেসেজে পাঠানো হয়; সাইট এগুলো সংরক্ষণ করে না।</p>
-    <button class="btn full" type="submit">হোয়াটসঅ্যাপে পাঠান</button>
+<style>.band.bks{padding-top:18px}.bkp{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 10px;margin-bottom:10px;display:flex;align-items:center;gap:12px}.bkp b{font-size:14px;flex:none}.bkb{flex:1;height:9px;border-radius:9px;background:var(--soft);overflow:hidden}.bkb i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .3s}.bookw h2{font-size:21px;margin:22px 0 10px}.bookw .bform{align-items:end;gap:14px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bookw .bform .full{grid-column:1/-1}.bookw .bform label{font-weight:700;font-size:15px}.bookw .bform input,.bookw .bform textarea,.bookw .bform select{margin-top:6px;font-weight:400}.bke{display:block;color:#c0261c;font-weight:700;font-size:13px;min-height:0}.bad{border-color:#c0261c!important}.bookw .qc{min-height:46px;padding:6px 15px;text-align:start}.bkx{background:var(--peach);border-radius:14px;padding:12px 14px;margin:0 0 4px;font-size:14px}.bkx p{margin:6px 0 0;white-space:pre-wrap;max-height:110px;overflow:auto}.bkv{background:#e7ded3;border-radius:18px;padding:14px;margin:8px 0 14px}.bkv div{background:#d9fdd3;color:#111b21;border-radius:14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75;box-shadow:0 1px 1px rgba(0,0,0,.14)}.bookw .btn.big2{width:100%;min-height:58px;font-size:18px;background:var(--or);color:#fff}.bout .btn{margin-top:10px;background:var(--or);color:#fff;width:100%}</style>
+<section class="band bks"><div class="wrap bookw">
+  <div class="bkp"><b id="bkt" aria-live="polite">👋 চলুন শুরু করি, মাত্র এক মিনিট</b><div class="bkb"><i id="bkbar"></i></div></div>
+  <div class="bkx" id="bkx" hidden><b>📎 সাইটে আপনার করা কাজও সঙ্গে যাবে</b><p id="bkxt"></p></div>
+  <form id="bf" novalidate>
+    <h2>👤 আপনার তথ্য</h2>
+    <div class="bform">
+      <label class="full">নাম<input id="bn" required maxlength="60" autocomplete="name"><small class="bke" id="bne" role="alert"></small></label>
+      <div class="full"><div class="seg" id="bsex" role="group" aria-label="লিঙ্গ"><button type="button" data-v="ذكر" aria-pressed="false">পুরুষ</button><button type="button" data-v="أنثى" aria-pressed="false">নারী</button></div><small class="bke" id="bsexe" role="alert"></small></div>
+      <label>বয়স (বছর)<input id="ba" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="32" required><small class="bke" id="bae" role="alert"></small></label><label>উচ্চতা (সেমি)<input id="bh" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="170" required><small class="bke" id="bhe" role="alert"></small></label><label>বর্তমান ওজন (কেজি)<input id="bw" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="85" required><small class="bke" id="bwe" role="alert"></small></label><label>লক্ষ্য ওজন? (ঐচ্ছিক)<input id="bt" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="72" ><small class="bke" id="bte" role="alert"></small></label>
+    </div>
+    <h2>🎯 আপনার লক্ষ্য কী?</h2>
+    <div class="qchips" id="bg" role="group"><button type="button" class="qc" data-v="🔥 نزول وزن" aria-pressed="false">🔥 ওজন কমানো</button><button type="button" class="qc" data-v="💪 عضل أو زيادة وزن" aria-pressed="false">💪 পেশি বা ওজন বাড়ানো</button><button type="button" class="qc" data-v="🩺 تغذية علاجية (سكر، ضغط، كبد)" aria-pressed="false">🩺 চিকিৎসা পুষ্টি (ডায়াবেটিস, রক্তচাপ, লিভার)</button><button type="button" class="qc" data-v="🍼 حمل أو رضاعة" aria-pressed="false">🍼 গর্ভাবস্থা বা স্তন্যদান</button><button type="button" class="qc" data-v="🧒 تغذية أطفال" aria-pressed="false">🧒 শিশুদের পুষ্টি</button><button type="button" class="qc" data-v="🏋️ تمرين أو إصابة" aria-pressed="false">🏋️ ব্যায়াম বা আঘাত</button><button type="button" class="qc" data-v="💊 أدوية ومكملات" aria-pressed="false">💊 ওষুধ ও সাপ্লিমেন্ট</button><button type="button" class="qc" data-v="💬 حاجة تانية" aria-pressed="false">💬 অন্য কিছু</button></div><small class="bke" id="bge" role="alert"></small>
+    <h2>🩺 ডাক্তারের জন্য সহায়ক তথ্য (ঐচ্ছিক)</h2>
+    <div class="bform">
+      <div class="full"><b>আপনার দৈনিক সক্রিয়তা</b><div class="qchips" id="bact" role="group"><button type="button" class="qc" data-v="🪑 قاعد أغلب اليوم" aria-pressed="false">🪑 দিনের বেশিরভাগ বসে থাকি</button><button type="button" class="qc" data-v="🚶 بتحرّك شوية" aria-pressed="false">🚶 কিছুটা নড়াচড়া</button><button type="button" class="qc" data-v="🏃 بتمرّن بانتظام" aria-pressed="false">🏃 নিয়মিত ব্যায়াম</button></div></div>
+      <label class="full">রোগ (ডায়াবেটিস, রক্তচাপ, থাইরয়েড…)<input id="bill" maxlength="200" autocomplete="off"></label>
+      <label class="full">যে ওষুধ বা সাপ্লিমেন্ট খান<input id="bmed" maxlength="200" autocomplete="off"></label>
+      <label class="full">অ্যালার্জি বা অপছন্দের খাবার<input id="bal" maxlength="200" autocomplete="off"></label>
+      <label class="full">প্ল্যান<select id="bp"><option value="">এখনো ঠিক করিনি</option><option value="متابعة شهر">1 মাসের ফলো-আপ</option><option value="متابعة ٣ شهور">3-মাসের ফলো-আপ</option><option value="متابعة ٦ شهور">6-মাসের ফলো-আপ</option></select></label>
+      <label class="full">ডাক্তারকে কিছু বলতে চান?<textarea id="bx" rows="3" maxlength="500" placeholder="যেমন: অনেক ডায়েট করেছি, ধরে রাখতে পারি না"></textarea></label>
+    </div>
+    <h2>👀 আপনার মেসেজ এমন হবে</h2>
+    <div class="bkv" data-noi18n><div id="bpv" dir="rtl" lang="ar"></div></div>
+    <button class="btn big2" type="submit">🚀 ডাক্তারকে আমার মেসেজ পাঠান</button>
+    <p class="note">🔒 সাইট আপনার তথ্য সংরক্ষণ করে না। হোয়াটসঅ্যাপে সেন্ড চাপলে ডাক্তারের কাছে যায়।</p>
   </form>
-  <div class="bout" id="bo" hidden><h3>আপনার মেসেজ তৈরি</h3><p id="bmsg"></p><pre id="btext"></pre><button class="btn" id="bcopy" type="button">মেসেজ কপি করুন</button></div>
+  <div class="bout" id="bo" hidden><h3>✅ আপনার মেসেজ তৈরি</h3><p>হোয়াটসঅ্যাপ নিজে না খুললে এই বোতাম চাপুন।</p><a class="btn" id="bopen" href="#" rel="noopener">💬 হোয়াটসঅ্যাপ খুলুন</a><button class="btn" id="bcopy" type="button">মেসেজ কপি করুন</button></div>
 </div></section>
 <footer><div class="wrap">
   <div><a class="flogo" href="/?lang=bn"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
@@ -123,20 +137,14 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </footer>
 <script src="assets/config.js?v=de16a530"></script>
 <script src="assets/acct.js?v=56bdcf43"></script>
-<script src="assets/common.js?v=d5415096"></script>
+<script src="assets/common.js?v=ac0939c8"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
-<script src="assets/t.js?v=d7290cbc" defer></script>
+<script src="assets/t.js?v=7405c3cd" defer></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=2d777b8e" defer></script>
-<script>{const $=i=>document.getElementById(i);const pre=new URLSearchParams(location.search).get('plan');if(pre)[...$('bp').options].forEach(o=>{if(o.text===pre)o.selected=true});
-const pl=localStorage&&(()=>{try{return JSON.parse(localStorage.getItem('nut-calc')||'{}')}catch(e){return{}}})();if(pl){if(pl.w)$('bw').value=pl.w;if(pl.h)$('bh').value=pl.h;if(pl.age)$('ba').value=pl.age}
-$('bf').addEventListener('submit',e=>{e.preventDefault();if(!$('bn').value.trim()){$('bn').focus();return}
- const t=`أهلًا د. محمد، عايز أحجز متابعة مع NutFit\nالاسم: ${$('bn').value}\nالعمر: ${$('ba').value||'-'}\nالوزن: ${$('bw').value||'-'} كجم\nالطول: ${$('bh').value||'-'} سم\nالخدمة: ${$('bs').value}\nالباقة: ${$('bp').value}\nأمراض / أدوية: ${$('bx').value||'لا يوجد'}`;
- const L=window.NF&&NF.waLink?NF.waLink(t):'';if(L){try{window.NFT&&NFT('wa')}catch(e){}location.href=L;return}
- $('bo').hidden=false;$('btext').textContent=t;$('bmsg').textContent='رقم الواتساب هيتفعل قريبًا. انسخ الرسالة وابعتها لنا على حساباتنا.';$('bo').scrollIntoView({behavior:'smooth'})});
-$('bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('btext').textContent);$('bcopy').textContent='اتنسخت ✓'}catch(e){}});}</script>
+<script src="assets/book.js?v=4726d8fb"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>

@@ -1,18 +1,20 @@
 /* NutFit shared UI: floating contact button + social links */
 {
 const NF=window.NF||{};
-NF.waLink=t=>NF.wa?`https://wa.me/${NF.wa}?text=${encodeURIComponent(t)}`:'';
+/* contact buttons open the details form first (/book); it then opens WhatsApp with one complete message.
+   waDirect = straight to WhatsApp, only for account help (lost password). */
+NF.waDirect=t=>NF.wa?`https://wa.me/${NF.wa}?text=${encodeURIComponent(t)}`:'';
+NF.waLink=t=>NF.wa?'/book'+(t?'#m='+encodeURIComponent(t):''):'';
 window.NF=NF;
 const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>';
-if(!document.body.classList.contains('no-fab')){
+if(!document.body.classList.contains('no-fab')&&!document.getElementById('bf')){
   const a=document.createElement('a');a.className='fab';
-  a.href=NF.wa?NF.waLink('أهلًا د. محمد، عايز أستفسر عن المتابعة مع NutFit'):'book.html';
+  a.href=NF.wa?NF.waLink():'book.html';
   a.innerHTML=ic+'<span>'+(NF.wa?'كلّمنا واتساب':'احجز استشارة')+'</span>';
   a.setAttribute('aria-label',NF.wa?'تواصل على واتساب':'احجز استشارة');
   document.body.appendChild(a);
 }
-if(NF.wa){document.querySelectorAll('a[href^="book.html"],a[href^="/book.html"]').forEach(a=>{const pl=new URL(a.getAttribute('href'),location.href).searchParams.get('plan');a.href=NF.waLink(a.dataset.wa||('أهلًا د. محمد، عايز أحجز متابعة مع NutFit'+(pl?' — باقة '+pl:'')));a.rel='noopener'});
- document.addEventListener('click',e=>{const g=e.target.closest('#go');if(g&&NF.wa){const p=document.querySelector('.plan[aria-checked=true]');g.href=NF.waLink('أهلًا د. محمد، عايز أحجز '+(p?p.dataset.p:'متابعة')+' مع NutFit')}},true);}
+if(NF.wa)document.querySelectorAll('a[data-wa][href^="book"],a[data-wa][href^="/book"]').forEach(a=>{const t=a.dataset.wa;a.href=/باسورد/.test(t)?NF.waDirect(t):NF.waLink(t);a.rel='noopener'});
 /* trust strip at the top of the footer (true facts only, no payment logos until payments are live) */
 {const ft=document.querySelector('footer');if(ft&&!ft.querySelector('.ftrust')){const T=[['gift','مجاني ١٠٠٪','من غير بطاقة دفع'],['lock','اتصال آمن','مشفّر HTTPS'],['shield-check','بإشراف صيدلي','BCPS · ماجستير تغذية'],['eye-off','بياناتك محفوظة','على جهازك بس'],['books','مصادر علمية','WHO · USDA · ISSN'],['refresh','تحديث علمي','مرتين كل أسبوع']];
 const I={gift:'<path d="M3 8h18v4H3zM12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>','shield-check':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>','eye-off':'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9 9 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.6M6.4 6.4C4.4 7.8 3 10 2.5 12c1 2.5 4.5 7 9.5 7a9.4 9.4 0 0 0 4.3-1"/>',books:'<path d="M4 4h5v16H4zM9 4h5v16H9zM14.5 4.5l4.8-1.3 3.4 15.4-4.8 1.3z"/>',refresh:'<path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4"/>'};
@@ -27,7 +29,7 @@ if(soc){const I={
  wa:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 16.4a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 1 1 12 19.4zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9 4.4 4.4 0 0 0 .9 2.3 10 10 0 0 0 3.9 3.4c1.4.6 2 .7 2.7.6.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/>'};
  const L=[['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['tiktok','TikTok'],['snapchat','Snapchat']].filter(([k])=>NF[k]);
  if(NF.wa)L.push(['wa','WhatsApp']);
- if(L.length){soc.classList.add('fsoc');{const fc=soc.parentNode.firstElementChild;if(fc&&fc!==soc)fc.appendChild(soc)}soc.innerHTML='<h4>تابعنا</h4><p class="fsocp">نصايح يومية وريلز عن الأكل والتمرين</p><div class="fsocr">'+L.map(([k,n])=>`<a class="fs-${k}" href="${k==='wa'?NF.waLink('أهلًا د. محمد'):NF[k]}" target="_blank" rel="noopener me" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">${I[k]}</svg></a>`).join('')+'</div>'}else soc.remove()}
+ if(L.length){soc.classList.add('fsoc');{const fc=soc.parentNode.firstElementChild;if(fc&&fc!==soc)fc.appendChild(soc)}soc.innerHTML='<h4>تابعنا</h4><p class="fsocp">نصايح يومية وريلز عن الأكل والتمرين</p><div class="fsocr">'+L.map(([k,n])=>`<a class="fs-${k}" href="${k==='wa'?NF.waLink():NF[k]}" target="_blank" rel="noopener me" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">${I[k]}</svg></a>`).join('')+'</div>'}else soc.remove()}
 }
 
 /* ---- discount code block ---- */
