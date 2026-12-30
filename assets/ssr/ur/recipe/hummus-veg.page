@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=5a839220">
+<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ترکیبیں","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"سبزیوں کے ساتھ حمص","item":"https://nutfitworld.com/recipe/hummus-veg"}]},{"@type":"Recipe","name":"سبزیوں کے ساتھ حمص","image":["https://nutfitworld.com/assets/food/hummus-veg.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"inLanguage":"ur","description":"صحت مند سبزیوں کے ساتھ حمص بنانے کا طریقہ: فی سرونگ 190 کیلوریز اور 7 گرام پروٹین، اجزاء اور مراحل کے ساتھ۔ NutFit کی ترکیب، ڈاکٹر محمد الصحاف کے ساتھ۔","recipeCategory":"اسنیک","recipeCuisine":"عربی","totalTime":"PT5M","recipeYield":"1","keywords":"صحت مند ترکیب، کیلوریز، اسنیک","nutrition":{"@type":"NutritionInformation","calories":"190 kcal","proteinContent":"7 g","carbohydrateContent":"20 g","fatContent":"9 g"},"recipeIngredient":["80 گرام طحینی والا حمص","گاجر، کھیرے اور مرچ کی ڈنڈیاں"],"recipeInstructions":[{"@type":"HowToStep","text":"سبزیوں کی ڈنڈیاں کاٹ کر حمص میں ڈبوئیں۔"}]}]}</script>
 </head>
 <body>

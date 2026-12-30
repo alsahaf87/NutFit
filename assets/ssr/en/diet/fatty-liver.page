@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=5a839220">
+<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Diet plans","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"Diet plan for fatty liver","item":"https://nutfitworld.com/diet/fatty-liver"}]},{"@type":"MedicalWebPage","name":"Diet plan for fatty liver","description":"A fatty liver diet based on European guidelines: losing 5–10% of body weight, a Mediterranean diet, less sugar and a sample day. By Dr. Mohamed Alsahaf.","inLanguage":"en","url":"https://nutfitworld.com/diet/fatty-liver","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/","https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does fatty liver go away?","acceptedAnswer":{"@type":"Answer","text":"Many cases improve a lot with weight loss and activity, especially when started early."}}]}]}</script>
 </head>
 <body>
