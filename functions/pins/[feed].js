@@ -12,8 +12,11 @@ const TITLES = {
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The first pin of every feed is out from START (so each feed is valid when it's connected); the rest follow every STEP.
+const SEEN = new Set(); let n = 0;
+for (const p of PINS) { if (!SEEN.has(p.feed)) { SEEN.add(p.feed); p.at = START; } else { n++; p.at = START + n * STEP; } }
 export function released(now = Date.now()) {
-  return PINS.filter(p => START + p.i * STEP <= now);
+  return PINS.filter(p => p.at <= now);
 }
 
 export async function onRequest({ params, request }) {
@@ -23,7 +26,8 @@ export async function onRequest({ params, request }) {
   const items = released(now).filter(p => p.feed === feed).sort((a, b) => b.i - a.i);
   const lang = feed.endsWith('-ar') ? 'ar' : 'en';
   const self = 'https://nutfitworld.com/pins/' + feed + '.xml';
-  const last = items.length ? new Date(START + items[0].i * STEP) : new Date(START);
+  items.sort((a, b) => b.at - a.at || b.i - a.i);
+  const last = items.length ? new Date(items[0].at) : new Date(START);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
@@ -37,7 +41,7 @@ ${items.map(p => `<item>
 <title>${esc(p.t)}</title>
 <link>${esc(p.l)}</link>
 <guid isPermaLink="false">nutfit-pin-${p.id}</guid>
-<pubDate>${new Date(START + p.i * STEP).toUTCString()}</pubDate>
+<pubDate>${new Date(p.at).toUTCString()}</pubDate>
 <description>${esc(p.d)}</description>
 <enclosure url="${esc(p.img)}" length="${p.sz}" type="image/jpeg"/>
 <media:content url="${esc(p.img)}" medium="image" type="image/jpeg" width="1000" height="1500"/>
