@@ -1053,7 +1053,7 @@ input,select,textarea{font-size:16px}
 .trsig{display:flex;align-items:center;gap:16px;margin:22px 0 8px;padding:16px 20px;border:2px solid #259D4E;border-radius:18px;background:linear-gradient(135deg,#f3fbf6,#fff);break-inside:avoid}
 .trsig>img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #259D4E;flex:none}
 .trsn{display:flex;flex-direction:column}.trsn small{color:#789;font-size:12px}.trsn b{font-size:20px}.trsn span{color:#1d7a3e;font-size:13px;font-weight:700}
-.trsg{margin-inline-start:auto;text-align:center;display:flex;flex-direction:column;align-items:center}.trsg i{font-family:"Aref Ruqaa",serif;font-style:normal;font-weight:700;font-size:34px;color:#123;line-height:1.2;border-bottom:1.5px solid #9ab;padding:0 10px 2px;transform:rotate(-4deg)}.trsg small{color:#789;font-size:11px;margin-top:6px}
+.trsg{margin-inline-start:auto;text-align:center;display:flex;flex-direction:column;align-items:center}.trsg i{font-family:"Aref Ruqaa",serif;font-style:normal;font-weight:700;font-size:34px;color:#123;line-height:1.2;border-bottom:1.5px solid #9ab;padding:0 10px 2px;transform:rotate(-4deg)}.trsg small{color:#789;font-size:11px;margin-top:6px}.trsg img{display:block;width:220px;max-width:100%;height:auto;border:0;border-radius:0;object-fit:contain}
 @media(max-width:600px){.trsig{flex-wrap:wrap}.trsg{margin-inline-start:0;width:100%}}
 @media print{
  body:has(#trdoc) .trhero,body:has(#trdoc) .trform,body:has(#trdoc) nav,body:has(#trdoc) footer,body:has(#trdoc) .noprint,body:has(#trdoc) .fab,body:has(#trdoc) .alaunch,body:has(#trdoc) .asst{display:none!important}

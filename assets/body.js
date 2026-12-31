@@ -228,7 +228,7 @@ function pdfDoc(dir, N, ses, areaSet, cardio, food) {
   <div class="bdpbox"><h4>🏃 الكارديو والحركة</h4><ul>${cardio.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="bdpbox"><h4>📈 هتلاحظ إيه؟</h4><ul><li><b>أول ٢–٤ أسابيع:</b> طاقة وقوة أحسن، والتمارين أسهل.</li><li><b>٤–٨ أسابيع:</b> مقاس الوسط والهدوم بيبدأ يتغير.</li><li><b>٨–١٢ أسبوع:</b> فرق واضح في الصور والمراية.</li><li>قيس وسطك وصوّر نفسك كل أسبوعين، لأن الميزان لوحده ممكن يضحك عليك لما العضل يزيد والدهون تنزل.</li></ul></div>
   <p class="bdpwarn">⚠️ الخطة دي للتوعية والبداية، ومش بديل عن الكشف الطبي. لو عندك مرض مزمن، أو إصابة، أو حامل، أو بتاخد أدوية، اسأل دكتورك قبل ما تبدأ.</p>
-  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ الخطة على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي BCPS · ماجستير تغذية علاجية</span><span>مدرب معتمد NASM · معتمد SCOPE</span></div><div class="trsg"><i>محمد الصحاف</i><small>NutFit · ${today}</small></div></div>`;
+  <div class="trsig"><img src="assets/brand/dr-avatar.webp" alt="د. محمد الصحاف" width="96" height="96"><div class="trsn"><small>أعدّ الخطة على أسس علمية</small><b>د. محمد الصحاف</b><span>صيدلي BCPS · ماجستير تغذية علاجية</span><span>مدرب معتمد NASM · معتمد SCOPE</span></div><div class="trsg"><img src="/assets/brand/signature.webp?v=1" alt="توقيع د. محمد الصحاف" width="220" height="63" draggable="false"><small>NutFit · ${today}</small></div></div>`;
   try { if (window.NFI18N && NFI18N.apply) NFI18N.apply(el); } catch (e) {}
   return el;
 }
