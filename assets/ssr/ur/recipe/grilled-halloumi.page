@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
+<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ترکیبیں","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"گرلڈ چکن کے ساتھ جرجیر سلاد","item":"https://nutfitworld.com/recipe/grilled-halloumi"}]},{"@type":"Recipe","name":"گرلڈ چکن کے ساتھ جرجیر سلاد","image":["https://nutfitworld.com/assets/food/grilled-halloumi.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"inLanguage":"ur","description":"صحت مند گرلڈ چکن کے ساتھ جرجیر سلاد بنانے کا طریقہ: فی سرونگ 350 کیلوریز اور 34 گرام پروٹین، اجزاء اور مراحل کے ساتھ۔ NutFit کی ترکیب، ڈاکٹر محمد الصحاف کے ساتھ۔","recipeCategory":"رات کا کھانا","recipeCuisine":"عربی","totalTime":"PT15M","recipeYield":"1","keywords":"صحت مند ترکیب، کیلوریز، رات کا کھانا","nutrition":{"@type":"NutritionInformation","calories":"350 kcal","proteinContent":"34 g","carbohydrateContent":"12 g","fatContent":"18 g"},"recipeIngredient":["120 گرام چکن بریسٹ","جرجیر اور چیری ٹماٹر","8 اخروٹ","ایک چھوٹا چمچ زیتون کا تیل","انار کا شیرہ"],"recipeInstructions":[{"@type":"HowToStep","text":"چکن کے قتلے گرل کریں۔"},{"@type":"HowToStep","text":"جرجیر اور ٹماٹر پر رکھیں۔"},{"@type":"HowToStep","text":"اخروٹ اور ڈریسنگ ڈالیں۔"}]}]}</script>
 </head>
 <body>
@@ -147,9 +147,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=ur">سائنسی حوالہ جات</a> · <a href="/privacy?lang=ur">پرائیویسی</a> · <a href="/terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
 </footer>
-<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/config.js?v=7c300a3d"></script>
 <script src="/assets/acct.js?v=56bdcf43"></script>
-<script src="/assets/common.js?v=ac0939c8"></script>
+<script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>

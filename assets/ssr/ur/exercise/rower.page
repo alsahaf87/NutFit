@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
+<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ورزشیں","item":"https://nutfitworld.com/exercises"},{"@type":"ListItem","position":3,"name":"کارڈیو","item":"https://nutfitworld.com/exercises#library"},{"@type":"ListItem","position":4,"name":"روئنگ مشین","item":"https://nutfitworld.com/exercise/rower"}]},{"@type":"HowTo","name":"طريقة أداء جهاز التجديف","image":["https://nutfitworld.com/assets/ex/rower-0.webp","https://nutfitworld.com/assets/ex/rower-1.webp"],"inLanguage":"ur","author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"step":[{"@type":"HowToStep","position":1,"text":"پہلے ٹانگوں سے دھکیلیں، پھر پیچھے جھکیں، پھر بازوؤں سے کھینچیں"},{"@type":"HowToStep","position":2,"text":"الٹی ترتیب میں واپس: بازو، پھر جسم، پھر ٹانگیں"},{"@type":"HowToStep","position":3,"text":"کمر ہر وقت سیدھی"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"روئنگ مشین کس پٹھے پر کام کرتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"بنیادی پٹھا: کارڈیو"}},{"@type":"Question","name":"روئنگ مشین میں سب سے عام غلطی کیا ہے؟","acceptedAnswer":{"@type":"Answer","text":"ٹانگوں کے دھکیلنے سے پہلے بازوؤں سے کھینچنا"}},{"@type":"Question","name":"کیا میں روئنگ مشین گھر پر کر سکتا ہوں؟","acceptedAnswer":{"@type":"Answer","text":"اس ورزش کے لیے جم کا سامان چاہیے۔ گھر کے متبادل ورزشوں کی لائبریری میں دیکھیں۔"}}]}]}</script>
 </head>
 <body>
@@ -147,9 +147,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=ur">سائنسی حوالہ جات</a> · <a href="/privacy?lang=ur">پرائیویسی</a> · <a href="/terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
 </footer>
-<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/config.js?v=7c300a3d"></script>
 <script src="/assets/acct.js?v=56bdcf43"></script>
-<script src="/assets/common.js?v=ac0939c8"></script>
+<script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>

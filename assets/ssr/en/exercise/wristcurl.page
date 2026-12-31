@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
+<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Workouts","item":"https://nutfitworld.com/exercises"},{"@type":"ListItem","position":3,"name":"Forearms","item":"https://nutfitworld.com/exercises#library"},{"@type":"ListItem","position":4,"name":"Dumbbell wrist curl (palms up)","item":"https://nutfitworld.com/exercise/wristcurl"}]},{"@type":"HowTo","name":"How to do the dumbbell wrist curl (palm up)","image":["https://nutfitworld.com/assets/ex/wristcurl-0.webp","https://nutfitworld.com/assets/ex/wristcurl-1.webp"],"inLanguage":"en","author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"step":[{"@type":"HowToStep","position":1,"text":"Sit and rest your forearm on your thigh, wrist past the knee and palm up"},{"@type":"HowToStep","position":2,"text":"Lower the dumbbell gently until it rolls to your fingertips"},{"@type":"HowToStep","position":3,"text":"Close your hand and curl your wrist up all the way and squeeze a second"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which muscle does Dumbbell wrist curl (palms up) work?","acceptedAnswer":{"@type":"Answer","text":"Main muscle: Forearms"}},{"@type":"Question","name":"What is the most common mistake in Dumbbell wrist curl (palms up)?","acceptedAnswer":{"@type":"Answer","text":"Moving your elbow or whole arm instead of just the wrist"}},{"@type":"Question","name":"Can I do Dumbbell wrist curl (palms up) at home?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you have dumbbells."}}]}]}</script>
 </head>
 <body>
@@ -147,9 +147,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=en">Scientific references</a> · <a href="/privacy?lang=en">Privacy</a> · <a href="/terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
 </footer>
-<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/config.js?v=7c300a3d"></script>
 <script src="/assets/acct.js?v=56bdcf43"></script>
-<script src="/assets/common.js?v=ac0939c8"></script>
+<script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>

@@ -2684,3 +2684,14 @@ footer .fsocr .fs-snapchat{color:#111;background:#FFFC00;border-color:#f0e800}fo
 .ftl{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
 @media(max-width:1100px){.ftg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.fti{padding:9px 10px}.fti b{font-size:13px}}
 .ftw{max-width:1180px;margin:0 auto}
+
+/* WhatsApp channel: footer band + pill */
+footer .wach{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto 18px;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(18,140,74,.25);transition:transform .15s}
+footer .wach:hover,footer .wach:focus-visible{transform:translateY(-2px)}
+footer .wachi{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+footer .wacht{flex:1;display:flex;flex-direction:column;line-height:1.45}
+footer .wacht b{font-size:16px}footer .wacht small{font-size:13px;opacity:.9}
+footer .wachb{flex:none;background:#fff;color:#128c4a;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){footer .wach{margin:0 12px 16px;padding:12px 14px;gap:10px}footer .wacht b{font-size:14px}footer .wachb{padding:7px 12px;font-size:13px}}
+footer .fwach{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:999px;background:#25d366;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+footer .fwach:hover{background:#1da851}

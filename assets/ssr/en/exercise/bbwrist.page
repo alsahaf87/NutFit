@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
+<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Workouts","item":"https://nutfitworld.com/exercises"},{"@type":"ListItem","position":3,"name":"Forearms","item":"https://nutfitworld.com/exercises#library"},{"@type":"ListItem","position":4,"name":"Barbell wrist curl over a bench","item":"https://nutfitworld.com/exercise/bbwrist"}]},{"@type":"HowTo","name":"طريقة أداء رست كيرل بالبار على البنش","image":["https://nutfitworld.com/assets/ex/bbwrist-0.webp","https://nutfitworld.com/assets/ex/bbwrist-1.webp"],"inLanguage":"en","author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"step":[{"@type":"HowToStep","position":1,"text":"Kneel and rest your forearms on the bench, wrists past the edge"},{"@type":"HowToStep","position":2,"text":"Shoulder-width grip with palms up"},{"@type":"HowToStep","position":3,"text":"Lower the bar, then curl your wrists up all the way"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which muscle does Barbell wrist curl over a bench work?","acceptedAnswer":{"@type":"Answer","text":"Main muscle: Forearms"}},{"@type":"Question","name":"What is the most common mistake in Barbell wrist curl over a bench?","acceptedAnswer":{"@type":"Answer","text":"Your forearms lifting off the bench so the movement goes to the shoulder"}},{"@type":"Question","name":"Can I do Barbell wrist curl over a bench at home?","acceptedAnswer":{"@type":"Answer","text":"This exercise needs gym equipment. See home alternatives in the exercise library."}}]}]}</script>
 </head>
 <body>
@@ -147,9 +147,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=en">Scientific references</a> · <a href="/privacy?lang=en">Privacy</a> · <a href="/terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
 </footer>
-<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/config.js?v=7c300a3d"></script>
 <script src="/assets/acct.js?v=56bdcf43"></script>
-<script src="/assets/common.js?v=ac0939c8"></script>
+<script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>

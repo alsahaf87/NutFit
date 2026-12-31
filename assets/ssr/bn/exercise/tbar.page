@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=54f8933b">
+<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ওয়ার্কআউট","item":"https://nutfitworld.com/exercises"},{"@type":"ListItem","position":3,"name":"পিঠ","item":"https://nutfitworld.com/exercises#library"},{"@type":"ListItem","position":4,"name":"টি-বার রো","item":"https://nutfitworld.com/exercise/tbar"}]},{"@type":"HowTo","name":"طريقة أداء تي بار رو","image":["https://nutfitworld.com/assets/ex/tbar-0.webp","https://nutfitworld.com/assets/ex/tbar-1.webp"],"inLanguage":"bn","author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"step":[{"@type":"HowToStep","position":1,"text":"পা স্থির আর পিঠ সোজা"},{"@type":"HowToStep","position":2,"text":"হাতল বুক পর্যন্ত টানুন"},{"@type":"HowToStep","position":3,"text":"ধীরে নামান"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"টি-বার রো কোন পেশিতে কাজ করে?","acceptedAnswer":{"@type":"Answer","text":"মূল পেশি: পিঠ"}},{"@type":"Question","name":"টি-বার রো-এ সবচেয়ে সাধারণ ভুল কী?","acceptedAnswer":{"@type":"Answer","text":"পিঠের বদলে নিতম্ব ব্যবহার করা"}},{"@type":"Question","name":"আমি কি বাসায় টি-বার রো করতে পারি?","acceptedAnswer":{"@type":"Answer","text":"এই ব্যায়ামে জিমের সরঞ্জাম লাগে। বাসার বিকল্প দেখুন ব্যায়াম লাইব্রেরিতে।"}}]}]}</script>
 </head>
 <body>
@@ -147,9 +147,9 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 </div>
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="/privacy?lang=bn">গোপনীয়তা</a> · <a href="/terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
 </footer>
-<script src="/assets/config.js?v=de16a530"></script>
+<script src="/assets/config.js?v=7c300a3d"></script>
 <script src="/assets/acct.js?v=56bdcf43"></script>
-<script src="/assets/common.js?v=ac0939c8"></script>
+<script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>
