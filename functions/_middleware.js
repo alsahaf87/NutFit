@@ -83,7 +83,7 @@ export async function onRequest(ctx) {
   const lang = url.searchParams.get('lang');
   if (page && SSR_LANGS[lang] && env.ASSETS && !url.pathname.startsWith('/supplement/') && !url.pathname.startsWith('/data')) {
     const pg = pageOf(url.pathname);
-    if (/^(?:(?:exercise|recipe|diet)\/[a-z0-9-]{1,60}|[a-z0-9_-]{1,40})$/.test(pg)) {
+    if (/^(?:(?:exercise|recipe|diet|food)\/[a-z0-9-]{1,60}|[a-z0-9_-]{1,40})$/.test(pg)) {
       try {
         const r = await env.ASSETS.fetch(new Request(url.origin + '/assets/ssr/' + lang + '/' + pg + '.page'));
         if (r.ok) return new Response(r.body, { status: 200, headers: {
