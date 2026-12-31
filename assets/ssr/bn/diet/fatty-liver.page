@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
+<link rel="stylesheet" href="/assets/site.css?v=b08d110c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ডায়েট প্ল্যান","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"ফ্যাটি লিভারের ডায়েট প্ল্যান","item":"https://nutfitworld.com/diet/fatty-liver"}]},{"@type":"MedicalWebPage","name":"ফ্যাটি লিভারের ডায়েট প্ল্যান","description":"ইউরোপীয় নির্দেশিকা অনুযায়ী ফ্যাটি লিভারের ডায়েট: ওজনের 5–10% কমানো, ভূমধ্যসাগরীয় খাদ্য, কম চিনি ও একদিনের উদাহরণ। ডা. মোহাম্মদ আলসাহাফের পক্ষ থেকে।","inLanguage":"bn","url":"https://nutfitworld.com/diet/fatty-liver","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/","https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ফ্যাটি লিভার কি সেরে যায়?","acceptedAnswer":{"@type":"Answer","text":"অনেক ক্ষেত্রে ওজন কমানো ও চলাফেরায় অনেক উন্নতি হয়, বিশেষ করে আগেভাগে শুরু করলে।"}}]}]}</script>
 </head>
 <body>

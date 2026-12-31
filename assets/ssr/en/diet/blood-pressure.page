@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=ef3cd4c7">
+<link rel="stylesheet" href="/assets/site.css?v=b08d110c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Diet plans","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"Diet plan for high blood pressure","item":"https://nutfitworld.com/diet/blood-pressure"}]},{"@type":"MedicalWebPage","name":"Diet plan for high blood pressure","description":"The DASH diet for high blood pressure: vegetables, fruit, whole grains, less than 5 g of salt a day, and a sample day. By Dr. Mohamed Alsahaf.","inLanguage":"en","url":"https://nutfitworld.com/diet/blood-pressure","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://www.nhlbi.nih.gov/education/dash-eating-plan","https://www.who.int/news-room/fact-sheets/detail/salt-reduction"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I cut salt to?","acceptedAnswer":{"@type":"Answer","text":"The World Health Organization advises less than 5 g of salt a day, about one teaspoon."}}]}]}</script>
 </head>
 <body>

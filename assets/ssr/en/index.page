@@ -55,7 +55,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=ef3cd4c7">
+<link rel="stylesheet" href="assets/site.css?v=b08d110c">
 </head>
 <body>
 
@@ -455,7 +455,7 @@ calc();
 </html>
 
 <script src="assets/news.js?v=aef6831c" defer></script>
-<script src="assets/bodyfig.js?v=226d1da2" defer></script>
+<script src="assets/bodyfig.js?v=5d3fcdd7" defer></script>
 <script src="assets/bodyhome.js?v=81da9cbc" defer></script>
 <script>{const st=document.getElementById('stage'),b=document.getElementById('stagePause');if(st&&b){b.addEventListener('click',()=>{const p=st.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'تشغيل الحركة':'إيقاف الحركة');b.innerHTML=p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>'})}}</script>
 </body>
