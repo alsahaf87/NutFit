@@ -9,7 +9,7 @@ async function ensure(db) {
   await db.prepare('CREATE INDEX IF NOT EXISTS ev_day ON ev(day)').run();
   ready = true;
 }
-const EVENTS = new Set(['view', 'wa', 'chat', 'inbody', 'train', 'plate', 'rescue', 'prog', 'read', 'ch', 'share', 'pdf', 'journey']);
+const EVENTS = new Set(['view', 'wa', 'chat', 'inbody', 'train', 'plate', 'say', 'rescue', 'prog', 'read', 'ch', 'share', 'pdf', 'journey']);
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return ok();
   const ua = request.headers.get('user-agent') || '';

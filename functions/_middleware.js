@@ -89,7 +89,7 @@ export async function onRequest(ctx) {
         if (r.ok) return new Response(r.body, { status: 200, headers: {
           'Content-Type': 'text/html; charset=utf-8', 'Content-Language': lang, 'Cache-Control': 'public, max-age=0, must-revalidate',
           'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-          'Permissions-Policy': 'geolocation=(), microphone=(), camera=(self)', 'X-Frame-Options': 'SAMEORIGIN' } });
+          'Permissions-Policy': 'geolocation=(), microphone=(self), camera=(self)', 'X-Frame-Options': 'SAMEORIGIN' } });
       } catch (e) { /* fall through to the Arabic page */ }
     }
   }

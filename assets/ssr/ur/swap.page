@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html data-ssr="ur" lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>یہ چھوڑیں، یہ لیں: پسندیدہ کھانوں کے ہلکے متبادل | NutFit</title>
+<meta name="description" content="ہر پسندیدہ کھانے کا ہلکا متبادل: پیزا، کشری، شوارما، کنافہ، چپس اور مزید، تصویروں، کیلوریز، پروٹین اور ترکیب کے ساتھ۔ ڈاکٹر محمد الصحاف کے ساتھ مفت۔">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=f7933bf9"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/swap?lang=ur">
+<meta property="og:url" content="https://nutfitworld.com/swap?lang=ur">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/swap">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/swap?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/swap?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/swap?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"آپ کا ڈاکٹر آپ کی جیب میں","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — آپ کا ڈاکٹر آپ کی جیب میں","inLanguage":"ur","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/swap#page","url":"https://nutfitworld.com/swap","name":"یہ چھوڑیں، یہ لیں: پسندیدہ کھانوں کے ہلکے متبادل | NutFit","description":"ہر پسندیدہ کھانے کا ہلکا متبادل: پیزا، کشری، شوارما، کنافہ، چپس اور مزید، تصویروں، کیلوریز، پروٹین اور ترکیب کے ساتھ۔ ڈاکٹر محمد الصحاف کے ساتھ مفت۔","inLanguage":"ur","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"فارماسسٹ، کلینیکل نیوٹریشن اسپیشلسٹ اور سرٹیفائیڈ ٹرینر","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["کلینیکل نیوٹریشن","غذائی سپلیمنٹس","موٹاپا اور دبلا پن","کھلاڑیوں کی غذائیت","دوائیں اور غذائیت","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"کلینیکل نیوٹریشن میں پروفیشنل ماسٹرز","recognizedBy":{"@type":"CollegeOrUniversity","name":"امریکن یونیورسٹی آف سائنس"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="یہ چھوڑیں، یہ لیں: پسندیدہ کھانوں کے ہلکے متبادل | NutFit">
+<meta property="og:description" content="ہر پسندیدہ کھانے کا ہلکا متبادل: پیزا، کشری، شوارما، کنافہ، چپس اور مزید، تصویروں، کیلوریز، پروٹین اور ترکیب کے ساتھ۔ ڈاکٹر محمد الصحاف کے ساتھ مفت۔">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=ef3cd4c7">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="مین مینو"><div class="wrap">
+  <a class="logo" href="/?lang=ur" aria-label="NutFit — ہوم"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">ہوم</i><i class="xs">ہوم</i></span></a><a class="l" href="today?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>میرا دن</span></a><a class="l" href="my?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>میرا پلان</span></a><a class="l" href="pricing?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">پلانز اور قیمتیں</i><i class="sw">پلانز</i></span></a><a class="l" href="recipes?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">ترکیبیں</i><i class="xs">ترکیبیں</i></span></a><a class="l" href="exercises?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">ورزشیں</i><i class="xs">ورزشیں</i></span></a><a class="l" href="injuries?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">چوٹیں</i><i class="xs">چوٹیں</i></span></a><a class="l" href="supplements?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7v2.5H6zM5 6h9v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10h9M5 15.5h9M17.5 10.5a2.5 2.5 0 0 1 5 0v7a2.5 2.5 0 0 1-5 0zM17.5 14h5"/></svg></span><span><i class="lw">سپلیمنٹس اور ٹولز</i><i class="sw"><i class="xl">سپلیمنٹس</i><i class="xs">سپلیمنٹ</i></i></span></a><a class="l" href="about?lang=ur"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">تعارف </i>ڈاکٹر</span></a></div>
+  <a class="nfacct" href="account?lang=ur" aria-label="لاگ اِن کریں یا نیا اکاؤنٹ بنائیں"><i aria-hidden="true">👤</i><span>لاگ اِن</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=ur">InBody سے آپ کا پلان</a>
+</div></nav>
+<style>.swhero h1{margin:.1em 0}.swg0{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}.swc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px -26px rgba(11,42,28,.5);display:flex;flex-direction:column;scroll-margin-top:160px}.swc[hidden]{display:none}.swi img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.swb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}.swf,.swt{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.swf small,.swt small{grid-row:1/3;align-self:start;border-radius:99px;padding:3px 11px;font-weight:700;font-size:13px}.swf small{background:#fde8e6;color:#a3261c}.swt small{background:#259D4E;color:#fff}.swf b{color:var(--mute);text-decoration:line-through;text-decoration-color:#d0564c;font-size:16px}.swt b{font-size:19px;line-height:1.4}.swf span,.swt span{font-size:14px;color:var(--mute);font-weight:600}.swg{display:flex;flex-wrap:wrap;gap:7px}.swg span{border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;background:#e9f7ee;color:#14532d}.swg .o{background:#fff1dc;color:#7a4a00}.swb p{margin:0;font-size:15px;line-height:1.7;flex:1}.swb .btn{width:100%;min-height:46px;padding:0 8px;font-size:15px}.sw2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swq{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}.swq li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.swq .qa,.swq .qb{display:block}.swq .qa{color:var(--mute);text-decoration:line-through;text-decoration-color:#d0564c;font-size:15px}.swq .qb{font-weight:700;font-size:16px}.swq i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);display:inline-block}.swq li>b{flex:none;text-align:center;color:#1d7a3e;font-size:21px;direction:ltr;line-height:1.2}.swq li>b small{display:block;font-size:12px}</style>
+<header class="band peach phead swhero"><div class="wrap"><span class="eyebrow">🔁 نیا · مفت</span><h1>کچھ کھانے کا دل ہے؟ بدل لیں، خود کو محروم نہ کریں</h1><p class="lead">اپنا پسندیدہ کھانا چنیں اور متبادل تصویر، کیلوریز اور ترکیب کے ساتھ دیکھیں۔</p>
+<div class="fbar" style="margin-bottom:0"><input id="swQ" type="search" placeholder="کیا کھانے کا دل ہے؟ پیزا، کنافہ…" aria-label="کھانا تلاش کریں"><div class="chips" id="swC"><button type="button" data-c="" aria-pressed="true">سب</button><button type="button" data-c="غدا" aria-pressed="false">🍽️ دوپہر اور رات</button><button type="button" data-c="فطار" aria-pressed="false">🌅 ناشتہ</button><button type="button" data-c="حلو" aria-pressed="false">🍰 میٹھا</button><button type="button" data-c="سناك" aria-pressed="false">🍿 سنیکس</button></div></div></div></header>
+<section class="band" style="padding-top:28px"><div class="wrap"><div class="swg0" id="swL"><article class="swc" id="s-pizza" data-c="غدا" data-k="460"><a class="swi" href="recipe/stuffed-peppers.html"><img src="assets/food/stuffed-peppers.webp" alt="گوشت اور چاول سے بھری شملہ مرچ" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>پیزا کے 3 سلائس</b><span>860 کیلوریز · 33 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>گوشت اور چاول سے بھری شملہ مرچ</b><span>400 کیلوریز · 30 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 460 کیلوریز کم</span></div><p>وہی ساس اور گوشت کا ذائقہ، آٹے کے بغیر۔</p>
+<a class="btn" href="recipe/stuffed-peppers.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "فلفل محشي باللحمة والرز", "k": 400, "p": 30, "c": 44, "f": 11}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="pizza">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-burger" data-c="غدا" data-k="175"><a class="swi" href="recipe/kofta-tray.html"><img src="assets/food/kofta-tray.webp" alt="سبزیوں کے ساتھ کوفتہ ٹرے" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>چھوٹا برگر اور فرائز</b><span>735 کیلوریز · 20 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>سبزیوں کے ساتھ کوفتہ ٹرے</b><span>560 کیلوریز · 38 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 175 کیلوریز کم</span><span class="o">💪 18 گرام زیادہ پروٹین</span></div><p>گوشت اور آلو ہی، مگر تیل کے بجائے اوون میں۔</p>
+<a class="btn" href="recipe/kofta-tray.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "صينية كفتة بالخضار", "k": 560, "p": 38, "c": 35, "f": 29}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="burger">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-bechamel" data-c="غدا" data-k="260"><a class="swi" href="recipe/zucchini-noodles.html"><img src="assets/food/zucchini-noodles.webp" alt="چکن کے ساتھ زوکینی نوڈلز" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>بیشامل پاستا کا ٹکڑا</b><span>600 کیلوریز · 25 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>چکن کے ساتھ زوکینی نوڈلز</b><span>340 کیلوریز · 45 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 260 کیلوریز کم</span><span class="o">💪 20 گرام زیادہ پروٹین</span></div><p>پاستا کی جگہ زکینی، بیشامل کی جگہ دہی کی ساس۔</p>
+<a class="btn" href="recipe/zucchini-noodles.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "مكرونة كوسة بالفراخ", "k": 340, "p": 45, "c": 16, "f": 11}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="bechamel">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-koshari" data-c="غدا" data-k="255"><a class="swi" href="recipe/lentil-salad.html"><img src="assets/food/lentil-salad.webp" alt="فیٹا اور پودینے کے ساتھ دال کا سلاد" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>کشری کی پلیٹ</b><span>595 کیلوریز · 18 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>فیٹا اور پودینے کے ساتھ دال کا سلاد</b><span>340 کیلوریز · 19 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 255 کیلوریز کم</span></div><p>دال موجود، چاول اور پاستا نکل گئے۔</p>
+<a class="btn" href="recipe/lentil-salad.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة العدس بالفيتا والنعناع", "k": 340, "p": 19, "c": 34, "f": 14}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="koshari">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-broast" data-c="غدا" data-k="153"><a class="swi" href="recipe/greek-chicken-salad.html"><img src="assets/food/greek-chicken-salad.webp" alt="چکن کے ساتھ یونانی سلاد" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>فرائیڈ چکن کے 3 ٹکڑے</b><span>553 کیلوریز · 29 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>چکن کے ساتھ یونانی سلاد</b><span>400 کیلوریز · 44 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 153 کیلوریز کم</span><span class="o">💪 15 گرام زیادہ پروٹین</span></div><p>گرل چکن، اس لیے چکنائی کم اور پروٹین زیادہ۔</p>
+<a class="btn" href="recipe/greek-chicken-salad.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة يوناني بالفراخ", "k": 400, "p": 44, "c": 12, "f": 20}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="broast">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-shawarma" data-c="غدا" data-k="26"><a class="swi" href="recipe/chicken-shawarma-bowl.html"><img src="assets/food/chicken-shawarma-bowl.webp" alt="چکن شوارما باؤل" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>چکن شوارما سینڈوچ</b><span>506 کیلوریز · 31 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>چکن شوارما باؤل</b><span>480 کیلوریز · 51 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 26 کیلوریز کم</span><span class="o">💪 20 گرام زیادہ پروٹین</span></div><p>وہی مسالے، زیادہ پروٹین جو دیر تک پیٹ بھرا رکھے۔</p>
+<a class="btn" href="recipe/chicken-shawarma-bowl.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بول شاورما الفراخ", "k": 480, "p": 51, "c": 40, "f": 12}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="shawarma">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-mandi" data-c="غدا" data-k="215"><a class="swi" href="recipe/beef-stirfry.html"><img src="assets/food/beef-stirfry.webp" alt="سبزیوں اور چاول کے ساتھ بیف اسٹر فرائی" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>گوشت مندی کی پلیٹ</b><span>735 کیلوریز · 42 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>سبزیوں اور چاول کے ساتھ بیف اسٹر فرائی</b><span>520 کیلوریز · 45 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 215 کیلوریز کم</span></div><p>گوشت اور چاول ہی، مگر آدھی پلیٹ سبزیوں سے بھری۔</p>
+<a class="btn" href="recipe/beef-stirfry.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "لحمة ستير فراي بالخضار والرز", "k": 520, "p": 45, "c": 52, "f": 15}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="mandi">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-kabsa" data-c="غدا" data-k="160"><a class="swi" href="recipe/grain-bowl-chicken.html"><img src="assets/food/grain-bowl-chicken.webp" alt="چکن اور سبزیوں کے ساتھ فریکہ باؤل" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>چکن کبسہ کی پلیٹ</b><span>630 کیلوریز · 32 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>چکن اور سبزیوں کے ساتھ فریکہ باؤل</b><span>470 کیلوریز · 47 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 160 کیلوریز کم</span><span class="o">💪 15 گرام زیادہ پروٹین</span></div><p>فریک میں سفید چاول سے زیادہ فائبر ہے اور پیٹ بھرتا ہے۔</p>
+<a class="btn" href="recipe/grain-bowl-chicken.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بول الفريك بالفراخ والخضار", "k": 470, "p": 47, "c": 40, "f": 13}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="kabsa">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-hawawshi" data-c="غدا" data-k="146"><a class="swi" href="recipe/beef-veg-tray.html"><img src="assets/food/beef-veg-tray.webp" alt="اوون میں گوشت اور سبزیوں کی ٹرے" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>حواوشی</b><span>616 کیلوریز · 26 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>اوون میں گوشت اور سبزیوں کی ٹرے</b><span>470 کیلوریز · 43 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 146 کیلوریز کم</span><span class="o">💪 17 گرام زیادہ پروٹین</span></div><p>مسالے دار گوشت، روٹی اور اضافی چکنائی کے بغیر۔</p>
+<a class="btn" href="recipe/beef-veg-tray.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "صينية لحمة بالخضار في الفرن", "k": 470, "p": 43, "c": 36, "f": 17}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="hawawshi">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-feteer" data-c="فطار" data-k="140"><a class="swi" href="recipe/omelette-veg.html"><img src="assets/food/omelette-veg.webp" alt="پنیر کے ساتھ سبزیوں کا آملیٹ" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>چوتھائی فطیر</b><span>450 کیلوریز · 7 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>پنیر کے ساتھ سبزیوں کا آملیٹ</b><span>310 کیلوریز · 22 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 140 کیلوریز کم</span><span class="o">💪 15 گرام زیادہ پروٹین</span></div><p>پروٹین والا ناشتہ جو دوپہر تک پیٹ بھرا رکھے۔</p>
+<a class="btn" href="recipe/omelette-veg.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "أومليت خضار بالجبنة", "k": 310, "p": 22, "c": 8, "f": 21}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="feteer">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-croissant" data-c="فطار" data-k="76"><a class="swi" href="recipe/boiled-eggs.html"><img src="assets/food/boiled-eggs.webp" alt="دو ابلے انڈے اور ایک کھیرا" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>کروسان</b><span>231 کیلوریز · 5 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>دو ابلے انڈے اور ایک کھیرا</b><span>155 کیلوریز · 13 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 76 کیلوریز کم</span><span class="o">💪 8 گرام زیادہ پروٹین</span></div><p>سب سے تیز ناشتہ: دو انڈے اور کھیرا 10 منٹ میں۔</p>
+<a class="btn" href="recipe/boiled-eggs.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بيضتين مسلوقين وخيار", "k": 155, "p": 13, "c": 3, "f": 10}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="croissant">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-cornflakes" data-c="فطار" data-k="-18"><a class="swi" href="recipe/greek-yogurt-bowl.html"><img src="assets/food/greek-yogurt-bowl.webp" alt="پھلوں اور چیا کے ساتھ یونانی دہی" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>دودھ کے ساتھ کارن فلیکس</b><span>292 کیلوریز · 11 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>پھلوں اور چیا کے ساتھ یونانی دہی</b><span>310 کیلوریز · 22 گرام پروٹین</span></div>
+<div class="swg"><span class="o">💪 11 گرام زیادہ پروٹین</span></div><p>کیلوریز تقریباً برابر، مگر پروٹین اور چیا کا فائبر پیٹ بھرتا ہے۔</p>
+<a class="btn" href="recipe/greek-yogurt-bowl.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "زبادي يوناني بالفواكه والشيا", "k": 310, "p": 22, "c": 34, "f": 9}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="cornflakes">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-kunafa" data-c="حلو" data-k="220"><a class="swi" href="recipe/yogurt-berries.html"><img src="assets/food/yogurt-berries.webp" alt="بیریز کے ساتھ یونانی دہی" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>کنافہ کا ٹکڑا</b><span>390 کیلوریز · 6 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>بیریز کے ساتھ یونانی دہی</b><span>170 کیلوریز · 17 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 220 کیلوریز کم</span><span class="o">💪 11 گرام زیادہ پروٹین</span></div><p>میٹھا اور ٹھنڈا، پروٹین کہیں زیادہ۔</p>
+<a class="btn" href="recipe/yogurt-berries.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "زبادي يوناني بالتوت", "k": 170, "p": 17, "c": 22, "f": 1}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="kunafa">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-umali" data-c="حلو" data-k="290"><a class="swi" href="recipe/rice-pudding-light.html"><img src="assets/food/rice-pudding-light.webp" alt="ڈائٹ کھیر" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>ام علی کی چھوٹی پلیٹ</b><span>500 کیلوریز · 12 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>ڈائٹ کھیر</b><span>210 کیلوریز · 8 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 290 کیلوریز کم</span></div><p>دودھ کا میٹھا ہی، بغیر چکنائی دودھ اور سویٹنر کے ساتھ۔</p>
+<a class="btn" href="recipe/rice-pudding-light.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "رز بلبن دايت", "k": 210, "p": 8, "c": 38, "f": 3}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="umali">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-basbousa" data-c="حلو" data-k="276"><a class="swi" href="recipe/dates-nuts.html"><img src="assets/food/dates-nuts.webp" alt="میووں کے ساتھ کھجور" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>بسبوسہ کے دو ٹکڑے</b><span>456 کیلوریز · 5 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>میووں کے ساتھ کھجور</b><span>180 کیلوریز · 4 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 276 کیلوریز کم</span></div><p>قدرتی مٹھاس مقررہ مقدار میں: صرف 3 کھجوریں۔</p>
+<a class="btn" href="recipe/dates-nuts.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "تمر بالمكسرات", "k": 180, "p": 4, "c": 26, "f": 8}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="basbousa">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-qatayef" data-c="حلو" data-k="95"><a class="swi" href="recipe/protein-pancake.html"><img src="assets/food/protein-pancake.webp" alt="پروٹین اوٹس پین کیک" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>قطائف کے 3 ٹکڑے</b><span>495 کیلوریز · 8 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>پروٹین اوٹس پین کیک</b><span>400 کیلوریز · 36 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 95 کیلوریز کم</span><span class="o">💪 28 گرام زیادہ پروٹین</span></div><p>قطائف جیسا، مگر جئی اور پروٹین کے ساتھ، بغیر تلے۔</p>
+<a class="btn" href="recipe/protein-pancake.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بان كيك الشوفان بالبروتين", "k": 400, "p": 36, "c": 45, "f": 9}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="qatayef">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-icecream" data-c="حلو" data-k="13"><a class="swi" href="recipe/protein-shake.html"><img src="assets/food/protein-shake.webp" alt="کیلے کا پروٹین اسموتھی" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>آئس کریم کے دو سکوپ</b><span>273 کیلوریز · 5 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>کیلے کا پروٹین اسموتھی</b><span>260 کیلوریز · 27 گرام پروٹین</span></div>
+<div class="swg"><span class="o">💪 22 گرام زیادہ پروٹین</span></div><p>کیلا جما کر ڈالیں، گاڑھا پن آئس کریم جیسا آئے گا۔</p>
+<a class="btn" href="recipe/protein-shake.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سموذي بروتين بالموز", "k": 260, "p": 27, "c": 30, "f": 4}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="icecream">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-donut" data-c="حلو" data-k="4"><a class="swi" href="recipe/protein-balls.html"><img src="assets/food/protein-balls.webp" alt="پروٹین اوٹس اور کھجور کی گولیاں (2 گولیاں)" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>ایک ڈونٹ</b><span>204 کیلوریز · 2 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>پروٹین اوٹس اور کھجور کی گولیاں (2 گولیاں)</b><span>200 کیلوریز · 11 گرام پروٹین</span></div>
+<div class="swg"><span class="o">💪 9 گرام زیادہ پروٹین</span></div><p>کیلوریز تقریباً وہی، مگر پروٹین زیادہ اور بھوک کم۔</p>
+<a class="btn" href="recipe/protein-balls.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "كرات الشوفان والتمر بالبروتين (٢ كورة)", "k": 200, "p": 11, "c": 28, "f": 5}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="donut">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-chips" data-c="سناك" data-k="136"><a class="swi" href="recipe/popcorn.html"><img src="assets/food/popcorn.webp" alt="گھر کا پاپ کارن" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>چپس کا 50 گرام پیکٹ</b><span>266 کیلوریز · 3 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>گھر کا پاپ کارن</b><span>130 کیلوریز · 4 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 136 کیلوریز کم</span></div><p>آدھی کیلوریز میں بڑا کرنچی پیالہ۔</p>
+<a class="btn" href="recipe/popcorn.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "فشار في البيت", "k": 130, "p": 4, "c": 24, "f": 3}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="chips">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-fries" data-c="سناك" data-k="228"><a class="swi" href="recipe/roasted-chickpeas.html"><img src="assets/food/roasted-chickpeas.webp" alt="مصالحے دار بھنے چنے" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>فرائز کی پلیٹ</b><span>468 کیلوریز · 5 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>مصالحے دار بھنے چنے</b><span>240 کیلوریز · 10 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 228 کیلوریز کم</span><span class="o">💪 5 گرام زیادہ پروٹین</span></div><p>مسالے دار کرنچ، پروٹین اور فائبر کے ساتھ۔</p>
+<a class="btn" href="recipe/roasted-chickpeas.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "حمص محمص بالبهارات", "k": 240, "p": 10, "c": 32, "f": 8}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="fries">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-chocolate" data-c="سناك" data-k="68"><a class="swi" href="recipe/apple-pb.html"><img src="assets/food/apple-pb.webp" alt="مونگ پھلی کے مکھن کے ساتھ سیب" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>50 گرام ملک چاکلیٹ</b><span>268 کیلوریز · 4 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>مونگ پھلی کے مکھن کے ساتھ سیب</b><span>200 کیلوریز · 5 گرام پروٹین</span></div>
+<div class="swg"><span class="g">🔻 68 کیلوریز کم</span></div><p>جب میٹھے کا دل کرے، اس سے شروع کریں۔</p>
+<a class="btn" href="recipe/apple-pb.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "تفاح بزبدة الفول السوداني", "k": 200, "p": 5, "c": 25, "f": 9}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="chocolate">📤 شیئر کریں</button></div></div></article>
+<article class="swc" id="s-hotdog" data-c="سناك" data-k="-30"><a class="swi" href="recipe/tuna-salad.html"><img src="assets/food/tuna-salad.webp" alt="کاٹیج چیز کے ساتھ ٹونا سلاد" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>اس کی جگہ</small><b>ہاٹ ڈاگ</b><span>290 کیلوریز · 10 گرام پروٹین</span></div>
+<div class="swt"><small>یہ لیں</small><b>کاٹیج چیز کے ساتھ ٹونا سلاد</b><span>320 کیلوریز · 36 گرام پروٹین</span></div>
+<div class="swg"><span class="o">💪 26 گرام زیادہ پروٹین</span></div><p>کیلوریز تقریباً برابر، پروٹین 3 گنا سے زیادہ۔</p>
+<a class="btn" href="recipe/tuna-salad.html">👨‍🍳 ترکیب دیکھیں</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة تونة بالجبنة القريش", "k": 320, "p": 36, "c": 14, "f": 12}'>➕ میری ڈائری میں</button><button type="button" class="btn ghost" data-sh="hotdog">📤 شیئر کریں</button></div></div></article></div><p class="dempty" id="swN" hidden>یہ کھانا ابھی موجود نہیں۔ کوئی اور نام آزمائیں۔</p></div></section>
+<section class="band peach"><div class="wrap"><h2>⚡ ایک سیکنڈ کی فوری تبدیلیاں</h2><p class="sub">بغیر پکائے، اور نمبر وہ کیلوریز ہیں جو بچیں گی۔</p><ul class="swq"><li><div><span class="qa">کولڈ ڈرنک کا کین <i>135</i></span><span class="qb">سوڈا واٹر میں آدھے لیموں کا رس <i>6</i></span></div><b>129−<small>کیلوریز</small></b></li><li><div><span class="qa">دو چمچ چینی والی چائے <i>84</i></span><span class="qb">بغیر چینی کی چائے <i>2</i></span></div><b>82−<small>کیلوریز</small></b></li><li><div><span class="qa">فل کریم دودھ کی لاتے <i>196</i></span><span class="qb">بغیر چکنائی دودھ کی لاتے <i>109</i></span></div><b>87−<small>کیلوریز</small></b></li><li><div><span class="qa">اورنج جوس کا گلاس <i>112</i></span><span class="qb">پورا مالٹا <i>62</i></span></div><b>50−<small>کیلوریز</small></b></li><li><div><span class="qa">دو چمچ مایونیز <i>190</i></span><span class="qb">دو چمچ لائٹ یونانی دہی لیموں کے ساتھ <i>18</i></span></div><b>172−<small>کیلوریز</small></b></li><li><div><span class="qa">پکانے میں ایک بڑا چمچ گھی <i>114</i></span><span class="qb">ایک چھوٹا چمچ زیتون کا تیل <i>40</i></span></div><b>74−<small>کیلوریز</small></b></li><li><div><span class="qa">تیل والی ٹونا کا ڈبہ <i>238</i></span><span class="qb">پانی والی ٹونا کا ڈبہ <i>103</i></span></div><b>135−<small>کیلوریز</small></b></li><li><div><span class="qa">لنچن کے 4 سلائس <i>335</i></span><span class="qb">ٹرکی کے 4 سلائس <i>165</i></span></div><b>170−<small>کیلوریز</small></b></li><li><div><span class="qa">چاول کی بڑی پلیٹ (دو کپ) <i>411</i></span><span class="qb">ایک کپ چاول اور بڑا سلاد <i>245</i></span></div><b>166−<small>کیلوریز</small></b></li><li><div><span class="qa">ایک روٹی <i>165</i></span><span class="qb">ایک ابلا آلو <i>129</i></span></div><b>36−<small>کیلوریز</small></b></li><li><div><span class="qa">30 گرام رومی پنیر <i>117</i></span><span class="qb">60 گرام کاٹیج چیز <i>43</i></span></div><b>74−<small>کیلوریز</small></b></li></ul></div></section>
+<section class="band"><div class="wrap"><div class="ibcta"><div><h3>اپنے پسندیدہ کھانوں پر مکمل پلان چاہیے؟</h3><p>ڈاکٹر محمد آپ کے وزن اور ہدف کے مطابق پسندیدہ کھانوں کا پلان بناتے ہیں۔</p></div><a class="btn" href="book?lang=ur">💬 ڈاکٹر محمد سے بات کریں</a></div>
+<p class="note">اعداد ایک حصے کے لیے تخمینی ہیں: کھانے NutFit کے ٹیبل سے (زیادہ تر USDA) اور متبادل NutFit کی ترکیبوں سے۔ اگر شوگر، گردے کا مسئلہ یا کسی کھانے سے الرجی ہو تو غذا بدلنے سے پہلے ڈاکٹر سے پوچھیں۔</p></div></section>
+<div class="dytoast" id="dyToast" hidden role="status"></div>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=ur"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=ur">ڈاکٹر محمد کا تعارف</a><a href="start?lang=ur">اپنا سفر شروع کریں</a><a href="pricing?lang=ur">پلانز اور قیمتیں</a><a href="book?lang=ur">مشورہ بک کریں</a><a href="nutrition?lang=ur">غذائی پلان</a></div>
+  <div><h4>مفت</h4><a href="my?lang=ur">میرا پلان (آپ کا سارا ڈیٹا محفوظ)</a><a href="today?lang=ur">میرا دن (روزانہ ڈیش بورڈ)</a><a href="labs?lang=ur">اپنے ٹیسٹ کی تصویر لیں</a><a href="glp1?lang=ur">وزن کم کرنے والے انجیکشن کا ساتھی</a><a href="body?lang=ur">اپنا جسم بنائیں</a><a href="gain?lang=ur">صحت مند وزن بڑھانا</a><a href="kids?lang=ur">بچوں کی غذائیت</a><a href="news?lang=ur">سائنس کی تازہ خبریں</a><a href="diary?lang=ur">کھانے کی ڈائری</a><a href="lift?lang=ur">ویٹ ٹریننگ لاگ</a><a href="reps?lang=ur">کیمرہ ریپ کاؤنٹر</a><a href="/?lang=ur#calc">کیلوری کیلکولیٹر</a><a href="inbody?lang=ur">InBody سے آپ کا پلان</a><a href="plate?lang=ur">پلیٹ کی تصویر لیں، کیلوریز جانیں</a><a href="hiit?lang=ur">HIIT اور انسولین مزاحمت</a><a href="steps?lang=ur">قدم شمار</a><a href="supplements?lang=ur">سپلیمنٹس گائیڈ</a><a href="exercises?lang=ur">ورزشیں: جم اور گھر کے پروگرام</a><a href="training?lang=ur">اپنا ورزشی پلان بنائیں</a><a href="rescue?lang=ur">ریسکیو پلان (مصروف دن یا سفر)</a><a href="progress?lang=ur">پیش رفت کارڈ</a><a href="me?lang=ur">میرا سفر (لیولز اور بیجز)</a><a href="tools?lang=ur">غذائی کیلکولیٹرز</a><a href="foods?lang=ur">کھانوں کا جدول</a><a href="recipes?lang=ur">ترکیبیں</a><a href="articles?lang=ur">مضامین</a><a href="assets/NutFit-7-day-guide.pdf" download>صحت مند ہفتے کی گائیڈ</a><a href="references?lang=ur">سائنسی حوالہ جات</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=ur">سائنسی حوالہ جات</a> · <a href="privacy?lang=ur">پرائیویسی</a> · <a href="terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
+</footer>
+<script src="assets/config.js?v=7c300a3d"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=8ac28b32"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=7405c3cd" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/swap.js?v=48e947c3"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

@@ -97,6 +97,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <header class="band peach phead"><div class="wrap">
   <span class="eyebrow">NutFit ترکیبیں</span><h1>ہمارے کچن سے صحت مند ترکیبیں</h1>
   <p class="lead">50 مصری اور خلیجی ترکیبیں، کیلوریز کے حساب اور آسان تیاری کے ساتھ، اور ساتھ <a href="#fasting">وقفے وقفے سے روزہ کے کھانے</a>۔ قدریں فی حصہ اور تقریبی ہیں، حساب کی گئی ہیں <a href="references?lang=ur#data">USDA FoodData Central</a>.</p>
+  <p><a class="btn ghost" href="swap?lang=ur">🔁 پیزا یا کنافہ کا دل ہے؟ ہلکا متبادل دیکھیں</a></p>
   <div class="fbar" style="margin-bottom:0"><input id="rq" type="search" placeholder="ترکیب تلاش کریں…" aria-label="ترکیب تلاش کریں">
   <div class="chips" id="rchips"><button type="button" data-c="الكل" aria-pressed="true">سب</button><button type="button" data-c="فطار" aria-pressed="false">ناشتہ</button><button type="button" data-c="غدا" aria-pressed="false">دوپہر کا کھانا</button><button type="button" data-c="عشا" aria-pressed="false">رات کا کھانا</button><button type="button" data-c="سناك" aria-pressed="false">اسنیک</button><button type="button" data-c="p" aria-pressed="false">زیادہ پروٹین</button><button type="button" data-c="l" aria-pressed="false">350 کیلوریز سے کم</button><button type="button" class="ifc" data-c="if-break" aria-pressed="false">⏱️ روزہ کھولنا</button><button type="button" class="ifc" data-c="if-snack" aria-pressed="false">⏱️ روزے کا اسنیک</button><button type="button" class="ifc" data-c="if-last" aria-pressed="false">⏱️ آخری کھانا</button></div></div>
 </div></header>

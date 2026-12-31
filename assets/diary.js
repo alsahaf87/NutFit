@@ -22,7 +22,7 @@ function render(){
   const dl=D.dayLog(day);
   $('dyMeals').innerHTML=D.MEALS.map(([m,l,ic])=>{const it=dl[m]||[],s=D.sumItems(it);
     return `<section class="dmeal" data-m="${m}"><header><h3>${ic} ${l}</h3><b>${A(Math.round(s.k))} سعر</b></header>
-    ${it.length?`<ul>${it.map((x,i)=>`<li><div><b>${esc(x.n)}</b><small>${x.g?A(Math.round(x.g))+(x.unit==='ml'?' مل':' جم')+' · ':''}ب ${A(Math.round(x.p))} · ك ${A(Math.round(x.c))} · د ${A(Math.round(x.f))}${x.src==='off'?' · 🏷️':x.src==='plate'?' · 📸':''}</small></div><span>${A(Math.round(x.k))}</span><button type="button" class="drm" data-i="${i}" aria-label="امسح ${esc(x.n)}">✕</button></li>`).join('')}</ul>`:'<p class="dempty">لسه مفيش أكل هنا</p>'}
+    ${it.length?`<ul>${it.map((x,i)=>`<li><div><b>${esc(x.n)}</b><small>${x.g?A(Math.round(x.g))+(x.unit==='ml'?' مل':' جم')+' · ':''}ب ${A(Math.round(x.p))} · ك ${A(Math.round(x.c))} · د ${A(Math.round(x.f))}${x.src==='off'?' · 🏷️':x.src==='plate'?' · 📸':x.src==='say'?' · 🎤':''}</small></div><span>${A(Math.round(x.k))}</span><button type="button" class="drm" data-i="${i}" aria-label="امسح ${esc(x.n)}">✕</button></li>`).join('')}</ul>`:'<p class="dempty">لسه مفيش أكل هنا</p>'}
     <footer><button type="button" class="btn ghost dadd" data-m="${m}">➕ أضف لـ${l}</button>${!it.length&&(D.dayLog(D.addDays(day,-1))[m]||[]).length?`<button type="button" class="dcopy" data-m="${m}">↺ نفس ${l} إمبارح</button>`:''}</footer></section>`}).join('');
   // water
   const w=D.water(day),wt=T.water;$('dyW').textContent=A(w);$('dyWt').textContent=A(wt);
@@ -144,5 +144,5 @@ try{const q=new URLSearchParams(location.search);if(q.get('from')==='plate'){con
 
 render();
 window.addEventListener('storage',render);
-window.NFDIARY={render,found,pick,validEAN};
+window.NFDIARY={day:()=>day,toast,render,found,pick,validEAN};
 }

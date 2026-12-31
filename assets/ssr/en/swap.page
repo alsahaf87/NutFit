@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html data-ssr="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap this for that: lighter alternatives to your favourite foods | NutFit</title>
+<meta name="description" content="A lighter alternative to every food you love: pizza, koshari, shawarma, kunafa, chips and more, with photos, calories, protein and recipes. Free with Dr. Mohamed Alsahaf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>/* old address -> nutfitworld.com */
+(function(){var H='nutfit.pages.dev',N='https://nutfitworld.com';if(location.hostname!==H)return;
+var to=N+location.pathname+location.search+location.hash,ks=[],all=[],L='ar';
+try{L=localStorage.getItem('nf_lang')||'ar';if(!localStorage.getItem('nf_moved'))for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k==='nf_adm')continue;all.push(k);if(k!=='nf_lang'&&k!=='nf_moved')ks.push(k)}}catch(e){}
+if(!ks.length){location.replace(to);return}
+var T={ar:['الموقع اتنقل لعنوان جديد','عنوان NutFit الجديد هو nutfitworld.com. دوس على الزرار عشان بياناتك اللي على جهازك (جدولك وتقدمك وإعداداتك) تتنقل معاك.','انقل بياناتي وكمّل','كمّل من غير ما أنقل البيانات','لو اتفتحت صفحة جديدة سيبها ثانية وهتقفل لوحدها.'],
+en:['NutFit has a new address','Our new address is nutfitworld.com. Tap the button to bring the data saved on this device (your plan, progress and settings) with you.','Move my data and continue','Continue without moving my data','If a new tab opens, give it a second. It closes by itself.'],
+ur:['ویب سائٹ نئے پتے پر منتقل ہو گئی ہے','NutFit کا نیا پتہ nutfitworld.com ہے۔ بٹن دبائیں تاکہ اس ڈیوائس پر محفوظ آپ کا ڈیٹا (پلان، پیش رفت اور سیٹنگز) ساتھ منتقل ہو جائے۔','میرا ڈیٹا منتقل کریں اور جاری رکھیں','ڈیٹا منتقل کیے بغیر جاری رکھیں','اگر نیا ٹیب کھلے تو ایک سیکنڈ رکیں، وہ خود بند ہو جائے گا۔']};
+T=T[L]||T.ar;
+function go(){try{localStorage.setItem('nf_moved','1')}catch(e){}location.replace(to)}
+function show(){var d=document.createElement('div');d.id='nfmove';d.setAttribute('data-noi18n','');d.dir=L==='en'?'ltr':'rtl';
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif';
+d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)"><div style="font-size:40px">🏠</div><h2 style="margin:8px 0 10px;font-size:22px;color:#14532d"></h2><p style="margin:0 0 18px;line-height:1.8;color:#334"></p><button type="button" id="nfmv1" style="width:100%;border:0;border-radius:14px;background:#259D4E;color:#fff;font-weight:700;font-size:17px;font-family:inherit;padding:14px;cursor:pointer"></button><button type="button" id="nfmv2" style="margin-top:10px;width:100%;border:0;background:none;color:#567;font-weight:600;font-size:14px;font-family:inherit;padding:8px;cursor:pointer;text-decoration:underline"></button><small style="display:block;margin-top:8px;color:#789"></small></div>';
+var q=d.querySelectorAll('h2,p,button,small');for(var j=0;j<5;j++)q[j].textContent=T[j];
+var w=null;addEventListener('message',function(e){if(e.origin!==N||!w||e.source!==w)return;
+ if(e.data==='nfmove-ready'){var o={};all.forEach(function(k){try{o[k]=localStorage.getItem(k)}catch(x){}});w.postMessage({nfmove:o},N)}
+ else if(e.data==='nfmove-done')go()});
+q[2].onclick=function(){w=window.open(N+'/move.html','nfmove');if(!w)go()};q[3].onclick=go;
+document.body.appendChild(d)}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show)})();
+</script>
+<script src="assets/i18n.js?v=f7933bf9"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#259D4E">
+<link rel="canonical" href="https://nutfitworld.com/swap?lang=en">
+<meta property="og:url" content="https://nutfitworld.com/swap?lang=en">
+<link rel="alternate" hreflang="ar" href="https://nutfitworld.com/swap">
+<link rel="alternate" hreflang="en" href="https://nutfitworld.com/swap?lang=en">
+<link rel="alternate" hreflang="ur" href="https://nutfitworld.com/swap?lang=ur">
+<link rel="alternate" hreflang="bn" href="https://nutfitworld.com/swap?lang=bn">
+<link rel="alternate" hreflang="x-default" href="https://nutfitworld.com/swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nutfitworld.com/#org","name":"NutFit","alternateName":["نت فيت","NutFit World"],"url":"https://nutfitworld.com/","logo":"https://nutfitworld.com/assets/brand/icon-512.png","slogan":"Your doctor in your pocket","founder":{"@id":"https://nutfitworld.com/about#person"}},{"@type":"WebSite","@id":"https://nutfitworld.com/#website","url":"https://nutfitworld.com/","name":"NutFit","alternateName":"NutFit — Your doctor in your pocket","inLanguage":"en","publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"WebPage","@id":"https://nutfitworld.com/swap#page","url":"https://nutfitworld.com/swap","name":"Swap this for that: lighter alternatives to your favourite foods | NutFit","description":"A lighter alternative to every food you love: pizza, koshari, shawarma, kunafa, chips and more, with photos, calories, protein and recipes. Free with Dr. Mohamed Alsahaf.","inLanguage":"en","isPartOf":{"@id":"https://nutfitworld.com/#website"},"publisher":{"@id":"https://nutfitworld.com/#org"}},{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","alternateName":["Dr. Mohamed Alsahaf","Mohamed Alsahaf"],"jobTitle":"Pharmacist, clinical nutrition specialist and certified trainer","url":"https://nutfitworld.com/about","image":"https://nutfitworld.com/assets/brand/dr-full.webp","knowsAbout":["Clinical nutrition","Dietary supplements","Obesity and underweight","Sports nutrition","Medicines and nutrition","Clinical nutrition","Pharmacotherapy"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"Professional master's in clinical nutrition","recognizedBy":{"@type":"CollegeOrUniversity","name":"American University of Science"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Board Certified Pharmacotherapy Specialist (BCPS)","recognizedBy":{"@type":"Organization","name":"Board of Pharmacy Specialties"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"SCOPE","recognizedBy":{"@type":"Organization","name":"World Obesity Federation"}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NutFit — Dr. Mohamed Alsahaf">
+<meta property="og:title" content="Swap this for that: lighter alternatives to your favourite foods | NutFit">
+<meta property="og:description" content="A lighter alternative to every food you love: pizza, koshari, shawarma, kunafa, chips and more, with photos, calories, protein and recipes. Free with Dr. Mohamed Alsahaf.">
+<meta property="og:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
+<meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=ef3cd4c7">
+</head>
+<body>
+
+<body>
+<script>(function(){
+var Q=location.search.indexOf('splash=1')>-1,H=document.documentElement,LS='nf_sp_t',GAP=30*60*1000;
+function bot(){return navigator.webdriver||/bot|crawl|spider|lighthouse|headless|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent)||/\/admin/.test(location.pathname)}
+function due(){try{return !sessionStorage.getItem('nf_sp')}catch(e){return true}}
+function mark(){try{sessionStorage.setItem('nf_sp','1');localStorage.setItem(LS,Date.now())}catch(e){}}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function mkAudio(){try{var a=new Audio('/assets/brand/heartbeat.mp3');a.preload='auto';a.volume=1;a.setAttribute('playsinline','');return a}catch(e){return null}}
+function playA(a,ok,no){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!a){no&&no();return}try{a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){ok&&ok()},function(){no&&no()});else ok&&ok()}catch(e){no&&no()}}
+function show(){
+ if(document.getElementById('nfsplash'))return;mark();H.classList.add('sp-on');
+ var d=document.createElement('div');d.id='nfsplash';if(RM)d.className='rm';d.setAttribute('role','presentation');
+ d.innerHTML='<div class="sp-stage"><div class="sp-glow"></div><i class="sp-ring r1"></i><i class="sp-ring r2"></i><div class="sp-logo"><img class="sp-heart" src="/assets/brand/splash-heart.webp" alt=""><img class="sp-body" src="/assets/brand/splash-body.webp" alt=""><span class="sp-shine sm"></span></div><svg class="sp-ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H150 L168 44 L180 30 L192 44 L212 44 L224 8 L240 74 L254 26 L266 44 H330 L342 44 L354 30 L366 44 L384 44 L396 14 L410 68 L422 34 L432 44 H600"/></svg><div class="sp-wm"><img src="/assets/brand/splash-word.webp" alt="NutFit"><span class="sp-shine sw"></span></div><div class="sp-sc"><img src="/assets/brand/splash-script.webp" alt="Dr. Mohamed Alsahaf"><span class="sp-shine ss"></span></div><div class="sp-tag">دكتورك في جيبك</div></div><div class="sp-skip">اضغط في أي مكان للدخول</div>';
+ (document.body||H).appendChild(d);
+ var done=false,t=0,t0=0,ims=d.querySelectorAll('img'),n=0,au=mkAudio();
+ var heard=false,tries=0;
+ function beat(){d.classList.remove('go');void d.offsetWidth;d.classList.add('go');t0=Date.now();clearTimeout(t);t=setTimeout(end,2950)}
+ function go(){if(d.classList.contains('go'))return;d.classList.add('go');t0=Date.now();t=setTimeout(end,2950);playA(au,function(){heard=true},function(){d.classList.add('mute');var k=d.querySelector('.sp-skip');if(k)k.textContent='المس الشاشة لسماع النبض 💚';clearTimeout(t);t=setTimeout(end,3600)})}
+ function end(){if(done)return;done=true;clearTimeout(t);d.classList.add('out');H.classList.remove('sp-on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},750)}
+ function tap(e){if(heard||tries>0){end();return}tries++;e&&e.preventDefault&&e.preventDefault();d.classList.remove('mute');beat();playA(au,function(){heard=true},function(){end()})}
+ for(var i=0;i<ims.length;i++){if(ims[i].complete)n++;else ims[i].onload=ims[i].onerror=function(){if(++n>=ims.length)go()}}
+ if(n>=ims.length)go();setTimeout(go,900);
+ d.addEventListener('click',tap);d.addEventListener('keydown',tap);setTimeout(end,9000);
+}
+if(bot()&&!Q)return;
+if(Q||due())show();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>GAP){try{sessionStorage.removeItem('nf_sp')}catch(e){}if(due())show()}});
+window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
+})();</script>
+<nav aria-label="Main menu"><div class="wrap">
+  <a class="logo" href="/?lang=en" aria-label="NutFit — Home"><img src="assets/brand/logo-h.webp" width="800" height="229" alt="NutFit — Dr. Mohamed Alsahaf"></a>
+  <div class="links"><a class="l" href="/?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></span><span><i class="xl">Home</i><i class="xs">Home</i></span></a><a class="l" href="today?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span><span>My Day</span></a><a class="l" href="my?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 6H5v15h14V6h-1M8 12h8M8 16h5"/></svg></span><span>My Plan</span></a><a class="l" href="pricing?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14"/></svg></span><span><i class="lw">Plans &amp; Pricing</i><i class="sw">Plans</i></span></a><a class="l" href="recipes?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 3v5a2 2 0 0 0 2 2V21M4 3v4M22 3c-2 1-3 3-3 6h3V21"/></svg></span><span><i class="xl">Recipes</i><i class="xs">Recipes</i></span></a><a class="l" href="exercises?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span><i class="xl">Workouts</i><i class="xs">Workouts</i></span></a><a class="l" href="injuries?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><span><i class="xl">Injuries</i><i class="xs">Injuries</i></span></a><a class="l" href="supplements?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7v2.5H6zM5 6h9v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10h9M5 15.5h9M17.5 10.5a2.5 2.5 0 0 1 5 0v7a2.5 2.5 0 0 1-5 0zM17.5 14h5"/></svg></span><span><i class="lw">Supplements &amp; Tools</i><i class="sw"><i class="xl">Supplements</i><i class="xs">Supps</i></i></span></a><a class="l" href="about?lang=en"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7M15 17l2 2 4-4"/></svg></span><span><i class="lw">About </i>Doctor</span></a></div>
+  <a class="nfacct" href="account?lang=en" aria-label="Sign in or create an account"><i aria-hidden="true">👤</i><span>Sign in</span></a>
+  <div class="nflang" data-noi18n><button type="button" class="nflb" id="nflb" aria-haspopup="true" aria-expanded="false" aria-controls="nflm" aria-label="اللغة / Language / زبان / ভাষা"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="nflc">ع</span></button>
+  <div class="nflm" id="nflm" role="menu" hidden><button type="button" role="menuitemradio" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" role="menuitemradio" data-l="en" lang="en" dir="ltr">English</button><button type="button" role="menuitemradio" data-l="ur" lang="ur" dir="rtl">اردو</button><button type="button" role="menuitemradio" data-l="bn" lang="bn" dir="ltr">বাংলা</button></div></div>
+  <a class="btn ghost" href="inbody?lang=en">Your plan from InBody</a>
+</div></nav>
+<style>.swhero h1{margin:.1em 0}.swg0{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}.swc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px -26px rgba(11,42,28,.5);display:flex;flex-direction:column;scroll-margin-top:160px}.swc[hidden]{display:none}.swi img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.swb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}.swf,.swt{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.swf small,.swt small{grid-row:1/3;align-self:start;border-radius:99px;padding:3px 11px;font-weight:700;font-size:13px}.swf small{background:#fde8e6;color:#a3261c}.swt small{background:#259D4E;color:#fff}.swf b{color:var(--mute);text-decoration:line-through;text-decoration-color:#d0564c;font-size:16px}.swt b{font-size:19px;line-height:1.4}.swf span,.swt span{font-size:14px;color:var(--mute);font-weight:600}.swg{display:flex;flex-wrap:wrap;gap:7px}.swg span{border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;background:#e9f7ee;color:#14532d}.swg .o{background:#fff1dc;color:#7a4a00}.swb p{margin:0;font-size:15px;line-height:1.7;flex:1}.swb .btn{width:100%;min-height:46px;padding:0 8px;font-size:15px}.sw2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swq{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}.swq li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.swq .qa,.swq .qb{display:block}.swq .qa{color:var(--mute);text-decoration:line-through;text-decoration-color:#d0564c;font-size:15px}.swq .qb{font-weight:700;font-size:16px}.swq i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);display:inline-block}.swq li>b{flex:none;text-align:center;color:#1d7a3e;font-size:21px;direction:ltr;line-height:1.2}.swq li>b small{display:block;font-size:12px}</style>
+<header class="band peach phead swhero"><div class="wrap"><span class="eyebrow">🔁 New · Free</span><h1>Craving something? Swap it, don't deprive yourself</h1><p class="lead">Pick a food you love and see its alternative with a photo, calories and the recipe.</p>
+<div class="fbar" style="margin-bottom:0"><input id="swQ" type="search" placeholder="What do you crave? Pizza, kunafa…" aria-label="Search for a food"><div class="chips" id="swC"><button type="button" data-c="" aria-pressed="true">All</button><button type="button" data-c="غدا" aria-pressed="false">🍽️ Lunch &amp; dinner</button><button type="button" data-c="فطار" aria-pressed="false">🌅 Breakfast</button><button type="button" data-c="حلو" aria-pressed="false">🍰 Sweets</button><button type="button" data-c="سناك" aria-pressed="false">🍿 Snacks</button></div></div></div></header>
+<section class="band" style="padding-top:28px"><div class="wrap"><div class="swg0" id="swL"><article class="swc" id="s-pizza" data-c="غدا" data-k="460"><a class="swi" href="recipe/stuffed-peppers.html"><img src="assets/food/stuffed-peppers.webp" alt="Peppers stuffed with meat and rice" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>3 pizza slices</b><span>860 kcal · 33 g protein</span></div>
+<div class="swt"><small>Have</small><b>Peppers stuffed with meat and rice</b><span>400 kcal · 30 g protein</span></div>
+<div class="swg"><span class="g">🔻 460 fewer kcal</span></div><p>The same sauce and meat taste, without the dough.</p>
+<a class="btn" href="recipe/stuffed-peppers.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "فلفل محشي باللحمة والرز", "k": 400, "p": 30, "c": 44, "f": 11}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="pizza">📤 Share</button></div></div></article>
+<article class="swc" id="s-burger" data-c="غدا" data-k="175"><a class="swi" href="recipe/kofta-tray.html"><img src="assets/food/kofta-tray.webp" alt="Kofta tray with vegetables" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>Small burger with fries</b><span>735 kcal · 20 g protein</span></div>
+<div class="swt"><small>Have</small><b>Kofta tray with vegetables</b><span>560 kcal · 38 g protein</span></div>
+<div class="swg"><span class="g">🔻 175 fewer kcal</span><span class="o">💪 18 g more protein</span></div><p>Still meat and potatoes, but baked instead of fried.</p>
+<a class="btn" href="recipe/kofta-tray.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "صينية كفتة بالخضار", "k": 560, "p": 38, "c": 35, "f": 29}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="burger">📤 Share</button></div></div></article>
+<article class="swc" id="s-bechamel" data-c="غدا" data-k="260"><a class="swi" href="recipe/zucchini-noodles.html"><img src="assets/food/zucchini-noodles.webp" alt="Zucchini noodles with chicken" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A piece of béchamel pasta</b><span>600 kcal · 25 g protein</span></div>
+<div class="swt"><small>Have</small><b>Zucchini noodles with chicken</b><span>340 kcal · 45 g protein</span></div>
+<div class="swg"><span class="g">🔻 260 fewer kcal</span><span class="o">💪 20 g more protein</span></div><p>Zucchini instead of pasta, yogurt sauce instead of béchamel.</p>
+<a class="btn" href="recipe/zucchini-noodles.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "مكرونة كوسة بالفراخ", "k": 340, "p": 45, "c": 16, "f": 11}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="bechamel">📤 Share</button></div></div></article>
+<article class="swc" id="s-koshari" data-c="غدا" data-k="255"><a class="swi" href="recipe/lentil-salad.html"><img src="assets/food/lentil-salad.webp" alt="Lentil salad with feta and mint" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A plate of koshari</b><span>595 kcal · 18 g protein</span></div>
+<div class="swt"><small>Have</small><b>Lentil salad with feta and mint</b><span>340 kcal · 19 g protein</span></div>
+<div class="swg"><span class="g">🔻 255 fewer kcal</span></div><p>The lentils stay; the rice and pasta go.</p>
+<a class="btn" href="recipe/lentil-salad.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة العدس بالفيتا والنعناع", "k": 340, "p": 19, "c": 34, "f": 14}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="koshari">📤 Share</button></div></div></article>
+<article class="swc" id="s-broast" data-c="غدا" data-k="153"><a class="swi" href="recipe/greek-chicken-salad.html"><img src="assets/food/greek-chicken-salad.webp" alt="Greek salad with chicken" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>3 pieces of fried chicken</b><span>553 kcal · 29 g protein</span></div>
+<div class="swt"><small>Have</small><b>Greek salad with chicken</b><span>400 kcal · 44 g protein</span></div>
+<div class="swg"><span class="g">🔻 153 fewer kcal</span><span class="o">💪 15 g more protein</span></div><p>Grilled chicken, so less fat and more protein.</p>
+<a class="btn" href="recipe/greek-chicken-salad.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة يوناني بالفراخ", "k": 400, "p": 44, "c": 12, "f": 20}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="broast">📤 Share</button></div></div></article>
+<article class="swc" id="s-shawarma" data-c="غدا" data-k="26"><a class="swi" href="recipe/chicken-shawarma-bowl.html"><img src="assets/food/chicken-shawarma-bowl.webp" alt="Chicken shawarma bowl" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>Chicken shawarma sandwich</b><span>506 kcal · 31 g protein</span></div>
+<div class="swt"><small>Have</small><b>Chicken shawarma bowl</b><span>480 kcal · 51 g protein</span></div>
+<div class="swg"><span class="g">🔻 26 fewer kcal</span><span class="o">💪 20 g more protein</span></div><p>Same spices, with more protein to keep you full.</p>
+<a class="btn" href="recipe/chicken-shawarma-bowl.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بول شاورما الفراخ", "k": 480, "p": 51, "c": 40, "f": 12}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="shawarma">📤 Share</button></div></div></article>
+<article class="swc" id="s-mandi" data-c="غدا" data-k="215"><a class="swi" href="recipe/beef-stirfry.html"><img src="assets/food/beef-stirfry.webp" alt="Beef stir-fry with vegetables and rice" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A plate of meat mandi</b><span>735 kcal · 42 g protein</span></div>
+<div class="swt"><small>Have</small><b>Beef stir-fry with vegetables and rice</b><span>520 kcal · 45 g protein</span></div>
+<div class="swg"><span class="g">🔻 215 fewer kcal</span></div><p>Still meat and rice, with vegetables filling half the plate.</p>
+<a class="btn" href="recipe/beef-stirfry.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "لحمة ستير فراي بالخضار والرز", "k": 520, "p": 45, "c": 52, "f": 15}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="mandi">📤 Share</button></div></div></article>
+<article class="swc" id="s-kabsa" data-c="غدا" data-k="160"><a class="swi" href="recipe/grain-bowl-chicken.html"><img src="assets/food/grain-bowl-chicken.webp" alt="Freekeh bowl with chicken and vegetables" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A plate of chicken kabsa</b><span>630 kcal · 32 g protein</span></div>
+<div class="swt"><small>Have</small><b>Freekeh bowl with chicken and vegetables</b><span>470 kcal · 47 g protein</span></div>
+<div class="swg"><span class="g">🔻 160 fewer kcal</span><span class="o">💪 15 g more protein</span></div><p>Freekeh has more fibre than white rice and is filling.</p>
+<a class="btn" href="recipe/grain-bowl-chicken.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بول الفريك بالفراخ والخضار", "k": 470, "p": 47, "c": 40, "f": 13}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="kabsa">📤 Share</button></div></div></article>
+<article class="swc" id="s-hawawshi" data-c="غدا" data-k="146"><a class="swi" href="recipe/beef-veg-tray.html"><img src="assets/food/beef-veg-tray.webp" alt="Oven-baked meat and vegetable tray" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A hawawshi loaf</b><span>616 kcal · 26 g protein</span></div>
+<div class="swt"><small>Have</small><b>Oven-baked meat and vegetable tray</b><span>470 kcal · 43 g protein</span></div>
+<div class="swg"><span class="g">🔻 146 fewer kcal</span><span class="o">💪 17 g more protein</span></div><p>Spiced meat without the bread and extra fat.</p>
+<a class="btn" href="recipe/beef-veg-tray.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "صينية لحمة بالخضار في الفرن", "k": 470, "p": 43, "c": 36, "f": 17}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="hawawshi">📤 Share</button></div></div></article>
+<article class="swc" id="s-feteer" data-c="فطار" data-k="140"><a class="swi" href="recipe/omelette-veg.html"><img src="assets/food/omelette-veg.webp" alt="Vegetable omelette with cheese" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A quarter of a feteer</b><span>450 kcal · 7 g protein</span></div>
+<div class="swt"><small>Have</small><b>Vegetable omelette with cheese</b><span>310 kcal · 22 g protein</span></div>
+<div class="swg"><span class="g">🔻 140 fewer kcal</span><span class="o">💪 15 g more protein</span></div><p>A protein breakfast that keeps you full until lunch.</p>
+<a class="btn" href="recipe/omelette-veg.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "أومليت خضار بالجبنة", "k": 310, "p": 22, "c": 8, "f": 21}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="feteer">📤 Share</button></div></div></article>
+<article class="swc" id="s-croissant" data-c="فطار" data-k="76"><a class="swi" href="recipe/boiled-eggs.html"><img src="assets/food/boiled-eggs.webp" alt="Two boiled eggs and a cucumber" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A croissant</b><span>231 kcal · 5 g protein</span></div>
+<div class="swt"><small>Have</small><b>Two boiled eggs and a cucumber</b><span>155 kcal · 13 g protein</span></div>
+<div class="swg"><span class="g">🔻 76 fewer kcal</span><span class="o">💪 8 g more protein</span></div><p>The fastest breakfast: two eggs and a cucumber in 10 minutes.</p>
+<a class="btn" href="recipe/boiled-eggs.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بيضتين مسلوقين وخيار", "k": 155, "p": 13, "c": 3, "f": 10}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="croissant">📤 Share</button></div></div></article>
+<article class="swc" id="s-cornflakes" data-c="فطار" data-k="-18"><a class="swi" href="recipe/greek-yogurt-bowl.html"><img src="assets/food/greek-yogurt-bowl.webp" alt="Greek yogurt with fruit and chia" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A bowl of cornflakes with milk</b><span>292 kcal · 11 g protein</span></div>
+<div class="swt"><small>Have</small><b>Greek yogurt with fruit and chia</b><span>310 kcal · 22 g protein</span></div>
+<div class="swg"><span class="o">💪 11 g more protein</span></div><p>Similar calories, but the protein and chia fibre fill you up.</p>
+<a class="btn" href="recipe/greek-yogurt-bowl.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "زبادي يوناني بالفواكه والشيا", "k": 310, "p": 22, "c": 34, "f": 9}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="cornflakes">📤 Share</button></div></div></article>
+<article class="swc" id="s-kunafa" data-c="حلو" data-k="220"><a class="swi" href="recipe/yogurt-berries.html"><img src="assets/food/yogurt-berries.webp" alt="Greek yogurt with berries" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A piece of kunafa</b><span>390 kcal · 6 g protein</span></div>
+<div class="swt"><small>Have</small><b>Greek yogurt with berries</b><span>170 kcal · 17 g protein</span></div>
+<div class="swg"><span class="g">🔻 220 fewer kcal</span><span class="o">💪 11 g more protein</span></div><p>Sweet and cold, with far more protein.</p>
+<a class="btn" href="recipe/yogurt-berries.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "زبادي يوناني بالتوت", "k": 170, "p": 17, "c": 22, "f": 1}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="kunafa">📤 Share</button></div></div></article>
+<article class="swc" id="s-umali" data-c="حلو" data-k="290"><a class="swi" href="recipe/rice-pudding-light.html"><img src="assets/food/rice-pudding-light.webp" alt="Diet rice pudding" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A small bowl of Um Ali</b><span>500 kcal · 12 g protein</span></div>
+<div class="swt"><small>Have</small><b>Diet rice pudding</b><span>210 kcal · 8 g protein</span></div>
+<div class="swg"><span class="g">🔻 290 fewer kcal</span></div><p>Still a milk dessert, with skim milk and a sweetener.</p>
+<a class="btn" href="recipe/rice-pudding-light.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "رز بلبن دايت", "k": 210, "p": 8, "c": 38, "f": 3}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="umali">📤 Share</button></div></div></article>
+<article class="swc" id="s-basbousa" data-c="حلو" data-k="276"><a class="swi" href="recipe/dates-nuts.html"><img src="assets/food/dates-nuts.webp" alt="Dates with nuts" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>Two pieces of basbousa</b><span>456 kcal · 5 g protein</span></div>
+<div class="swt"><small>Have</small><b>Dates with nuts</b><span>180 kcal · 4 g protein</span></div>
+<div class="swg"><span class="g">🔻 276 fewer kcal</span></div><p>Natural sweetness in a set amount: just 3 dates.</p>
+<a class="btn" href="recipe/dates-nuts.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "تمر بالمكسرات", "k": 180, "p": 4, "c": 26, "f": 8}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="basbousa">📤 Share</button></div></div></article>
+<article class="swc" id="s-qatayef" data-c="حلو" data-k="95"><a class="swi" href="recipe/protein-pancake.html"><img src="assets/food/protein-pancake.webp" alt="Protein oat pancakes" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>3 pieces of qatayef</b><span>495 kcal · 8 g protein</span></div>
+<div class="swt"><small>Have</small><b>Protein oat pancakes</b><span>400 kcal · 36 g protein</span></div>
+<div class="swg"><span class="g">🔻 95 fewer kcal</span><span class="o">💪 28 g more protein</span></div><p>Like qatayef, but with oats and protein and no frying.</p>
+<a class="btn" href="recipe/protein-pancake.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "بان كيك الشوفان بالبروتين", "k": 400, "p": 36, "c": 45, "f": 9}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="qatayef">📤 Share</button></div></div></article>
+<article class="swc" id="s-icecream" data-c="حلو" data-k="13"><a class="swi" href="recipe/protein-shake.html"><img src="assets/food/protein-shake.webp" alt="Banana protein smoothie" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>Two scoops of ice cream</b><span>273 kcal · 5 g protein</span></div>
+<div class="swt"><small>Have</small><b>Banana protein smoothie</b><span>260 kcal · 27 g protein</span></div>
+<div class="swg"><span class="o">💪 22 g more protein</span></div><p>Freeze the banana first and it turns thick like ice cream.</p>
+<a class="btn" href="recipe/protein-shake.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سموذي بروتين بالموز", "k": 260, "p": 27, "c": 30, "f": 4}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="icecream">📤 Share</button></div></div></article>
+<article class="swc" id="s-donut" data-c="حلو" data-k="4"><a class="swi" href="recipe/protein-balls.html"><img src="assets/food/protein-balls.webp" alt="Protein oat and date balls (2 balls)" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>One donut</b><span>204 kcal · 2 g protein</span></div>
+<div class="swt"><small>Have</small><b>Protein oat and date balls (2 balls)</b><span>200 kcal · 11 g protein</span></div>
+<div class="swg"><span class="o">💪 9 g more protein</span></div><p>About the same calories, but more protein and less hunger.</p>
+<a class="btn" href="recipe/protein-balls.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "كرات الشوفان والتمر بالبروتين (٢ كورة)", "k": 200, "p": 11, "c": 28, "f": 5}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="donut">📤 Share</button></div></div></article>
+<article class="swc" id="s-chips" data-c="سناك" data-k="136"><a class="swi" href="recipe/popcorn.html"><img src="assets/food/popcorn.webp" alt="Homemade popcorn" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A 50 g bag of chips</b><span>266 kcal · 3 g protein</span></div>
+<div class="swt"><small>Have</small><b>Homemade popcorn</b><span>130 kcal · 4 g protein</span></div>
+<div class="swg"><span class="g">🔻 136 fewer kcal</span></div><p>A big crunchy bowl for half the calories.</p>
+<a class="btn" href="recipe/popcorn.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "فشار في البيت", "k": 130, "p": 4, "c": 24, "f": 3}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="chips">📤 Share</button></div></div></article>
+<article class="swc" id="s-fries" data-c="سناك" data-k="228"><a class="swi" href="recipe/roasted-chickpeas.html"><img src="assets/food/roasted-chickpeas.webp" alt="Spiced roasted chickpeas" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A plate of fries</b><span>468 kcal · 5 g protein</span></div>
+<div class="swt"><small>Have</small><b>Spiced roasted chickpeas</b><span>240 kcal · 10 g protein</span></div>
+<div class="swg"><span class="g">🔻 228 fewer kcal</span><span class="o">💪 5 g more protein</span></div><p>Spicy crunch, with protein and fibre.</p>
+<a class="btn" href="recipe/roasted-chickpeas.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "حمص محمص بالبهارات", "k": 240, "p": 10, "c": 32, "f": 8}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="fries">📤 Share</button></div></div></article>
+<article class="swc" id="s-chocolate" data-c="سناك" data-k="68"><a class="swi" href="recipe/apple-pb.html"><img src="assets/food/apple-pb.webp" alt="Apple with peanut butter" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>50 g of milk chocolate</b><span>268 kcal · 4 g protein</span></div>
+<div class="swt"><small>Have</small><b>Apple with peanut butter</b><span>200 kcal · 5 g protein</span></div>
+<div class="swg"><span class="g">🔻 68 fewer kcal</span></div><p>When you crave something sweet, start with this.</p>
+<a class="btn" href="recipe/apple-pb.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "تفاح بزبدة الفول السوداني", "k": 200, "p": 5, "c": 25, "f": 9}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="chocolate">📤 Share</button></div></div></article>
+<article class="swc" id="s-hotdog" data-c="سناك" data-k="-30"><a class="swi" href="recipe/tuna-salad.html"><img src="assets/food/tuna-salad.webp" alt="Tuna salad with cottage cheese" width="640" height="640" loading="lazy"></a><div class="swb">
+<div class="swf"><small>Instead of</small><b>A hot dog</b><span>290 kcal · 10 g protein</span></div>
+<div class="swt"><small>Have</small><b>Tuna salad with cottage cheese</b><span>320 kcal · 36 g protein</span></div>
+<div class="swg"><span class="o">💪 26 g more protein</span></div><p>Similar calories, with more than 3 times the protein.</p>
+<a class="btn" href="recipe/tuna-salad.html">👨‍🍳 See the recipe</a><div class="sw2"><button type="button" class="btn ghost" data-add='{"n": "سلطة تونة بالجبنة القريش", "k": 320, "p": 36, "c": 14, "f": 12}'>➕ To my diary</button><button type="button" class="btn ghost" data-sh="hotdog">📤 Share</button></div></div></article></div><p class="dempty" id="swN" hidden>We don't have this food yet. Try another name.</p></div></section>
+<section class="band peach"><div class="wrap"><h2>⚡ Quick one-second swaps</h2><p class="sub">No cooking. The number is the calories you save.</p><ul class="swq"><li><div><span class="qa">A can of soda <i>135</i></span><span class="qb">Sparkling water with half a lemon <i>6</i></span></div><b>129−<small>kcal</small></b></li><li><div><span class="qa">Tea with two teaspoons of sugar <i>84</i></span><span class="qb">Tea without sugar <i>2</i></span></div><b>82−<small>kcal</small></b></li><li><div><span class="qa">Latte with whole milk <i>196</i></span><span class="qb">Latte with skim milk <i>109</i></span></div><b>87−<small>kcal</small></b></li><li><div><span class="qa">A glass of orange juice <i>112</i></span><span class="qb">A whole orange <i>62</i></span></div><b>50−<small>kcal</small></b></li><li><div><span class="qa">Two tablespoons of mayonnaise <i>190</i></span><span class="qb">Two tablespoons of light Greek yogurt with lemon <i>18</i></span></div><b>172−<small>kcal</small></b></li><li><div><span class="qa">A tablespoon of ghee in cooking <i>114</i></span><span class="qb">A teaspoon of olive oil <i>40</i></span></div><b>74−<small>kcal</small></b></li><li><div><span class="qa">A can of tuna in oil <i>238</i></span><span class="qb">A can of tuna in water <i>103</i></span></div><b>135−<small>kcal</small></b></li><li><div><span class="qa">4 slices of luncheon meat <i>335</i></span><span class="qb">4 slices of turkey breast <i>165</i></span></div><b>170−<small>kcal</small></b></li><li><div><span class="qa">A big plate of rice (two cups) <i>411</i></span><span class="qb">One cup of rice and a big salad <i>245</i></span></div><b>166−<small>kcal</small></b></li><li><div><span class="qa">A loaf of baladi bread <i>165</i></span><span class="qb">A boiled potato <i>129</i></span></div><b>36−<small>kcal</small></b></li><li><div><span class="qa">30 g of Roumy cheese <i>117</i></span><span class="qb">60 g of cottage cheese <i>43</i></span></div><b>74−<small>kcal</small></b></li></ul></div></section>
+<section class="band"><div class="wrap"><div class="ibcta"><div><h3>Want a full plan built around your favourite foods?</h3><p>Dr. Mohamed builds a plan with the food you love, for your weight and goal.</p></div><a class="btn" href="book?lang=en">💬 Talk to Dr. Mohamed</a></div>
+<p class="note">Figures are estimates for one serving: foods from the NutFit table (mostly USDA) and alternatives from NutFit recipes. If you have diabetes, a kidney problem or a food allergy, ask your doctor before changing your diet.</p></div></section>
+<div class="dytoast" id="dyToast" hidden role="status"></div>
+<footer><div class="wrap">
+  <div><a class="flogo" href="/?lang=en"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
+  <div><h4>NutFit</h4><a href="about?lang=en">About Dr. Mohamed</a><a href="start?lang=en">Start your journey</a><a href="pricing?lang=en">Plans &amp; Pricing</a><a href="book?lang=en">Book a consultation</a><a href="nutrition?lang=en">Nutrition plan</a></div>
+  <div><h4>Free</h4><a href="my?lang=en">My Plan (all your data saved)</a><a href="today?lang=en">My Day (your daily dashboard)</a><a href="labs?lang=en">Scan your lab tests</a><a href="glp1?lang=en">Weight-Loss Injection Companion</a><a href="body?lang=en">Shape Your Body</a><a href="gain?lang=en">Healthy weight gain</a><a href="kids?lang=en">Kids' nutrition</a><a href="news?lang=en">Science updates</a><a href="diary?lang=en">Food diary</a><a href="lift?lang=en">Lifting log</a><a href="reps?lang=en">Camera rep counter</a><a href="/?lang=en#calc">Calorie calculator</a><a href="inbody?lang=en">Your plan from InBody</a><a href="plate?lang=en">Snap your plate, get its calories</a><a href="hiit?lang=en">HIIT &amp; insulin resistance</a><a href="steps?lang=en">Step counter</a><a href="supplements?lang=en">Supplements guide</a><a href="exercises?lang=en">Workouts: gym &amp; home programs</a><a href="training?lang=en">Build your workout plan</a><a href="rescue?lang=en">Rescue plan (busy day or travel)</a><a href="progress?lang=en">Progress card</a><a href="me?lang=en">My journey (levels &amp; badges)</a><a href="tools?lang=en">Nutrition calculators</a><a href="foods?lang=en">Food table</a><a href="recipes?lang=en">Recipes</a><a href="articles?lang=en">Articles</a><a href="assets/NutFit-7-day-guide.pdf" download>Healthy week guide</a><a href="references?lang=en">Scientific references</a></div>
+  <div id="social"></div>
+</div>
+<div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references?lang=en">Scientific references</a> · <a href="privacy?lang=en">Privacy</a> · <a href="terms?lang=en">Terms</a></span><span>This information is for general awareness and is not a substitute for medical advice.</span></div>
+</footer>
+<script src="assets/config.js?v=7c300a3d"></script>
+<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/common.js?v=8ac28b32"></script>
+<script src="assets/nfdata.js?v=33845693"></script>
+<script src="assets/assistant.js?v=1e397854" defer></script>
+<script src="assets/journey.js?v=c3e7c24a"></script>
+<script src="assets/t.js?v=7405c3cd" defer></script>
+<script src="assets/push.js?v=000ab9e1" defer></script>
+<script src="assets/remind.js?v=2d777b8e" defer></script>
+<script src="assets/swap.js?v=48e947c3"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
