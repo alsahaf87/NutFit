@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ہوم", "item": "https://nutfitworld.com/?lang=ur"}, {"@type": "ListItem", "position": 2, "name": "غذائی معلومات", "item": "https://nutfitworld.com/foods?lang=ur"}, {"@type": "ListItem", "position": 3, "name": "آلو کے چپس", "item": "https://nutfitworld.com/food/potato-chips?lang=ur"}]}, {"@type": "WebPage", "@id": "https://nutfitworld.com/food/potato-chips?lang=ur", "url": "https://nutfitworld.com/food/potato-chips?lang=ur", "name": "آلو کے چپس میں کیلوریز اور پروٹین فی 100 گرام | NutFit", "description": "آلو کے چپس: 100 گرام میں 532 کیلوریز، 6.4 گرام پروٹین، 53.8 گرام کاربس اور 34 گرام چکنائی۔ گھریلو مقدار اور سائنسی ماخذ کے ساتھ، ڈاکٹر محمد الصحاف کی طرف سے۔", "inLanguage": "ur", "isPartOf": {"@id": "https://nutfitworld.com/#website"}, "reviewedBy": {"@type": "Person", "name": "ڈاکٹر محمد الصحاف", "jobTitle": "BCPS فارماسسٹ · کلینیکل نیوٹریشن میں ماسٹرز · NASM سرٹیفائیڈ ٹرینر · SCOPE سرٹیفائیڈ"}, "about": {"@type": "Thing", "name": "آلو کے چپس"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 گرام آلو کے چپس میں کتنی کیلوریز ہیں؟", "acceptedAnswer": {"@type": "Answer", "text": "فی 100 گرام تقریباً 532 کیلوریز۔"}}, {"@type": "Question", "name": "آلو کے چپس میں کتنی پروٹین ہے؟", "acceptedAnswer": {"@type": "Answer", "text": "فی 100 گرام تقریباً 6.4 گرام پروٹین۔"}}]}]}</script>
 </head>
 <body>
@@ -146,12 +146,12 @@ main.fdw>section{border-bottom:1px solid var(--line)}
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=ur">سائنسی حوالہ جات</a> · <a href="/privacy?lang=ur">پرائیویسی</a> · <a href="/terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
 </footer>
 <script src="/assets/config.js?v=7c300a3d"></script>
-<script src="/assets/acct.js?v=56bdcf43"></script>
+<script src="/assets/acct.js?v=d82b198b"></script>
 <script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>
-<script src="/assets/t.js?v=7405c3cd" defer></script>
+<script src="/assets/t.js?v=d82b198b" defer></script>
 <script src="/assets/push.js?v=000ab9e1" defer></script>
 <script src="/assets/remind.js?v=2d777b8e" defer></script>
 

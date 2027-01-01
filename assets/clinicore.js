@@ -200,6 +200,8 @@
     return o;
   }
   /* ---------- exclusion ---------- */
+  const BREAD_RE = /خبز|عيش|رغيف|توست|بقسماط|فينو|كرواسون|سميط|بيتا/;
+  const BREAD_ALT = { b: ['شوفان', 'بطاطا مشوية', 'بطاطس مسلوقة', 'أرز أبيض مطبوخ'], s: ['شوفان', 'بطاطا مشوية', 'بطاطس مسلوقة'], x: ['أرز أبيض مطبوخ', 'بطاطس مسلوقة', 'بطاطا مشوية', 'برغل مطبوخ', 'شوفان'] };
   function excluder(c) {
     const cond = new Set(c.cond || []), al = new Set(c.allergy || []), fl = new Set();
     const dis = String(c.dislike || '').split(/[،,\n؛;]+/).map(s => s.trim()).filter(s => s.length >= 2);
@@ -215,7 +217,8 @@
     if (cond.has('g6pd')) fl.add('fava');
     if (c.preg) fl.add('liver');
     if (+c.age < 18) { fl.add('spicy'); if (+c.age < 4) fl.add('wholenut'); }
-    return n => { const a = A[n] || { al: [], fl: [] }; if (a.al.some(x => al.has(x))) return true; if (a.fl.some(x => fl.has(x))) return true; return dis.some(d => n.includes(d) || d.includes(n)); };
+    const nb = !!c.nobread;
+    return n => { if (nb && BREAD_RE.test(n)) return true; const a = A[n] || { al: [], fl: [] }; if (a.al.some(x => al.has(x))) return true; if (a.fl.some(x => fl.has(x))) return true; return dis.some(d => n.includes(d) || d.includes(n)); };
   }
   /* ---------- RNG ---------- */
   function rng(seed) { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; s = s || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
@@ -226,7 +229,7 @@
     // resolve templates (with substitutions); drop impossible ones
     const pool = {}; const dropped = [];
     for (const k of Object.keys(T)) pool[k] = T[k].map(([name, items, tags]) => {
-      const out = []; for (const [n, g, role] of items) { if (!ex(n)) { out.push([n, g, role]); continue; } const alt = (SUB[n] || []).find(s => F[s] && !ex(s)); if (alt) out.push([alt, g, role]); else if (role === 'V' || role === 'F' || role === 'K') continue; else return null; }
+      const out = []; for (const [n, g, role] of items) { if (!ex(n)) { out.push([n, g, role]); continue; } const alt = (c.nobread && BREAD_RE.test(n) ? (BREAD_ALT[k] || BREAD_ALT.x) : (SUB[n] || [])).find(s => F[s] && !ex(s)); if (alt) out.push([alt, g, role]); else if (role === 'V' || role === 'F' || role === 'K') continue; else return null; }
       if (!out.some(x => x[2] === 'P' || x[2] === 'C' || x[2] === 'K')) return null;
       const mg = []; out.forEach(x => { const e = mg.find(y => y[0] === x[0]); if (e) e[1] += x[1]; else mg.push(x.slice()); });
       const subbed = mg.length !== items.length || mg.some((x, i) => !items.some(y => y[0] === x[0]));

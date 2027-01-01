@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"রেসিপি","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"সবজিসহ চিংড়ি","item":"https://nutfitworld.com/recipe/shrimp-veg"}]},{"@type":"Recipe","name":"সবজিসহ চিংড়ি","image":["https://nutfitworld.com/assets/food/shrimp-veg.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"inLanguage":"bn","description":"স্বাস্থ্যকর সবজিসহ চিংড়ি বানানোর নিয়ম: প্রতি সার্ভিংয়ে 290 ক্যালরি ও 41 গ্রাম প্রোটিন, উপকরণ ও ধাপসহ। NutFit-এর রেসিপি, ডা. মোহাম্মদ আলসাহাফের সাথে।","recipeCategory":"রাতের খাবার","recipeCuisine":"আরবি","totalTime":"PT15M","recipeYield":"1","keywords":"স্বাস্থ্যকর রেসিপি, ক্যালরি, রাতের খাবার","nutrition":{"@type":"NutritionInformation","calories":"290 kcal","proteinContent":"41 g","carbohydrateContent":"14 g","fatContent":"8 g"},"recipeIngredient":["200 গ্রাম চিংড়ি","জুকিনি, ক্যাপসিকাম ও টমেটো","রসুন ও লেবু","এক চা-চামচ তেল"],"recipeInstructions":[{"@type":"HowToStep","text":"তেলে রসুন ভাজুন।"},{"@type":"HowToStep","text":"দুই মিনিট চিংড়ি দিন, তারপর সবজি।"},{"@type":"HowToStep","text":"লেবু চিপে পরিবেশন করুন।"}]}]}</script>
 </head>
 <body>
@@ -148,12 +148,12 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="/privacy?lang=bn">গোপনীয়তা</a> · <a href="/terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
 </footer>
 <script src="/assets/config.js?v=7c300a3d"></script>
-<script src="/assets/acct.js?v=56bdcf43"></script>
+<script src="/assets/acct.js?v=d82b198b"></script>
 <script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>
-<script src="/assets/t.js?v=7405c3cd" defer></script>
+<script src="/assets/t.js?v=d82b198b" defer></script>
 <script src="/assets/push.js?v=000ab9e1" defer></script>
 <script src="/assets/remind.js?v=2d777b8e" defer></script>
 

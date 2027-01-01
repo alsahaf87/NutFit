@@ -6,7 +6,7 @@ const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const fmt = (n, d) => AR((+n).toFixed(d || 0));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = () => { try { return sessionStorage.getItem('nf_adm') || localStorage.getItem('nf_adm') || ''; } catch (e) { return ''; } };
-const DR = { name: 'د. محمد الصحاف', title: 'صيدلي BCPS · ماجستير تغذية علاجية', board: 'مدرب معتمد NASM · معتمد SCOPE', site: 'nutfit.pages.dev' };
+const DR = { name: 'د. محمد الصحاف', title: 'صيدلي BCPS · ماجستير تغذية علاجية', board: 'مدرب معتمد NASM · معتمد SCOPE', site: 'nutfitworld.com' };
 const CONDS = [['diabetes', 'سكر النوع التاني'], ['prediabetes', 'ما قبل السكر / مقاومة إنسولين'], ['htn', 'ضغط مرتفع'], ['dyslip', 'كوليسترول / دهون عالية'], ['ckd', 'مرض كلى مزمن (من غير غسيل)'], ['fattyliver', 'كبد دهني'], ['gout', 'نقرس / حمض بوليك'], ['pcos', 'تكيس المبايض'], ['hypothyroid', 'خمول الغدة الدرقية'], ['anemia', 'أنيميا نقص الحديد'], ['gerd', 'ارتجاع / حموضة'], ['osteoporosis', 'هشاشة عظام'], ['celiac', 'حساسية القمح (سيلياك)'], ['lactose', 'عدم تحمل اللاكتوز'], ['g6pd', 'أنيميا الفول (G6PD)'], ['hf', 'ضعف عضلة القلب']];
 const ACTS = [[1.2, 'خامل (مكتب، من غير رياضة)'], [1.375, 'نشاط خفيف (رياضة ١–٣ أيام)'], [1.55, 'نشاط متوسط (٣–٥ أيام)'], [1.725, 'نشاط عالي (٦–٧ أيام)'], [1.9, 'رياضي / شغل بدني جامد']];
 let FOODS = null, last = null, cur = null;
@@ -18,7 +18,7 @@ async function check() {
   catch (e) { $('clerr').textContent = 'مشكلة في الاتصال، جرّب تاني.'; show(false); }
 }
 function forget() { try { sessionStorage.removeItem('nf_adm'); localStorage.removeItem('nf_adm'); } catch (e) { } }
-function show(ok) { $('cllogin').hidden = ok; $('clapp').hidden = !ok; if (ok) { init(); document.dispatchEvent(new Event('nf-clinic-in')); } }
+function show(ok) { $('cllogin').hidden = ok; $('clapp').hidden = !ok; if (ok) { try { if (!localStorage.getItem('nf_own_set')) { localStorage.setItem('nf_own', '1'); localStorage.setItem('nf_own_set', '1'); document.cookie = 'nf_own=1; Max-Age=31536000; Path=/; Secure; SameSite=Lax'; } } catch (_) { } init(); document.dispatchEvent(new Event('nf-clinic-in')); } }
 $('clf').addEventListener('submit', e => { e.preventDefault(); const v = $('clk').value.trim(); if (!v) return; try { sessionStorage.setItem('nf_adm', v); if ($('clrem').checked) localStorage.setItem('nf_adm', v); } catch (_) { } $('clk').value = ''; $('clerr').textContent = ''; check(); });
 $('clout').addEventListener('click', () => { forget(); location.reload(); });
 
@@ -29,9 +29,15 @@ function init() {
   $('fcond').innerHTML = CONDS.map(([k, t]) => `<label class="chk"><input type="checkbox" name="cond" value="${k}"> ${t}</label>`).join('');
   $('falg').innerHTML = Object.entries(C.ALG).map(([k, t]) => `<label class="chk"><input type="checkbox" name="alg" value="${k}"> ${t}</label>`).join('');
   $('fact').innerHTML = ACTS.map(([v, t]) => `<option value="${v}"${v === 1.375 ? ' selected' : ''}>${t}</option>`).join('');
+  if (window.NFCTR) { $('ftrareas').innerHTML = Object.entries(NFCTR.AREAS).map(([k, t]) => `<label class="chk"><input type="checkbox" name="trarea" value="${k}"> ${t}</label>`).join(''); $('ftrlim').innerHTML = Object.entries(NFCTR.LIMITS).map(([k, t]) => `<label class="chk"><input type="checkbox" name="trlim" value="${k}"> ${t}</label>`).join(''); }
+  $('ftron').addEventListener('change', trVis); trVis();
   const d = new Date(); $('fstart').value = d.toISOString().slice(0, 10); $('fibd').value = todayISO(); $('fibd').max = todayISO();
   ['fsex', 'fage'].forEach(id => $(id).addEventListener('input', vis)); $('fcond').addEventListener('change', spRender); vis(); listClients(); spRender();
 }
+function trVis() { const on = $('ftron').checked; $('trbox').hidden = !on; $('clgo').textContent = on ? '✨ اعمل النظام الغذائي + التدريبي' : '✨ اعمل النظام الغذائي (أسبوعين)'; }
+function trOpts() { return { on: $('ftron').checked && !!window.NFCTR, place: $('ftrplace').value, days: +$('ftrdays').value, level: $('ftrlevel').value, areas: [...document.querySelectorAll('input[name=trarea]:checked')].map(x => x.value), limits: [...document.querySelectorAll('input[name=trlim]:checked')].map(x => x.value) }; }
+const trSig = o => [o.place, o.days, o.level, (o.areas || []).join(','), (o.limits || []).join(',')].join('|');
+let TRC = null; // doctor's edited sessions {sig, ses}
 function vis() {
   const f = $('fsex').value === 'f', a = +$('fage').value || 0;
   $('wpreg').hidden = !(f && a >= 14 && a <= 50); if ($('wpreg').hidden) $('fpreg').value = '';
@@ -42,7 +48,8 @@ function read() {
   const c = { name: v('fname') || 'العميل', phone: v('fphone'), sex: $('fsex').value, age: num('fage'), h: num('fh'), w: num('fw'), act: +$('fact').value, goal: $('fgoal').value, meals: $('fmeals').value,
     preg: $('fpreg').value || '', pbf: num('fpbf'), smm: num('fsmm'), vfl: num('fvfl'), tw: num('ftw'), kcalOverride: num('fkcal'),
     cond: [...document.querySelectorAll('input[name=cond]:checked')].map(x => x.value), allergy: [...document.querySelectorAll('input[name=alg]:checked')].map(x => x.value),
-    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), bfm: num('fbfm'), bmr: num('fbmr'), ibh: IBH.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm') };
+    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), bfm: num('fbfm'), bmr: num('fbmr'), ibh: IBH.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm'), nobread: $('fnobread').checked, tr: trOpts() };
+  if (c.tr.on) c.tr.ses = TRC && TRC.sig === trSig(c.tr) ? TRC.ses.map(s => [s[0], s[1].slice()]) : NFCTR.build(c.tr);
   if (c.age && c.age < 18) { c.act = c.act; c.pbf = c.smm = c.vfl = null; }
   return c;
 }
@@ -194,10 +201,19 @@ function summaryHTML() {
 function render() {
   const { c, tg, pl } = last, warn = [...(tg.warn || []), ...(pl.warn || [])];
   $('clsum').innerHTML = `<h2>📋 ${esc(c.name)}</h2>` + summaryHTML() + (warn.length ? `<div class="cwarn">${warn.map(w => '⚠️ ' + AR(esc(w))).join('<br>')}</div>` : '') + (tg.notes.length ? `<div class="cnote">${tg.notes.map(n => '• ' + AR(esc(n))).join('<br>')}</div>` : '') + (pl.dropped && pl.dropped.length ? `<p class="note">وجبات اتشالت عشان الحساسية/الحالة: ${AR(pl.dropped.length)}</p>` : '');
+  trRender();
   $('clshop').innerHTML = `<details class="cday"><summary><b>🛒 قائمة المشتريات (أسبوعين)</b><span>كميات تقريبية قبل الطبخ</span></summary>${shopHTML('shgrid')}</details>`;
   $('cldays').innerHTML = pl.days.map((d, i) => `<details class="cday"${i === 0 ? ' open' : ''}><summary><b>${dayLabel(i)}</b><span>${fmt(d.tot[0])} سعر · ${fmt(d.tot[1])} جم بروتين</span></summary>${d.meals.map(m => `<div class="cmeal"><h4>${C.SLOT[m.slot]} <small>${esc(m.name)}</small></h4><ul>${m.items.map(it => `<li>${itemTxt(it)}</li>`).join('')}</ul></div>`).join('')}</details>`).join('');
 }
 
+
+function trRender() { const box = $('cltr'), t = last && last.c.tr; if (!t || !t.on || !window.NFCTR) { box.hidden = true; box.innerHTML = ''; return; } box.hidden = false; box.innerHTML = NFCTR.editor(t, t.ses, last.c.goal); }
+function trChanged() { const t = last.c.tr; TRC = { sig: trSig(t), ses: t.ses.map(s => [s[0], s[1].slice()]) }; ready = null; building = null; trRender(); autosave(); btnState('busy'); clearTimeout(trChanged.t); trChanged.t = setTimeout(prebuild, 700); }
+$('cltr').addEventListener('change', e => { if (!last) return; const t = last.c.tr, s = e.target; if (s.tagName === 'SELECT') { t.ses[+s.dataset.s][1][+s.dataset.x] = s.value; trChanged(); } });
+$('cltr').addEventListener('input', e => { if (!last || !e.target.classList.contains('ctrt')) return; const t = last.c.tr; t.ses[+e.target.dataset.s][0] = e.target.value.slice(0, 50) || 'تمرين'; TRC = { sig: trSig(t), ses: t.ses.map(s => [s[0], s[1].slice()]) }; ready = null; building = null; btnState('busy'); clearTimeout(trChanged.t); trChanged.t = setTimeout(() => { autosave(); prebuild(); }, 900); });
+$('cltr').addEventListener('click', e => { if (!last) return; const t = last.c.tr, b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('ctrdel')) { const L = t.ses[+b.dataset.s][1]; if (L.length <= 1) { toast('لازم يفضل تمرين واحد على الأقل'); return; } L.splice(+b.dataset.x, 1); trChanged(); }
+  else if (b.classList.contains('ctradd')) { const L = t.ses[+b.dataset.s][1]; if (L.length >= 10) { toast('كفاية ١٠ تمارين في اليوم'); return; } const all = NFCTR.build(Object.assign({}, t, { days: 2 })).flatMap(x => x[1]).concat(['plank', 'sideb', 'gbridge', 'pushup', 'bwsquat', 'dbrow', 'curl', 'lateral']); const k = all.find(x => NFCTR.E[x] && !L.includes(x)); if (k) { L.push(k); trChanged(); } } });
 
 /* ---------- shopping list (2 weeks, raw/purchase amounts, approximate) ---------- */
 // cooked name → [[buy name, grams raw per 1 g cooked (or per unit), unit kind, group]]  kinds: g, ml (oil), L (milk), n:<g per piece>:<word>
@@ -223,7 +239,7 @@ const BUY = {
   'سلطة خضراء بدون زيت': [['خس / جرجير', .35, 'g', 'veg'], ['خيار', .35, 'g', 'veg'], ['طماطم', .3, 'g', 'veg']],
   'زيت زيتون': [['زيت زيتون', 1 / .92, 'ml', 'fat']], 'لبن خالي الدسم': [['لبن خالي الدسم', 1 / 1030, 'L', 'dairy']], 'لبن كامل الدسم': [['لبن كامل الدسم', 1 / 1030, 'L', 'dairy']], 'لبن رايب': [['لبن رايب', 1 / 1030, 'L', 'dairy']],
   'زبادي': [['زبادي (علب)', 1, 'n:105:علبة', 'dairy']], 'زبادي يوناني لايت': [['زبادي يوناني لايت', 1, 'g', 'dairy']] };
-const BGRP = [['pro', '🥩 بروتين وبيض'], ['dairy', '🥛 ألبان'], ['carb', '🍞 نشويات وعيش'], ['leg', '🫘 بقوليات'], ['veg', '🥦 خضار'], ['fruit', '🍎 فاكهة'], ['fat', '🫒 زيوت ومكسرات'], ['other', '🧂 حاجات تانية']];
+const BGRP = [['pro', '🥩 بروتين وبيض'], ['dairy', '🥛 ألبان'], ['carb', '🍚 نشويات'], ['leg', '🫘 بقوليات'], ['veg', '🥦 خضار'], ['fruit', '🍎 فاكهة'], ['fat', '🫒 زيوت ومكسرات'], ['other', '🧂 حاجات تانية']];
 const CATG = { 'ألبان': 'dairy', 'خضار': 'veg', 'فواكه': 'fruit', 'دهون ومكسرات': 'fat', 'نشويات': 'carb', 'بروتين': 'pro', 'بقوليات': 'leg' };
 function shopping() {
   const tot = {}; const add = (n, q, kind, g) => { const k = n + '|' + kind; (tot[k] = tot[k] || { n, kind, g, q: 0 }).q += q; };
@@ -246,11 +262,14 @@ function listClients() { const L = getL(); $('clsaved').innerHTML = '<option val
 $('clsave').addEventListener('click', () => { if (!last) return; const L = getL().filter(x => x.c.name !== last.c.name || x.c.phone !== last.c.phone); L.unshift({ t: Date.now(), c: last.c }); try { localStorage.setItem(LS, JSON.stringify(L.slice(0, 200))); toast('✅ اتحفظ على الجهاز ده'); } catch (e) { toast('مساحة الجهاز مليانة'); } listClients(); });
 $('clsaved').addEventListener('change', () => { const x = getL()[+$('clsaved').value]; if (!x) return; fill(x.c); cur = x.c; gen(true); });
 $('cldel').addEventListener('click', () => { const i = $('clsaved').value; if (i === '') { toast('اختار العميل الأول'); return; } const L = getL(); L.splice(+i, 1); localStorage.setItem(LS, JSON.stringify(L)); listClients(); toast('اتمسح'); });
-$('clnew').addEventListener('click', () => { $('clform').reset(); document.querySelectorAll('#clform .auto').forEach(x => x.classList.remove('auto')); cur = null; last = null; SP = []; spRender(); IBH = []; ibDirty = false; $('fibd').value = todayISO(); $('clres').hidden = true; init(); $('fstart').value = new Date().toISOString().slice(0, 10); vis(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('clnew').addEventListener('click', () => { $('clform').reset(); document.querySelectorAll('#clform .auto').forEach(x => x.classList.remove('auto')); cur = null; last = null; TRC = null; SP = []; spRender(); IBH = []; ibDirty = false; $('fibd').value = todayISO(); $('clres').hidden = true; init(); $('fstart').value = new Date().toISOString().slice(0, 10); vis(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 function fill(c) {
   const set = (id, v) => { $(id).value = v == null ? '' : v; };
   set('fname', c.name); set('fphone', c.phone); set('fsex', c.sex); set('fage', c.age); set('fkm', c.kmonths); set('fh', c.h); set('fw', c.w); set('fact', c.act); set('fgoal', c.goal); set('fmeals', c.meals); set('fpbf', c.pbf); set('fsmm', c.smm); set('fvfl', c.vfl); set('ftw', c.tw); set('fkcal', c.kcalOverride); set('fdis', c.dislike); set('fnotes', c.notes); set('fstart', c.start); vis(); set('fpreg', c.preg);
   SP = (c.supps || []).map(x => ({ ...x })); spRender(); IBH = (c.ibh || []).map(x => ({ ...x })); set('fbfm', c.bfm); set('fbmr', c.bmr); $('fibd').value = todayISO(); ibDirty = false;
+  $('fnobread').checked = c.nobread !== false; const t = c.tr || {}; $('ftron').checked = !!t.on; if (t.place) set('ftrplace', t.place); if (t.days) set('ftrdays', t.days); if (t.level) set('ftrlevel', t.level);
+  document.querySelectorAll('input[name=trarea]').forEach(x => x.checked = (t.areas || []).includes(x.value)); document.querySelectorAll('input[name=trlim]').forEach(x => x.checked = (t.limits || []).includes(x.value));
+  TRC = t.on && t.ses ? { sig: trSig(t), ses: t.ses.map(s => [s[0], s[1].slice()]) } : null; trVis();
   document.querySelectorAll('input[name=cond]').forEach(x => x.checked = (c.cond || []).includes(x.value)); document.querySelectorAll('input[name=alg]').forEach(x => x.checked = (c.allergy || []).includes(x.value));
 }
 function toast(t) { const el = $('cltoast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
@@ -309,7 +328,7 @@ function pagesHTML(logo, av) {
   const groups = shopping();
   const S3 = groups.map(([t, L], gi) => ({ pre: gi === 0 ? `<h2 class="psec"><img class="psico" src="${IC('cart')}" alt="">قائمة المشتريات للأسبوعين <small class="pss">كميات تقريبية قبل الطبخ · ممكن تشتري نصها كل أسبوع</small></h2>` : '', head: `<h5>${t}</h5>`, cont: `<h5>${t} <small>(تكملة)</small></h5>`, cls: 'pshg', wrap: 'ul', items: L.map(([n, q]) => `<li><span class="shbox"></span>${esc(n)}<b>${DEC(q)}</b></li>`) }));
   S3.push(`<h2 class="psec"><img class="psico" src="${IC('swap')}" alt="">بدائل بنفس الكمية تقريبًا <small class="pss">لو حاجة مش موجودة أو زهقت منها (إلا لو ممنوعة عليك)</small></h2><div class="psb">
-  <div><b>🍞 رغيف بلدي صغير</b>٦ معالق أرز · ٢ بطاطس متوسطة · ٣ شرايح توست · ٦ معالق شوفان</div>
+  ${c.nobread === false ? '<div><b>🍞 رغيف بلدي صغير</b>٦ معالق أرز · ٢ بطاطس متوسطة · ٣ شرايح توست · ٦ معالق شوفان</div>' : '<div><b>🍚 ٦ معالق أرز مطبوخ (١٢٠ جم)</b>٢ بطاطس متوسطة · بطاطا متوسطة · ٦ معالق شوفان · ٦ معالق مكرونة مسلوقة</div>'}
   <div><b>🍗 صدر فراخ ١٠٠ جم</b>بلطي ١٢٠ جم · علبة تونة صغيرة · لحمة قليلة الدهن ٩٠ جم · ٣ بيضات</div>
   <div><b>🥛 علبة زبادي</b>كوباية لبن خالي الدسم · كوباية رايب · ٤ معالق جبنة قريش</div>
   <div><b>🍎 حصة فاكهة</b>تفاحة · برتقالة · موزة صغيرة · كوباية فراولة · ٢ يوسفي</div>
@@ -322,7 +341,9 @@ function pagesHTML(logo, av) {
   ${tipCard('pan', 'طريقة الطبخ', 'شوي أو سلق أو فرن أو تسبيك بمعلقة الزيت المكتوبة بس. <b>ممنوع القلي الغزير.</b>')}
   ${tipCard('alert', 'لو حسيت بتعب', 'دوخة أو تعب شديد أو هبوط سكر؟ <b>كلّم الدكتور فورًا</b>.')}</div>`);
   S3.push(`<div class="pdisc">⚕️ النظام ده معمول خصيصًا لـ ${esc(c.name)} حسب البيانات اللي اتسجلت في العيادة يوم ${AR(new Date().toLocaleDateString('en-GB'))}. مش مناسب لحد تاني، ومايغنيش عن متابعة الدكتور المعالج والأدوية. القيم الغذائية تقديرية حسب طريقة الطبخ. المراجع: IOM DRI · WHO 2007 · KDOQI 2020 · ADA Standards of Care · ESPEN · AHA/DASH · DGA 2025–2030.</div>`);
-  return [S1.concat(S2, S3)];
+  const secs = [S1.concat(S2, S3)];
+  if (c.tr && c.tr.on && window.NFCTR && (c.tr.ses || []).length) secs.push(NFCTR.pdfBlocks(c.tr, c.tr.ses, c.goal));
+  return secs;
 }
 function paginate(box, sections, logo, av) { // continuous flow; splittable blocks (days, shopping groups) continue on the next page with «(تكملة)»
   const pages = []; let mb = null, avail = 0;
@@ -362,7 +383,12 @@ async function makePDF() {
     const secs = pagesHTML(logo, av); await new Promise(r => setTimeout(r, 0));
     await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     // largest text that still fits in 6 pages (pages are always filled top to bottom)
-    for (const k of [1, .94, .88, .83, .78, .74, .7]) { box.innerHTML = ''; box.style.setProperty('--k', k); if (paginate(box, secs, logo, av) <= 6) break; }
+    // diet part: largest text that still fits in 6 pages; training part: always full size, on its own pages after it
+    const dietS = secs.slice(0, 1), trS = secs.slice(1);
+    for (const k of [1, .94, .88, .83, .78, .74, .7]) { box.innerHTML = ''; box.style.setProperty('--k', k); if (paginate(box, dietS, logo, av) <= 6) break; }
+    if (trS.length) { const tb = document.createElement('div'); tb.style.setProperty('--k', 1); box.appendChild(tb); paginate(tb, trS, logo, av); }
+    { const all = box.querySelectorAll('.xpg'); all.forEach((pg, i) => { pg.querySelector('.xpf').innerHTML = `<span>${DR.site}</span><span>صفحة ${AR(i + 1)} من ${AR(all.length)}</span>`; }); }
+    await wait(Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))), 20000).catch(() => {});
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = box.querySelectorAll('.xpg');
     const scale = 2.6; // sharp text when zoomed on the phone (A4 ≈ 2064×2920 px)
     for (let i = 0; i < pages.length; i++) {
@@ -370,8 +396,9 @@ async function makePDF() {
       const cv = await wait(window.html2canvas(pages[i], { scale, backgroundColor: '#ffffff', logging: false, imageTimeout: 8000,
         ignoreElements: el => el.parentNode === document.body && el !== box && el.tagName !== 'HEAD' }), 60000);
       if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
+      try { const pr = pages[i].getBoundingClientRect(), kx = 210 / pr.width, ky = 297 / pr.height; pages[i].querySelectorAll('a[href^="http"]').forEach(a => { const r = a.getBoundingClientRect(); if (r.width && r.height) pdf.link((r.left - pr.left) * kx, (r.top - pr.top) * ky, r.width * kx, r.height * ky, { url: a.href }); }); } catch (_) { }
     }
-    const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-نظام-أسبوعين.pdf`, blob = pdf.output('blob');
+    const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-${last.c.tr && last.c.tr.on ? 'نظام-غذائي-وتدريبي' : 'نظام-أسبوعين'}.pdf`, blob = pdf.output('blob');
     if (!last || JSON.stringify(last.c) !== key) return null; ready = { blob, fn, key }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات)`; return ready;
   } catch (e) { $('clpmsg').textContent = 'حصلت مشكلة في عمل الـ PDF. اقفل التطبيقات المفتوحة وجرّب تاني.'; console.error(e); return null; }
   finally { if (box) box.remove(); }

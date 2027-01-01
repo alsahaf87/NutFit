@@ -49,7 +49,82 @@ async function serveVideo(request, env, url) {
   return new Response(head ? null : v.buf, { status: 200, headers: h });
 }
 
+
+// ---------- accurate server-side visit counter ----------
+// Every real page load is counted here, even when the visitor's browser blocks scripts or leaves before the page
+// finishes loading. Stored: day, hour, page, source site, device, country, language, and a one-day visitor code
+// (a hash of the connection + browser with a secret that changes daily). No IP, no cookies, no personal data.
+const BOT = /bot\b|bot\/|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|meta-external|whatsapp|telegram|twitter|linkedin|embedly|discord|skype|slack|curl|wget|python|go-http|java\/|okhttp|axios|node-fetch|undici|scrapy|httpclient|monitor|uptime|pingdom|ahrefs|semrush|mj12|dotbot|petal|yandex|baidu|bytespider|gptbot|claude|anthropic|perplexity|ccbot|amazonbot|applebot|google-inspection|chrome-lighthouse|phantom|selenium|puppeteer|playwright/i;
+const DC_ASN = new Set([16509, 14618, 15169, 396982, 8075, 14061, 16276, 24940, 63949, 45102, 132203, 31898, 20473, 9009, 51167, 60781, 212238, 36352, 55286, 397423]);
+const SRC_HOST = [[/(^|\.)(facebook\.com|fb\.me|fb\.com|fb\.watch)$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)(google\.[a-z.]+|googleadservices\.com)$/, 'google'],
+  [/(^|\.)(bing\.com|msn\.com)$/, 'bing'], [/(^|\.)(t\.co|x\.com|twitter\.com)$/, 'x'], [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)(pinterest\.[a-z.]+|pin\.it)$/, 'pinterest'],
+  [/(^|\.)snapchat\.com$/, 'snapchat'], [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'whatsapp'], [/(^|\.)(t\.me|telegram\.org)$/, 'telegram'],
+  [/(^|\.)(duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|ecosia\.org|brave\.com)$/, 'search'], [/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com)$/, 'ai']];
+function srcOf(url, ref, ua) {
+  const q = url.searchParams, u = (q.get('utm_source') || '').toLowerCase();
+  if (u) { for (const k of ['facebook', 'instagram', 'google', 'youtube', 'pinterest', 'snapchat', 'tiktok', 'whatsapp', 'telegram', 'x']) if (u.includes(k) || (k === 'facebook' && /^fb/.test(u)) || (k === 'instagram' && /^ig/.test(u))) return k; return u.replace(/[^a-z0-9_.-]/g, '').slice(0, 20) || 'other'; }
+  if (q.has('fbclid')) return /instagram/i.test(ua) ? 'instagram' : 'facebook';
+  if (q.has('igshid') || q.has('igsh')) return 'instagram';
+  if (q.has('gclid') || q.has('gbraid') || q.has('wbraid')) return 'google';
+  if (q.has('ttclid')) return 'tiktok';
+  if (q.has('ScCid') || q.has('sccid')) return 'snapchat';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|\[FB/i.test(ua)) return 'facebook';
+  if (/Snapchat/i.test(ua)) return 'snapchat';
+  if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)) return 'tiktok';
+  if (/Pinterest\//i.test(ua)) return 'pinterest';
+  if (ref) { for (const [re, s] of SRC_HOST) if (re.test(ref)) return s; return 'site:' + ref.slice(0, 40); }
+  return 'direct';
+}
+let pvReady = false;
+async function logView(request, env, url) {
+  try {
+    const h = request.headers, ua = h.get('user-agent') || '';
+    if (!/Mozilla\//.test(ua) || BOT.test(ua)) return;
+    if (/prefetch|prerender/i.test((h.get('sec-purpose') || '') + (h.get('purpose') || '') + (h.get('x-moz') || ''))) return;
+    const dest = h.get('sec-fetch-dest');
+    if (dest ? dest !== 'document' : !h.get('accept-language')) return;
+    if (/(^|;\s*)nf_own=1/.test(h.get('cookie') || '')) return;
+    const cf = request.cf || {};
+    if (DC_ASN.has(Number(cf.asn))) return;
+    let ref = ''; try { const r = h.get('referer'); if (r) { const x = new URL(r).hostname.replace(/^www\./, ''); if (x !== url.hostname && x !== 'nutfitworld.com' && !/nutfit\.pages\.dev$/.test(x)) ref = x; else ref = '='; } } catch (e) {}
+    const ent = ref === '=' ? 0 : 1; if (ref === '=') ref = '';
+    const src = ent ? srcOf(url, ref, ua) : '';
+    const now = Date.now(), rt = new Date(now + 3 * 36e5), day = rt.toISOString().slice(0, 10), hr = rt.getUTCHours();
+    const ip = h.get('cf-connecting-ip') || '';
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '|' + (env.ADMIN_KEY || 'nf') + '|' + ip + '|' + ua));
+    const vh = [...new Uint8Array(buf).slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const dev = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua) ? 't' : /Mobi|iPhone|iPod|Android|IEMobile|Opera Mini/i.test(ua) ? 'm' : 'd';
+    let path = url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+    if (path.length > 1) path = path.replace(/\/$/, '');
+    path = path.slice(0, 70);
+    const lang = /^(en|ur|bn)$/.test(url.searchParams.get('lang') || '') ? url.searchParams.get('lang') : 'ar';
+    if (!pvReady) {
+      await env.DB.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, ts INTEGER NOT NULL, hr INTEGER, path TEXT, vh TEXT, src TEXT, dev TEXT, ctry TEXT, lang TEXT, ent INTEGER DEFAULT 0)').run();
+      await env.DB.prepare('CREATE INDEX IF NOT EXISTS pv_day ON pv(day)').run();
+      await env.DB.prepare('CREATE INDEX IF NOT EXISTS pv_ts ON pv(ts)').run();
+      pvReady = true;
+    }
+    await env.DB.prepare('INSERT INTO pv (day, ts, hr, path, vh, src, dev, ctry, lang, ent) VALUES (?,?,?,?,?,?,?,?,?,?)')
+      .bind(day, now, hr, path, vh, src, dev, String(cf.country || '').slice(0, 2), lang, ent).run();
+    if (Math.random() < 0.002) await env.DB.prepare("DELETE FROM pv WHERE day < date('now','-400 days')").run();
+  } catch (e) { /* never break the page */ }
+}
+const NOCOUNT = /^\/(admin|clinic|__gate|404|move|_supp)(\.html)?$/;
+
 export async function onRequest(ctx) {
+  const res = await route(ctx);
+  try {
+    const { request, env } = ctx, url = new URL(request.url);
+    if (env.DB && request.method === 'GET' && res && res.status === 200 && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/assets/') &&
+        !url.pathname.startsWith('/data') && !NOCOUNT.test(url.pathname) && (!/\.[a-z0-9]{2,5}$/i.test(url.pathname) || /\.html$/i.test(url.pathname)) &&
+        /text\/html/i.test(res.headers.get('content-type') || '') && (url.hostname === 'nutfitworld.com' || url.hostname.endsWith('nutfit.pages.dev')))
+      ctx.waitUntil(logView(request, env, url));
+  } catch (e) {}
+  return res;
+}
+
+async function route(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
 

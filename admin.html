@@ -58,7 +58,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — دكتورك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="assets/site.css?v=564b7cf2">
 </head>
 <body>
 
@@ -106,7 +106,10 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
  <div class="adtop"><h1>📊 لوحة تحكم NutFit</h1><div class="seg" id="adrange"><button type="button" data-d="1" aria-pressed="false">النهاردة</button><button type="button" data-d="7" aria-pressed="true">٧ أيام</button><button type="button" data-d="30" aria-pressed="false">٣٠ يوم</button><button type="button" data-d="90" aria-pressed="false">٩٠ يوم</button></div>
  <div class="adtools"><small id="adupd"></small><button type="button" class="btn ghost" id="adref">↻ تحديث</button><button type="button" class="btn ghost" id="adout">خروج</button></div></div>
  <p id="admsg" class="admsg"></p>
+ <div class="adlive" id="adlive"></div>
+ <p class="adnew" id="adnew" hidden></p>
  <div class="adkpi" id="adkpi"></div>
+ <label class="adownl"><input type="checkbox" id="adown"> متحسبش زياراتي أنا من الجهاز ده (عشان الأرقام تبقى للناس بس)</label>
  <div class="adcard adpush"><h3>🔔 إشعار لكل المشتركين <small id="adpsubs"></small></h3>
  <form id="adpf"><input id="adpt" maxlength="80" required placeholder="العنوان، مثلًا: 🔥 تحدي الأسبوع"><textarea id="adpb" maxlength="240" rows="2" required placeholder="الرسالة، مثلًا: اعمل ٥٠ ألف خطوة الأسبوع ده وخد شارة البطل!"></textarea>
  <select id="adpu"><option value="/steps?go=1">يفتح: عدّاد الخطوات</option><option value="/">يفتح: الرئيسية</option><option value="/hiit">يفتح: HIIT</option><option value="/rescue">يفتح: اليوم المزدحم</option><option value="/me">يفتح: رحلتي</option><option value="/articles">يفتح: المقالات</option></select>
@@ -117,15 +120,18 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <div id="adcView" class="adcview" hidden></div>
   <p class="note">بيانات العميل (الوزن، InBody، التمارين، الأكل) بتظهر بس لو هو وافق على المتابعة من صفحة حسابه. الباسورد متشفّر ومحدش يقدر يشوفه؛ لو عميل نسيه اعمله «باسورد مؤقت» وابعتهوله.</p>
  </div>
- <div class="adcard"><h3>الزوار يوم بيوم</h3><div id="adchart"></div></div>
+ <div class="adcard"><h3>📈 الزوار يوم بيوم</h3><div id="adchart"></div></div>
  <div class="adgrid">
-  <div class="adcard"><h3>أكتر الصفحات زيارة</h3><ul class="adbars" id="adpages"></ul></div>
-  <div class="adcard"><h3>الزوار جايين منين</h3><ul class="adbars" id="adrefs"></ul><p class="note">لو الزائر فتح اللينك مباشرة (من الواتساب مثلًا) مش بيظهر هنا. ضيف <code dir="ltr">?utm_source=instagram</code> لآخر اللينك اللي بتنشره عشان تعرف المصدر.</p></div>
-  <div class="adcard"><h3>البلاد</h3><ul class="adbars" id="adctry"></ul></div>
-  <div class="adcard"><h3>استخدام الأدوات</h3><ul class="adbars" id="adevs"></ul></div>
-  <div class="adcard"><h3>الأجهزة</h3><div id="addev"></div></div>
+  <div class="adcard"><h3>🧭 الزوار جايين منين</h3><ul class="adbars" id="adsrc"></ul><p class="note">بنعرف المصدر تلقائي من فيسبوك وإنستجرام وسناب وتيك توك وجوجل وبينترست. «مباشر» غالبًا لينك اتبعت على الواتساب. لو عايز تفرّق الواتساب بالظبط ضيف <code dir="ltr">?utm_source=whatsapp</code> لآخر اللينك.</p></div>
+  <div class="adcard"><h3>⏰ أوقات الدخول (بتوقيت السعودية)</h3><div id="adhours"></div></div>
+  <div class="adcard"><h3>🚪 أول صفحة الناس بتفتحها</h3><ul class="adbars" id="adland"></ul></div>
+  <div class="adcard"><h3>📄 أكتر الصفحات مشاهدة</h3><ul class="adbars" id="adpages"></ul></div>
+  <div class="adcard"><h3>🌍 البلاد</h3><ul class="adbars" id="adctry"></ul></div>
+  <div class="adcard"><h3>🛠️ استخدام الأدوات</h3><ul class="adbars" id="adevs"></ul></div>
+  <div class="adcard"><h3>🗣️ اللغة</h3><ul class="adbars" id="adlang"></ul></div>
+  <div class="adcard"><h3>📱 الأجهزة</h3><div id="addev"></div></div>
  </div>
- <p class="note">🔒 الأرقام مجهولة الهوية: مفيش أسماء ولا أرقام تليفونات ولا IP. «زائر» = جهاز فتح الموقع في اليوم ده (لو نفس الشخص دخل يومين بيتحسب مرتين).</p>
+ <p class="note">🔒 الأرقام مجهولة الهوية: مفيش أسماء ولا أرقام تليفونات ولا IP محفوظ. كل فتحة صفحة بتتحسب على السيرفر نفسه، حتى لو الزائر قفل بسرعة أو عنده مانع إعلانات، والبوتات وجوجل مش بتتحسب. «زائر» = جهاز دخل في اليوم ده (لو نفس الشخص دخل يومين بيتحسب مرتين). «زيارة» = مرة دخل فيها الموقع من برّه.</p>
 </div></div></section>
 <footer><div class="wrap">
   <div><a class="flogo" href="index.html"><img src="assets/brand/logo-stack.webp" width="600" height="510" alt="NutFit — Dr. Mohamed Alsahaf" loading="lazy"></a></div>
@@ -136,13 +142,13 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
 </footer>
 <script src="assets/config.js?v=7c300a3d"></script>
-<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/acct.js?v=d82b198b"></script>
 <script src="assets/common.js?v=8ac28b32"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
 <script src="assets/journey.js?v=c3e7c24a"></script>
 <script src="assets/push.js?v=000ab9e1" defer></script>
 <script src="assets/remind.js?v=2d777b8e" defer></script>
-<script src="assets/admin.js?v=304da2ae" defer></script><script src="assets/adclients.js?v=5d4d2210" defer></script>
+<script src="assets/admin.js?v=a92fc86a" defer></script><script src="assets/adclients.js?v=5d4d2210" defer></script>
 </body>
 </html>

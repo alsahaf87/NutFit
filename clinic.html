@@ -58,7 +58,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — دكتورك في جيبك، د. محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="assets/site.css?v=564b7cf2">
 </head>
 <body>
 
@@ -124,15 +124,26 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
    <div class="cl3"><label>نسبة الدهون ٪<input id="fpbf" inputmode="decimal"></label><label>كتلة العضلات (SMM) كجم<input id="fsmm" inputmode="decimal"></label><label>الدهون الحشوية<input id="fvfl" inputmode="decimal"></label></div></fieldset>
   <fieldset class="full clfs"><legend>٣. الحالة الصحية</legend><div class="chks" id="fcond"></div></fieldset>
   <fieldset class="full clfs"><legend>٤. حساسية من أكل</legend><div class="chks" id="falg"></div>
+   <label class="full chk clnb"><input type="checkbox" id="fnobread" checked> 🚫 من غير عيش ولا توست خالص (بيتبدّل بشوفان في الفطار، وأرز أو بطاطس في الغدا والعشا)</label>
    <label class="full">أكلات مش بيحبها <small>(افصل بفاصلة، مثلًا: كبدة، بامية، سمك)</small><input id="fdis" maxlength="200"></label></fieldset>
   <details class="full clfs cladv"><summary>إعدادات متقدمة (اختياري)</summary><div class="cl3">
    <label>وزن مستهدف يدوي (كجم)<input id="ftw" inputmode="decimal"></label><label>سعرات يدوية<input id="fkcal" inputmode="numeric" placeholder="سيبها فاضية للحساب التلقائي"></label></div></details>
   <fieldset class="full clfs"><legend>٥. مكملات غذائية <small>(اختياري، بتظهر في الـ PDF)</small></legend>
    <select id="spsel" aria-label="أضف مكمل"></select><div id="splist" class="splist"></div><p id="spwarn" class="cwarn" hidden></p>
    <p class="note">الجرعات المكتوبة جرعات شائعة للكبار. عدّلها براحتك قبل ما تعمل النظام.</p></fieldset>
+  <fieldset class="full clfs cltrfs"><legend>٦. النظام التدريبي <small>(بيطلع مع النظام الغذائي في نفس الـ PDF، بالصور ولينك يوتيوب لكل تمرين)</small></legend>
+   <label class="chk cltron"><input type="checkbox" id="ftron" checked> <b>ضيف نظام تدريبي للعميل</b></label>
+   <div id="trbox">
+    <div class="cl3"><label>مكان التمرين<select id="ftrplace"><option value="gym">🏋️ الجيم</option><option value="home_db" selected>🏠 البيت بدمبلز</option><option value="home_bw">🏠 البيت من غير أدوات</option></select></label>
+    <label>أيام في الأسبوع<select id="ftrdays"><option value="2">٢ أيام</option><option value="3" selected>٣ أيام</option><option value="4">٤ أيام</option><option value="5">٥ أيام</option><option value="6">٦ أيام</option></select></label>
+    <label>المستوى<select id="ftrlevel"><option value="beg" selected>مبتدئ</option><option value="int">متوسط</option><option value="adv">متقدم</option></select></label></div>
+    <p class="cllbl">مناطق عايز يركّز عليها <small>(اختياري)</small></p><div class="chks" id="ftrareas"></div>
+    <p class="cllbl">إصابات أو حاجات لازم تتراعى <small>(التمارين اللي تضرّها بتتشال تلقائي)</small></p><div class="chks" id="ftrlim"></div>
+    <p class="note">بعد ما تعمل النظام هتقدر تغيّر أي تمرين أو تشيله أو تضيف تمرين قبل ما تبعت الـ PDF.</p>
+   </div></fieldset>
   <label class="full">ملاحظات الدكتور <small>(بتظهر في الـ PDF)</small><textarea id="fnotes" rows="3" maxlength="800" placeholder="مثلًا: الأدوية، مواعيد المتابعة، تمارين…"></textarea></label>
   <p class="full aderr" id="clmsg"></p>
-  <button type="button" class="btn full" id="clgo">✨ اعمل النظام الغذائي (أسبوعين)</button>
+  <button type="button" class="btn full" id="clgo">✨ اعمل النظام الغذائي + التدريبي</button>
  </form>
  <div id="clres" hidden>
   <div class="adcard" id="clsum"></div>
@@ -141,6 +152,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
   <div class="adcard" id="clib" hidden><h2>📈 تطور InBody للعميل</h2><div id="clibrep"></div><div id="clibchart"></div>
    <details class="ibhlistw"><summary>كل القياسات (<span id="clibn"></span>) · إضافة قياس قديم</summary><div id="clibl"></div>
    <form id="clibf" class="cl3 clibf" onsubmit="return false"><label>التاريخ<input id="ob_d" type="date"></label><label>الوزن<input id="ob_w" inputmode="decimal"></label><label>العضل SMM<input id="ob_smm" inputmode="decimal"></label><label>الدهون BFM<input id="ob_bfm" inputmode="decimal"></label><label>نسبة الدهون ٪<input id="ob_pbf" inputmode="decimal"></label><label>الأحشاء<input id="ob_vfl" inputmode="decimal"></label><button type="button" class="btn ghost" id="ob_add">＋ أضف القياس القديم</button></form></details></div>
+  <div class="adcard cltr" id="cltr" hidden></div>
   <div id="clshop"></div>
   <div id="cldays"></div>
  </div>
@@ -156,7 +168,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="references.html">المراجع العلمية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span><span>المعلومات هنا للتوعية العامة ومش بديل عن استشارة طبية.</span></div>
 </footer>
 <script src="assets/config.js?v=7c300a3d"></script>
-<script src="assets/acct.js?v=56bdcf43"></script>
+<script src="assets/acct.js?v=d82b198b"></script>
 <script src="assets/common.js?v=8ac28b32"></script>
 <script src="assets/nfdata.js?v=33845693"></script>
 <script src="assets/assistant.js?v=1e397854" defer></script>
@@ -165,8 +177,10 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <script src="assets/remind.js?v=2d777b8e" defer></script>
 <script src="assets/whogrowth.js?v=69376bf0" defer></script>
 <script src="assets/kidscore.js?v=dd84c700" defer></script>
-<script src="assets/clinicore.js?v=678342c1" defer></script>
+<script src="assets/exdata.js?v=9ef7d2bc" defer></script>
+<script src="assets/clintrain.js?v=460ca541" defer></script>
+<script src="assets/clinicore.js?v=ef737dae" defer></script>
 <script src="assets/ibcompare.js?v=8ea25e0f" defer></script>
-<script src="assets/clinic.js?v=a42a2171" defer></script>
+<script src="assets/clinic.js?v=2d600668" defer></script>
 </body>
 </html>

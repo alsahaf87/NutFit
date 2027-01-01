@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ترکیبیں","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"کاٹیج چیز کے ساتھ ٹونا سلاد","item":"https://nutfitworld.com/recipe/tuna-salad"}]},{"@type":"Recipe","name":"کاٹیج چیز کے ساتھ ٹونا سلاد","image":["https://nutfitworld.com/assets/food/tuna-salad.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"inLanguage":"ur","description":"صحت مند کاٹیج چیز کے ساتھ ٹونا سلاد بنانے کا طریقہ: فی سرونگ 320 کیلوریز اور 36 گرام پروٹین، اجزاء اور مراحل کے ساتھ۔ NutFit کی ترکیب، ڈاکٹر محمد الصحاف کے ساتھ۔","recipeCategory":"رات کا کھانا","recipeCuisine":"عربی","totalTime":"PT5M","recipeYield":"1","keywords":"صحت مند ترکیب، کیلوریز، رات کا کھانا","nutrition":{"@type":"NutritionInformation","calories":"320 kcal","proteinContent":"36 g","carbohydrateContent":"14 g","fatContent":"12 g"},"recipeIngredient":["پانی والی ٹونا کا ڈبہ (120 گرام)","50 گرام کاٹیج چیز","سلاد پتہ، کھیرا اور ٹماٹر","ایک چھوٹا چمچ زیتون کا تیل","لیموں"],"recipeInstructions":[{"@type":"HowToStep","text":"سبزیاں کاٹیں۔"},{"@type":"HowToStep","text":"ٹونا اور پنیر ڈالیں۔"},{"@type":"HowToStep","text":"تیل اور لیموں سے ذائقہ دیں۔"}]}]}</script>
 </head>
 <body>
@@ -148,12 +148,12 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=ur">سائنسی حوالہ جات</a> · <a href="/privacy?lang=ur">پرائیویسی</a> · <a href="/terms?lang=ur">شرائط</a></span><span>یہ معلومات عام آگاہی کے لیے ہیں اور طبی مشورے کا متبادل نہیں۔</span></div>
 </footer>
 <script src="/assets/config.js?v=7c300a3d"></script>
-<script src="/assets/acct.js?v=56bdcf43"></script>
+<script src="/assets/acct.js?v=d82b198b"></script>
 <script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>
-<script src="/assets/t.js?v=7405c3cd" defer></script>
+<script src="/assets/t.js?v=d82b198b" defer></script>
 <script src="/assets/push.js?v=000ab9e1" defer></script>
 <script src="/assets/remind.js?v=2d777b8e" defer></script>
 

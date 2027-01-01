@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=2b4a8b81">
+<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"রেসিপি","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"হালকা শাকশুকা","item":"https://nutfitworld.com/recipe/shakshuka"}]},{"@type":"Recipe","name":"হালকা শাকশুকা","image":["https://nutfitworld.com/assets/food/shakshuka.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"inLanguage":"bn","description":"স্বাস্থ্যকর হালকা শাকশুকা বানানোর নিয়ম: প্রতি সার্ভিংয়ে 300 ক্যালরি ও 17 গ্রাম প্রোটিন, উপকরণ ও ধাপসহ। NutFit-এর রেসিপি, ডা. মোহাম্মদ আলসাহাফের সাথে।","recipeCategory":"নাশতা","recipeCuisine":"আরবি","totalTime":"PT15M","recipeYield":"1","keywords":"স্বাস্থ্যকর রেসিপি, ক্যালরি, নাশতা","nutrition":{"@type":"NutritionInformation","calories":"300 kcal","proteinContent":"17 g","carbohydrateContent":"22 g","fatContent":"16 g"},"recipeIngredient":["2টি ডিম","2টি কোরানো টমেটো","আধা ক্যাপসিকাম","আধা পেঁয়াজ","এক চা-চামচ তেল","জিরা ও গোলমরিচ"],"recipeInstructions":[{"@type":"HowToStep","text":"তেলে পেঁয়াজ ও ক্যাপসিকাম ভাজুন।"},{"@type":"HowToStep","text":"টমেটো ও মশলা যোগ করে 5 মিনিট ঘন হতে দিন।"},{"@type":"HowToStep","text":"উপরে ডিম ভেঙে দিয়ে রান্না না হওয়া পর্যন্ত ঢেকে রাখুন।"}]}]}</script>
 </head>
 <body>
@@ -148,12 +148,12 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&due())show()});
 <div class="copy"><span>© <span id="yr"></span> NutFit · Dr. Mohamed Alsahaf</span><span><a href="/references?lang=bn">বৈজ্ঞানিক রেফারেন্স</a> · <a href="/privacy?lang=bn">গোপনীয়তা</a> · <a href="/terms?lang=bn">শর্তাবলি</a></span><span>এই তথ্য সাধারণ সচেতনতার জন্য, এটি চিকিৎসা পরামর্শের বিকল্প নয়।</span></div>
 </footer>
 <script src="/assets/config.js?v=7c300a3d"></script>
-<script src="/assets/acct.js?v=56bdcf43"></script>
+<script src="/assets/acct.js?v=d82b198b"></script>
 <script src="/assets/common.js?v=8ac28b32"></script>
 <script src="/assets/nfdata.js?v=33845693"></script>
 <script src="/assets/assistant.js?v=1e397854" defer></script>
 <script src="/assets/journey.js?v=c3e7c24a"></script>
-<script src="/assets/t.js?v=7405c3cd" defer></script>
+<script src="/assets/t.js?v=d82b198b" defer></script>
 <script src="/assets/push.js?v=000ab9e1" defer></script>
 <script src="/assets/remind.js?v=2d777b8e" defer></script>
 
