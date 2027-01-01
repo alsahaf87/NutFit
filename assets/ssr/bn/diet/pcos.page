@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
+<link rel="stylesheet" href="/assets/site.css?v=d4010244">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ডায়েট প্ল্যান","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"পিসিওএসের ডায়েট প্ল্যান","item":"https://nutfitworld.com/diet/pcos"}]},{"@type":"MedicalWebPage","name":"পিসিওএসের ডায়েট প্ল্যান","description":"2023 সালের আন্তর্জাতিক নির্দেশিকা অনুযায়ী পিসিওএসের ডায়েট: কোনো জাদুকরী ডায়েট নেই, ওজনের 5–10% কমালে পার্থক্য হয়, সাথে একদিনের উদাহরণ। ডা. মোহাম্মদ আলসাহাফের পক্ষ থেকে।","inLanguage":"bn","url":"https://nutfitworld.com/diet/pcos","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ডা. মোহাম্মদ আলসাহাফ","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"পিসিওএসের জন্য কি বিশেষ কোনো ডায়েট আছে?","acceptedAnswer":{"@type":"Answer","text":"আন্তর্জাতিক নির্দেশিকা বলে, কোনো একটা ডায়েট অন্যটার চেয়ে ভালো নয়; আসল কথা হলো স্বাস্থ্যকর হওয়া আর ধরে রাখতে পারা।"}}]}]}</script>
 </head>
 <body>

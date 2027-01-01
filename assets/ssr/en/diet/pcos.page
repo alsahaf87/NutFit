@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — your doctor in your pocket, Dr. Mohamed Alsahaf">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
+<link rel="stylesheet" href="/assets/site.css?v=d4010244">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"Diet plans","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"Diet plan for PCOS","item":"https://nutfitworld.com/diet/pcos"}]},{"@type":"MedicalWebPage","name":"Diet plan for PCOS","description":"A PCOS diet based on the 2023 international guideline: there is no magic diet, losing 5–10% of body weight makes a difference, plus a sample day. By Dr. Mohamed Alsahaf.","inLanguage":"en","url":"https://nutfitworld.com/diet/pcos","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"Dr. Mohamed Alsahaf","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a special diet for PCOS?","acceptedAnswer":{"@type":"Answer","text":"International guidelines say no single diet is better than another; what matters is that it is healthy and you can stick with it."}}]}]}</script>
 </head>
 <body>

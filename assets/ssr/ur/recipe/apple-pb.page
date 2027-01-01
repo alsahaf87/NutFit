@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=564b7cf2">
+<link rel="stylesheet" href="/assets/site.css?v=d4010244">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ترکیبیں","item":"https://nutfitworld.com/recipes"},{"@type":"ListItem","position":3,"name":"مونگ پھلی کے مکھن کے ساتھ سیب","item":"https://nutfitworld.com/recipe/apple-pb"}]},{"@type":"Recipe","name":"مونگ پھلی کے مکھن کے ساتھ سیب","image":["https://nutfitworld.com/assets/food/apple-pb.webp"],"author":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"inLanguage":"ur","description":"صحت مند مونگ پھلی کے مکھن کے ساتھ سیب بنانے کا طریقہ: فی سرونگ 200 کیلوریز اور 5 گرام پروٹین، اجزاء اور مراحل کے ساتھ۔ NutFit کی ترکیب، ڈاکٹر محمد الصحاف کے ساتھ۔","recipeCategory":"اسنیک","recipeCuisine":"عربی","totalTime":"PT3M","recipeYield":"1","keywords":"صحت مند ترکیب، کیلوریز، اسنیک","nutrition":{"@type":"NutritionInformation","calories":"200 kcal","proteinContent":"5 g","carbohydrateContent":"25 g","fatContent":"9 g"},"recipeIngredient":["ایک درمیانہ سیب","ایک بڑا چمچ مونگ پھلی کا مکھن"],"recipeInstructions":[{"@type":"HowToStep","text":"سیب کاٹ کر مونگ پھلی کا مکھن لگائیں۔"}]}]}</script>
 </head>
 <body>

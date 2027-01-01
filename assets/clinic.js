@@ -31,12 +31,16 @@ function init() {
   $('fact').innerHTML = ACTS.map(([v, t]) => `<option value="${v}"${v === 1.375 ? ' selected' : ''}>${t}</option>`).join('');
   if (window.NFCTR) { $('ftrareas').innerHTML = Object.entries(NFCTR.AREAS).map(([k, t]) => `<label class="chk"><input type="checkbox" name="trarea" value="${k}"> ${t}</label>`).join(''); $('ftrlim').innerHTML = Object.entries(NFCTR.LIMITS).map(([k, t]) => `<label class="chk"><input type="checkbox" name="trlim" value="${k}"> ${t}</label>`).join(''); }
   $('ftron').addEventListener('change', trVis); trVis();
+  const pk = () => { const on = $('ftrman').checked; $('ftrpick').hidden = !on; if (on && window.NFCTR) { const sel = [...document.querySelectorAll('input[name=trpick]:checked')].map(x => x.value); $('ftrpick').innerHTML = `<p class="note">اختار من ٣ لـ ١٢ تمرين. لو اخترت ٧ أو أقل هيتكرروا كل يوم تمرين، ولو أكتر هيتقسموا على الأيام.</p>` + NFCTR.pickList({ place: $('ftrplace').value, limits: [] }, sel.length ? sel : (window.__trPick || [])); } };
+  $('ftrman').addEventListener('change', pk); $('ftrplace').addEventListener('change', () => { if ($('ftrman').checked) pk(); });
+  $('ftrpick').addEventListener('change', e => { const l = e.target.closest('.ctrpk'); if (l) l.classList.toggle('on', e.target.checked); const n = document.querySelectorAll('input[name=trpick]:checked').length; $('clgo').textContent = n ? `✨ اعمل النظام الغذائي + التدريبي (${AR(n)} تمارين)` : '✨ اعمل النظام الغذائي + التدريبي'; });
+  window.__trPk = pk;
   const d = new Date(); $('fstart').value = d.toISOString().slice(0, 10); $('fibd').value = todayISO(); $('fibd').max = todayISO();
   ['fsex', 'fage'].forEach(id => $(id).addEventListener('input', vis)); $('fcond').addEventListener('change', spRender); vis(); listClients(); spRender();
 }
 function trVis() { const on = $('ftron').checked; $('trbox').hidden = !on; $('clgo').textContent = on ? '✨ اعمل النظام الغذائي + التدريبي' : '✨ اعمل النظام الغذائي (أسبوعين)'; }
-function trOpts() { return { on: $('ftron').checked && !!window.NFCTR, place: $('ftrplace').value, days: +$('ftrdays').value, level: $('ftrlevel').value, areas: [...document.querySelectorAll('input[name=trarea]:checked')].map(x => x.value), limits: [...document.querySelectorAll('input[name=trlim]:checked')].map(x => x.value) }; }
-const trSig = o => [o.place, o.days, o.level, (o.areas || []).join(','), (o.limits || []).join(',')].join('|');
+function trOpts() { return { on: $('ftron').checked && !!window.NFCTR, place: $('ftrplace').value, days: +$('ftrdays').value, level: $('ftrlevel').value, areas: [...document.querySelectorAll('input[name=trarea]:checked')].map(x => x.value), limits: [...document.querySelectorAll('input[name=trlim]:checked')].map(x => x.value), manual: $('ftrman').checked, pick: $('ftrman').checked ? [...document.querySelectorAll('input[name=trpick]:checked')].map(x => x.value) : [] }; }
+const trSig = o => [o.place, o.days, o.level, (o.areas || []).join(','), (o.limits || []).join(','), o.manual ? (o.pick || []).join(',') : ''].join('|');
 let TRC = null; // doctor's edited sessions {sig, ses}
 function vis() {
   const f = $('fsex').value === 'f', a = +$('fage').value || 0;
@@ -48,7 +52,7 @@ function read() {
   const c = { name: v('fname') || 'العميل', phone: v('fphone'), sex: $('fsex').value, age: num('fage'), h: num('fh'), w: num('fw'), act: +$('fact').value, goal: $('fgoal').value, meals: $('fmeals').value,
     preg: $('fpreg').value || '', pbf: num('fpbf'), smm: num('fsmm'), vfl: num('fvfl'), tw: num('ftw'), kcalOverride: num('fkcal'),
     cond: [...document.querySelectorAll('input[name=cond]:checked')].map(x => x.value), allergy: [...document.querySelectorAll('input[name=alg]:checked')].map(x => x.value),
-    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), bfm: num('fbfm'), bmr: num('fbmr'), ibh: IBH.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm'), nobread: $('fnobread').checked, tr: trOpts() };
+    dislike: v('fdis'), notes: v('fnotes'), start: $('fstart').value, supps: SP.map(x => ({ ...x })), bfm: num('fbfm'), bmr: num('fbmr'), ibh: IBH.map(x => ({ ...x })), seed: cur && cur.seed || 1, kmonths: num('fkm'), nobread: $('fnobread').checked, budget: $('fbudget').checked, tr: trOpts() };
   if (c.tr.on) c.tr.ses = TRC && TRC.sig === trSig(c.tr) ? TRC.ses.map(s => [s[0], s[1].slice()]) : NFCTR.build(c.tr);
   if (c.age && c.age < 18) { c.act = c.act; c.pbf = c.smm = c.vfl = null; }
   return c;
@@ -174,7 +178,8 @@ $('clgo').addEventListener('click', () => gen(false));
 $('clshuffle').addEventListener('click', () => { if (!cur) return; cur.seed = (cur.seed || 1) + 1; gen(true); });
 async function gen(keepSeed) {
   const c = read(); if (!keepSeed) c.seed = cur && cur.name === c.name && cur.seed ? cur.seed : 1; else c.seed = cur.seed;
-  const err = validate(c); $('clmsg').textContent = err; if (err) { $('clmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  let err = validate(c); if (!err && c.tr && c.tr.on && c.tr.manual && (c.tr.pick || []).length < 2) err = 'علّم على تمرينين على الأقل من قايمة التمارين (أو شيل علامة «هختار التمارين بنفسي»).';
+  $('clmsg').textContent = err; if (err) { $('clmsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (ibDirty && !(c.age < 18) && (c.smm || c.pbf || c.bfm)) { const m = { d: $('fibd').value || todayISO(), w: c.w }; ['smm', 'bfm', 'pbf', 'vfl', 'bmr'].forEach(k => { if (c[k]) m[k] = c[k]; }); IBH = NFIB.upsert(IBH, m); c.ibh = IBH.map(x => ({ ...x })); ibDirty = false; }
   const kz = kidZ(c); if (kz) c.kz = Math.round(kz.zBMI * 100) / 100;
   const tg = C.targets(c); if (tg.error === 'under2') { $('clmsg').textContent = 'الأداة دي من سن سنتين وطالع. تحت سنتين التغذية بتتبع الرضاعة وإدخال الأكل التدريجي مع دكتور الأطفال.'; return; }
@@ -267,8 +272,9 @@ function fill(c) {
   const set = (id, v) => { $(id).value = v == null ? '' : v; };
   set('fname', c.name); set('fphone', c.phone); set('fsex', c.sex); set('fage', c.age); set('fkm', c.kmonths); set('fh', c.h); set('fw', c.w); set('fact', c.act); set('fgoal', c.goal); set('fmeals', c.meals); set('fpbf', c.pbf); set('fsmm', c.smm); set('fvfl', c.vfl); set('ftw', c.tw); set('fkcal', c.kcalOverride); set('fdis', c.dislike); set('fnotes', c.notes); set('fstart', c.start); vis(); set('fpreg', c.preg);
   SP = (c.supps || []).map(x => ({ ...x })); spRender(); IBH = (c.ibh || []).map(x => ({ ...x })); set('fbfm', c.bfm); set('fbmr', c.bmr); $('fibd').value = todayISO(); ibDirty = false;
-  $('fnobread').checked = c.nobread !== false; const t = c.tr || {}; $('ftron').checked = !!t.on; if (t.place) set('ftrplace', t.place); if (t.days) set('ftrdays', t.days); if (t.level) set('ftrlevel', t.level);
+  $('fnobread').checked = c.nobread !== false; $('fbudget').checked = !!c.budget; const t = c.tr || {}; $('ftron').checked = !!t.on; if (t.place) set('ftrplace', t.place); if (t.days) set('ftrdays', t.days); if (t.level) set('ftrlevel', t.level);
   document.querySelectorAll('input[name=trarea]').forEach(x => x.checked = (t.areas || []).includes(x.value)); document.querySelectorAll('input[name=trlim]').forEach(x => x.checked = (t.limits || []).includes(x.value));
+  $('ftrman').checked = !!t.manual; window.__trPick = t.pick || []; if (window.__trPk) window.__trPk();
   TRC = t.on && t.ses ? { sig: trSig(t), ses: t.ses.map(s => [s[0], s[1].slice()]) } : null; trVis();
   document.querySelectorAll('input[name=cond]').forEach(x => x.checked = (c.cond || []).includes(x.value)); document.querySelectorAll('input[name=alg]').forEach(x => x.checked = (c.allergy || []).includes(x.value));
 }
@@ -311,7 +317,7 @@ function pagesHTML(logo, av) {
   const condN = (c.cond || []).map(k => (CONDS.find(x => x[0] === k) || [])[1]).filter(Boolean), alg = (c.allergy || []).map(k => C.ALG[k]);
   const adv = (c.cond || []).map(k => C.COND[k]).filter(Boolean);
   // Sections start on a new page; blocks flow onto extra pages when a page is full (font never shrinks).
-  const S1 = [`<h1 class="ptitle">النظام الغذائي لمدة أسبوعين</h1><p class="psub">من ${AR(dateOf(0).toLocaleDateString('en-GB'))} لحد ${AR(dateOf(13).toLocaleDateString('en-GB'))}</p>
+  const S1 = [`<h1 class="ptitle">${c.budget ? 'النظام الاقتصادي: على قد الإيد' : 'النظام الغذائي لمدة أسبوعين'}</h1><p class="psub">${c.budget ? 'أكل صحي عالي البروتين من حاجات رخيصة وموجودة في كل بيت · ' : ''}من ${AR(dateOf(0).toLocaleDateString('en-GB'))} لحد ${AR(dateOf(13).toLocaleDateString('en-GB'))}</p>
   <div class="pinfo">${info.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
   ${condN.length ? `<p class="pline"><b>الحالة الصحية:</b> ${condN.join('، ')}</p>` : ''}${alg.length ? `<p class="pline"><b>حساسية (اتشالت من النظام):</b> ${alg.join('، ')}</p>` : ''}${c.dislike ? `<p class="pline"><b>أكلات مش بيحبها (اتشالت):</b> ${esc(c.dislike)}</p>` : ''}`,
   `<h2 class="psec">الاحتياج اليومي</h2>${summaryHTML()}`];
@@ -333,6 +339,7 @@ function pagesHTML(logo, av) {
   <div><b>🥛 علبة زبادي</b>كوباية لبن خالي الدسم · كوباية رايب · ٤ معالق جبنة قريش</div>
   <div><b>🍎 حصة فاكهة</b>تفاحة · برتقالة · موزة صغيرة · كوباية فراولة · ٢ يوسفي</div>
   <div><b>🫒 معلقة زيت</b>١٠ حبات لوز · معلقة طحينة · ربع أفوكادو</div></div>`);
+  if (c.budget) S3.push(`<h2 class="psec">💰 إزاي توفّر وانت بتاكل صح</h2><div class="pbud"><div><b>🫘 البقوليات</b>فول وعدس ولوبيا وفاصوليا وحمص: أرخص بروتين وفيها ألياف. اشتريها ناشفة وانقعها، أوفر كتير من المعلب.</div><div><b>🥚 البيض</b>اشتري الكرتونة (٣٠ بيضة) أوفر. البيضة فيها ٦ جم بروتين كامل.</div><div><b>🍗 الفراخ</b>الأوراك من غير جلد أرخص من الصدور وفيها نفس البروتين تقريبًا. المجمد كويس وأرخص.</div><div><b>🐟 السمك</b>البلطي والسردين المعلب: أرخص سمك وفيهم أوميجا ٣ وكالسيوم.</div><div><b>🥛 الألبان</b>الجبنة القريش والزبادي واللبن السايب المغلي: بروتين رخيص وكالسيوم.</div><div><b>🥕 الخضار والفاكهة</b>اشتري اللي في موسمه (طماطم، خيار، جزر، كرنب، جوافة، برتقال، موز)، بيبقى أرخص وأطعم.</div><div><b>🍳 الطبخ</b>اطبخ كمية لـ ٢–٣ أيام وقسّمها في علب في التلاجة. ده بيوفر فلوس ووقت.</div><div><b>🚫 بلاش</b>العصاير المعلبة والمشروبات الغازية والشيبسي: غالية ومن غير فايدة. المية أحسن وببلاش.</div></div>`);
   S3.push(`<h2 class="psec">نصايح هتفرق معاك</h2><div class="ptips">
   ${tipCard('water', 'اشرب مية كفاية', tg.water ? `حوالي <b>${fmt(tg.water / 1000, 1)} لتر</b> في اليوم، موزعين على اليوم. قلل العصاير والمشروبات المحلاة.` : 'كمية المية حسب تعليمات الدكتور بالظبط (مهم لحالتك).')}
   ${tipCard('run', tg.child ? 'نشاط كل يوم' : 'اتحرك واتمرن', tg.child ? 'ساعة لعب ونشاط بدني في اليوم، وقلل الشاشات لأقل من ساعتين.' : 'امشي <b>٨–١٠ آلاف خطوة</b>، وتمارين مقاومة <b>٢–٣ مرات</b> في الأسبوع لو حالتك تسمح.')}
@@ -398,7 +405,7 @@ async function makePDF() {
       if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
       try { const pr = pages[i].getBoundingClientRect(), kx = 210 / pr.width, ky = 297 / pr.height; pages[i].querySelectorAll('a[href^="http"]').forEach(a => { const r = a.getBoundingClientRect(); if (r.width && r.height) pdf.link((r.left - pr.left) * kx, (r.top - pr.top) * ky, r.width * kx, r.height * ky, { url: a.href }); }); } catch (_) { }
     }
-    const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-${last.c.tr && last.c.tr.on ? 'نظام-غذائي-وتدريبي' : 'نظام-أسبوعين'}.pdf`, blob = pdf.output('blob');
+    const fn = `NutFit-${last.c.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-${last.c.budget ? 'نظام-اقتصادي' : 'نظام-غذائي'}${last.c.tr && last.c.tr.on ? '-وتدريبي' : ''}.pdf`, blob = pdf.output('blob');
     if (!last || JSON.stringify(last.c) !== key) return null; ready = { blob, fn, key }; $('clpmsg').textContent = `✅ الـ PDF جاهز (${AR(pages.length)} صفحات)`; return ready;
   } catch (e) { $('clpmsg').textContent = 'حصلت مشكلة في عمل الـ PDF. اقفل التطبيقات المفتوحة وجرّب تاني.'; console.error(e); return null; }
   finally { if (box) box.remove(); }

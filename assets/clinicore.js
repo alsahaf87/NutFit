@@ -200,6 +200,31 @@
     return o;
   }
   /* ---------- exclusion ---------- */
+  // budget plan ("على قد الإيد"): skip pricey foods, swap to cheap staples found in every home
+  const BUDGET_EX = new Set(['سمك سلمون مشوي', 'سمك بوري مشوي', 'لحم بقري مشوي', 'كفتة مشوية', 'لحم ضأن مشوي', 'كبدة مشوية', 'بامية باللحمة', 'صدر ديك رومي', 'صدر دجاج مشوي', 'جمبري مسلوق', 'كاليماري مشوي',
+    'لوز', 'عين جمل', 'كاجو', 'فستق', 'زبدة فول سوداني', 'أفوكادو', 'فراولة', 'كيوي', 'مانجو', 'عنب', 'زبادي يوناني لايت', 'جبنة موتزاريلا', 'جبنة لبنة', 'جبنة رومي', 'جبنة شيدر',
+    'بروكلي مسلوق', 'مشروم', 'بذور الشيا', 'أرز بني مطبوخ', 'كبسة دجاج', 'شكشوكة']);
+  const BUDGET_SUB = { 'صدر دجاج مشوي': ['ورك دجاج مشوي من غير جلد', 'بيض مسلوق', 'عدس مطبوخ'], 'لحم بقري مشوي': ['ورك دجاج مشوي من غير جلد', 'عدس مطبوخ'], 'كفتة مشوية': ['ورك دجاج مشوي من غير جلد', 'عدس مطبوخ'],
+    'كبدة مشوية': ['ورك دجاج مشوي من غير جلد', 'عدس مطبوخ'], 'صدر ديك رومي': ['ورك دجاج مشوي من غير جلد', 'بيض مسلوق'], 'سمك سلمون مشوي': ['سمك بلطي مشوي', 'سردين معلب بالزيت'], 'سمك بوري مشوي': ['سمك بلطي مشوي', 'سردين معلب بالزيت'],
+    'لوز': ['فول سوداني محمص'], 'عين جمل': ['فول سوداني محمص'], 'كاجو': ['فول سوداني محمص'], 'فستق': ['فول سوداني محمص'], 'زبدة فول سوداني': ['طحينة', 'فول سوداني محمص'],
+    'زبادي يوناني لايت': ['زبادي', 'جبنة قريش'], 'جبنة موتزاريلا': ['جبنة قريش', 'بيض مسلوق'], 'جبنة لبنة': ['جبنة قريش', 'بيض مسلوق'], 'جبنة رومي': ['جبنة قريش'], 'جبنة شيدر': ['جبنة قريش'],
+    'فراولة': ['جوافة', 'برتقال', 'موز'], 'كيوي': ['جوافة', 'برتقال'], 'مانجو': ['موز', 'جوافة'], 'عنب': ['موز', 'برتقال'], 'أفوكادو': ['زيت زيتون'],
+    'بروكلي مسلوق': ['كوسة', 'كرنب', 'فاصوليا خضراء'], 'مشروم': ['كوسة', 'جزر'], 'أرز بني مطبوخ': ['أرز أبيض مطبوخ'], 'شكشوكة': ['بيض مقلي', 'بيض مسلوق'], 'كبسة دجاج': ['أرز أبيض مطبوخ'] };
+  const TB = {
+    b: [['بيض بالبطاطس', [['بيض مسلوق', 100, 'P'], ['بطاطس مسلوقة', 120, 'C'], ['طماطم', 80, 'V'], ['زيت زيتون', 5, 'F']]],
+      ['فول بالزيت وبيضة', [['فول مدمس', 150, 'P'], ['بيض مسلوق', 50, 'P'], ['شوفان', 30, 'C'], ['خيار', 80, 'V'], ['زيت زيتون', 5, 'F']], ['legume']],
+      ['لبن بالشوفان والموز والسوداني', [['شوفان', 40, 'C'], ['لبن كامل الدسم', 220, 'P'], ['موز', 60, 'K'], ['فول سوداني محمص', 10, 'F']]]],
+    l: [['ورك فراخ بالأرز والسلطة', [['ورك دجاج مشوي من غير جلد', 130, 'P'], ['أرز أبيض مطبوخ', 150, 'C'], ['سلطة خضراء بدون زيت', 150, 'V'], ['زيت زيتون', 5, 'F']]],
+      ['سردين بالأرز والسلطة', [['سردين معلب بالزيت', 90, 'P'], ['أرز أبيض مطبوخ', 150, 'C'], ['سلطة خضراء بدون زيت', 150, 'V']], ['fish']],
+      ['لوبيا بالأرز', [['لوبيا مطبوخة', 200, 'P'], ['أرز أبيض مطبوخ', 120, 'C'], ['سلطة خضراء بدون زيت', 120, 'V'], ['زيت زيتون', 5, 'F']], ['legume']],
+      ['فاصوليا حمرا بالأرز والجزر', [['فاصوليا حمرا مطبوخة', 200, 'P'], ['أرز أبيض مطبوخ', 120, 'C'], ['جزر', 80, 'V'], ['زيت زيتون', 5, 'F']], ['legume']],
+      ['مكرونة بالعدس والسلطة', [['عدس مطبوخ', 150, 'P'], ['مكرونة مسلوقة', 120, 'C'], ['سلطة خضراء بدون زيت', 150, 'V'], ['زيت زيتون', 5, 'F']], ['legume']],
+      ['بيض بالبطاطس والكوسة', [['بيض مسلوق', 100, 'P'], ['بطاطس مسلوقة', 180, 'C'], ['كوسة', 150, 'V'], ['زيت زيتون', 5, 'F']]],
+      ['ورك فراخ بالبطاطس والكرنب', [['ورك دجاج مشوي من غير جلد', 130, 'P'], ['بطاطس مسلوقة', 180, 'C'], ['كرنب', 120, 'V'], ['زيت زيتون', 5, 'F']]]],
+    d: [['جبنة قريش بالبطاطس', [['جبنة قريش', 120, 'P'], ['بطاطس مسلوقة', 120, 'C'], ['خيار', 100, 'V']]],
+      ['شوربة عدس بالجبنة القريش', [['شوربة عدس', 300, 'P'], ['جبنة قريش', 60, 'P'], ['جزر', 80, 'V']], ['legume']],
+      ['بيض وجبنة قريش بالخيار', [['بيض مسلوق', 50, 'P'], ['جبنة قريش', 80, 'P'], ['بطاطس مسلوقة', 100, 'C'], ['خيار', 100, 'V'], ['طماطم', 80, 'V']]]],
+    s: [['حفنة فول سوداني', [['فول سوداني محمص', 25, 'P']]], ['بيضة مسلوقة', [['بيض مسلوق', 50, 'P']]], ['لبن وموزة', [['لبن كامل الدسم', 200, 'P'], ['موز', 80, 'K']]]] };
   const BREAD_RE = /خبز|عيش|رغيف|توست|بقسماط|فينو|كرواسون|سميط|بيتا/;
   const BREAD_ALT = { b: ['شوفان', 'بطاطا مشوية', 'بطاطس مسلوقة', 'أرز أبيض مطبوخ'], s: ['شوفان', 'بطاطا مشوية', 'بطاطس مسلوقة'], x: ['أرز أبيض مطبوخ', 'بطاطس مسلوقة', 'بطاطا مشوية', 'برغل مطبوخ', 'شوفان'] };
   function excluder(c) {
@@ -217,8 +242,8 @@
     if (cond.has('g6pd')) fl.add('fava');
     if (c.preg) fl.add('liver');
     if (+c.age < 18) { fl.add('spicy'); if (+c.age < 4) fl.add('wholenut'); }
-    const nb = !!c.nobread;
-    return n => { if (nb && BREAD_RE.test(n)) return true; const a = A[n] || { al: [], fl: [] }; if (a.al.some(x => al.has(x))) return true; if (a.fl.some(x => fl.has(x))) return true; return dis.some(d => n.includes(d) || d.includes(n)); };
+    const nb = !!c.nobread, bud = !!c.budget;
+    return n => { if (nb && BREAD_RE.test(n)) return true; if (bud && BUDGET_EX.has(n)) return true; const a = A[n] || { al: [], fl: [] }; if (a.al.some(x => al.has(x))) return true; if (a.fl.some(x => fl.has(x))) return true; return dis.some(d => n.includes(d) || d.includes(n)); };
   }
   /* ---------- RNG ---------- */
   function rng(seed) { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; s = s || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
@@ -228,8 +253,8 @@
     const nut = (n, g) => { const f = F[n]; return f ? [f[2] * g / 100, f[3] * g / 100, f[4] * g / 100, f[5] * g / 100] : [0, 0, 0, 0]; };
     // resolve templates (with substitutions); drop impossible ones
     const pool = {}; const dropped = [];
-    for (const k of Object.keys(T)) pool[k] = T[k].map(([name, items, tags]) => {
-      const out = []; for (const [n, g, role] of items) { if (!ex(n)) { out.push([n, g, role]); continue; } const alt = (c.nobread && BREAD_RE.test(n) ? (BREAD_ALT[k] || BREAD_ALT.x) : (SUB[n] || [])).find(s => F[s] && !ex(s)); if (alt) out.push([alt, g, role]); else if (role === 'V' || role === 'F' || role === 'K') continue; else return null; }
+    for (const k of Object.keys(T)) pool[k] = (c.budget ? TB[k].concat(T[k]) : T[k]).map(([name, items, tags]) => {
+      const out = []; for (const [n, g, role] of items) { if (!ex(n)) { out.push([n, g, role]); continue; } const alt = (c.nobread && BREAD_RE.test(n) ? (BREAD_ALT[k] || BREAD_ALT.x) : c.budget && BUDGET_SUB[n] ? BUDGET_SUB[n].concat(SUB[n] || []) : (SUB[n] || [])).find(s => F[s] && !ex(s)); if (alt) out.push([alt, g, role]); else if (role === 'V' || role === 'F' || role === 'K') continue; else return null; }
       if (!out.some(x => x[2] === 'P' || x[2] === 'C' || x[2] === 'K')) return null;
       const mg = []; out.forEach(x => { const e = mg.find(y => y[0] === x[0]); if (e) e[1] += x[1]; else mg.push(x.slice()); });
       const subbed = mg.length !== items.length || mg.some((x, i) => !items.some(y => y[0] === x[0]));
@@ -250,7 +275,7 @@
         if (k === 'l') { const needFish = fishWeek < 2 && (day % 7) >= 2, f = cands.filter(t => t.tags.includes('fish')); if (needFish && f.length && R() < 0.6) cands = f; }
         if (k !== 's' && cands.length > 3) { const td = 4 * tg.p / tg.kcal; const dens = t0 => { let kk = 0, pp = 0; t0.items.forEach(([n, g]) => { const v = nut(n, g); kk += v[0]; pp += v[1]; }); return kk ? 4 * pp / kk : 0; };
           cands = cands.map(t0 => [t0, Math.abs(dens(t0) - td)]).sort((a, b) => a[1] - b[1]).slice(0, Math.max(3, Math.ceil(cands.length * 0.5))).map(x => x[0]); }
-        if (k !== 's' && dayLeg) { const nl = cands.filter(t0 => !t0.tags.includes('legume')); if (nl.length) cands = nl; }
+        if (k !== 's' && dayLeg && !c.budget) { const nl = cands.filter(t0 => !t0.tags.includes('legume')); if (nl.length) cands = nl; }
         const t = cands[Math.floor(R() * cands.length)]; if (t.tags.includes('legume')) dayLeg = true;
         recent[k].push(t.name); const keep = k === 's' ? 3 : k === 'l' ? Math.min(6, P.length - 1) : Math.min(4, P.length - 1); while (recent[k].length > Math.max(0, keep)) recent[k].shift();
         if (t.tags.includes('fish')) fishWeek++; if (t.tags.includes('legume')) legWeek++;
