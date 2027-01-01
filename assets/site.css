@@ -415,6 +415,7 @@ nav a.l[aria-current=page] .ni{background:linear-gradient(145deg,#4fd07c,#259D4E
 .pl.big{width:180px}
 .rb small{color:var(--or);font-weight:700;font-size:13px}.rb b{display:block;font-size:17px;line-height:1.5;margin:2px 0 8px}
 .rm{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}.rm span{background:var(--soft);border-radius:8px;padding:1px 8px}.rm .kc{background:var(--or);color:#fff}
+.rb>.rm{width:auto;height:auto;min-height:0;background:none;color:var(--mute);border-radius:0;font-size:12px;cursor:inherit}
 .rdlg{max-width:min(92vw,560px);width:100%;padding:24px}.rdlg h2{margin:6px 0 10px}.rdlg h3{margin:16px 0 6px;font-size:18px}.rdlg ul,.rdlg ol{margin:0;padding-inline-start:22px;line-height:1.9}
 .rmac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.rmac div{background:var(--soft);border-radius:12px;padding:8px 4px;font-size:12px;font-weight:600}.rmac b{display:block;font-size:20px;color:var(--or)}
 /* articles */

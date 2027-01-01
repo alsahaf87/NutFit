@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=7e6ff479">
+<link rel="stylesheet" href="/assets/site.css?v=2b4a8b81">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ڈائٹ پلانز","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"ہائی بلڈ پریشر کا ڈائٹ پلان","item":"https://nutfitworld.com/diet/blood-pressure"}]},{"@type":"MedicalWebPage","name":"ہائی بلڈ پریشر کا ڈائٹ پلان","description":"ہائی بلڈ پریشر کے لیے DASH ڈائٹ: سبزیاں، پھل، ثابت اناج، روزانہ 5 گرام سے کم نمک، اور ایک دن کی مثال۔ ڈاکٹر محمد الصحاف کی طرف سے۔","inLanguage":"ur","url":"https://nutfitworld.com/diet/blood-pressure","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://www.nhlbi.nih.gov/education/dash-eating-plan","https://www.who.int/news-room/fact-sheets/detail/salt-reduction"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"نمک کتنا کم کروں؟","acceptedAnswer":{"@type":"Answer","text":"عالمی ادارہ صحت روزانہ 5 گرام سے کم نمک کا مشورہ دیتا ہے، یعنی تقریباً ایک چائے کا چمچ۔"}}]}]}</script>
 </head>
 <body>
