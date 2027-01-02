@@ -55,7 +55,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=d4010244">
+<link rel="stylesheet" href="assets/site.css?v=df0367c0">
 </head>
 <body>
 
@@ -152,6 +152,10 @@ ui();})();</script>
     
   </div>
 </header>
+<section class="band srchband" aria-label="NutFit میں تلاش کریں"><div class="wrap"><div class="srchbox"><h2>🔎 آپ کیا تلاش کر رہے ہیں؟</h2><p>کچھ بھی لکھیں: ٹول، کھانا، ترکیب، ورزش یا سپلیمنٹ، ہم آپ کو سیدھا وہاں لے جائیں گے</p>
+<form class="nfsrch" role="search" action="/foods.html" autocomplete="off"><div class="nfsf"><svg class="nfsico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4.2-4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" name="q" enterkeyhint="search" placeholder="مثلاً: پلیٹ کی تصویر، کیلوریز، قدم شمار…" aria-label="NutFit میں تلاش کریں" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nfsres"><button type="button" class="nfsmic" aria-label="آواز سے تلاش" title="آواز سے تلاش" hidden>🎤</button><button type="submit" class="nfsgo">تلاش</button></div><ul class="nfsr" id="nfsres" role="listbox" hidden></ul>
+<div class="nfschips"><button type="button" data-q="صور طبقك">📸 پلیٹ کی تصویر</button><button type="button" data-q="calorie calculator">🧮 کیلوری کیلکولیٹر</button><button type="button" data-q="step counter">🚶 قدم شمار</button><button type="button" data-q="meal plan">🥗 ڈائٹ پلان</button><button type="button" data-q="workout plan">🏋️ ورزش پلان</button><button type="button" data-q="mounjaro">💉 GLP-1</button></div></form></div></div></section>
+<script>window.NFSV='ee24e62f'</script><script src="assets/search.js?v=54e17a2f" defer></script>
 <section class="band bdhome"><div class="wrap"><div class="bdhh"><div><span class="eyebrow">✨ نیا · مفت</span><h2>اپنا جسم بنائیں</h2><p>ابھی اپنی جسمانی شکل چنیں، بتائیں کہاں پہنچنا ہے اور کون سا حصہ پریشان کرتا ہے، اور اپنے مطابق ورزش اور کھانے کا منصوبہ لیں۔</p></div>
 <div class="bdhs" role="group" aria-label="جنس"><button type="button" data-hsex="m" aria-pressed="true">👨 مرد</button><button type="button" data-hsex="f" aria-pressed="false">👩 عورت</button></div></div>
 <div class="bdhc" id="bdhc"></div>

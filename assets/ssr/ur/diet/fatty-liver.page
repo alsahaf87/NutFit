@@ -54,7 +54,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — آپ کا ڈاکٹر آپ کی جیب میں، ڈاکٹر محمد الصحاف">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=d4010244">
+<link rel="stylesheet" href="/assets/site.css?v=df0367c0">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ہوم","item":"https://nutfitworld.com/"},{"@type":"ListItem","position":2,"name":"ڈائٹ پلانز","item":"https://nutfitworld.com/diets"},{"@type":"ListItem","position":3,"name":"فیٹی لیور کا ڈائٹ پلان","item":"https://nutfitworld.com/diet/fatty-liver"}]},{"@type":"MedicalWebPage","name":"فیٹی لیور کا ڈائٹ پلان","description":"یورپی رہنما اصولوں کے مطابق فیٹی لیور کا ڈائٹ پلان: وزن کا 5–10٪ کم کرنا، بحیرہ روم والی غذا، کم چینی، اور ایک دن کی مثال۔ ڈاکٹر محمد الصحاف کی طرف سے۔","inLanguage":"ur","url":"https://nutfitworld.com/diet/fatty-liver","reviewedBy":{"@type":"Person","@id":"https://nutfitworld.com/about#person","name":"ڈاکٹر محمد الصحاف","url":"https://nutfitworld.com/about"},"lastReviewed":"2026-12-26","citation":["https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/","https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"کیا فیٹی لیور ٹھیک ہو جاتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"بہت سے کیس وزن کم کرنے اور ورزش سے کافی بہتر ہو جاتے ہیں، خاص طور پر اگر جلدی شروع کیا جائے۔"}}]}]}</script>
 </head>
 <body>

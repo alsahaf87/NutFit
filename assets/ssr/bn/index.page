@@ -55,7 +55,7 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
 <meta property="og:image:alt" content="NutFit — আপনার পকেটে আপনার ডাক্তার, ডা. মোহাম্মদ আলসাহাফ">
 <meta name="twitter:image" content="https://nutfitworld.com/assets/brand/og-nutfit5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=d4010244">
+<link rel="stylesheet" href="assets/site.css?v=df0367c0">
 </head>
 <body>
 
@@ -152,6 +152,10 @@ ui();})();</script>
     
   </div>
 </header>
+<section class="band srchband" aria-label="NutFit-এ খুঁজুন"><div class="wrap"><div class="srchbox"><h2>🔎 আপনি কী খুঁজছেন?</h2><p>যেকোনো কিছু লিখুন: টুল, খাবার, রেসিপি, ব্যায়াম বা সাপ্লিমেন্ট, আমরা সরাসরি সেখানে নিয়ে যাব</p>
+<form class="nfsrch" role="search" action="/foods.html" autocomplete="off"><div class="nfsf"><svg class="nfsico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4.2-4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" name="q" enterkeyhint="search" placeholder="যেমন: snap your plate, calorie calculator, step counter…" aria-label="NutFit-এ খুঁজুন" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nfsres"><button type="button" class="nfsmic" aria-label="ভয়েস সার্চ" title="ভয়েস সার্চ" hidden>🎤</button><button type="submit" class="nfsgo">খুঁজুন</button></div><ul class="nfsr" id="nfsres" role="listbox" hidden></ul>
+<div class="nfschips"><button type="button" data-q="snap your plate">📸 প্লেটের ছবি</button><button type="button" data-q="calorie calculator">🧮 ক্যালোরি ক্যালকুলেটর</button><button type="button" data-q="step counter">🚶 স্টেপ কাউন্টার</button><button type="button" data-q="meal plan">🥗 মিল প্ল্যান</button><button type="button" data-q="workout plan">🏋️ ওয়ার্কআউট প্ল্যান</button><button type="button" data-q="mounjaro">💉 GLP-1</button></div></form></div></div></section>
+<script>window.NFSV='ee24e62f'</script><script src="assets/search.js?v=54e17a2f" defer></script>
 <section class="band bdhome"><div class="wrap"><div class="bdhh"><div><span class="eyebrow">✨ নতুন · ফ্রি</span><h2>শরীর গড়ুন</h2><p>এখন আপনার শরীরের গড়ন বেছে নিন, কোথায় পৌঁছাতে চান আর কোন অংশ বিরক্ত করে তা জানান, এবং আপনার জন্য তৈরি ট্রেনিং ও খাবারের প্ল্যান নিন।</p></div>
 <div class="bdhs" role="group" aria-label="লিঙ্গ"><button type="button" data-hsex="m" aria-pressed="true">👨 পুরুষ</button><button type="button" data-hsex="f" aria-pressed="false">👩 নারী</button></div></div>
 <div class="bdhc" id="bdhc"></div>

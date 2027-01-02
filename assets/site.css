@@ -2741,3 +2741,25 @@ footer .fwach:hover{background:#1da851}
 .ctrpk img{width:88px;height:55px;object-fit:cover;border-radius:8px;flex:none;background:#eef3f0}
 .ctrpk span{display:flex;flex-direction:column;min-width:0}.ctrpk i{font-style:normal;font-size:11px;background:#259D4E;color:#fff;border-radius:6px;padding:0 6px;width:max-content;margin-top:2px}.ctrpk small{color:#789;font-weight:600;font-size:11.5px}
 .ptsafe{background:#eef7ff;border-color:#c8def5}
+/* homepage search */
+.srchband{padding:26px 0 8px;background:linear-gradient(180deg,#f2faf5 0%,#fff 100%)}
+.srchbox{max-width:820px;margin:0 auto;text-align:center}.srchbox h2{margin:0 0 4px;font-size:clamp(22px,3.2vw,30px)}.srchbox>p{margin:0 0 14px;color:#4b6355;font-size:15.5px}
+.nfsrch{position:relative;text-align:start}
+.nfsf{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #cfe5d7;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 30px rgba(20,83,45,.10);transition:border-color .2s,box-shadow .2s}
+.nfsf:focus-within{border-color:#259D4E;box-shadow:0 10px 34px rgba(37,157,78,.22)}
+.nfsico{flex:none;color:#259D4E;margin-inline:8px 2px}
+.nfsf input{flex:1;min-width:0;border:0!important;outline:0;background:transparent;font:600 16.5px "Cairo",system-ui,sans-serif;padding:10px 4px!important;box-shadow:none!important;min-height:0!important}
+.nfsf input::-webkit-search-cancel-button{cursor:pointer}
+.nfsmic{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#eef7f1;cursor:pointer;font-size:18px}.nfsmic.on{background:#fee2e2;animation:adpl 1.4s infinite}
+.nfsgo{flex:none;border:0;border-radius:999px;background:#259D4E;color:#fff;font:800 15.5px "Cairo",sans-serif;padding:11px 22px;cursor:pointer}.nfsgo:hover{background:#1d7a3e}
+.nfsr{position:absolute;inset-inline:0;top:64px;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid #dcebe1;border-radius:18px;box-shadow:0 18px 44px rgba(16,40,25,.18);z-index:60;max-height:min(62vh,460px);overflow:auto}
+.nfsr li.nfsg{font-size:12px;font-weight:800;color:#6b8474;padding:8px 12px 3px;letter-spacing:.2px}
+.nfsr li[role=option] a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;text-decoration:none;color:#123;font-weight:700;font-size:15.5px}
+.nfsr li[role=option] a:hover,.nfsr li[aria-selected=true] a{background:#eef9f2}
+.nfsr .nfsi{flex:none;width:32px;height:32px;display:grid;place-items:center;background:#f3f8f5;border-radius:10px;font-size:17px}
+.nfsr mark{background:#fff3b0;color:inherit;border-radius:3px;padding:0 1px}
+.nfsr .nfsno{padding:14px;color:#6b7f72;font-size:14.5px}
+.nfschips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.nfschips button{border:1.5px solid #d7eadf;background:#fff;border-radius:999px;padding:6px 13px;font:700 14px "Cairo",sans-serif;color:#1d4a2e;cursor:pointer}.nfschips button:hover{border-color:#259D4E;background:#f3fbf6}
+@media(max-width:560px){.nfsgo{padding:10px 14px}.nfsf input{font-size:15.5px}.srchbox>p{font-size:14.5px}}
+.srchband form.nfsrch{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;margin:0!important;display:block;max-width:none}
